@@ -8,7 +8,14 @@
 |---|---|
 | `spec/industry-knowledge-complete-v0.2/` | 完整规格库 V0.2（16 份文件）：PD01–PD06、D01–D08 为不可变更基线 |
 
-## 状态（本轮 P1.1 / P0.2）
+## 状态（截至 2026-11-30：P1.1/P0.2 完成，P2a 实现已绿）
+
+- **P2a 确定性纵向切片已实现并通过**：`src/core/{store,state-machine,hashes,artifact-store,budget,gates,closure,publish,retrieval,scope-match,recovery,coverage}.mjs` + `src/agents/fake-agent.mjs`；
+  `node --test spec/v1/tests/p2a-*.test.mjs` **135/135 通过**；`node tools/verify-spec.mjs` **18/18**；migration `user_version=5`（001..005）。
+- 端到端证据：`p2a-10-e2e-fake-agent.test.mjs` 用 fixture 产出 `expected.json` 的裁决（7 pass / 3 needs_evidence）与可发布集合，覆盖度 7/10=0.7，并验证二次研究 `reuse_only`。
+- 仍未成立（不得标通过）：角色隔离（PR-01）、真人审核通道、网络隔离、精确 token 计量。EXP1 只有 S01–S03 草案（H1/H2 待人工、S04 需凭证）。
+
+## 状态（P1.1 / P0.2 原记录）
 
 - Q1–Q12 已裁决（`adr/0009`）；`spec/v1/` 升到 **v1.1**，本期范围可冻结。
 - **P0.2 真实探针已跑**（`compatibility.md §12`）：spawn+preset、结构化输出、角色专属工具边界、abort 迟到结果均有实测证据；同时发现**宿主级工具泄漏**（PR-01），角色隔离需三层实现。

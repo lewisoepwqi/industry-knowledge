@@ -14,7 +14,9 @@
 | P0.1 兼容性（版本/加载/卸载） | 完成 | `compatibility.md` §3 |
 | P0.2 真实 Runtime 探针 | **进行中：探针已备，凭证需用户配置** | `compatibility.md` §12 |
 | P1.1 定向规格修订 | 完成（待本轮评审） | `spec/v1/` v1.1、`design-review-p1.1.md` |
-| P2a / EXP1 / P3a / P2b·P3b | 未开始 | — |
+| P2a 确定性纵向切片 | **P2a-01..09 + FakeAgent 端到端已绿**（135/135 测试，verify-spec 18/18，migration v5） | `spec/v1/tests/p2a-*.test.mjs`；commit 见 git log |
+| EXP1 真实研究探针 | 规格已对齐 v1.1；run-001 S01–S03 草案，**H1/H2 待人工 + S04 需凭证** | `experiments/exp1/run-001/README.md` |
+| P3a / P2b·P3b | 未开始 | — |
 
 ---
 
