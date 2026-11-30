@@ -12,7 +12,7 @@
   "created_at": "2026-11-30T12:10:00Z",
   "payload_ref": "plan.json",
   "content_hash_projection": "content_hash = H('artifact', plan 去掉 content_hash 字段后的对象)；H/CJ 同 contracts/hashes.md（tools/freeze-spec.mjs 参考实现）",
-  "plan_status": "draft_pending_H2",
+  "plan_status": "approved",
   "spec_hash": "sha256:13b86c27e8ba1103367ea7cc1d98e1715a22430a51c57c77d9a9d2724f431ddc",
   "execution_order": [
     "unit:01",
@@ -272,14 +272,11 @@
     "result": "PLAN_VALID"
   },
   "h2_check": {
-    "status": "pending",
-    "required_confirmations": [
-      "预算分配与问题重要性匹配（unit:01 模式链 8 搜索 / unit:02 岗位链 7 搜索）",
-      "slot 验收规则可判（accept:* 见 protocol §2.7）",
-      "反证策略覆盖 CE-01（每 Unit 含 CE-01/02/03 三条）",
-      "招聘来源只用于受限主张（ss:u02_job_posting 已标注边界）"
-    ],
-    "note": "H2 未确认前不得进入 S04；任何预算上调必须 spec_revision+1 并重跑 S03"
+    "status": "approved",
+    "decided_by": "user:lewis（本会话明示）",
+    "decided_at": "2026-11-30",
+    "basis": "用户回答「够用，按 16/16/12 次、1 小时执行」：批准首次研究用量上限（搜索 16 / 抓取 16 / AI 子任务 12 / 1 小时）。",
+    "note": "预算未上调；执行期不得静默放宽。"
   },
   "content_hash": "sha256:25e51683e35c546b4e4aa70e2b84dc56f1f5bbde8d181cb65d9611bc9a36832d"
 }

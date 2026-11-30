@@ -14,16 +14,13 @@
   "budget_hash": "sha256:9daf03a091163d2a9b1b3b334c6dfccd6b04d443a9440d3aefccfc22c37de5c1",
   "hash_algorithm": "H('artifact', value) = sha256('dsh-ik:v1:artifact\\0' + CJ(value))；CJ 为 RFC 8785 JCS profile（contracts/hashes.md §1/§5；非整数必须 {\"$dec\":\"...\"}）；与 tools/verify-spec.mjs hash-vectors 参考实现一致",
   "content_hash_projection": "content_hash = H(\"artifact\", {spec_hash, budget_hash, spec_revision, run_id, stage, attempt})",
-  "freeze_status": "draft_pending_H1",
+  "freeze_status": "frozen",
   "h1_check": {
-    "status": "pending",
-    "required_confirmations": [
-      "archetype 候选（archetype:osat_service_candidate）可接受，未当作已注册原型",
-      "排除项完整（Foundry/Fabless、设备材料制造、财务资本市场、工艺参数）",
-      "unknown 维度未被当作 any（industry/archetype/enterprise）",
-      "jurisdiction=CN 与 as_of=2026-11-30 正确"
-    ],
-    "note": "H1 未确认前不得进入 S04；本文件为草案冻结，确认后 freeze_status 改为 frozen 并记录 reviewer_id（人工，不得模型自报）"
+    "status": "approved",
+    "decided_by": "user:lewis（本会话明示）",
+    "decided_at": "2026-11-30",
+    "basis": "用户在会话中回答「可以，就按这个题目研究」：确认以半导体封测（OSAT）企业生产计划职能为研究对象，且接受既有排除项（芯片设计/晶圆制造/设备材料/财务/工艺参数）与 unknown 维度不被当作 any。",
+    "note": "人工决定由用户直接作出，非模型自报；本记录不得用于替代其他人工检查点。"
   },
   "content_hash": "sha256:1501b992ee07a44251f96a1d75e4ff6d1460c31984d0b1fa36511d2cb77c7983"
 }

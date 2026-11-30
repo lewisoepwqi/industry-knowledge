@@ -1,0 +1,16 @@
+{
+  "snapshot_id": "snap:exp1_001.u01.s1",
+  "run_id": "run:exp1_001",
+  "unit_id": "unit:01",
+  "source_url": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=7296703&stockid=688216",
+  "retrieved_at": "2026-11-30T15:20:00Z",
+  "http_status": 200,
+  "mime": "text/html",
+  "publisher": "新浪财经（转载发行人公告）",
+  "original_publisher": "气派科技股份有限公司（招股意向书，2021-06-02）",
+  "role": "secondary",
+  "lineage_note": "转载站点；原始披露为发行人在上交所披露的招股意向书。按 protocol §3.1 规则2，与原始披露同源，只计 1 次独立支持。",
+  "extraction_status": "partial_truncated",
+  "note": "抓取到的正文在「第五节/第八节」之前被截断；检索片段中出现的「计划部」职责表尚未落入本次快照正文，因此本轮不产出证据条目（摘要不得当全文）。",
+  "next_step": "改用 PDF 原文（公告页提供的下载地址）或其他可完整获取的公告版本，定位「部门名称/主要职责」表并按行号记录 locator。"
+}
