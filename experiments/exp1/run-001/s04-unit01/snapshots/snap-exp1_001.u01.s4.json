@@ -1,0 +1,22 @@
+{
+  "snapshot_id": "snap:exp1_001.u01.s4",
+  "run_id": "run:exp1_001",
+  "unit_id": "unit:01",
+  "source_url": "https://wap.stockstar.com/detail/SN2025111900026827",
+  "retrieved_at": "2026-12-01T07:40:00Z",
+  "http_status": 200,
+  "mime": "text/html",
+  "publisher": "证券之星（公告转载）",
+  "original_publisher": "气派科技股份有限公司（向特定对象发行股票募集说明书·修订稿，2025-11-19）",
+  "role": "secondary",
+  "lineage_note": "财经网站转载发行人公告；原始为上交所披露文件。同源只计 1 次独立支持。",
+  "extraction_status": "complete_for_target_sections",
+  "target_sections": [
+    "第四节 公司主要业务模式（采购计划）",
+    "（2）大批量生产环节",
+    "三、公司所处行业（行业分类自述）"
+  ],
+  "content_hash": "sha256:e9c0190f1920b609d0ca6c62ff3bd4410f57896ce41ce9ca94c9d189e5b55ef5",
+  "hash_scope": "覆盖本快照登记的三段引文（审核后版本，含省略号）",
+  "verified_by": "subagent:exp1-verifier-2（独立会话）"
+}

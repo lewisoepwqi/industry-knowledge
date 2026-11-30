@@ -10,7 +10,7 @@
   "applicable_required": 4,
   "coverage_ratio": 0,
   "denominator_rule": "applicable_required = required − not_applicable；覆盖率按 coverage.md §2 机械求值",
-  "diagnostic": "覆盖率严格口径 0/4：①不发布（结构性）；②适用条件与成效两 slot 缺证据（来源可访问性受限）。两者必须分开陈述，不得合并成「覆盖率低」一句话。",
+  "diagnostic": "严格口径 0/4（不发布 + coverage 只认 published）；候选口径 2/4（模式存在性、单元—职能对应有已核验证据；适用条件与成效缺证据）。两者不可混用；对外只能引用严格口径并同时说明原因。",
   "slots": [
     {
       "slot_id": "slot:u01_pattern_existence",
@@ -36,7 +36,7 @@
   },
   "coverage_ratio_strict": 0,
   "strict_note": "coverage.md §2 规定只有 lifecycle_status=published 的主张计入覆盖；EXP1 不发布（protocol §2.6），故严格口径恒为 0。这不是「没找到证据」，而是指标与实验设计不兼容。",
-  "coverage_ratio_candidate": 0.75,
+  "coverage_ratio_candidate": 0.5,
   "candidate_note": "候选口径：≥1 条带 admitted 证据、maturity≥K1 的候选主张视为该 slot 有候选支撑。仅供诊断，不得与任何 published 口径的覆盖率比较。",
   "slots_candidate": [
     {
@@ -59,5 +59,26 @@
       "candidate_support": null,
       "note": "未检索到成效数据"
     }
-  ]
+  ],
+  "candidate_support": {
+    "slot:u01_pattern_existence": [
+      "claim:exp1.u01.c1",
+      "claim:exp1.u01.c5"
+    ],
+    "slot:u01_unit_function_mapping": [
+      "claim:exp1.u01.c1",
+      "claim:exp1.u01.c6"
+    ],
+    "slot:u01_applicability_conditions": [],
+    "slot:u01_effectiveness": []
+  },
+  "verified_claims": [
+    "claim:exp1.u01.c1",
+    "claim:exp1.u01.c2",
+    "claim:exp1.u01.c5",
+    "claim:exp1.u01.c6",
+    "claim:exp1.u01.c7"
+  ],
+  "verified_claim_count": 5,
+  "two_osat_support_note": "模式存在性现有 2 家境内封测企业独立支持（钜芯科技·资材部下设计划科；气派科技·独立计划部），分属不同来源家族，可计 2 次独立支持。"
 }

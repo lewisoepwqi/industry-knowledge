@@ -1,0 +1,100 @@
+{
+  "report_id": "verification:exp1_001.s06.r2",
+  "run_id": "run:exp1_001",
+  "unit_id": "unit:01",
+  "verifier_run": {
+    "agent": "subagent:exp1-verifier-2",
+    "fresh_session": true,
+    "saw_my_conclusions": false,
+    "input_given": [
+      "来源 URL",
+      "三段引文原文",
+      "核验步骤"
+    ],
+    "checked_at": "2026-12-01T07:55:00Z"
+  },
+  "document": {
+    "title": "气派科技股份有限公司向特定对象发行股票募集说明书（修订稿）",
+    "date": "2025-11-19",
+    "is_revised_draft": true
+  },
+  "decisions": [
+    {
+      "claim_id": "claim:exp1.u01.c5",
+      "verdict": "pass",
+      "checks": [
+        {
+          "check": "verbatim",
+          "result": "pass",
+          "basis": "逐字一致（忽略全角空格/换行）"
+        },
+        {
+          "check": "locator",
+          "result": "pass",
+          "basis": "第一节 四、（一）首段（审核员纠正：不是「第四节」）"
+        },
+        {
+          "check": "context",
+          "result": "pass_with_condition",
+          "basis": "原文续接「对生产设备、外协加工服务项目进行采购」，不得窄化为「仅采购物料」"
+        }
+      ],
+      "conditions": [
+        "引用须加省略号或补至句号"
+      ]
+    },
+    {
+      "claim_id": "claim:exp1.u01.c6",
+      "verdict": "pass",
+      "checks": [
+        {
+          "check": "verbatim",
+          "result": "pass",
+          "basis": "162 字逐字一致"
+        },
+        {
+          "check": "locator",
+          "result": "pass",
+          "basis": "第一节 四、（一）→生产模式→（2）大批量生产环节"
+        },
+        {
+          "check": "context",
+          "result": "pass",
+          "basis": "该段即量产环节；前一段（大批量生产条件验证）计划部未出现，不存在「仅试产阶段」限定；计划部全文出现 10 处角色一致；属现行模式（报告期 2022–2025H1），上市以来无重大重组"
+        }
+      ],
+      "conditions": [
+        "口径用「营销中心」；原文无「销售部」"
+      ]
+    },
+    {
+      "claim_id": "claim:exp1.u01.c7",
+      "verdict": "pass",
+      "checks": [
+        {
+          "check": "verbatim",
+          "result": "pass",
+          "basis": "一致（省略首句前半与后续并列句，同向）"
+        },
+        {
+          "check": "context",
+          "result": "pass",
+          "basis": "位于 2025-11 修订稿的「公司所处行业」章节，非历史沿革"
+        }
+      ],
+      "conditions": []
+    }
+  ],
+  "summary": {
+    "pass": 3,
+    "needs_evidence": 0,
+    "reject": 0
+  },
+  "corrections_to_my_work": [
+    "evidence 的 section 标注应为「第一节」而非「第四节」（已修正）",
+    "两处引文原先未加省略号即截断（已修正）",
+    "对「销售部」的假设不成立：原文只有「营销中心」（已写入 limitations）"
+  ],
+  "marketing_center_vs_sales_dept": "未说明（全文无「销售部」；「营销中心」10 处、「销售中心」1 处，疑同一机构不同称谓但原文未说明）",
+  "verdict": "pass"
+}
