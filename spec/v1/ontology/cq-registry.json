@@ -3,7 +3,10 @@
   "$id": "https://dsh-industry-knowledge.local/spec/v1/ontology/cq-registry.json",
   "title": "Competency Question registry v1",
   "description": "20 条能力问题 → 所需谓词/类型 → 可执行查询 → 测试 ID。DR-A34 要求：每条 CQ 至少 1 条可执行查询与 1 条测试，否则 P1 不通过。status=blocked 的条目依赖 Q1/Q2 的决策。",
-  "registry_version": "1.1.0",
+  "registry_version": "1.2.0",
+  "change_log": [
+    "1.2.0（ADR-0010/OCP-001）：CQ07 notes 同步——realized_via/implemented_by 已在 predicates registry 1.2.0 转 active，Q2/DR-A17 落地完成"
+  ],
   "freeze_status": "proposed",
   "status_enums": [
     "ready",
@@ -134,7 +137,7 @@
       "tests": [
         "L1-CQ07"
       ],
-      "notes": "依赖 Q2（OrganizationPattern 是否入 P0）与 DR-A17",
+      "notes": "Q2 已裁决（ADR-0009）；realized_via/implemented_by 已启用（ADR-0010，predicates registry 1.2.0）",
       "status_note": "Q2 已批准 OrganizationPattern 入首期；谓词 realized_via / implemented_by 启用"
     },
     {

@@ -29,3 +29,7 @@
 | advisory 发布通道（Q3） | 需求尚未验证 | 只能产出 advisory 草稿 | P4 之后按需 |
 | ManagementPattern 完整实现（Q2） | 与 OrganizationPattern 重叠，先验证后者 | CQ13 暂不能答 | CQ07/08 验证通过后 |
 | 双人筛选与一致性（Q10） | 无第二独立审核人 | 高风险子集单审 | 有真实独立审核人时 |
+
+## 落地补记（2026-11-30）
+
+- **Q2**：本表「落地」列原写 `realized_via`/`implemented_by` 启用，但 predicates registry 1.1.0 实际未改（F-01 落地遗漏）。经用户确认选项 A，已由 **ADR-0010（OCP-001）** 补落地：两谓词转 active，registry 1.2.0；逆谓词维持 proposed（仅查询投影）。

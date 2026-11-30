@@ -119,6 +119,11 @@ check('cq-integrity', () => {
     assert(typeof q.question === 'string' && q.question.length > 0, `${q.cq_id}: 缺 question`)
     assert(Array.isArray(q.tests) && q.tests.length >= 1, `${q.cq_id}: 缺测试引用`)
     for (const p of q.predicates) assert(preds.predicates.some(x => x.id === p), `${q.cq_id}: 未注册谓词 ${p}`)
+    // F-01（ADR-0010）：ready CQ 引用的谓词必须 active，否则 ready 名不副实
+    if (q.status === 'ready') for (const p of q.predicates) {
+      const pd = preds.predicates.find(x => x.id === p)
+      assert(pd.status === 'active', `${q.cq_id}: ready CQ 引用非 active 谓词 ${p}（status=${pd.status}）`)
+    }
     for (const t of q.types) assert(types.types.some(x => x.id === t), `${q.cq_id}: 未注册类型 ${t}`)
     for (const t of q.ir_objects ?? []) assert(cq.ir_object_kinds.includes(t), `${q.cq_id}: 未知 IR 对象 ${t}`)
   }

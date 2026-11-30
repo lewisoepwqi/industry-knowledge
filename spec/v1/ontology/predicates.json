@@ -3,15 +3,17 @@
   "$id": "https://dsh-industry-knowledge.local/spec/v1/ontology/predicates.json",
   "title": "Relation Predicate Registry v1 (proposed freeze)",
   "description": "谓词 registry。修订自 02 §3 的 22 条候选表：补齐 id/基数/inverse/传递性/循环策略/self-reference/scope 需求/evidence 需求/allowed_claim_types；显式化多值 domain/range（禁止 Entity 通配）；补注册 inverse；补 6 条 fixture/CQ 必需的谓词（见 source_gap）。任何未在此注册的谓词，G1 必须拒绝（IR06）。",
-  "registry_version": "1.1.0",
+  "registry_version": "1.2.0",
   "generated_from": "spec/industry-knowledge-complete-v0.2/02-domain-ontology.md#3",
   "freeze_status": "proposed",
   "pending_decisions": [
-    "DR-A17",
     "DR-A18",
     "DR-A19",
     "DR-A21",
     "DR-A40"
+  ],
+  "change_log": [
+    "1.2.0（ADR-0010/OCP-001）：realized_via、implemented_by 转 active（落地 ADR-0009 Q2 裁决，修复 F-01 落地遗漏）；DR-A17 移出 pending_decisions；逆谓词 realizes_organization/implements_pattern 维持 proposed（仅查询投影，沿用 statistical_value_of 先例）"
   ],
   "source_gap": "02:81 自认「前序示例中的 recommended_function、实体所属企业等可能缺少候选 registry 定义，实施前补齐」——本文件即该补齐。",
   "enums": {
@@ -1404,7 +1406,7 @@
     {
       "id": "realized_via",
       "label_zh": "经由组织模式实现",
-      "semantics": "职能的组织实现模式（DR-A17，待确认）",
+      "semantics": "职能的组织实现模式（DR-A17 已由 Q2 裁决关闭，ADR-0009/ADR-0010）",
       "domain": [
         "Function"
       ],
@@ -1423,8 +1425,8 @@
         "prescriptive"
       ],
       "requires_evidence": true,
-      "status": "proposed",
-      "pending_decision": "DR-A17"
+      "status": "active",
+      "decision_ref": "ADR-0009 Q2 / ADR-0010（OCP-001，2026-11-30 用户批准）"
     },
     {
       "id": "realizes_organization",
@@ -1452,7 +1454,7 @@
     {
       "id": "implemented_by",
       "label_zh": "由组织单元实现",
-      "semantics": "组织模式由具体组织单元实现（DR-A17，待确认）",
+      "semantics": "组织模式由具体组织单元实现（DR-A17 已由 Q2 裁决关闭，ADR-0009/ADR-0010）",
       "domain": [
         "OrganizationPattern"
       ],
@@ -1470,8 +1472,8 @@
         "descriptive"
       ],
       "requires_evidence": true,
-      "status": "proposed",
-      "pending_decision": "DR-A17"
+      "status": "active",
+      "decision_ref": "ADR-0009 Q2 / ADR-0010（OCP-001，2026-11-30 用户批准）"
     },
     {
       "id": "implements_pattern",
