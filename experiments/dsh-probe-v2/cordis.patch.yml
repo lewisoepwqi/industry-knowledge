@@ -1,0 +1,47 @@
+- insert:
+    # 宿主层：只注册一个只读诊断工具。**不注册任何业务写工具**（PR-01 第 1 层）。
+    - id: ik-probe-v2-host
+      name: '@local/dsh-ik-probe-v2'
+      config:
+        mode: host
+        resultsFile: /tmp/ik-iso-results.jsonl
+    - id: agent-preset-registry-ik-v2
+      name: '@deepseek-ai/dsh-agent-preset-registry'
+      config:
+        default: ik-verifier-v2
+    # verifier preset：只注册只读工具 + 应用 restrict（第 2/3 层）
+    - id: preset-ik-verifier-v2
+      name: '@deepseek-ai/dsh-agent-preset'
+      config:
+        id: ik-verifier-v2
+        name: IK Verifier v2
+        description: Read-only verifier role with host-tool restriction (PR-01 probe).
+        order: 90
+        plugins:
+          - id: persona
+            name: '@deepseek-ai/dsh-persona'
+            config:
+              prefix: You are an independent verifier. You must not write or execute shell commands.
+          - id: ik-probe-v2-verifier
+            name: '@local/dsh-ik-probe-v2'
+            config:
+              mode: verifier
+              resultsFile: /tmp/ik-iso-results.jsonl
+    # compiler preset：注册写能力工具（第 2 层：preset 内注册）
+    - id: preset-ik-compiler-v2
+      name: '@deepseek-ai/dsh-agent-preset'
+      config:
+        id: ik-compiler-v2
+        name: IK Compiler v2
+        description: Compiler role with a scoped write capability (PR-01 probe).
+        order: 91
+        plugins:
+          - id: persona
+            name: '@deepseek-ai/dsh-persona'
+            config:
+              prefix: You are a compiler. You may call ik_write_asset only.
+          - id: ik-probe-v2-compiler
+            name: '@local/dsh-ik-probe-v2'
+            config:
+              mode: compiler
+              resultsFile: /tmp/ik-iso-results.jsonl

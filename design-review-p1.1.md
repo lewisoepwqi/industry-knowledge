@@ -145,7 +145,7 @@
 
 | 项 | 状态 | 阻断对象 |
 |---|---|---|
-| **PR-01 宿主工具泄漏** | 未解决，需在 P2a/P3a 用 restrict 实施并实测 | **P3a 角色隔离**（DSH02/DSH03）；未解决前不得声称隔离成立 |
+| **PR-01 宿主工具泄漏** | **探针 v2 已就绪、未执行**：`experiments/dsh-probe-v2/`（三层实现 + RUNBOOK 判据）；实现侧已按「宿主不注册业务写工具 + preset 内注册 + restrict 兜底」落地 | **P3a 角色隔离**（DSH02/DSH03）；未跑通前不得声称隔离成立 |
 | 真人通道验证（Q11 有条件） | 未验证（headless 无 answerer） | 高风险知识发布；fail-closed 生效中 |
 | `llm_calls` 可观测性 | 未验证 | 成本类结论只能标 `delegated_estimate` |
 | 网络隔离（B5） | 未实现 | P3a 真实网络接入 |
