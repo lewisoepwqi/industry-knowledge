@@ -1,0 +1,29 @@
+{
+  "$id": "https://dsh-industry-knowledge.local/spec/v1/contracts/errors.json",
+  "title": "Error code registry v1",
+  "description": "对 Agent 返回的错误码。每个码必须声明是否可重试、是否计入预算、以及对外消息是否可安全展示（不得泄露其他 workspace 内容）。实现必须抛 HarnessError 子类并带 code；不得用自然语言表示失败。",
+  "registry_version": "1.0.0",
+  "errors": [
+    { "code": "INVALID_SCHEMA", "http": 400, "retryable": false, "budget_accounted": false, "meaning": "payload 不满足 JSON Schema 或类型专属必填（含 statistical_basis/normative_basis 缺失）", "agent_action": "修正结构；最多一次结构修复机会" },
+    { "code": "INVALID_PREDICATE", "http": 400, "retryable": false, "budget_accounted": false, "meaning": "谓词未注册或 status=deprecated", "agent_action": "改用已注册谓词，或提交 OntologyChangeProposal" },
+    { "code": "DOMAIN_RANGE_VIOLATION", "http": 400, "retryable": false, "budget_accounted": false, "meaning": "subject/object 类型不在谓词 domain/range", "agent_action": "改类型或改谓词" },
+    { "code": "PLAN_INVALID", "http": 400, "retryable": false, "budget_accounted": false, "meaning": "DAG 有环、预算分配 Σ>全局、slot 缺失或分配低于最小可行值", "agent_action": "重写 plan" },
+    { "code": "CYCLE_IN_CLOSURE", "http": 409, "retryable": false, "budget_accounted": false, "meaning": "前提或 artifact 依赖图有环", "agent_action": "拆解前提" },
+    { "code": "UNAUTHORIZED", "http": 403, "retryable": false, "budget_accounted": false, "meaning": "capability token 无效、角色不含该工具、或试图自报人工身份", "agent_action": "停止并报告；不得重试" },
+    { "code": "NOT_FOUND", "http": 404, "retryable": false, "budget_accounted": false, "meaning": "对象在当前可见性下不存在", "agent_action": "检查 visibility/ID；patch 内对象需 visibility=patch" },
+    { "code": "BUDGET_EXHAUSTED", "http": 429, "retryable": false, "budget_accounted": false, "meaning": "该计数项已用尽或分配不足", "agent_action": "保存产物并以 budget_exhausted 停止" },
+    { "code": "BUSY", "http": 409, "retryable": true, "budget_accounted": false, "meaning": "SQLite 写锁竞争（SQLITE_BUSY）", "agent_action": "指数退避重试，最多 2 次" },
+    { "code": "STALE_BASE", "http": 409, "retryable": true, "budget_accounted": false, "meaning": "base_release_id 已不是当前指针", "agent_action": "重新编译生成新 patch；受 rebase 次数上限约束" },
+    { "code": "IDEMPOTENCY_CONFLICT", "http": 409, "retryable": false, "budget_accounted": false, "meaning": "同 key 但 payload_digest 不同", "agent_action": "换 key 或说明差异；不得静默复用 receipt" },
+    { "code": "CONFLICT", "http": 409, "retryable": false, "budget_accounted": false, "meaning": "expected_revision 不匹配或唯一键冲突", "agent_action": "重读后重新生成 patch" },
+    { "code": "INVALID_EVIDENCE", "http": 422, "retryable": false, "budget_accounted": false, "meaning": "locator 无法解析、quote 不匹配、snapshot hash 不符、rights 不允许", "agent_action": "换来源或降级为 rejected" },
+    { "code": "REVIEW_REQUIRED", "http": 409, "retryable": false, "budget_accounted": false, "meaning": "存在 effective_review=true 的 op，禁止直接提交", "agent_action": "转入 awaiting_review，等待真人决定" },
+    { "code": "REVIEW_INVALID", "http": 409, "retryable": false, "budget_accounted": false, "meaning": "审核 hash/版本/base/policy 失配或已过期", "agent_action": "重新验证后再审" },
+    { "code": "TRANSIENT_PROVIDER_ERROR", "http": 503, "retryable": true, "budget_accounted": true, "meaning": "搜索/获取/模型 provider 暂时失败", "agent_action": "指数退避，最多 2 次，计入预算" },
+    { "code": "PROVIDER_UNAVAILABLE", "http": 503, "retryable": false, "budget_accounted": false, "meaning": "provider 未配置或无权限（如无 API key）", "agent_action": "停止并报告环境问题" },
+    { "code": "DEADLINE_EXCEEDED", "http": 504, "retryable": false, "budget_accounted": true, "meaning": "单调用或 run deadline 超限", "agent_action": "保存产物，按 technical_failure 结束或降级" },
+    { "code": "ABORTED", "http": 499, "retryable": false, "budget_accounted": true, "meaning": "调用被取消（AbortSignal）", "agent_action": "传播 AbortError，不得吞掉" },
+    { "code": "UNSUPPORTED_CAPABILITY", "http": 501, "retryable": false, "budget_accounted": false, "meaning": "宿主/provider 不支持所需能力（如 outputSchema、agentPreset）", "agent_action": "走 authority.md §4 的降级路径" },
+    { "code": "INTERNAL", "http": 500, "retryable": true, "budget_accounted": false, "meaning": "未分类内部错误", "agent_action": "重试一次，然后 failed" }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dsh-industry-knowledge.local/spec/v1/ontology/template-registry.json",
+  "title": "Claim expression template registry v1",
+  "description": "claim.expression.kind='template' 的权威清单（关闭 G-1）。未注册的 template_id 必须在 P01 被拒绝（不得返回 unknown 后放行）。当前仅注册 management_pattern@0.1：它对应 02 §2 的 Context/Problem/Forces/Solution/Preconditions/Consequences/Anti-patterns/Evidence 八槽。",
+  "registry_version": "1.0.0",
+  "freeze_status": "proposed",
+  "templates": [
+    {
+      "template_id": "management_pattern",
+      "version": "0.1.0",
+      "applies_to_claim_types": ["descriptive", "explanatory", "prescriptive"],
+      "description": "可复用管理解决模式：情境—问题—权衡—解法—前提—后果—反模式—证据。",
+      "slots": {
+        "context": { "type": "string", "required": true, "description": "适用情境（与 scope 一致，不得互相矛盾）" },
+        "problem": { "type": "string", "required": true },
+        "forces": { "type": "array", "items": "string", "required": true, "minItems": 1, "description": "权衡与约束" },
+        "solution": { "type": "string", "required": true },
+        "preconditions": { "type": "array", "items": "string", "required": true, "minItems": 1 },
+        "consequences": { "type": "array", "items": "string", "required": false, "description": "正面与负面后果，含代价" },
+        "anti_patterns": { "type": "array", "items": "string", "required": false },
+        "evidence_bindings": { "type": "array", "items": "id", "required": true, "minItems": 1, "description": "至少一条 supports/qualifies 绑定（prescriptive 另需效果证据）" }
+      },
+      "validation_notes": [
+        "slots.context 必须与 claim.scope 相容（scope-match 判定不得为 incompatible）",
+        "缺 evidence_bindings → needs_evidence（不得只靠文字描述发布）",
+        "prescriptive 模板主张默认人工审核（见 contracts/gates.md §2）"
+      ]
+    }
+  ],
+  "rejected_template_ids": ["recommended_function", "generic_text"]
+}

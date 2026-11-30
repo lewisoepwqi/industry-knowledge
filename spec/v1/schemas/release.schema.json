@@ -1,0 +1,581 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dsh-industry-knowledge.local/spec/v1/schemas/release.schema.json",
+  "title": "VerificationReport / HumanReview / KnowledgeRelease / NoChangeReceipt",
+  "description": "审核与发布的不可变记录。落实 DR-B04（release 记录依赖闭包成员引用）、DR-M07（op 级审核决策）、DR-M08（HumanReview 补齐被审对象与适用范围）、DR-M03（reuse_only 也产出 NoChangeReceipt）。",
+  "$defs": {
+    "verification_report": {
+      "type": "object",
+      "required": [
+        "report_id",
+        "patch_id",
+        "patch_hash",
+        "base_release_id",
+        "policy_version",
+        "verifier_run_id",
+        "model_id",
+        "checked_at",
+        "decisions",
+        "source_checks",
+        "unresolved_issues"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "report_id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "patch_id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "patch_hash": {
+          "$ref": "common.schema.json#/$defs/sha256"
+        },
+        "base_release_id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "policy_version": {
+          "type": "string"
+        },
+        "policy_hash": {
+          "$ref": "common.schema.json#/$defs/sha256"
+        },
+        "verifier_run_id": {
+          "type": "string"
+        },
+        "model_id": {
+          "type": "string"
+        },
+        "checked_at": {
+          "$ref": "common.schema.json#/$defs/timestamp"
+        },
+        "decisions": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/decision"
+          }
+        },
+        "source_checks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "evidence_id",
+              "check",
+              "result"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "evidence_id": {
+                "$ref": "common.schema.json#/$defs/id"
+              },
+              "check": {
+                "enum": [
+                  "snapshot_hash",
+                  "locator_resolves",
+                  "quote_match",
+                  "rights_allowed",
+                  "not_derived_duplicate"
+                ]
+              },
+              "result": {
+                "enum": [
+                  "pass",
+                  "fail",
+                  "unknown",
+                  "not_applicable"
+                ]
+              },
+              "note": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          }
+        },
+        "unresolved_issues": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/issue"
+          }
+        }
+      }
+    },
+    "decision": {
+      "type": "object",
+      "required": [
+        "decision_id",
+        "op_id",
+        "target_id",
+        "verdict",
+        "checks",
+        "dependency_hash",
+        "evidence_binding_ids",
+        "human_review_required"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "decision_id": {
+          "type": "string"
+        },
+        "op_id": {
+          "type": "string",
+          "description": "DR-M07：审核粒度必须落到 op，否则非 claim 操作无审核载体。"
+        },
+        "target_id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "claim_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "revision": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "verdict": {
+          "$ref": "common.schema.json#/$defs/verdict"
+        },
+        "checks": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "check_id",
+              "result"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "check_id": {
+                "type": "string"
+              },
+              "result": {
+                "enum": [
+                  "pass",
+                  "fail",
+                  "unknown",
+                  "not_applicable"
+                ]
+              },
+              "basis": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "依据引用；禁止只给置信度。"
+              }
+            }
+          }
+        },
+        "rationale": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "evidence_binding_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "issue_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": []
+        },
+        "dependency_hash": {
+          "$ref": "common.schema.json#/$defs/sha256"
+        },
+        "human_review_required": {
+          "type": "boolean"
+        }
+      }
+    },
+    "issue": {
+      "type": "object",
+      "required": [
+        "issue_id",
+        "reason_code",
+        "severity",
+        "route",
+        "repairable"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "issue_id": {
+          "type": "string"
+        },
+        "op_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "claim_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "revision": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "reason_code": {
+          "$ref": "common.schema.json#/$defs/issue_reason_code"
+        },
+        "severity": {
+          "enum": [
+            "blocker",
+            "major",
+            "minor"
+          ]
+        },
+        "required_evidence_or_change": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "route": {
+          "$ref": "common.schema.json#/$defs/route"
+        },
+        "repairable": {
+          "type": "boolean"
+        }
+      }
+    },
+    "human_review": {
+      "type": "object",
+      "required": [
+        "review_id",
+        "patch_hash",
+        "approved_op_ids",
+        "decision",
+        "reviewed_at",
+        "channel",
+        "policy_hash",
+        "policy_version",
+        "base_release_id"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "review_id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "patch_hash": {
+          "$ref": "common.schema.json#/$defs/sha256"
+        },
+        "approved_op_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "DR-M08：必须按 op 授权；不接受「整包批准」这种无粒度语义。"
+        },
+        "decision": {
+          "enum": [
+            "approve",
+            "approve_with_conditions",
+            "reject",
+            "request_revision"
+          ]
+        },
+        "conditions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": []
+        },
+        "reviewer_id": {
+          "type": "string"
+        },
+        "reviewer_role": {
+          "enum": [
+            "consultant",
+            "domain_expert",
+            "compliance",
+            "owner"
+          ]
+        },
+        "channel": {
+          "enum": [
+            "host_approval",
+            "user_question",
+            "cli_command",
+            "local_file"
+          ],
+          "description": "人工决定的来源通道；模型生成的值一律非法（DR-M15）。"
+        },
+        "auth_method": {
+          "enum": [
+            "session_principal",
+            "local_operator",
+            "signed_receipt"
+          ]
+        },
+        "policy_hash": {
+          "$ref": "common.schema.json#/$defs/sha256"
+        },
+        "policy_version": {
+          "type": "string"
+        },
+        "base_release_id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "dependency_hash": {
+          "$ref": "common.schema.json#/$defs/sha256"
+        },
+        "attached_evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": []
+        },
+        "rationale": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "reviewed_at": {
+          "$ref": "common.schema.json#/$defs/timestamp"
+        },
+        "expires_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        }
+      }
+    },
+    "knowledge_release": {
+      "type": "object",
+      "required": [
+        "release_id",
+        "parent_release_id",
+        "published_at",
+        "patch_id",
+        "committed_operation_ids",
+        "closure_refs",
+        "review_refs",
+        "ontology_version",
+        "predicate_registry_version",
+        "policy_version",
+        "schema_version",
+        "manifest_hash",
+        "counter_binding_ids",
+        "advisory_claim_refs"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "release_id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "parent_release_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "published_at": {
+          "$ref": "common.schema.json#/$defs/timestamp"
+        },
+        "patch_id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "committed_operation_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        },
+        "claim_revision_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/claim_ref"
+          },
+          "default": []
+        },
+        "closure_refs": {
+          "$ref": "#/$defs/closure_refs"
+        },
+        "review_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": []
+        },
+        "ontology_version": {
+          "type": "string"
+        },
+        "predicate_registry_version": {
+          "type": "string"
+        },
+        "taxonomy_versions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": []
+        },
+        "policy_version": {
+          "type": "string"
+        },
+        "schema_version": {
+          "$ref": "common.schema.json#/$defs/semver"
+        },
+        "manifest_hash": {
+          "$ref": "common.schema.json#/$defs/sha256"
+        },
+        "provisional_entity_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "description": "DR-B06：被拒主张引用而保留为 provisional 的实体，不进默认检索。"
+        },
+        "idempotency_key": {
+          "type": "string"
+        },
+        "release_kind": {
+          "enum": [
+            "reference",
+            "advisory"
+          ],
+          "default": "reference"
+        },
+        "counter_binding_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "description": "P1.1：本 release 涉及的 contradicts 绑定（反证不参与门禁，但必须留在发布历史中）。"
+        },
+        "advisory_claim_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/claim_ref"
+          },
+          "default": [],
+          "description": "Q3：advisory 草稿引用；不进入 published 检索。"
+        }
+      }
+    },
+    "closure_refs": {
+      "type": "object",
+      "description": "DR-B04：发布子图的全部成员引用，缺一项即无法重现旧视图。",
+      "required": [
+        "entity_revision_ids",
+        "scope_ids",
+        "evidence_binding_ids",
+        "evidence_ids",
+        "snapshot_ids",
+        "inference_ids",
+        "counter_binding_ids"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "entity_revision_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "scope_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "evidence_binding_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "snapshot_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "inference_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "counter_binding_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": []
+        }
+      }
+    },
+    "no_change_receipt": {
+      "type": "object",
+      "description": "DR-M03：reuse_only 路径的幂等凭据。",
+      "required": [
+        "receipt_id",
+        "kind",
+        "idempotency_key",
+        "basis_release_id",
+        "created_at"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "receipt_id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "kind": {
+          "const": "no_change"
+        },
+        "idempotency_key": {
+          "type": "string"
+        },
+        "basis_release_id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "reused_claim_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/claim_ref"
+          },
+          "default": []
+        },
+        "created_at": {
+          "$ref": "common.schema.json#/$defs/timestamp"
+        }
+      }
+    }
+  }
+}

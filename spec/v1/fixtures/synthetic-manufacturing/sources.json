@@ -1,0 +1,338 @@
+{
+  "fixture_id": "fixture:synthetic-manufacturing",
+  "fixture_version": "1.0.0",
+  "fixture_kind": "L1 端到端合成资料（与 examples/01-synthetic-manufacturing.md、07 §3 对应）",
+  "synthetic_notice": "本文件全部内容为构造数据（synthetic）：不含任何真实企业、真实法规条款、真实统计数字。",
+  "schema_refs": {
+    "source": "spec/v1/schemas/evidence.schema.json#/$defs/source",
+    "snapshot": "spec/v1/schemas/evidence.schema.json#/$defs/snapshot",
+    "evidence": "spec/v1/schemas/evidence.schema.json#/$defs/evidence",
+    "locator": "spec/v1/schemas/common.schema.json#/$defs/locator",
+    "rights": "spec/v1/schemas/common.schema.json#/$defs/rights"
+  },
+  "hash_rules": {
+    "content_hash": "sha256 over the exact UTF-8 bytes of body_text (no normalization, no trailing whitespace added)",
+    "quote_hash": "sha256 over the exact UTF-8 bytes of original_text",
+    "verified_by": "L0-HASH-* / L1 快照校验（re-hash body_text 必须等于 snapshot.content_hash）"
+  },
+  "line_numbering": "body_text 的行号从 1 开始、按 \\n 切分；locator.line_start/line_end 即此编号。",
+  "lineage": [
+    {
+      "derived_snapshot_id": "snap:synthetic_c.v1",
+      "from_snapshot_id": "snap:synthetic_a.v1",
+      "relation": "repost",
+      "independence_effect": "沿 derived_from_snapshot_id 折叠后与 A 同源，独立支持计数为 1（RP07 / DR-C07）"
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "src:synthetic_a",
+      "source_family_id": "family:synthetic_manufacturing_a",
+      "publisher": "synthetic-fixture-publisher-a",
+      "origin": "public",
+      "role": "primary",
+      "canonical_uri": "fixture://synthetic-manufacturing/a",
+      "rights": {
+        "access_level": "public",
+        "use_scope": "local_copy",
+        "license_ref": null,
+        "retention": "full_text"
+      },
+      "independence_note": "合成资料 A；本 fixture 的主来源。",
+      "snapshot": {
+        "snapshot_id": "snap:synthetic_a.v1",
+        "source_id": "src:synthetic_a",
+        "uri": "fixture://synthetic-manufacturing/a",
+        "published_at": "2026-10-01T00:00:00Z",
+        "retrieved_at": "2026-11-20T02:00:00Z",
+        "content_hash": "sha256:fd2030c084f791462a9d0fb65849211ff9ad22a4687946113082980943535567",
+        "mime": "text/plain; charset=utf-8",
+        "parser": {
+          "name": "fixture-plaintext",
+          "version": "1.0.0"
+        },
+        "storage_ref": "cas:sha256:fd2030c084f791462a9d0fb65849211ff9ad22a4687946113082980943535567",
+        "blob_id": "sha256:fd2030c084f791462a9d0fb65849211ff9ad22a4687946113082980943535567",
+        "rights_snapshot": {
+          "access_level": "public",
+          "use_scope": "local_copy",
+          "license_ref": null,
+          "retention": "full_text"
+        },
+        "derived_from_snapshot_id": null,
+        "text_available": true
+      },
+      "body_text": "# 合成资料 A：生产计划组织（synthetic fixture，禁止用于真实企业判断）\nA 企业设置生产计划组。\n生产计划组承担订单评审。\n生产计划组承担产能平衡。\n生产计划组承担计划编制。\n该生产计划组隶属于 A 企业运营中心。\n",
+      "effective_scope_id": "scope:enterprise_A",
+      "independence_status": "independent",
+      "independence_basis": "原始企业说明（synthetic）：本 fixture 中作为该企业事实的原始来源"
+    },
+    {
+      "source_id": "src:synthetic_b",
+      "source_family_id": "family:synthetic_manufacturing_b",
+      "publisher": "synthetic-fixture-publisher-b",
+      "origin": "public",
+      "role": "primary",
+      "canonical_uri": "fixture://synthetic-manufacturing/b",
+      "rights": {
+        "access_level": "public",
+        "use_scope": "local_copy",
+        "license_ref": null,
+        "retention": "full_text"
+      },
+      "independence_note": "合成资料 B；与 A 不同 source_family，可作为独立来源。",
+      "snapshot": {
+        "snapshot_id": "snap:synthetic_b.v1",
+        "source_id": "src:synthetic_b",
+        "uri": "fixture://synthetic-manufacturing/b",
+        "published_at": "2026-10-05T00:00:00Z",
+        "retrieved_at": "2026-11-20T02:05:00Z",
+        "content_hash": "sha256:624539f07c8243dec5b0751d6bc0525388ae890f429e76a3b14ea0176335ce8f",
+        "mime": "text/plain; charset=utf-8",
+        "parser": {
+          "name": "fixture-plaintext",
+          "version": "1.0.0"
+        },
+        "storage_ref": "cas:sha256:624539f07c8243dec5b0751d6bc0525388ae890f429e76a3b14ea0176335ce8f",
+        "blob_id": "sha256:624539f07c8243dec5b0751d6bc0525388ae890f429e76a3b14ea0176335ce8f",
+        "rights_snapshot": {
+          "access_level": "public",
+          "use_scope": "local_copy",
+          "license_ref": null,
+          "retention": "full_text"
+        },
+        "derived_from_snapshot_id": null,
+        "text_available": true
+      },
+      "body_text": "# 合成资料 B：供应链计划组织（synthetic fixture，禁止用于真实企业判断）\nB 企业设置供应链计划中心。\n供应链计划中心包含生产计划职能。\n该中心同时承担需求预测与物料计划协调。\n",
+      "effective_scope_id": "scope:enterprise_B",
+      "independence_status": "independent",
+      "independence_basis": "另一企业的原始说明（synthetic），与 A 无派生关系"
+    },
+    {
+      "source_id": "src:synthetic_c",
+      "source_family_id": "family:synthetic_manufacturing_a",
+      "publisher": "synthetic-fixture-publisher-c",
+      "origin": "public",
+      "role": "secondary",
+      "canonical_uri": "fixture://synthetic-manufacturing/c",
+      "rights": {
+        "access_level": "public",
+        "use_scope": "local_copy",
+        "license_ref": null,
+        "retention": "full_text"
+      },
+      "independence_note": "C 是 A 的转载；与 A 同 source_family，沿派生链折叠后不计独立支持（RP07）。",
+      "snapshot": {
+        "snapshot_id": "snap:synthetic_c.v1",
+        "source_id": "src:synthetic_c",
+        "uri": "fixture://synthetic-manufacturing/c",
+        "published_at": "2026-10-08T00:00:00Z",
+        "retrieved_at": "2026-11-20T02:10:00Z",
+        "content_hash": "sha256:5b400f93fe91f3b416f87ea95cd15a7f5916ba88b9f122f7fb51c59e7b1b79a1",
+        "mime": "text/plain; charset=utf-8",
+        "parser": {
+          "name": "fixture-plaintext",
+          "version": "1.0.0"
+        },
+        "storage_ref": "cas:sha256:5b400f93fe91f3b416f87ea95cd15a7f5916ba88b9f122f7fb51c59e7b1b79a1",
+        "blob_id": "sha256:5b400f93fe91f3b416f87ea95cd15a7f5916ba88b9f122f7fb51c59e7b1b79a1",
+        "rights_snapshot": {
+          "access_level": "public",
+          "use_scope": "local_copy",
+          "license_ref": null,
+          "retention": "full_text"
+        },
+        "derived_from_snapshot_id": "snap:synthetic_a.v1",
+        "text_available": true
+      },
+      "body_text": "# 转载：合成资料 A（synthetic fixture）\nA 企业设置生产计划组。\n转载自合成资料 A 第 2 行；本段仅用于来源谱系（source_family）折叠测试。\n",
+      "effective_scope_id": "scope:enterprise_A",
+      "independence_status": "same_group",
+      "independence_basis": "source_family 与 A 相同；derived_from_snapshot_id 指向 A 的快照"
+    }
+  ],
+  "evidence": [
+    {
+      "evidence_id": "ev:synthetic_a.k1",
+      "snapshot_id": "snap:synthetic_a.v1",
+      "locator": {
+        "kind": "text",
+        "line_start": 2,
+        "line_end": 2
+      },
+      "original_text": "A 企业设置生产计划组。",
+      "normalized_text": null,
+      "quote_hash": "sha256:5c48243651642e10f2874f3b4000121d36a151ca105128855176483cc85c70e1",
+      "extraction": {
+        "method": "manual",
+        "research_run_id": "run:synthetic_l1_001",
+        "extractor_model": null
+      },
+      "requires_visual_review": false,
+      "status": "admitted",
+      "note": null
+    },
+    {
+      "evidence_id": "ev:synthetic_a.k2",
+      "snapshot_id": "snap:synthetic_a.v1",
+      "locator": {
+        "kind": "text",
+        "line_start": 3,
+        "line_end": 3
+      },
+      "original_text": "生产计划组承担订单评审。",
+      "normalized_text": null,
+      "quote_hash": "sha256:1558fb362a966d73ce10e4be94e96835ba06760521298eb43c4a0c3b87f8d50b",
+      "extraction": {
+        "method": "manual",
+        "research_run_id": "run:synthetic_l1_001",
+        "extractor_model": null
+      },
+      "requires_visual_review": false,
+      "status": "admitted",
+      "note": null
+    },
+    {
+      "evidence_id": "ev:synthetic_a.k3",
+      "snapshot_id": "snap:synthetic_a.v1",
+      "locator": {
+        "kind": "text",
+        "line_start": 4,
+        "line_end": 4
+      },
+      "original_text": "生产计划组承担产能平衡。",
+      "normalized_text": null,
+      "quote_hash": "sha256:dc5736129a60cd315d1632d13d7669f37a2308eb8dbd7a15cf606a9c073fd5bc",
+      "extraction": {
+        "method": "manual",
+        "research_run_id": "run:synthetic_l1_001",
+        "extractor_model": null
+      },
+      "requires_visual_review": false,
+      "status": "admitted",
+      "note": null
+    },
+    {
+      "evidence_id": "ev:synthetic_a.k4",
+      "snapshot_id": "snap:synthetic_a.v1",
+      "locator": {
+        "kind": "text",
+        "line_start": 5,
+        "line_end": 5
+      },
+      "original_text": "生产计划组承担计划编制。",
+      "normalized_text": null,
+      "quote_hash": "sha256:48641b3a05468623aed9f1ec591b4614c12afb940304993e90ecc3d0864f12a7",
+      "extraction": {
+        "method": "manual",
+        "research_run_id": "run:synthetic_l1_001",
+        "extractor_model": null
+      },
+      "requires_visual_review": false,
+      "status": "admitted",
+      "note": null
+    },
+    {
+      "evidence_id": "ev:synthetic_a.k5",
+      "snapshot_id": "snap:synthetic_a.v1",
+      "locator": {
+        "kind": "text",
+        "line_start": 6,
+        "line_end": 6
+      },
+      "original_text": "该生产计划组隶属于 A 企业运营中心。",
+      "normalized_text": null,
+      "quote_hash": "sha256:aedef5d8cdf2e1e8ca69fd03f48419b9d94892d4c4cdaa6dc7c53838e27fe08b",
+      "extraction": {
+        "method": "manual",
+        "research_run_id": "run:synthetic_l1_001",
+        "extractor_model": null
+      },
+      "requires_visual_review": false,
+      "status": "admitted",
+      "note": null
+    },
+    {
+      "evidence_id": "ev:synthetic_b.k1",
+      "snapshot_id": "snap:synthetic_b.v1",
+      "locator": {
+        "kind": "text",
+        "line_start": 2,
+        "line_end": 2
+      },
+      "original_text": "B 企业设置供应链计划中心。",
+      "normalized_text": null,
+      "quote_hash": "sha256:bb86889964cdc847a0ee768831deac57b35136143ea7111fbb18f3e8793b57b2",
+      "extraction": {
+        "method": "manual",
+        "research_run_id": "run:synthetic_l1_001",
+        "extractor_model": null
+      },
+      "requires_visual_review": false,
+      "status": "admitted",
+      "note": null
+    },
+    {
+      "evidence_id": "ev:synthetic_b.k2",
+      "snapshot_id": "snap:synthetic_b.v1",
+      "locator": {
+        "kind": "text",
+        "line_start": 3,
+        "line_end": 3
+      },
+      "original_text": "供应链计划中心包含生产计划职能。",
+      "normalized_text": null,
+      "quote_hash": "sha256:e0ef42e8f2b5af93f15582954291097a2a39efa6ce8adb462d29cd97de6ae616",
+      "extraction": {
+        "method": "manual",
+        "research_run_id": "run:synthetic_l1_001",
+        "extractor_model": null
+      },
+      "requires_visual_review": false,
+      "status": "admitted",
+      "note": null
+    },
+    {
+      "evidence_id": "ev:synthetic_b.k3",
+      "snapshot_id": "snap:synthetic_b.v1",
+      "locator": {
+        "kind": "text",
+        "line_start": 4,
+        "line_end": 4
+      },
+      "original_text": "该中心同时承担需求预测与物料计划协调。",
+      "normalized_text": null,
+      "quote_hash": "sha256:e9c08f50c949186b408303d043ae69b217c3eb6615bb08b59187525bac32ea38",
+      "extraction": {
+        "method": "manual",
+        "research_run_id": "run:synthetic_l1_001",
+        "extractor_model": null
+      },
+      "requires_visual_review": false,
+      "status": "admitted",
+      "note": null
+    },
+    {
+      "evidence_id": "ev:synthetic_c.k1",
+      "snapshot_id": "snap:synthetic_c.v1",
+      "locator": {
+        "kind": "text",
+        "line_start": 2,
+        "line_end": 2
+      },
+      "original_text": "A 企业设置生产计划组。",
+      "normalized_text": null,
+      "quote_hash": "sha256:5c48243651642e10f2874f3b4000121d36a151ca105128855176483cc85c70e1",
+      "extraction": {
+        "method": "manual",
+        "research_run_id": "run:synthetic_l1_001",
+        "extractor_model": null
+      },
+      "requires_visual_review": false,
+      "status": "admitted",
+      "note": "与 ev:synthetic_a.k1 同文本、同 source_family；用于 RP07 独立性折叠测试。"
+    }
+  ],
+  "notes_effective_scope": "effective_scope_id：该来源生效的 scope（binding 的 Q 侧输入）。C 转载 A，故与 A 同一 scope；scope_match 与独立性判定分开计算（RP07 只影响 independence，不影响 scope）。"
+}

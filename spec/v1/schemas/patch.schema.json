@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dsh-industry-knowledge.local/spec/v1/schemas/patch.schema.json",
+  "title": "KnowledgePatch / PatchOperation / ConflictReport",
+  "description": "以固定 base release 为基础的候选增量。落实 DR-B03（op 级 payload hash 与 approved_subset_hash 的构成）、DR-M07（非 claim 操作也必须有审核载体）、DR-B04（依赖闭包所需引用）、DR-B06（provisional 实体）。已发布对象只以追加修订修改；不允许 delete_history / overwrite_release / 未注册谓词。",
+  "type": "object",
+  "required": ["patch_id", "run_id", "base_release_id", "schema_version", "operations", "dependencies", "content_hash", "created_at"],
+  "additionalProperties": false,
+  "properties": {
+    "patch_id": { "$ref": "common.schema.json#/$defs/id" },
+    "parent_patch_id": { "type": ["string", "null"], "description": "续批/重基线派生链（DR-M24）。首次为 null。" },
+    "run_id": { "type": "string" },
+    "base_release_id": { "$ref": "common.schema.json#/$defs/id" },
+    "schema_version": { "$ref": "common.schema.json#/$defs/semver" },
+    "ontology_version": { "type": "string" },
+    "predicate_registry_version": { "type": "string" },
+    "taxonomy_versions": { "type": "array", "items": { "type": "string" }, "default": [] },
+    "policy_version": { "type": "string" },
+    "frozen_at": { "$ref": "common.schema.json#/$defs/timestamp" },
+    "created_at": { "$ref": "common.schema.json#/$defs/timestamp" },
+    "operations": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/operation" } },
+    "dependencies": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/claim_ref" }, "default": [] },
+    "content_hash": { "$ref": "common.schema.json#/$defs/sha256" },
+    "conflict_report_id": { "type": ["string", "null"] }
+  },
+  "$defs": {
+    "operation": {
+      "type": "object",
+      "required": ["op_id", "kind", "target_id", "expected_revision", "payload", "depends_on_op_ids"],
+      "additionalProperties": false,
+      "properties": {
+        "op_id": { "type": "string", "pattern": "^op:[A-Za-z0-9._-]{1,64}$" },
+        "kind": {
+          "enum": ["add_entity", "propose_claim_revision", "add_scope", "attach_evidence_binding", "add_inference", "flag_conflict", "propose_deprecation", "propose_taxonomy_mapping"]
+        },
+        "target_id": { "$ref": "common.schema.json#/$defs/id" },
+        "expected_revision": { "type": ["integer", "null"], "minimum": 1 },
+        "payload": { "type": "object", "description": "按 kind 由对应对象 schema 校验：claim→claim.schema.json；scope→scope.schema.json；binding→evidence.schema.json#/$defs/evidence_binding。" },
+        "payload_hash": { "$ref": "common.schema.json#/$defs/sha256" },
+        "depends_on_op_ids": { "type": "array", "items": { "type": "string" }, "default": [] },
+        "risk_class": { "enum": ["low", "elevated", "high"], "default": "elevated", "description": "G5 据此决定是否必须人工。" }
+      }
+    },
+    "conflict_report": {
+      "type": "object",
+      "required": ["conflict_report_id", "patch_id", "conflicts", "created_at"],
+      "additionalProperties": false,
+      "properties": {
+        "conflict_report_id": { "$ref": "common.schema.json#/$defs/id" },
+        "patch_id": { "$ref": "common.schema.json#/$defs/id" },
+        "created_at": { "$ref": "common.schema.json#/$defs/timestamp" },
+        "conflicts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["conflict_id", "subject_a", "subject_b", "dimension", "kind", "status", "suggested_resolution"],
+            "additionalProperties": false,
+            "properties": {
+              "conflict_id": { "type": "string" },
+              "subject_a": { "$ref": "common.schema.json#/$defs/claim_ref" },
+              "subject_b": { "$ref": "common.schema.json#/$defs/claim_ref" },
+              "dimension": { "enum": ["subject", "predicate", "scope", "time", "modality", "terminology", "standard_version", "inference_premise"] },
+              "kind": { "enum": ["contradiction", "difference", "supersession"] },
+              "status": { "enum": ["open", "resolved", "accepted_divergence"] },
+              "suggested_resolution": { "enum": ["coexist", "narrow_scope", "reverify", "supersede", "terminology_normalize", "human_decide"] },
+              "rationale": { "type": ["string", "null"] }
+            }
+          }
+        }
+      }
+    }
+  }
+}

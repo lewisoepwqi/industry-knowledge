@@ -1,0 +1,785 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dsh-industry-knowledge.local/spec/v1/schemas/research.schema.json",
+  "title": "ResearchSpec / ResearchUnit / AnswerSlot / GapReport / CoverageReport",
+  "description": "研究输入与覆盖度契约。落实 DR-M03（basis/produced release 分离）、DR-N01（slot 状态判定表所需的字段）、DR-M14（预算可见性）；预算语义见 contracts/budget.md。",
+  "$defs": {
+    "research_spec": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "task_id",
+        "spec_revision",
+        "trigger",
+        "original_request",
+        "decision_context",
+        "target_scope",
+        "knowledge_domains",
+        "questions",
+        "eligibility",
+        "source_policy_id",
+        "budget",
+        "review_policy_id",
+        "output_requirements",
+        "base_release_id"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "$ref": "common.schema.json#/$defs/semver"
+        },
+        "task_id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "spec_revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "trigger": {
+          "type": "object",
+          "required": [
+            "type"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "enum": [
+                "demand",
+                "gap",
+                "practice"
+              ]
+            },
+            "ref": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        },
+        "original_request": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "decision_context": {
+          "type": "object",
+          "required": [
+            "consulting_domain",
+            "intended_use",
+            "risk"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "consulting_domain": {
+              "type": "string"
+            },
+            "intended_use": {
+              "enum": [
+                "quick_orientation",
+                "reference_research",
+                "diagnostics",
+                "delivery_draft"
+              ]
+            },
+            "risk": {
+              "enum": [
+                "low",
+                "medium",
+                "high"
+              ]
+            }
+          }
+        },
+        "target_scope": {
+          "type": "object",
+          "required": [
+            "as_of"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "industry_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "default": []
+            },
+            "archetype_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "default": []
+            },
+            "jurisdiction": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "default": []
+            },
+            "excluded": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "default": []
+            },
+            "as_of": {
+              "$ref": "common.schema.json#/$defs/date"
+            },
+            "assumptions": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "default": []
+            },
+            "candidate_archetype_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "待解析/待创建的经营原型候选，不得当作已注册原型使用"
+            },
+            "scope_id": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "指向 spec.scopes 或独立 scope 文档的 ID"
+            }
+          }
+        },
+        "knowledge_domains": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "enum": [
+              "industry_context",
+              "value_chain",
+              "capability",
+              "process",
+              "organization",
+              "workforce",
+              "performance",
+              "risk",
+              "practice"
+            ]
+          }
+        },
+        "questions": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "eligibility": {
+          "type": "object",
+          "required": [
+            "include",
+            "exclude",
+            "languages"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "include": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "default": []
+            },
+            "exclude": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "default": []
+            },
+            "languages": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 1
+            },
+            "date_policy": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        },
+        "source_policy_id": {
+          "type": "string"
+        },
+        "budget": {
+          "$ref": "common.schema.json#/$defs/budget_limits"
+        },
+        "review_policy_id": {
+          "type": "string"
+        },
+        "output_requirements": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        },
+        "base_release_id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "created_at": {
+          "$ref": "common.schema.json#/$defs/timestamp"
+        },
+        "supersedes_spec_revision": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "units": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/research_unit"
+          },
+          "description": "spec 内联的 Unit 列表（可选；也可由独立文档提供）"
+        },
+        "scopes": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          },
+          "description": "spec 内联的 Scope 对象，使 unit.scope_id 可解析"
+        }
+      }
+    },
+    "answer_slot": {
+      "type": "object",
+      "required": [
+        "slot_id",
+        "description",
+        "required",
+        "acceptance_rule_id",
+        "allowed_claim_types",
+        "scope_requirement"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "slot_id": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "acceptance_rule_id": {
+          "type": "string"
+        },
+        "allowed_claim_types": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "common.schema.json#/$defs/claim_type"
+          }
+        },
+        "scope_requirement": {
+          "enum": [
+            "same_as_unit",
+            "compatible_with_unit",
+            "any_inside_unit"
+          ]
+        },
+        "counterevidence_strategy": {
+          "enum": [
+            "required",
+            "exempt_simple_fact"
+          ],
+          "default": "required"
+        }
+      }
+    },
+    "research_unit": {
+      "type": "object",
+      "required": [
+        "unit_id",
+        "spec_revision",
+        "question",
+        "cq_id",
+        "scope_id",
+        "required_answer_slots",
+        "expected_claim_types",
+        "evidence_requirements",
+        "dependency_ids",
+        "priority",
+        "budget_allocation",
+        "stop_policy",
+        "status"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "unit_id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "spec_revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "question": {
+          "type": "string"
+        },
+        "cq_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "CQ01–CQ20 之一；自定义问题为 null。"
+        },
+        "scope_id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "required_answer_slots": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/answer_slot"
+          }
+        },
+        "expected_claim_types": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "common.schema.json#/$defs/claim_type"
+          }
+        },
+        "evidence_requirements": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": []
+        },
+        "dependency_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": []
+        },
+        "priority": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "budget_allocation": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "search_calls": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "fetch_attempts": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "included_sources": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "agent_invocations": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Q6：委派次数（可精确计数）"
+            },
+            "llm_calls": {
+              "type": [
+                "integer",
+                "string"
+              ],
+              "description": "真实模型调用次数：整数或 'unknown'"
+            },
+            "tokens": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "max_chars": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "字符上限（运行护栏，不得表述为 token 硬上限）"
+            },
+            "verifier_rounds": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "wall_clock_seconds": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "max_rounds": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "required": [
+            "search_calls",
+            "fetch_attempts",
+            "included_sources",
+            "agent_invocations",
+            "tokens",
+            "verifier_rounds",
+            "wall_clock_seconds"
+          ],
+          "description": "分配向量：逐计数项，S03 必须校验 Σ_unit ≤ 全局（contracts/budget.md §2）。"
+        },
+        "stop_policy": {
+          "type": "object",
+          "required": [
+            "max_rounds",
+            "saturation_rounds"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "max_rounds": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50
+            },
+            "saturation_rounds": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 2
+            },
+            "saturation_definition": {
+              "const": "no_new_effective_evidence_and_key_strategies_attempted"
+            }
+          }
+        },
+        "status": {
+          "$ref": "common.schema.json#/$defs/unit_state"
+        },
+        "notes": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 4000
+        },
+        "cq_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "一个 Unit 覆盖多条 CQ 时使用；cq_id 为兼容字段"
+        }
+      }
+    },
+    "gap_report": {
+      "type": "object",
+      "required": [
+        "gap_report_id",
+        "spec_revision",
+        "base_release_id",
+        "slot_results",
+        "produced_at"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "gap_report_id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "spec_revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "base_release_id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "slot_results": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "unit_id",
+              "slot_id",
+              "status",
+              "scope_match"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "unit_id": {
+                "type": "string"
+              },
+              "slot_id": {
+                "type": "string"
+              },
+              "status": {
+                "$ref": "common.schema.json#/$defs/slot_status"
+              },
+              "scope_match": {
+                "$ref": "common.schema.json#/$defs/scope_match"
+              },
+              "claim_refs": {
+                "type": "array",
+                "items": {
+                  "$ref": "common.schema.json#/$defs/claim_ref"
+                },
+                "default": []
+              },
+              "reason_code": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "not_applicable_reason": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          }
+        },
+        "produced_at": {
+          "$ref": "common.schema.json#/$defs/timestamp"
+        }
+      }
+    },
+    "coverage_report": {
+      "type": "object",
+      "required": [
+        "coverage_report_id",
+        "run_id",
+        "spec_revision",
+        "basis_release_id",
+        "produced_release_id",
+        "slots",
+        "stop_reason",
+        "metrics",
+        "produced_at"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "coverage_report_id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "run_id": {
+          "type": "string"
+        },
+        "spec_revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "basis_release_id": {
+          "$ref": "common.schema.json#/$defs/id",
+          "description": "本次读取的 base release（DR-M03）。"
+        },
+        "produced_release_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "本次产出的 release；reuse_only 为 null。"
+        },
+        "slots": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "slot_id",
+              "required",
+              "status"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "slot_id": {
+                "type": "string"
+              },
+              "unit_id": {
+                "type": "string"
+              },
+              "required": {
+                "type": "boolean"
+              },
+              "status": {
+                "$ref": "common.schema.json#/$defs/slot_status"
+              },
+              "claim_refs": {
+                "type": "array",
+                "items": {
+                  "$ref": "common.schema.json#/$defs/claim_ref"
+                },
+                "default": []
+              },
+              "reason": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          }
+        },
+        "coverage": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "covered_required": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "applicable_required": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "not_applicable": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        "unresolved_questions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": []
+        },
+        "stop_reason": {
+          "$ref": "common.schema.json#/$defs/stop_reason"
+        },
+        "outcome": {
+          "$ref": "common.schema.json#/$defs/outcome"
+        },
+        "reuse_evidence": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "reused_claim_count": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "reused_release_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "default": []
+            }
+          }
+        },
+        "metrics": {
+          "$ref": "#/$defs/metrics"
+        },
+        "produced_at": {
+          "$ref": "common.schema.json#/$defs/timestamp"
+        },
+        "denominator_hash": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "H('subset', sorted(applicable_required slot ids) + spec_revision)；可复算分母（DR-C03）。"
+        },
+        "coverage_ratio": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1,
+          "description": "applicable_required=0 时必须为 null（undefined，不是 1.0）。"
+        }
+      }
+    },
+    "metrics": {
+      "type": "object",
+      "required": [
+        "search_calls",
+        "fetch_attempts",
+        "agent_invocations",
+        "llm_calls",
+        "llm_usage_known",
+        "tokens_or_unknown",
+        "cost_or_unknown",
+        "budget_mode",
+        "wall_clock_seconds",
+        "active_elapsed_seconds"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "search_calls": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "fetch_attempts": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "tokens_or_unknown": {
+          "type": [
+            "integer",
+            "string"
+          ],
+          "description": "整数或字符串 'unknown'（provider 不提供 usage 时）。"
+        },
+        "cost_or_unknown": {
+          "type": [
+            "number",
+            "string"
+          ],
+          "description": "数值或 'unknown'。"
+        },
+        "budget_mode": {
+          "enum": [
+            "counted",
+            "counted_with_unknown_usage",
+            "delegated_estimate"
+          ],
+          "description": "Q6：成本可比性披露口径。"
+        },
+        "wall_clock_seconds": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "active_elapsed_seconds": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "verifier_rounds": {
+          "type": "integer",
+          "minimum": 0,
+          "default": 0
+        },
+        "reuse_rate": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1
+        },
+        "agent_invocations": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "委派次数（一次 AgentExecutor.execute = 1），可精确计数。"
+        },
+        "llm_calls": {
+          "type": [
+            "integer",
+            "string"
+          ],
+          "description": "子 Agent 内部真实模型调用次数：整数或 'unknown'（委派模式不可见）。"
+        },
+        "llm_usage_known": {
+          "type": "boolean",
+          "description": "usage/token 是否可观测；false 时 tokens 与 cost 必须为 'unknown'。"
+        }
+      }
+    }
+  }
+}

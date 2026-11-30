@@ -1,0 +1,345 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dsh-industry-knowledge.local/spec/v1/schemas/evidence.schema.json",
+  "title": "Source / SourceSnapshot / Evidence / EvidenceBinding (D04, D05)",
+  "description": "来源身份与具体获取版本分离（D05）；证据与主张多对多、无固定方向（D04）。本文件落实 DR-A10（绑定收敛四关系、补 binding_id/revision）、DR-A24（绑定可被依赖引用）与 03 §4 的原文/释义分离。",
+  "$defs": {
+    "source": {
+      "type": "object",
+      "required": [
+        "source_id",
+        "source_family_id",
+        "origin",
+        "role",
+        "rights",
+        "independence_status"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "source_id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "source_family_id": {
+          "type": "string",
+          "description": "同源族标识：转载/派生共享同一 family，不重复计为独立证据。"
+        },
+        "publisher": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "origin": {
+          "$ref": "common.schema.json#/$defs/source_origin"
+        },
+        "role": {
+          "$ref": "common.schema.json#/$defs/source_role"
+        },
+        "canonical_uri": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "rights": {
+          "$ref": "common.schema.json#/$defs/rights"
+        },
+        "independence_note": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "independence_status": {
+          "enum": [
+            "independent",
+            "same_group",
+            "unknown"
+          ],
+          "default": "unknown",
+          "description": "Q10：只能辅助判定来源依赖。same_group=已识别同源/转载；independent=已确证独立；unknown=未确证（默认）。unknown 不得当作 independent 计入独立证据数。"
+        },
+        "independence_basis": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "判定依据（canonical URL / 声明的原始来源 / 正文相似度与阈值），相似度只能作为依赖线索，不能证明独立。"
+        }
+      }
+    },
+    "snapshot": {
+      "type": "object",
+      "required": [
+        "snapshot_id",
+        "source_id",
+        "retrieved_at",
+        "content_hash",
+        "mime",
+        "storage_ref",
+        "parser"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "snapshot_id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "source_id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "uri": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "published_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "retrieved_at": {
+          "$ref": "common.schema.json#/$defs/timestamp"
+        },
+        "content_hash": {
+          "$ref": "common.schema.json#/$defs/sha256"
+        },
+        "mime": {
+          "type": "string"
+        },
+        "parser": {
+          "type": "object",
+          "required": [
+            "name",
+            "version"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "version": {
+              "type": "string"
+            }
+          }
+        },
+        "storage_ref": {
+          "type": "string",
+          "description": "内容寻址存储引用；数据库只存 hash 与引用。"
+        },
+        "rights_snapshot": {
+          "$ref": "common.schema.json#/$defs/rights"
+        },
+        "derived_from_snapshot_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "派生/转载指向被复制的快照；独立证据计数时沿此链折叠。"
+        },
+        "text_available": {
+          "type": "boolean",
+          "default": true,
+          "description": "false 表示仅有元数据/摘要，不得当作全文核验（RP06）。"
+        }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "required": [
+        "evidence_id",
+        "snapshot_id",
+        "locator",
+        "extraction",
+        "status"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "evidence_id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "snapshot_id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "locator": {
+          "$ref": "common.schema.json#/$defs/locator"
+        },
+        "original_text": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 20000
+        },
+        "normalized_text": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 20000
+        },
+        "extraction": {
+          "type": "object",
+          "required": [
+            "method",
+            "research_run_id"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "method": {
+              "enum": [
+                "manual",
+                "text_extraction",
+                "table_extraction",
+                "visual_reading",
+                "ocr"
+              ]
+            },
+            "research_run_id": {
+              "type": "string"
+            },
+            "extractor_model": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        },
+        "requires_visual_review": {
+          "type": "boolean",
+          "default": false
+        },
+        "status": {
+          "enum": [
+            "candidate",
+            "admitted",
+            "rejected"
+          ]
+        },
+        "quote_hash": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^sha256:[a-f0-9]{64}$"
+        }
+      },
+      "allOf": [
+        {
+          "description": "admitted 证据必须至少有一种文本（原文或释义），否则不可核验。",
+          "if": {
+            "properties": {
+              "status": {
+                "const": "admitted"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "anyOf": [
+              {
+                "properties": {
+                  "original_text": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "original_text"
+                ]
+              },
+              {
+                "properties": {
+                  "normalized_text": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "normalized_text"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "evidence_binding": {
+      "type": "object",
+      "required": [
+        "binding_id",
+        "revision",
+        "claim_id",
+        "claim_revision",
+        "evidence_id",
+        "relationship",
+        "directness",
+        "scope_match",
+        "assessed_at",
+        "independent_support"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "binding_id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "claim_id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "claim_revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "evidence_id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "relationship": {
+          "$ref": "common.schema.json#/$defs/relationship"
+        },
+        "directness": {
+          "$ref": "common.schema.json#/$defs/directness"
+        },
+        "scope_match": {
+          "$ref": "common.schema.json#/$defs/scope_match"
+        },
+        "scope_match_basis": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "匹配依据（哪一维度被判定为 compatible/partial），供审计。"
+        },
+        "assessed_at": {
+          "$ref": "common.schema.json#/$defs/timestamp"
+        },
+        "assessed_by_run_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "verification_decision_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "DR-A10：删除无定义的 assessment 字段，改为引用 VerificationReport 的决策。"
+        },
+        "independent_support": {
+          "type": "boolean",
+          "default": false,
+          "description": "Q10：仅当 source.independence_status='independent' 且与同主张其他支持证据不属于同一 independence_group 时为 true。默认 false（保守）。"
+        }
+      }
+    }
+  }
+}

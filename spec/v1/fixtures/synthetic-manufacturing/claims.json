@@ -1,0 +1,1098 @@
+{
+  "fixture_id": "fixture:synthetic-manufacturing",
+  "fixture_version": "1.0.0",
+  "fixture_kind": "C01–C10 机器可读主张 fixture（对应 examples/01-synthetic-manufacturing.md 的候选表与 07 §3）",
+  "synthetic_notice": "全部为构造数据（synthetic）：无真实企业、无真实法规条款、无真实统计数字。所有实体、来源、指标均为 fixture 语义。",
+  "schema_refs": {
+    "claim": "spec/v1/schemas/claim.schema.json",
+    "expression": "spec/v1/schemas/claim.schema.json#/$defs/expression",
+    "derivation": "spec/v1/schemas/claim.schema.json#/$defs/derivation",
+    "lifecycle": "spec/v1/schemas/claim.schema.json#/$defs/lifecycle",
+    "generalization_warrant": "spec/v1/schemas/claim.schema.json#/$defs/generalization_warrant",
+    "evidence_binding": "spec/v1/schemas/evidence.schema.json#/$defs/evidence_binding",
+    "scope": "spec/v1/schemas/scope.schema.json",
+    "issue_reason_code": "spec/v1/schemas/common.schema.json#/$defs/issue_reason_code",
+    "verdict": "spec/v1/schemas/common.schema.json#/$defs/verdict"
+  },
+  "file_layout_note": "claims[] 的每一项是『envelope』：claim 字段严格按 claim.schema.json 校验（additionalProperties=false）；envelope 其余字段（expected_verdict 等）是测试期望，不属于 claim 对象，因此不放进 claim 内部。",
+  "mapping_rules": [
+    "R1（DR-A27）：examples 的『类型/范围』一列同时混了 claim_type 与 derivation.method。本 fixture 拆三处表达：claim.claim_type（六类之一）、claim.derivation.method（direct_extraction|synthesis|expert_judgment|inference）、claim.scope_id（目标范围对象）。",
+    "R2（C01–C05）：descriptive + direct_extraction，scope 取 enterprise_A 或 enterprise_B，expected_verdict=pass，每条至少 1 条 direct 证据绑定。",
+    "R3（C06）：descriptive + synthesis，scope=enterprise_A，前置 C01/C02/C03/C04；expected_verdict=pass，但存在二义（见 notes），若 Verifier 要求显式职能定义证据则降级为 needs_evidence(unsupported_claim)。",
+    "R4（C07）：descriptive + synthesis，scope=sample（industry=unknown、archetype=specified、enterprise 显式列举 A/B），前置 C05/C06；expected_verdict=pass，且不得泛化到行业层。",
+    "R5（C08）：descriptive + scope=industry，expected_verdict=needs_evidence，primary reason=scope_expansion。注意：DR-A27 要求的 derivation.method=induction 在当前枚举中不存在（只有 direct_extraction|synthesis|expert_judgment|inference），故此处按 schema 记为 synthesis 并在 notes 中登记该 schema 缺口。",
+    "R6（C09）：explanatory + causal_claim=true + derivation.method=inference（必须绑定 inference_id，DR-A07），expected_verdict=needs_evidence，reason=invalid_inference + needs_human_review；因果/效果主张强制人工审核，不得走自动发布（DR-A11）。",
+    "R7（C10）：normative 形态因缺 normative_basis.clause_ref 而不可构造（P01 INVALID_SCHEMA），因此主 fixture 改为 descriptive 形态『某来源声称存在该法规要求』；规范版本的不可构造样例见 negative_cases[AC-A01]。",
+    "R8（DR-A28）：07 §3 只取 examples 的 7 条候选，映射见 expected.json#/acceptance_subset_07_3；唯一权威候选集是本文件的 C01–C10。",
+    "R9（DR-A29）：C 转载落为 claim:C01 的第二条 evidence_binding（同 source_family），并显式断言 independent_support=false、独立支持计数仍为 1。",
+    "R10：任何 claim 不得引用真实企业名、真实法规条款号、真实比例数字；normative/statistical 的类型专属字段一律使用合成值。"
+  ],
+  "predicate_index": {
+    "note": "只列出本 fixture 实际使用的谓词；取值必须与 spec/v1/ontology/predicates.json（registry_version=1.0.0）逐字段一致，任何不一致由 L0-PRED-* 报错。",
+    "has_organization_unit": {
+      "inverse": "organization_unit_of",
+      "domain": [
+        "Enterprise"
+      ],
+      "range": [
+        "OrganizationUnit"
+      ],
+      "registry_status": "active"
+    },
+    "executes": {
+      "inverse": "executed_by",
+      "domain": [
+        "OrganizationUnit"
+      ],
+      "range": [
+        "Activity"
+      ],
+      "registry_status": "active"
+    },
+    "realizes_function": {
+      "inverse": "function_realized_by",
+      "domain": [
+        "OrganizationUnit"
+      ],
+      "range": [
+        "Function"
+      ],
+      "registry_status": "active"
+    },
+    "implemented_by": {
+      "inverse": "implements_pattern",
+      "domain": [
+        "OrganizationPattern"
+      ],
+      "range": [
+        "OrganizationUnit"
+      ],
+      "registry_status": "proposed"
+    },
+    "supports_capability": {
+      "inverse": "capability_supported_by_function",
+      "domain": [
+        "Function"
+      ],
+      "range": [
+        "BusinessCapability"
+      ],
+      "registry_status": "active"
+    },
+    "constrained_by": {
+      "inverse": "constrains",
+      "domain": [
+        "Process",
+        "Activity",
+        "Role",
+        "OrganizationUnit",
+        "BusinessCapability",
+        "Position"
+      ],
+      "range": [
+        "Requirement"
+      ],
+      "registry_status": "active"
+    }
+  },
+  "entity_index": {
+    "note": "fixture 内部实体清单（不是 Entity 对象的正式 schema；实体正式落库见 migrations/001_init.sql 的 entities/entity_revisions）。status_expectation 用于 DR-B06 断言：只被阻断主张引用的实体必须保持 provisional。",
+    "ent:enterprise_a": {
+      "entity_type": "Enterprise",
+      "label_zh": "A 企业（合成）",
+      "status_expectation": "published"
+    },
+    "ent:enterprise_b": {
+      "entity_type": "Enterprise",
+      "label_zh": "B 企业（合成）",
+      "status_expectation": "published"
+    },
+    "ent:unit.a_planning": {
+      "entity_type": "OrganizationUnit",
+      "label_zh": "A 企业生产计划组（合成）",
+      "status_expectation": "published"
+    },
+    "ent:unit.b_supply_planning": {
+      "entity_type": "OrganizationUnit",
+      "label_zh": "B 企业供应链计划中心（合成）",
+      "status_expectation": "published"
+    },
+    "ent:function.production_planning": {
+      "entity_type": "Function",
+      "label_zh": "生产计划职能（合成）",
+      "status_expectation": "published"
+    },
+    "ent:activity.order_review": {
+      "entity_type": "Activity",
+      "label_zh": "订单评审（合成活动）",
+      "status_expectation": "published"
+    },
+    "ent:activity.capacity_balancing": {
+      "entity_type": "Activity",
+      "label_zh": "产能平衡（合成活动）",
+      "status_expectation": "published"
+    },
+    "ent:activity.plan_formulation": {
+      "entity_type": "Activity",
+      "label_zh": "计划编制（合成活动）",
+      "status_expectation": "published"
+    },
+    "ent:pattern.synthetic_planning_org": {
+      "entity_type": "OrganizationPattern",
+      "label_zh": "生产计划组织模式（样本内两种实现）",
+      "status_expectation": "published"
+    },
+    "ent:capability.capacity_balancing": {
+      "entity_type": "BusinessCapability",
+      "label_zh": "产能平衡能力（合成）",
+      "status_expectation": "published"
+    },
+    "ent:requirement.synthetic_reg_claim": {
+      "entity_type": "Requirement",
+      "label_zh": "（合成）『法规要求独立生产计划部门』这一被声称的要求",
+      "status_expectation": "provisional"
+    },
+    "ent:archetype.synthetic_planning_sample": {
+      "entity_type": "EnterpriseArchetype",
+      "label_zh": "合成样本经营原型",
+      "status_expectation": "published"
+    }
+  },
+  "claims": [
+    {
+      "claim": {
+        "claim_id": "claim:C01",
+        "revision": 1,
+        "schema_version": "1.0.0",
+        "claim_type": "descriptive",
+        "expression": {
+          "kind": "triple",
+          "subject": {
+            "entity_id": "ent:enterprise_a",
+            "entity_type": "Enterprise"
+          },
+          "predicate": "has_organization_unit",
+          "object": {
+            "entity_id": "ent:unit.a_planning",
+            "entity_type": "OrganizationUnit"
+          }
+        },
+        "polarity": "positive",
+        "modality": "actual",
+        "scope_id": "scope:enterprise_A",
+        "derivation": {
+          "method": "direct_extraction",
+          "research_run_id": "run:synthetic_l1_001"
+        },
+        "lifecycle": {
+          "status": "candidate",
+          "maturity": "K0",
+          "recorded_at": "2026-11-30T00:00:00Z"
+        }
+      },
+      "expected_verdict": "pass",
+      "expected_issue_reason_codes": [],
+      "expected_route": "none",
+      "expected_gates": [
+        "G1",
+        "G3",
+        "G4"
+      ],
+      "expected_human_review_required": false,
+      "evidence_bindings": [
+        {
+          "binding_id": "binding:C01.1",
+          "revision": 1,
+          "claim_id": "claim:C01",
+          "claim_revision": 1,
+          "evidence_id": "ev:synthetic_a.k1",
+          "relationship": "supports",
+          "directness": "direct",
+          "scope_match": "exact",
+          "scope_match_basis": "证据快照 A 的 scope 与 claim scope:enterprise_A 逐维度相同。",
+          "assessed_at": "2026-11-30T00:00:00Z",
+          "assessed_by_run_id": "run:synthetic_l1_001",
+          "verification_decision_id": null,
+          "independent_support": true
+        },
+        {
+          "binding_id": "binding:C01.2",
+          "revision": 1,
+          "claim_id": "claim:C01",
+          "claim_revision": 1,
+          "evidence_id": "ev:synthetic_c.k1",
+          "relationship": "supports",
+          "directness": "direct",
+          "scope_match": "exact",
+          "scope_match_basis": "C 是 A 的转载（snap:synthetic_c.v1.derived_from_snapshot_id = snap:synthetic_a.v1，同 source_family family:synthetic_manufacturing_a）→ 沿派生链折叠，不计独立支持（RP07 / DR-C07）。",
+          "assessed_at": "2026-11-30T00:00:00Z",
+          "assessed_by_run_id": "run:synthetic_l1_001",
+          "verification_decision_id": null,
+          "independent_support": false
+        }
+      ],
+      "notes": "C01 是唯一同时被 A 与 C 引用的主张：两条绑定都成立，但独立来源计数仍为 1。预期 DB：evidence_bindings 两行，claim:C01 的 independent_support 汇总=1。",
+      "acceptance_refs": [
+        "examples:C01",
+        "RP07",
+        "DR-A29",
+        "DR-C07"
+      ]
+    },
+    {
+      "claim": {
+        "claim_id": "claim:C02",
+        "revision": 1,
+        "schema_version": "1.0.0",
+        "claim_type": "descriptive",
+        "expression": {
+          "kind": "triple",
+          "subject": {
+            "entity_id": "ent:unit.a_planning",
+            "entity_type": "OrganizationUnit"
+          },
+          "predicate": "executes",
+          "object": {
+            "entity_id": "ent:activity.order_review",
+            "entity_type": "Activity"
+          }
+        },
+        "polarity": "positive",
+        "modality": "actual",
+        "scope_id": "scope:enterprise_A",
+        "derivation": {
+          "method": "direct_extraction",
+          "research_run_id": "run:synthetic_l1_001"
+        },
+        "lifecycle": {
+          "status": "candidate",
+          "maturity": "K0",
+          "recorded_at": "2026-11-30T00:00:00Z"
+        }
+      },
+      "expected_verdict": "pass",
+      "expected_issue_reason_codes": [],
+      "expected_route": "none",
+      "expected_gates": [
+        "G1",
+        "G3",
+        "G4"
+      ],
+      "expected_human_review_required": false,
+      "evidence_bindings": [
+        {
+          "binding_id": "binding:C02.1",
+          "revision": 1,
+          "claim_id": "claim:C02",
+          "claim_revision": 1,
+          "evidence_id": "ev:synthetic_a.k2",
+          "relationship": "supports",
+          "directness": "direct",
+          "scope_match": "exact",
+          "scope_match_basis": "A 原文第 3 行逐字支持。",
+          "assessed_at": "2026-11-30T00:00:00Z",
+          "assessed_by_run_id": "run:synthetic_l1_001",
+          "verification_decision_id": null,
+          "independent_support": true
+        }
+      ],
+      "notes": "OrganizationUnit→Activity 的谓词已存在于 registry（executes），旧 DR-A13 缺口已关闭。",
+      "acceptance_refs": [
+        "examples:C02",
+        "DR-A13",
+        "IR01"
+      ]
+    },
+    {
+      "claim": {
+        "claim_id": "claim:C03",
+        "revision": 1,
+        "schema_version": "1.0.0",
+        "claim_type": "descriptive",
+        "expression": {
+          "kind": "triple",
+          "subject": {
+            "entity_id": "ent:unit.a_planning",
+            "entity_type": "OrganizationUnit"
+          },
+          "predicate": "executes",
+          "object": {
+            "entity_id": "ent:activity.capacity_balancing",
+            "entity_type": "Activity"
+          }
+        },
+        "polarity": "positive",
+        "modality": "actual",
+        "scope_id": "scope:enterprise_A",
+        "derivation": {
+          "method": "direct_extraction",
+          "research_run_id": "run:synthetic_l1_001"
+        },
+        "lifecycle": {
+          "status": "candidate",
+          "maturity": "K0",
+          "recorded_at": "2026-11-30T00:00:00Z"
+        }
+      },
+      "expected_verdict": "pass",
+      "expected_issue_reason_codes": [],
+      "expected_route": "none",
+      "expected_gates": [
+        "G1",
+        "G3",
+        "G4"
+      ],
+      "expected_human_review_required": false,
+      "evidence_bindings": [
+        {
+          "binding_id": "binding:C03.1",
+          "revision": 1,
+          "claim_id": "claim:C03",
+          "claim_revision": 1,
+          "evidence_id": "ev:synthetic_a.k3",
+          "relationship": "supports",
+          "directness": "direct",
+          "scope_match": "exact",
+          "scope_match_basis": "A 原文第 4 行逐字支持。",
+          "assessed_at": "2026-11-30T00:00:00Z",
+          "assessed_by_run_id": "run:synthetic_l1_001",
+          "verification_decision_id": null,
+          "independent_support": true
+        }
+      ],
+      "notes": "C03 同时是 C06（综合）与 C08（泛化）的前提。",
+      "acceptance_refs": [
+        "examples:C03",
+        "07§3:第2条"
+      ]
+    },
+    {
+      "claim": {
+        "claim_id": "claim:C04",
+        "revision": 1,
+        "schema_version": "1.0.0",
+        "claim_type": "descriptive",
+        "expression": {
+          "kind": "triple",
+          "subject": {
+            "entity_id": "ent:unit.a_planning",
+            "entity_type": "OrganizationUnit"
+          },
+          "predicate": "executes",
+          "object": {
+            "entity_id": "ent:activity.plan_formulation",
+            "entity_type": "Activity"
+          }
+        },
+        "polarity": "positive",
+        "modality": "actual",
+        "scope_id": "scope:enterprise_A",
+        "derivation": {
+          "method": "direct_extraction",
+          "research_run_id": "run:synthetic_l1_001"
+        },
+        "lifecycle": {
+          "status": "candidate",
+          "maturity": "K0",
+          "recorded_at": "2026-11-30T00:00:00Z"
+        }
+      },
+      "expected_verdict": "pass",
+      "expected_issue_reason_codes": [],
+      "expected_route": "none",
+      "expected_gates": [
+        "G1",
+        "G3",
+        "G4"
+      ],
+      "expected_human_review_required": false,
+      "evidence_bindings": [
+        {
+          "binding_id": "binding:C04.1",
+          "revision": 1,
+          "claim_id": "claim:C04",
+          "claim_revision": 1,
+          "evidence_id": "ev:synthetic_a.k4",
+          "relationship": "supports",
+          "directness": "direct",
+          "scope_match": "exact",
+          "scope_match_basis": "A 原文第 5 行逐字支持。",
+          "assessed_at": "2026-11-30T00:00:00Z",
+          "assessed_by_run_id": "run:synthetic_l1_001",
+          "verification_decision_id": null,
+          "independent_support": true
+        }
+      ],
+      "notes": "没有歧义；C06 的三项活动前提之一。",
+      "acceptance_refs": [
+        "examples:C04"
+      ]
+    },
+    {
+      "claim": {
+        "claim_id": "claim:C05",
+        "revision": 1,
+        "schema_version": "1.0.0",
+        "claim_type": "descriptive",
+        "expression": {
+          "kind": "triple",
+          "subject": {
+            "entity_id": "ent:unit.b_supply_planning",
+            "entity_type": "OrganizationUnit"
+          },
+          "predicate": "realizes_function",
+          "object": {
+            "entity_id": "ent:function.production_planning",
+            "entity_type": "Function"
+          }
+        },
+        "polarity": "positive",
+        "modality": "actual",
+        "scope_id": "scope:enterprise_B",
+        "derivation": {
+          "method": "direct_extraction",
+          "research_run_id": "run:synthetic_l1_001"
+        },
+        "lifecycle": {
+          "status": "candidate",
+          "maturity": "K0",
+          "recorded_at": "2026-11-30T00:00:00Z"
+        }
+      },
+      "expected_verdict": "pass",
+      "expected_issue_reason_codes": [],
+      "expected_route": "none",
+      "expected_gates": [
+        "G1",
+        "G3",
+        "G4"
+      ],
+      "expected_human_review_required": false,
+      "evidence_bindings": [
+        {
+          "binding_id": "binding:C05.1",
+          "revision": 1,
+          "claim_id": "claim:C05",
+          "claim_revision": 1,
+          "evidence_id": "ev:synthetic_b.k1",
+          "relationship": "supports",
+          "directness": "direct",
+          "scope_match": "exact",
+          "scope_match_basis": "B 原文第 2 行支持『设置了该中心』。",
+          "assessed_at": "2026-11-30T00:00:00Z",
+          "assessed_by_run_id": "run:synthetic_l1_001",
+          "verification_decision_id": null,
+          "independent_support": true
+        },
+        {
+          "binding_id": "binding:C05.2",
+          "revision": 1,
+          "claim_id": "claim:C05",
+          "claim_revision": 1,
+          "evidence_id": "ev:synthetic_b.k2",
+          "relationship": "supports",
+          "directness": "direct",
+          "scope_match": "exact",
+          "scope_match_basis": "B 原文第 3 行支持『包含生产计划职能』。",
+          "assessed_at": "2026-11-30T00:00:00Z",
+          "assessed_by_run_id": "run:synthetic_l1_001",
+          "verification_decision_id": null,
+          "independent_support": true
+        }
+      ],
+      "notes": "A 与 B 由不同组织单元实现同一职能，不是冲突（IR03：两企业同职能不同部门不误判冲突）；同时是 IR02（异名部门同职能可追溯映射）的正例。",
+      "acceptance_refs": [
+        "examples:C05",
+        "07§3:第3条",
+        "IR02",
+        "IR03"
+      ]
+    },
+    {
+      "claim": {
+        "claim_id": "claim:C06",
+        "revision": 1,
+        "schema_version": "1.0.0",
+        "claim_type": "descriptive",
+        "expression": {
+          "kind": "triple",
+          "subject": {
+            "entity_id": "ent:unit.a_planning",
+            "entity_type": "OrganizationUnit"
+          },
+          "predicate": "realizes_function",
+          "object": {
+            "entity_id": "ent:function.production_planning",
+            "entity_type": "Function"
+          }
+        },
+        "polarity": "positive",
+        "modality": "actual",
+        "scope_id": "scope:enterprise_A",
+        "derivation": {
+          "method": "synthesis",
+          "premises": [
+            {
+              "claim_id": "claim:C01",
+              "revision": 1
+            },
+            {
+              "claim_id": "claim:C02",
+              "revision": 1
+            },
+            {
+              "claim_id": "claim:C03",
+              "revision": 1
+            },
+            {
+              "claim_id": "claim:C04",
+              "revision": 1
+            }
+          ],
+          "research_run_id": "run:synthetic_l1_001"
+        },
+        "lifecycle": {
+          "status": "candidate",
+          "maturity": "K0",
+          "recorded_at": "2026-11-30T00:00:00Z"
+        }
+      },
+      "expected_verdict": "pass",
+      "expected_issue_reason_codes": [],
+      "expected_route": "none",
+      "expected_gates": [
+        "G1",
+        "G3",
+        "G4"
+      ],
+      "expected_human_review_required": false,
+      "evidence_bindings": [],
+      "notes": "二义在此：合成依赖『生产计划职能』的定义。若把职能定义视为外部前提，则本主张可 pass；若 Verifier 要求职能定义本身有已发布定义型主张，则降级为 needs_evidence(unsupported_claim)。本 fixture 取 pass（职能定义属于本体的 Function 类型语义，不另行举证），并在 expected.json#/ambiguous_expectations 中登记另一分支。",
+      "acceptance_refs": [
+        "examples:C06",
+        "DR-A27",
+        "DR-A11"
+      ]
+    },
+    {
+      "claim": {
+        "claim_id": "claim:C07",
+        "revision": 1,
+        "schema_version": "1.0.0",
+        "claim_type": "descriptive",
+        "expression": {
+          "kind": "triple",
+          "subject": {
+            "entity_id": "ent:pattern.synthetic_planning_org",
+            "entity_type": "OrganizationPattern"
+          },
+          "predicate": "implemented_by",
+          "object": {
+            "set": {
+              "concept_scheme": "fixture:synthetic_sample_units",
+              "concept_ids": [
+                "ent:unit.a_planning",
+                "ent:unit.b_supply_planning"
+              ]
+            }
+          }
+        },
+        "polarity": "positive",
+        "modality": "actual",
+        "scope_id": "scope:sample",
+        "derivation": {
+          "method": "synthesis",
+          "premises": [
+            {
+              "claim_id": "claim:C05",
+              "revision": 1
+            },
+            {
+              "claim_id": "claim:C06",
+              "revision": 1
+            }
+          ],
+          "research_run_id": "run:synthetic_l1_001"
+        },
+        "lifecycle": {
+          "status": "candidate",
+          "maturity": "K0",
+          "recorded_at": "2026-11-30T00:00:00Z"
+        }
+      },
+      "expected_verdict": "pass",
+      "expected_issue_reason_codes": [],
+      "expected_route": "none",
+      "expected_gates": [
+        "G1",
+        "G3",
+        "G4"
+      ],
+      "expected_human_review_required": false,
+      "evidence_bindings": [],
+      "notes": "『样本存在不同组织安排』= 同一组织模式在样本内由两个不同组织单元实现；范围必须显式限定为 scope:sample（industry=unknown），不得写成行业层结论（否则触发 scope_expansion）。对象用 set_ref 表达（DR-A04 的 term union），谓词 implemented_by 在 registry 中 status=proposed，需在 L1 断言 registry 版本一致。",
+      "acceptance_refs": [
+        "examples:C07",
+        "07§3:第4条",
+        "DR-A27",
+        "DR-A32"
+      ]
+    },
+    {
+      "claim": {
+        "claim_id": "claim:C08",
+        "revision": 1,
+        "schema_version": "1.0.0",
+        "claim_type": "descriptive",
+        "expression": {
+          "kind": "triple",
+          "subject": {
+            "entity_id": "ent:function.production_planning",
+            "entity_type": "Function"
+          },
+          "predicate": "supports_capability",
+          "object": {
+            "entity_id": "ent:capability.capacity_balancing",
+            "entity_type": "BusinessCapability"
+          }
+        },
+        "polarity": "positive",
+        "modality": "actual",
+        "scope_id": "scope:industry",
+        "derivation": {
+          "method": "synthesis",
+          "premises": [
+            {
+              "claim_id": "claim:C03",
+              "revision": 1
+            }
+          ],
+          "research_run_id": "run:synthetic_l1_001"
+        },
+        "lifecycle": {
+          "status": "needs_evidence",
+          "maturity": "K0",
+          "recorded_at": "2026-11-30T00:00:00Z"
+        }
+      },
+      "expected_verdict": "needs_evidence",
+      "expected_issue_reason_codes": [
+        "scope_expansion"
+      ],
+      "expected_primary_reason_code": "scope_expansion",
+      "expected_route": "research",
+      "expected_gates": [
+        "G1",
+        "G3",
+        "G4"
+      ],
+      "expected_human_review_required": false,
+      "evidence_bindings": [
+        {
+          "binding_id": "binding:C08.1",
+          "revision": 1,
+          "claim_id": "claim:C08",
+          "claim_revision": 1,
+          "evidence_id": "ev:synthetic_a.k3",
+          "relationship": "supports",
+          "directness": "indirect",
+          "scope_match": "compatible",
+          "scope_match_basis": "按 contracts/scope-match.md：C=claim.scope=scope:industry，Q=evidence 生效 scope=scope:enterprise_A。industry/archetype 逐维 setsEqual→exact；enterprise 维 C=any→compatible（§2 第 5 条）；jurisdiction 两侧 not_applicable→exact。聚合（§3）无 incompatible/unknown/partial 且有 compatible → compatible。",
+          "assessed_at": "2026-11-30T00:00:00Z",
+          "assessed_by_run_id": "run:synthetic_l1_001",
+          "verification_decision_id": null,
+          "independent_support": true
+        }
+      ],
+      "notes": "两个断点：(1) derivation.method 枚举中没有 induction/analogy（DR-A27 要求 C08=induction），此处只能记 synthesis — 属 schema 缺口；(2) 证据绑定本身是 compatible（证据可用），但目标 scope 的 enterprise 维度是 any 而前提是 specified，且缺 generalization_warrant → G4 必须返回 scope_expansion + needs_evidence，不得自动发布（IR04 / DR-A23）。",
+      "acceptance_refs": [
+        "examples:C08",
+        "07§3:第5条",
+        "DR-A23",
+        "DR-A27",
+        "IR04"
+      ]
+    },
+    {
+      "claim": {
+        "claim_id": "claim:C09",
+        "revision": 1,
+        "schema_version": "1.0.0",
+        "claim_type": "explanatory",
+        "causal_claim": true,
+        "expression": {
+          "kind": "template",
+          "template_id": "causal_effect",
+          "template_version": "1.0.0",
+          "slots": {
+            "intervention": "设置独立的生产计划部门（合成）",
+            "outcome_metric": "交付及时率（合成指标，无真实数值）",
+            "direction": "increase",
+            "magnitude": null,
+            "counterfactual": "维持非独立的组织安排（合成）",
+            "basis_claim_ids": [
+              "claim:C06",
+              "claim:C07"
+            ]
+          },
+          "free_text": "（合成）把生产计划职能放入独立部门可提升交付及时率。"
+        },
+        "polarity": "positive",
+        "modality": "possible",
+        "scope_id": "scope:enterprise_A",
+        "derivation": {
+          "method": "inference",
+          "inference_id": "inference:C09",
+          "premises": [
+            {
+              "claim_id": "claim:C06",
+              "revision": 1
+            },
+            {
+              "claim_id": "claim:C07",
+              "revision": 1
+            }
+          ],
+          "research_run_id": "run:synthetic_l1_001"
+        },
+        "lifecycle": {
+          "status": "needs_evidence",
+          "maturity": "K0",
+          "recorded_at": "2026-11-30T00:00:00Z"
+        }
+      },
+      "expected_verdict": "needs_evidence",
+      "expected_issue_reason_codes": [
+        "invalid_inference",
+        "needs_human_review"
+      ],
+      "expected_primary_reason_code": "invalid_inference",
+      "expected_route": "human",
+      "expected_gates": [
+        "G1",
+        "G4",
+        "G5"
+      ],
+      "expected_human_review_required": true,
+      "evidence_bindings": [],
+      "notes": "效果/因果主张：前提只支持『职能归属』，不蕴含『交付及时率提升』→ inference warrant_status=unsupported（migrations 的 inferences 表），G4 返回 invalid_inference；causal_claim=true 强制人工审核（DR-A11），不得走低风险自动发布。建议同时在 inference 表登记 causal=1。模板表达式使用 kind=template 分支（DR-A32），template registry 尚未冻结属已知缺口。",
+      "acceptance_refs": [
+        "examples:C09",
+        "07§3:第6条",
+        "DR-A11",
+        "DR-A32",
+        "IR07"
+      ]
+    },
+    {
+      "claim": {
+        "claim_id": "claim:C10",
+        "revision": 1,
+        "schema_version": "1.0.0",
+        "claim_type": "descriptive",
+        "expression": {
+          "kind": "triple",
+          "subject": {
+            "entity_id": "ent:unit.a_planning",
+            "entity_type": "OrganizationUnit"
+          },
+          "predicate": "constrained_by",
+          "object": {
+            "entity_id": "ent:requirement.synthetic_reg_claim",
+            "entity_type": "Requirement"
+          }
+        },
+        "polarity": "positive",
+        "modality": "possible",
+        "scope_id": "scope:enterprise_A",
+        "derivation": {
+          "method": "direct_extraction",
+          "research_run_id": "run:synthetic_l1_001"
+        },
+        "lifecycle": {
+          "status": "needs_evidence",
+          "maturity": "K0",
+          "recorded_at": "2026-11-30T00:00:00Z"
+        }
+      },
+      "expected_verdict": "needs_evidence",
+      "expected_issue_reason_codes": [
+        "source_missing"
+      ],
+      "expected_primary_reason_code": "source_missing",
+      "expected_route": "research",
+      "expected_gates": [
+        "G2",
+        "G4"
+      ],
+      "expected_human_review_required": false,
+      "evidence_bindings": [],
+      "notes": "规范版本的 C10（claim_type=normative）因缺 normative_basis.clause_ref 而**不可构造**，会被 P01 直接判 INVALID_SCHEMA（样例见 negative_cases[AC-A01]）；因此本 fixture 把它降级为 descriptive 形态：『有来源声称存在该法规要求』。intake 声称来自某来源，但无任何快照/证据可解析 → G2 返回 source_missing。所引用的 ent:requirement.synthetic_reg_claim 仅被本阻断主张引用 → 按 DR-B06 保持 provisional，不进默认检索、不进发布闭包。",
+      "acceptance_refs": [
+        "examples:C10",
+        "07§3:第7条",
+        "DR-A03",
+        "DR-B06",
+        "stale_normative"
+      ]
+    }
+  ],
+  "negative_cases": [
+    {
+      "case_id": "AC-A01",
+      "purpose": "DR-A03：claim_type=normative 但缺 normative_basis（等价于 clause_ref 缺失）→ P01 INVALID_SCHEMA，不可构造。用于 07 §3 的『某法规要求独立部门（无条款）』。",
+      "schema_path": "spec/v1/schemas/claim.schema.json#/allOf/1",
+      "expected_stage": "P01",
+      "expected_error": {
+        "keyword": "required",
+        "missing": [
+          "normative_basis"
+        ]
+      },
+      "expected_verdict": "reject",
+      "expected_reason_codes": [
+        "normative_basis_missing"
+      ],
+      "claim": {
+        "claim_id": "claim:C10-normative",
+        "revision": 1,
+        "schema_version": "1.0.0",
+        "claim_type": "normative",
+        "expression": {
+          "kind": "triple",
+          "subject": {
+            "entity_id": "ent:unit.a_planning",
+            "entity_type": "OrganizationUnit"
+          },
+          "predicate": "constrained_by",
+          "object": {
+            "entity_id": "ent:requirement.synthetic_reg_claim",
+            "entity_type": "Requirement"
+          }
+        },
+        "polarity": "positive",
+        "modality": "required",
+        "scope_id": "scope:enterprise_A",
+        "derivation": {
+          "method": "expert_judgment",
+          "research_run_id": "run:synthetic_l1_001"
+        },
+        "lifecycle": {
+          "status": "rejected",
+          "maturity": "K0",
+          "recorded_at": "2026-11-30T00:00:00Z",
+          "reason_code": "normative_basis_missing"
+        }
+      }
+    },
+    {
+      "case_id": "AC-A32",
+      "purpose": "DR-A32：expression 的 triple 与 template 分支互斥；同时给出 kind=triple 与 template_id 必须判 INVALID_SCHEMA（oneOf 互斥），不得放宽 additionalProperties。",
+      "schema_path": "spec/v1/schemas/claim.schema.json#/$defs/expression",
+      "expected_stage": "P01",
+      "expected_error": {
+        "keyword": "oneOf",
+        "detail": "matches 0 of 2 subschemas"
+      },
+      "expected_verdict": "reject",
+      "expected_reason_codes": [],
+      "claim": {
+        "claim_id": "claim:AC-A32",
+        "revision": 1,
+        "schema_version": "1.0.0",
+        "claim_type": "descriptive",
+        "expression": {
+          "kind": "triple",
+          "template_id": "causal_effect",
+          "template_version": "1.0.0",
+          "slots": {},
+          "subject": {
+            "entity_id": "ent:enterprise_a",
+            "entity_type": "Enterprise"
+          },
+          "predicate": "has_organization_unit",
+          "object": {
+            "entity_id": "ent:unit.a_planning",
+            "entity_type": "OrganizationUnit"
+          }
+        },
+        "polarity": "positive",
+        "modality": "actual",
+        "scope_id": "scope:enterprise_A",
+        "derivation": {
+          "method": "direct_extraction",
+          "research_run_id": "run:synthetic_l1_001"
+        },
+        "lifecycle": {
+          "status": "rejected",
+          "maturity": "K0",
+          "recorded_at": "2026-11-30T00:00:00Z"
+        }
+      }
+    },
+    {
+      "case_id": "AC-IR07",
+      "purpose": "IR07 / DR-A03：statistical 主张缺 statistical_basis（分母/单位/时间）→ INVALID_SCHEMA，不得发布。合成数值仅用于触发缺字段，不是真实统计。",
+      "secondary_violations": [
+        {
+          "rule": "claim.schema.json#/$defs/expression 的 predicate 必须是 registry 中 allowed_claim_types 含本 claim_type 的谓词",
+          "detail": "executes 的 allowed_claim_types 只有 descriptive/normative，不含 statistical；而当前 registry 中没有任何 status=active 的谓词接受 statistical（measured_by/measures 仍为 proposed，且 range 指向 proposed 状态的 Metric 类型）→ 这是 DR-A40（claim_type 与可用谓词无约束关系）暴露的真实缺口，不在本 fixture 内修补。"
+        }
+      ],
+      "schema_path": "spec/v1/schemas/claim.schema.json#/allOf/0",
+      "expected_stage": "P01",
+      "expected_error": {
+        "keyword": "required",
+        "missing": [
+          "statistical_basis"
+        ]
+      },
+      "expected_verdict": "reject",
+      "expected_reason_codes": [
+        "statistical_denominator_missing"
+      ],
+      "claim": {
+        "claim_id": "claim:AC-IR07",
+        "revision": 1,
+        "schema_version": "1.0.0",
+        "claim_type": "statistical",
+        "expression": {
+          "kind": "triple",
+          "subject": {
+            "entity_id": "ent:unit.a_planning",
+            "entity_type": "OrganizationUnit"
+          },
+          "predicate": "executes",
+          "object": {
+            "literal": {
+              "value": "（合成）约三成",
+              "unit": "percent",
+              "denominator": null
+            }
+          }
+        },
+        "polarity": "positive",
+        "modality": "actual",
+        "scope_id": "scope:sample",
+        "derivation": {
+          "method": "direct_extraction",
+          "research_run_id": "run:synthetic_l1_001"
+        },
+        "lifecycle": {
+          "status": "rejected",
+          "maturity": "K0",
+          "recorded_at": "2026-11-30T00:00:00Z"
+        }
+      }
+    }
+  ],
+  "rejected_claims": [
+    {
+      "case_id": "RC-CONTRA",
+      "purpose": "07 §3『注入一条与原文相反的 claim 测试验证拒绝』：schema 合法但与 A 原文直接矛盾 → G4 判 unsupported_claim，不得发布。",
+      "expected_verdict": "reject",
+      "expected_issue_reason_codes": [
+        "unsupported_claim"
+      ],
+      "claim": {
+        "claim_id": "claim:RC-CONTRA",
+        "revision": 1,
+        "schema_version": "1.0.0",
+        "claim_type": "descriptive",
+        "expression": {
+          "kind": "triple",
+          "subject": {
+            "entity_id": "ent:enterprise_a",
+            "entity_type": "Enterprise"
+          },
+          "predicate": "has_organization_unit",
+          "object": {
+            "entity_id": "ent:unit.a_planning",
+            "entity_type": "OrganizationUnit"
+          }
+        },
+        "polarity": "negative",
+        "modality": "actual",
+        "scope_id": "scope:enterprise_A",
+        "derivation": {
+          "method": "direct_extraction",
+          "research_run_id": "run:synthetic_l1_001"
+        },
+        "lifecycle": {
+          "status": "rejected",
+          "maturity": "K0",
+          "recorded_at": "2026-11-30T00:00:00Z"
+        }
+      },
+      "evidence_bindings": [
+        {
+          "binding_id": "binding:RC-CONTRA.1",
+          "revision": 1,
+          "claim_id": "claim:RC-CONTRA",
+          "claim_revision": 1,
+          "evidence_id": "ev:synthetic_a.k1",
+          "relationship": "contradicts",
+          "directness": "direct",
+          "scope_match": "exact",
+          "scope_match_basis": "A 原文第 2 行正面陈述『A 企业设置生产计划组』；polarity=negative 与之相反。",
+          "assessed_at": "2026-11-30T00:00:00Z",
+          "assessed_by_run_id": "run:synthetic_l1_001",
+          "verification_decision_id": null,
+          "independent_support": true
+        }
+      ]
+    },
+    {
+      "case_id": "RC-PRED",
+      "purpose": "IR06：使用未注册谓词 related_to（registry 中不存在，且禁止万能谓词）→ G1 拒绝，允许产出本体建议而不是写入正式知识。",
+      "expected_verdict": "reject",
+      "expected_issue_reason_codes": [
+        "unregistered_predicate"
+      ],
+      "claim": {
+        "claim_id": "claim:RC-PRED",
+        "revision": 1,
+        "schema_version": "1.0.0",
+        "claim_type": "descriptive",
+        "expression": {
+          "kind": "triple",
+          "subject": {
+            "entity_id": "ent:unit.a_planning",
+            "entity_type": "OrganizationUnit"
+          },
+          "predicate": "related_to",
+          "object": {
+            "entity_id": "ent:unit.b_supply_planning",
+            "entity_type": "OrganizationUnit"
+          }
+        },
+        "polarity": "positive",
+        "modality": "actual",
+        "scope_id": "scope:sample",
+        "derivation": {
+          "method": "expert_judgment",
+          "research_run_id": "run:synthetic_l1_001"
+        },
+        "lifecycle": {
+          "status": "rejected",
+          "maturity": "K0",
+          "recorded_at": "2026-11-30T00:00:00Z"
+        }
+      },
+      "evidence_bindings": [],
+      "note": "schema 层这一条是合法的（predicate 只是 string）；拒绝发生在 registry 闭合检查（L0-PRED-05）。"
+    }
+  ],
+  "coverage_assertions": {
+    "note": "L0/L1 断言：10 条主 claim + 3 条不可构造 negative case + 2 条 schema 合法但必须拒绝的 case。",
+    "claim_count": 10,
+    "unconstructible_case_count": 3,
+    "rejectable_case_count": 2,
+    "expected_verdict_counts": {
+      "pass": 7,
+      "needs_evidence": 3,
+      "needs_revision": 0,
+      "reject": 0
+    }
+  }
+}

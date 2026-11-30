@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dsh-industry-knowledge.local/spec/v1/schemas/scope.schema.json",
+  "title": "Scope (D03)",
+  "description": "适用范围为一等对象。空数组不表示 any：任何维度必须显式给 status。unknown 不得在匹配时被当作通用适用（D03）。维度 ID 与 condition field 必须来自 ontology/scope-dimensions.json 与 ontology/condition-fields.json 的注册表（G1 校验）。",
+  "type": "object",
+  "required": ["scope_id", "schema_version", "dimensions", "conditions", "valid_time"],
+  "additionalProperties": false,
+  "properties": {
+    "scope_id": { "$ref": "common.schema.json#/$defs/id" },
+    "schema_version": { "$ref": "common.schema.json#/$defs/semver" },
+    "scope_kind": {
+      "type": ["string", "null"],
+      "description": "可选的主维度 ID；若给出，该维度 status 必须为 specified，且它必须出现在 dimensions 中（DR-A22）。"
+    },
+    "dimensions": { "$ref": "#/$defs/dimensions" },
+    "conditions": { "$ref": "#/$defs/conditions" },
+    "valid_time": { "$ref": "#/$defs/time_window" },
+    "assumptions": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/text" }, "default": [] },
+    "exclusions": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/text" }, "default": [] }
+  },
+  "$defs": {
+    "dimension_value": {
+      "type": "object",
+      "required": ["status"],
+      "additionalProperties": false,
+      "properties": {
+        "status": { "$ref": "common.schema.json#/$defs/dimension_status" },
+        "values": { "type": "array", "items": { "type": "string" }, "default": [] },
+        "rationale": { "type": ["string", "null"] }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "status": { "const": "specified" } }, "required": ["status"] },
+          "then": { "properties": { "values": { "minItems": 1 } }, "required": ["values"] }
+        },
+        {
+          "if": { "properties": { "status": { "enum": ["any", "unknown", "not_applicable"] } }, "required": ["status"] },
+          "then": { "properties": { "values": { "maxItems": 0 } } }
+        }
+      ]
+    },
+    "dimensions": {
+      "type": "object",
+      "description": "固定维度集合。新增维度必须走 ontology 变更流程（OntologyChangeProposal），不得由 Agent 临时加字段。",
+      "required": ["industry", "archetype", "jurisdiction"],
+      "additionalProperties": false,
+      "properties": {
+        "industry": { "$ref": "#/$defs/dimension_value" },
+        "industry_segment": { "$ref": "#/$defs/dimension_value" },
+        "archetype": { "$ref": "#/$defs/dimension_value" },
+        "enterprise": { "$ref": "#/$defs/dimension_value" },
+        "ownership": { "$ref": "#/$defs/dimension_value" },
+        "enterprise_size": { "$ref": "#/$defs/dimension_value" },
+        "business_model": { "$ref": "#/$defs/dimension_value" },
+        "lifecycle_stage": { "$ref": "#/$defs/dimension_value" },
+        "jurisdiction": { "$ref": "#/$defs/dimension_value" },
+        "regulation_regime": { "$ref": "#/$defs/dimension_value" }
+      }
+    },
+    "condition_predicate": {
+      "type": "object",
+      "required": ["field", "operator"],
+      "additionalProperties": false,
+      "properties": {
+        "field": { "type": "string", "description": "必须是 condition-fields.json 中已注册的 field id。" },
+        "operator": { "enum": ["eq", "neq", "lt", "lte", "gt", "gte", "in", "nin", "exists"] },
+        "value": {},
+        "unit": { "type": ["string", "null"] }
+      }
+    },
+    "conditions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["all_of", "any_of", "exclusions"],
+      "properties": {
+        "all_of": { "type": "array", "items": { "$ref": "#/$defs/condition_predicate" }, "default": [] },
+        "any_of": { "type": "array", "items": { "$ref": "#/$defs/condition_predicate" }, "default": [] },
+        "exclusions": { "type": "array", "items": { "$ref": "#/$defs/condition_predicate" }, "default": [] }
+      }
+    },
+    "time_window": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status"],
+      "properties": {
+        "status": { "$ref": "common.schema.json#/$defs/dimension_status" },
+        "valid_from": { "type": ["string", "null"], "format": "date" },
+        "valid_to": { "type": ["string", "null"], "format": "date" },
+        "knowledge_cutoff": { "type": ["string", "null"], "format": "date" }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "status": { "const": "specified" } }, "required": ["status"] },
+          "then": { "properties": { "valid_from": { "type": "string" } }, "required": ["valid_from"] }
+        }
+      ]
+    }
+  }
+}

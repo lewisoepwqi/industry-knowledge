@@ -1,0 +1,582 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dsh-industry-knowledge.local/spec/v1/schemas/claim.schema.json",
+  "title": "Claim / ClaimRevision (D01, D03, D06)",
+  "description": "主张是最小可验证单位。关系不单独存储，业务关系图由已发布 Claim 投影（D01）。本 schema 落实 03 的六类主张，并补上 DR-A03（类型专属必填）、DR-A04（字面值）、DR-A07（derivation 枚举合一）、DR-A08（前提带版本）、DR-A32（受约束结构化文本）、DR-A24（依赖 hash 输入）。",
+  "type": "object",
+  "required": [
+    "claim_id",
+    "revision",
+    "schema_version",
+    "claim_type",
+    "expression",
+    "polarity",
+    "modality",
+    "scope_id",
+    "derivation",
+    "lifecycle"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "claim_id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "schema_version": {
+      "$ref": "common.schema.json#/$defs/semver"
+    },
+    "claim_type": {
+      "$ref": "common.schema.json#/$defs/claim_type"
+    },
+    "expression": {
+      "$ref": "#/$defs/expression"
+    },
+    "polarity": {
+      "$ref": "common.schema.json#/$defs/polarity"
+    },
+    "modality": {
+      "$ref": "common.schema.json#/$defs/modality"
+    },
+    "scope_id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "scope_hash": {
+      "$ref": "common.schema.json#/$defs/sha256"
+    },
+    "causal_claim": {
+      "type": "boolean",
+      "default": false,
+      "description": "声称因果关系或效果。true 时按 05 §5 的覆盖规则强制人工审核（DR-A11），不得走低风险自动发布。"
+    },
+    "statistical_basis": {
+      "$ref": "#/$defs/statistical_basis"
+    },
+    "normative_basis": {
+      "$ref": "#/$defs/normative_basis"
+    },
+    "derivation": {
+      "$ref": "#/$defs/derivation"
+    },
+    "lifecycle": {
+      "$ref": "#/$defs/lifecycle"
+    },
+    "notes": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 2000
+    },
+    "release_kind": {
+      "enum": [
+        "reference",
+        "advisory"
+      ],
+      "default": "reference",
+      "description": "Q3：advisory=指导性草稿（不进默认事实检索、不进入正式知识发布通道）；reference=参考知识。两者必须分开处理。"
+    }
+  },
+  "allOf": [
+    {
+      "description": "statistical 必须有统计口径（IR07 / DR-A03）。",
+      "if": {
+        "properties": {
+          "claim_type": {
+            "const": "statistical"
+          }
+        },
+        "required": [
+          "claim_type"
+        ]
+      },
+      "then": {
+        "required": [
+          "statistical_basis"
+        ]
+      }
+    },
+    {
+      "description": "normative 必须有有效条款依据（DR-A03）。",
+      "if": {
+        "properties": {
+          "claim_type": {
+            "const": "normative"
+          }
+        },
+        "required": [
+          "claim_type"
+        ]
+      },
+      "then": {
+        "required": [
+          "normative_basis"
+        ]
+      }
+    },
+    {
+      "description": "非 statistical 不得带统计口径，防止类型漂移。",
+      "if": {
+        "properties": {
+          "claim_type": {
+            "not": {
+              "const": "statistical"
+            }
+          }
+        },
+        "required": [
+          "claim_type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "statistical_basis": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    {
+      "description": "published 状态必须可追溯到证据与成熟度（DR-A09：Published 需 K>=1）。",
+      "if": {
+        "properties": {
+          "lifecycle": {
+            "properties": {
+              "status": {
+                "const": "published"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          }
+        },
+        "required": [
+          "lifecycle"
+        ]
+      },
+      "then": {
+        "properties": {
+          "lifecycle": {
+            "properties": {
+              "maturity": {
+                "enum": [
+                  "K1",
+                  "K2",
+                  "K3",
+                  "K4"
+                ]
+              },
+              "published_release_id": {
+                "$ref": "common.schema.json#/$defs/id"
+              }
+            },
+            "required": [
+              "maturity",
+              "published_release_id"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "description": "Q3：advisory 草稿在 advisory 发布通道启用前不得进入 published（完整 advisory 发布延后）。",
+      "if": {
+        "properties": {
+          "release_kind": {
+            "const": "advisory"
+          }
+        },
+        "required": [
+          "release_kind"
+        ]
+      },
+      "then": {
+        "properties": {
+          "lifecycle": {
+            "properties": {
+              "status": {
+                "not": {
+                  "enum": [
+                    "published",
+                    "superseded",
+                    "deprecated"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "expression": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "kind",
+            "subject",
+            "predicate",
+            "object"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "triple"
+            },
+            "subject": {
+              "oneOf": [
+                {
+                  "$ref": "common.schema.json#/$defs/entity_ref"
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "set": {
+                      "$ref": "common.schema.json#/$defs/set_ref"
+                    }
+                  },
+                  "required": [
+                    "set"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            },
+            "predicate": {
+              "type": "string",
+              "description": "必须是 ontology/predicates.json 中 status!=deprecated 的 id（IR06）。"
+            },
+            "object": {
+              "$ref": "common.schema.json#/$defs/term"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "kind",
+            "template_id",
+            "template_version",
+            "slots"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "template"
+            },
+            "template_id": {
+              "type": "string",
+              "description": "必须是已注册模板，例如 management_pattern。"
+            },
+            "template_version": {
+              "$ref": "common.schema.json#/$defs/semver"
+            },
+            "slots": {
+              "type": "object",
+              "additionalProperties": true,
+              "description": "槽位集合由模板 registry 声明；P01 按模板校验必填槽。"
+            },
+            "free_text": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "maxLength": 20000
+            }
+          }
+        }
+      ]
+    },
+    "statistical_basis": {
+      "type": "object",
+      "required": [
+        "sample_frame",
+        "denominator",
+        "unit",
+        "period",
+        "statistic_method"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "sample_frame": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "sample_size": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "denominator": {
+          "type": [
+            "number",
+            "string"
+          ],
+          "description": "分母（或口径说明）。禁止空值——IR07。"
+        },
+        "unit": {
+          "type": "string"
+        },
+        "period": {
+          "type": "object",
+          "required": [
+            "from"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "from": {
+              "$ref": "common.schema.json#/$defs/date"
+            },
+            "to": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date"
+            }
+          }
+        },
+        "statistic_method": {
+          "type": "string"
+        }
+      }
+    },
+    "normative_basis": {
+      "type": "object",
+      "required": [
+        "instrument_id",
+        "clause_ref",
+        "effective_from",
+        "jurisdiction",
+        "binding_force"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "instrument_id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "instrument_title": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "clause_ref": {
+          "type": "string",
+          "minLength": 1,
+          "description": "具体条款；空条款即无有效依据（fixture C10）。"
+        },
+        "effective_from": {
+          "$ref": "common.schema.json#/$defs/date"
+        },
+        "effective_to": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "jurisdiction": {
+          "type": "string"
+        },
+        "binding_force": {
+          "enum": [
+            "binding",
+            "guidance",
+            "voluntary"
+          ]
+        },
+        "superseded_by": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "derivation": {
+      "type": "object",
+      "required": [
+        "method"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "method": {
+          "enum": [
+            "direct_extraction",
+            "synthesis",
+            "expert_judgment",
+            "inference"
+          ]
+        },
+        "premises": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/claim_ref"
+          },
+          "default": []
+        },
+        "inference_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "research_run_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "generalization_warrant": {
+          "$ref": "#/$defs/generalization_warrant"
+        }
+      },
+      "allOf": [
+        {
+          "description": "DR-A07：推理仅以 method=inference 表达，且必须绑定 inference_id。",
+          "if": {
+            "properties": {
+              "method": {
+                "const": "inference"
+              }
+            },
+            "required": [
+              "method"
+            ]
+          },
+          "then": {
+            "properties": {
+              "inference_id": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "inference_id"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "method": {
+                "not": {
+                  "const": "inference"
+                }
+              }
+            },
+            "required": [
+              "method"
+            ]
+          },
+          "then": {
+            "properties": {
+              "inference_id": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "generalization_warrant": {
+      "type": "object",
+      "description": "DR-A23：任何超出前提范围集合的推广必须携带代表性说明；缺失时 G4 返回 scope_expansion。",
+      "required": [
+        "sample_frame",
+        "representativeness_evidence_ids"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "sample_frame": {
+          "type": "object",
+          "required": [
+            "population",
+            "n"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "population": {
+              "type": "string"
+            },
+            "n": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "selection": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        },
+        "representativeness_evidence_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/id"
+          },
+          "minItems": 1
+        },
+        "heterogeneity_note": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "lifecycle": {
+      "type": "object",
+      "required": [
+        "status",
+        "maturity",
+        "recorded_at"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "$ref": "common.schema.json#/$defs/claim_status"
+        },
+        "maturity": {
+          "$ref": "common.schema.json#/$defs/maturity"
+        },
+        "recorded_at": {
+          "$ref": "common.schema.json#/$defs/timestamp"
+        },
+        "effective_from": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "effective_to": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "reason_code": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "published_release_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    }
+  }
+}

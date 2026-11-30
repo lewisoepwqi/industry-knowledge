@@ -1,0 +1,707 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dsh-industry-knowledge.local/spec/v1/schemas/common.schema.json",
+  "title": "Common definitions for the Industry Knowledge IR v1",
+  "description": "所有 IR 对象共用的标量、枚举与结构。枚举在本文件是唯一权威；其他 schema 只允许 $ref 引用，不得就地重复定义（L0 测试 enum-single-source）。",
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*:[A-Za-z0-9][A-Za-z0-9._-]{0,63}$",
+      "description": "带类型前缀的稳定 ID，例如 claim:001、archetype:osat。前缀必须与对象类型一致。"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "date": {
+      "type": "string",
+      "format": "date"
+    },
+    "semver": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "label": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "text": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 20000
+    },
+    "polarity": {
+      "enum": [
+        "positive",
+        "negative"
+      ]
+    },
+    "modality": {
+      "enum": [
+        "actual",
+        "possible",
+        "required",
+        "permitted",
+        "recommended"
+      ],
+      "description": "actual=确实如此；possible=可能；required=必须；permitted=允许；recommended=建议。模态必须显式，不得由 claim_type 推断。"
+    },
+    "claim_type": {
+      "enum": [
+        "definition",
+        "descriptive",
+        "statistical",
+        "normative",
+        "explanatory",
+        "prescriptive"
+      ]
+    },
+    "claim_status": {
+      "enum": [
+        "candidate",
+        "verifying",
+        "verified",
+        "needs_evidence",
+        "rejected",
+        "disputed",
+        "conflicted",
+        "pending_review",
+        "published",
+        "superseded",
+        "deprecated"
+      ],
+      "description": "与 03 §6 的概念状态对齐并消歧：disputed=审核争议；conflicted=证据冲突（DR-A05 要求二选一，此处采用双态）。唯一权威定义在 state-machines.md。"
+    },
+    "maturity": {
+      "enum": [
+        "K0",
+        "K1",
+        "K2",
+        "K3",
+        "K4"
+      ],
+      "description": "K0 候选；K1 可追溯未验证；K2 独立验证；K3 人工专家审核；K4 实际应用反馈。成熟度不替代发布状态。"
+    },
+    "scope_match": {
+      "enum": [
+        "exact",
+        "compatible",
+        "partial",
+        "unknown",
+        "incompatible"
+      ],
+      "description": "三套并存枚举（03:52 / 04:47 / 03:87）统一为本枚举；原 04 的 applicable 是 compatible 的同义（DR-A01）。"
+    },
+    "dimension_status": {
+      "enum": [
+        "specified",
+        "any",
+        "unknown",
+        "not_applicable"
+      ]
+    },
+    "relationship": {
+      "enum": [
+        "supports",
+        "contradicts",
+        "qualifies",
+        "contextualizes"
+      ],
+      "description": "证据绑定关系。irrelevant 被移出绑定枚举，改为筛选结论（DR-A10）。"
+    },
+    "directness": {
+      "enum": [
+        "direct",
+        "indirect"
+      ]
+    },
+    "verdict": {
+      "enum": [
+        "pass",
+        "needs_evidence",
+        "needs_revision",
+        "reject",
+        "disputed",
+        "requires_human"
+      ]
+    },
+    "route": {
+      "enum": [
+        "research",
+        "compile",
+        "human",
+        "none"
+      ]
+    },
+    "issue_reason_code": {
+      "enum": [
+        "source_missing",
+        "locator_mismatch",
+        "quote_mismatch",
+        "unsupported_claim",
+        "scope_expansion",
+        "source_dependency",
+        "stale_normative",
+        "statistical_denominator_missing",
+        "normative_basis_missing",
+        "invalid_inference",
+        "unresolved_conflict",
+        "sensitive_source",
+        "needs_human_review",
+        "unregistered_predicate",
+        "domain_range_violation"
+      ]
+    },
+    "run_state": {
+      "enum": [
+        "created",
+        "scoping",
+        "checking_existing",
+        "planning",
+        "researching",
+        "compiling",
+        "verifying",
+        "awaiting_review",
+        "committing",
+        "assessing",
+        "completed",
+        "paused",
+        "canceled",
+        "failed"
+      ]
+    },
+    "unit_state": {
+      "enum": [
+        "pending",
+        "ready",
+        "running",
+        "blocked",
+        "completed",
+        "failed",
+        "canceled"
+      ]
+    },
+    "answer_state": {
+      "enum": [
+        "answered",
+        "partial",
+        "unanswered",
+        "disputed",
+        "not_applicable"
+      ]
+    },
+    "stop_reason": {
+      "enum": [
+        "reuse_sufficient",
+        "coverage_sufficient",
+        "saturation",
+        "budget_exhausted",
+        "no_accessible_evidence",
+        "dependency_blocked",
+        "manual_cancel",
+        "technical_failure"
+      ]
+    },
+    "outcome": {
+      "enum": [
+        "full",
+        "partial",
+        "no_new_knowledge",
+        "reuse_only"
+      ]
+    },
+    "slot_status": {
+      "enum": [
+        "covered",
+        "partial",
+        "missing",
+        "stale",
+        "disputed",
+        "not_applicable"
+      ]
+    },
+    "source_role": {
+      "enum": [
+        "primary",
+        "secondary",
+        "unknown"
+      ]
+    },
+    "source_origin": {
+      "enum": [
+        "public",
+        "project_internal",
+        "licensed"
+      ],
+      "description": "CQ18 需要区分公开资料与内部项目（DR-A18 的 🧩 缺口）。"
+    },
+    "rights": {
+      "type": "object",
+      "properties": {
+        "access_level": {
+          "enum": [
+            "public",
+            "restricted",
+            "internal"
+          ]
+        },
+        "use_scope": {
+          "enum": [
+            "cite_only",
+            "local_copy",
+            "redistributable"
+          ]
+        },
+        "license_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "retention": {
+          "enum": [
+            "metadata_only",
+            "short_excerpt",
+            "full_text"
+          ]
+        }
+      },
+      "required": [
+        "access_level",
+        "use_scope",
+        "retention"
+      ],
+      "additionalProperties": false
+    },
+    "entity_ref": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "$ref": "#/$defs/id"
+        },
+        "entity_type": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "entity_id",
+        "entity_type"
+      ],
+      "additionalProperties": false
+    },
+    "literal": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": [
+            "number",
+            "string",
+            "boolean"
+          ]
+        },
+        "unit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "precision": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "denominator": {
+          "type": [
+            "number",
+            "string",
+            "null"
+          ]
+        },
+        "as_of": {
+          "$ref": "#/$defs/date"
+        },
+        "statistic_method": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "value"
+      ],
+      "additionalProperties": false,
+      "description": "字面值。DR-A04：没有它，统计与效果类主张无法编码。"
+    },
+    "range_value": {
+      "type": "object",
+      "properties": {
+        "min": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "max": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "unit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "as_of": {
+          "$ref": "#/$defs/date"
+        }
+      },
+      "required": [
+        "min",
+        "max"
+      ],
+      "additionalProperties": false
+    },
+    "set_ref": {
+      "type": "object",
+      "properties": {
+        "concept_scheme": {
+          "type": "string"
+        },
+        "concept_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "concept_scheme",
+        "concept_ids"
+      ],
+      "additionalProperties": false
+    },
+    "term": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/entity_ref"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "literal": {
+              "$ref": "#/$defs/literal"
+            }
+          },
+          "required": [
+            "literal"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "range": {
+              "$ref": "#/$defs/range_value"
+            }
+          },
+          "required": [
+            "range"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "set": {
+              "$ref": "#/$defs/set_ref"
+            }
+          },
+          "required": [
+            "set"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "claim_ref": {
+      "type": "object",
+      "properties": {
+        "claim_id": {
+          "$ref": "#/$defs/id"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "dependency_hash": {
+          "$ref": "#/$defs/sha256"
+        }
+      },
+      "required": [
+        "claim_id",
+        "revision"
+      ],
+      "additionalProperties": false
+    },
+    "locator": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "pdf"
+            },
+            "page": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "page_end": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 1
+            },
+            "section": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "paragraph": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 1
+            },
+            "char_start": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "char_end": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0
+            }
+          },
+          "required": [
+            "kind",
+            "page"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "html"
+            },
+            "url": {
+              "type": "string"
+            },
+            "css_path": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "stable_paragraph": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "char_start": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "char_end": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "text"
+            },
+            "line_start": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "line_end": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 1
+            },
+            "char_start": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "char_end": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0
+            }
+          },
+          "required": [
+            "kind",
+            "line_start"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "table"
+            },
+            "page": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 1
+            },
+            "table_index": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "row_start": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "row_end": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "col_start": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "col_end": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0
+            }
+          },
+          "required": [
+            "kind",
+            "table_index"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "budget_limits": {
+      "type": "object",
+      "properties": {
+        "max_units": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "max_search_calls": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "max_fetch_attempts": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "max_model_calls": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "max_input_output_tokens": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "max_elapsed_seconds": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "max_cost": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "max_verifier_rounds": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "max_chars": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "字符上限（Q6：运行护栏，不等于 token 硬上限）"
+        },
+        "max_agent_invocations": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Q6：委派次数上限（可精确计数）"
+        },
+        "currency": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "max_cost 的货币单位；max_cost=null 时应为 null"
+        }
+      },
+      "required": [
+        "max_units",
+        "max_search_calls",
+        "max_fetch_attempts",
+        "max_model_calls",
+        "max_input_output_tokens",
+        "max_elapsed_seconds",
+        "max_verifier_rounds"
+      ],
+      "additionalProperties": false,
+      "description": "max_cost=null 表示未配置货币上限，不代表无限执行（04 §2）。"
+    }
+  }
+}

@@ -1,0 +1,312 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dsh-industry-knowledge.local/spec/v1/ontology/entity-types.json",
+  "title": "Entity Type Registry v1 (proposed freeze)",
+  "description": "领域实体类型 registry。源规格 02-domain-ontology.md 的 33 个候选类型在此被分成 active / mvp_enabled / proposed / deferred 四类。任何类型未在 status=active 且 mvp_enabled=true 时，P01 Schema Validation 必须拒绝该类型的实体操作。",
+  "registry_version": "1.0.0",
+  "generated_from": "spec/industry-knowledge-complete-v0.2/02-domain-ontology.md",
+  "freeze_status": "proposed",
+  "pending_decisions": ["DR-A14", "DR-A15", "DR-A17", "DR-A19", "DR-A35"],
+  "decisions_honored": ["PD02", "PD03", "D01", "D02", "D08"],
+  "enums": {
+    "domain_group": ["industry", "value_chain", "process", "organization", "workforce", "performance", "risk", "practice"],
+    "status": ["active", "proposed", "deferred"]
+  },
+  "types": [
+    {
+      "id": "Industry",
+      "label_zh": "行业",
+      "domain_group": "industry",
+      "definition": "有明确分类依据的经济活动类别；以 GB/T 4754 词表为分类入口。",
+      "status": "active",
+      "mvp_enabled": true,
+      "identity_key": "taxonomy_concept_id | canonical_name+scheme",
+      "notes": "不得与 IndustrySegment / EnterpriseArchetype 合并（02 §2 第一组）。"
+    },
+    {
+      "id": "IndustrySegment",
+      "label_zh": "细分领域",
+      "domain_group": "industry",
+      "definition": "产业链、技术、产品或市场细分。",
+      "status": "active",
+      "mvp_enabled": false,
+      "identity_key": "canonical_name+parent_industry",
+      "notes": "P0 允许作为 Scope 取值出现，但暂不作为实体类型写入；见 ADR-0005。"
+    },
+    {
+      "id": "EnterpriseArchetype",
+      "label_zh": "经营原型",
+      "domain_group": "industry",
+      "definition": "相似价值创造与经营管理逻辑的企业原型；参考模型的主要适用对象。",
+      "status": "active",
+      "mvp_enabled": true,
+      "identity_key": "canonical_name",
+      "notes": "D02：参考模型以本类型为主要适用对象；可跨行业、多对多（谓词 scopes_archetype）。"
+    },
+    {
+      "id": "Enterprise",
+      "label_zh": "企业主体",
+      "domain_group": "industry",
+      "definition": "现实企业主体；保留主体身份。",
+      "status": "active",
+      "mvp_enabled": true,
+      "identity_key": "legal_name+jurisdiction（若存在）+ 外部登记号（可选）",
+      "notes": "企业事实不得直接泛化为行业规律（G4 scope_expansion）。"
+    },
+    {
+      "id": "BusinessModel",
+      "label_zh": "经营模式",
+      "domain_group": "industry",
+      "definition": "经营和收益机制。",
+      "status": "deferred",
+      "mvp_enabled": false,
+      "notes": "无 CQ 直接驱动；见 DR-A35。"
+    },
+    {
+      "id": "ProductService",
+      "label_zh": "产品与服务",
+      "domain_group": "industry",
+      "definition": "产品与服务。",
+      "status": "deferred",
+      "mvp_enabled": false,
+      "notes": "无 CQ 直接驱动；见 DR-A35。"
+    },
+    {
+      "id": "ValueChain",
+      "label_zh": "价值链",
+      "domain_group": "value_chain",
+      "definition": "价值创造体系。",
+      "status": "active",
+      "mvp_enabled": true,
+      "identity_key": "canonical_name+archetype_scope",
+      "notes": "CQ02 必需，故从 12 类扩入首期（DR-A14：12→15 类，待确认）。"
+    },
+    {
+      "id": "ValueStage",
+      "label_zh": "价值环节",
+      "domain_group": "value_chain",
+      "definition": "价值创造环节。",
+      "status": "active",
+      "mvp_enabled": true,
+      "identity_key": "canonical_name+parent_value_chain"
+    },
+    {
+      "id": "BusinessCapability",
+      "label_zh": "业务能力",
+      "domain_group": "value_chain",
+      "definition": "组织必须能够做什么；与人员 Competency 严格分离。",
+      "status": "active",
+      "mvp_enabled": true,
+      "identity_key": "canonical_name+capability_level（可选）"
+    },
+    {
+      "id": "Process",
+      "label_zh": "流程",
+      "domain_group": "process",
+      "definition": "达成业务结果的工作组织方式；流程目录不等于可执行流程模型。",
+      "status": "active",
+      "mvp_enabled": true,
+      "identity_key": "canonical_name+capability_scope"
+    },
+    {
+      "id": "Activity",
+      "label_zh": "活动",
+      "domain_group": "process",
+      "definition": "工作活动。",
+      "status": "active",
+      "mvp_enabled": true,
+      "identity_key": "canonical_name+parent_process"
+    },
+    {
+      "id": "BusinessObject",
+      "label_zh": "业务对象",
+      "domain_group": "process",
+      "definition": "工作涉及的业务对象。",
+      "status": "deferred",
+      "mvp_enabled": false,
+      "notes": "移出 P0（DR-A35）。"
+    },
+    {
+      "id": "BusinessRule",
+      "label_zh": "业务规则",
+      "domain_group": "process",
+      "definition": "业务规则。",
+      "status": "deferred",
+      "mvp_enabled": false
+    },
+    {
+      "id": "Function",
+      "label_zh": "组织职能",
+      "domain_group": "organization",
+      "definition": "相对稳定的组织职能；不等于实际组织单元。",
+      "status": "active",
+      "mvp_enabled": true,
+      "identity_key": "canonical_name+function_family"
+    },
+    {
+      "id": "OrganizationUnit",
+      "label_zh": "组织单元",
+      "domain_group": "organization",
+      "definition": "实际组织单元；保留主体身份与层级。",
+      "status": "active",
+      "mvp_enabled": true,
+      "identity_key": "enterprise_id+unit_path",
+      "notes": "必须带 enterprise 主体身份；异名部门承担相同职能时建立可追溯映射而非合并（IR02）。"
+    },
+    {
+      "id": "OrganizationPattern",
+      "label_zh": "组织实现模式",
+      "domain_group": "organization",
+      "definition": "职能分配及组织实现模式（谁承担、如何分层）。",
+      "status": "active",
+      "mvp_enabled": true,
+      "notes": "与 ManagementPattern 的判别规则待确认（DR-A19）；CQ07 必需（DR-A17，待确认）。"
+    },
+    {
+      "id": "DecisionRight",
+      "label_zh": "决策权",
+      "domain_group": "organization",
+      "definition": "决策权。",
+      "status": "deferred",
+      "mvp_enabled": false,
+      "notes": "移出 P0（DR-A35）；若采纳 DR-A15 的 CQ21 则需重新启用。"
+    },
+    {
+      "id": "Occupation",
+      "label_zh": "职业",
+      "domain_group": "workforce",
+      "definition": "社会职业分类意义上的职业（职业分类大典）。",
+      "status": "active",
+      "mvp_enabled": false,
+      "notes": "作为词表概念使用，暂不作为实体类型写入。"
+    },
+    {
+      "id": "Role",
+      "label_zh": "角色",
+      "domain_group": "workforce",
+      "definition": "为业务目标承担的工作角色。",
+      "status": "active",
+      "mvp_enabled": true,
+      "identity_key": "canonical_role_name+function_scope"
+    },
+    {
+      "id": "Position",
+      "label_zh": "岗位",
+      "domain_group": "workforce",
+      "definition": "企业实际设置的岗位。",
+      "status": "active",
+      "mvp_enabled": true,
+      "notes": "CQ09 必需，故扩入首期（DR-A14，待确认）。"
+    },
+    {
+      "id": "Responsibility",
+      "label_zh": "职责",
+      "domain_group": "workforce",
+      "definition": "工作责任。",
+      "status": "active",
+      "mvp_enabled": true
+    },
+    {
+      "id": "Competency",
+      "label_zh": "胜任力",
+      "domain_group": "workforce",
+      "definition": "人员胜任力；与 BusinessCapability 无关。",
+      "status": "active",
+      "mvp_enabled": true
+    },
+    {
+      "id": "KnowledgeArea",
+      "label_zh": "知识领域",
+      "domain_group": "workforce",
+      "definition": "专业知识。",
+      "status": "active",
+      "mvp_enabled": false,
+      "notes": "CQ11 需要时按 DR-A21 启用；首期只到 Competency 粒度。"
+    },
+    {
+      "id": "Skill",
+      "label_zh": "技能",
+      "domain_group": "workforce",
+      "definition": "技能。",
+      "status": "active",
+      "mvp_enabled": false
+    },
+    {
+      "id": "Qualification",
+      "label_zh": "任职准入",
+      "domain_group": "workforce",
+      "definition": "任职准入要求。",
+      "status": "active",
+      "mvp_enabled": false,
+      "notes": "CQ12 需要时启用。"
+    },
+    {
+      "id": "TalentProfile",
+      "label_zh": "人才画像",
+      "domain_group": "workforce",
+      "definition": "人才画像。",
+      "status": "deferred",
+      "mvp_enabled": false,
+      "notes": "移出 P0（DR-A35）。"
+    },
+    {
+      "id": "Metric",
+      "label_zh": "指标",
+      "domain_group": "performance",
+      "definition": "有口径的绩效/经营指标。",
+      "status": "proposed",
+      "mvp_enabled": false,
+      "notes": "P1；若启用须同时提供 metric 口径字段契约。"
+    },
+    {
+      "id": "Risk",
+      "label_zh": "风险",
+      "domain_group": "risk",
+      "definition": "风险。",
+      "status": "proposed",
+      "mvp_enabled": false
+    },
+    {
+      "id": "Control",
+      "label_zh": "控制措施",
+      "domain_group": "risk",
+      "definition": "控制措施。",
+      "status": "proposed",
+      "mvp_enabled": false
+    },
+    {
+      "id": "Requirement",
+      "label_zh": "规范要求",
+      "domain_group": "risk",
+      "definition": "规范性要求（法规、标准、资质）。",
+      "status": "active",
+      "mvp_enabled": true,
+      "notes": "CQ12 必需；优先级冲突（02:38 P0 vs 01:33 P1）待确认（DR-A38）。"
+    },
+    {
+      "id": "ManagementPattern",
+      "label_zh": "管理模式",
+      "domain_group": "practice",
+      "definition": "可复用管理解决模式（Context/Problem/Forces/Solution/Preconditions/Consequences/Anti-patterns/Evidence）。",
+      "status": "proposed",
+      "mvp_enabled": false,
+      "notes": "CQ13 需要时启用；与 OrganizationPattern 的边界见 DR-A19。"
+    },
+    {
+      "id": "ManagementProblem",
+      "label_zh": "管理问题",
+      "domain_group": "practice",
+      "definition": "管理问题。",
+      "status": "deferred",
+      "mvp_enabled": false
+    },
+    {
+      "id": "PracticeCase",
+      "label_zh": "实践案例",
+      "domain_group": "practice",
+      "definition": "具体情境与观察。",
+      "status": "proposed",
+      "mvp_enabled": false
+    }
+  ]
+}

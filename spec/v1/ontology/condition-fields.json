@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dsh-industry-knowledge.local/spec/v1/ontology/condition-fields.json",
+  "title": "Scope condition field registry v1",
+  "description": "scopes.conditions 中 field 的唯一注册表。未注册的 field 一律由 G1 拒绝（DR-A20）。每个字段声明取值类型、单位、是否必须绑定测量口径与词表。",
+  "registry_version": "1.0.0",
+  "freeze_status": "proposed",
+  "operators": ["eq", "neq", "lt", "lte", "gt", "gte", "in", "nin", "exists"],
+  "fields": [
+    { "id": "order_complexity", "value_type": "enum", "enum": ["low", "medium", "high"], "requires_measurement_note": true, "note": "订单复杂度；high 必须有测量口径（03:67 的要求）" },
+    { "id": "demand_variability", "value_type": "enum", "enum": ["stable", "seasonal", "volatile"], "requires_measurement_note": true },
+    { "id": "production_mode", "value_type": "enum", "enum": ["make_to_stock", "make_to_order", "engineer_to_order", "hybrid"] },
+    { "id": "product_variety", "value_type": "enum", "enum": ["single", "low", "high"] },
+    { "id": "is_regulated", "value_type": "boolean" },
+    { "id": "regulatory_intensity", "value_type": "enum", "enum": ["low", "medium", "high"], "requires_measurement_note": true },
+    { "id": "headcount", "value_type": "integer", "unit": "persons", "min": 1 },
+    { "id": "annual_revenue", "value_type": "number", "unit": "CNY" },
+    { "id": "capacity_utilization", "value_type": "number", "unit": "percent", "min": 0, "max": 100 },
+    { "id": "delivery_lead_time_days", "value_type": "number", "unit": "days", "min": 0 },
+    { "id": "process_maturity", "value_type": "enum", "enum": ["ad_hoc", "defined", "managed", "optimized"] },
+    { "id": "centralization_degree", "value_type": "enum", "enum": ["centralized", "hybrid", "decentralized"] },
+    { "id": "outsourcing_scope", "value_type": "enum", "enum": ["none", "partial", "full"] },
+    { "id": "has_union", "value_type": "boolean" },
+    { "id": "ownership_type", "value_type": "enum", "enum": ["state_owned", "private", "foreign", "collective", "mixed"] },
+    { "id": "customer_concentration", "value_type": "number", "unit": "percent", "min": 0, "max": 100, "requires_measurement_note": true }
+  ]
+}

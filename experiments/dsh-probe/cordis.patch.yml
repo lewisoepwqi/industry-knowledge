@@ -1,0 +1,44 @@
+- insert:
+    - id: ik-probe-host
+      name: '@local/dsh-ik-probe'
+      config:
+        mode: host
+        resultsFile: /tmp/ik-probe-results.jsonl
+    - id: agent-preset-registry-ik
+      name: '@deepseek-ai/dsh-agent-preset-registry'
+      config:
+        default: ik-verifier
+    - id: preset-ik-verifier
+      name: '@deepseek-ai/dsh-agent-preset'
+      config:
+        id: ik-verifier
+        name: IK Verifier
+        description: Read-only verifier role (probe).
+        order: 90
+        plugins:
+          - id: persona
+            name: '@deepseek-ai/dsh-persona'
+            config:
+              prefix: You are an independent verifier. You have only read-only tools.
+          - id: ik-probe-verifier
+            name: '@local/dsh-ik-probe'
+            config:
+              mode: read_only
+              resultsFile: /tmp/ik-probe-results.jsonl
+    - id: preset-ik-compiler
+      name: '@deepseek-ai/dsh-agent-preset'
+      config:
+        id: ik-compiler
+        name: IK Compiler
+        description: Compiler role with a write capability (probe).
+        order: 91
+        plugins:
+          - id: persona
+            name: '@deepseek-ai/dsh-persona'
+            config:
+              prefix: You are a compiler. You may call the write tool.
+          - id: ik-probe-compiler
+            name: '@local/dsh-ik-probe'
+            config:
+              mode: write
+              resultsFile: /tmp/ik-probe-results.jsonl

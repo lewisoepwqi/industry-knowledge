@@ -1,0 +1,385 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dsh-industry-knowledge.local/spec/v1/ontology/cq-registry.json",
+  "title": "Competency Question registry v1",
+  "description": "20 条能力问题 → 所需谓词/类型 → 可执行查询 → 测试 ID。DR-A34 要求：每条 CQ 至少 1 条可执行查询与 1 条测试，否则 P1 不通过。status=blocked 的条目依赖 Q1/Q2 的决策。",
+  "registry_version": "1.1.0",
+  "freeze_status": "proposed",
+  "status_enums": [
+    "ready",
+    "partial",
+    "deferred"
+  ],
+  "cqs": [
+    {
+      "cq_id": "CQ01",
+      "question": "行业有哪些经营原型？",
+      "status": "ready",
+      "predicates": [
+        "scopes_archetype"
+      ],
+      "types": [
+        "Industry",
+        "EnterpriseArchetype"
+      ],
+      "query": "match (i:Industry {id:$industry})-[r:scopes_archetype]->(a:EnterpriseArchetype) return a",
+      "tests": [
+        "L1-CQ01"
+      ],
+      "notes": "谓词 scopes_archetype 为本轮新增（DR-A16）"
+    },
+    {
+      "cq_id": "CQ02",
+      "question": "原型的价值创造过程是什么？",
+      "status": "ready",
+      "predicates": [
+        "has_value_chain",
+        "contains_stage",
+        "precedes_stage"
+      ],
+      "types": [
+        "EnterpriseArchetype",
+        "ValueChain",
+        "ValueStage"
+      ],
+      "query": "archetype ->has_value_chain-> vc ->contains_stage-> stage ... order_by precedes_stage",
+      "tests": [
+        "L1-CQ02"
+      ],
+      "notes": "precedes_stage 新增；ValueChain 从 MVP-12 扩入"
+    },
+    {
+      "cq_id": "CQ03",
+      "question": "各价值链环节需要哪些业务能力？",
+      "status": "ready",
+      "predicates": [
+        "requires_capability"
+      ],
+      "types": [
+        "ValueStage",
+        "BusinessCapability"
+      ],
+      "query": "stage ->requires_capability-> capability",
+      "tests": [
+        "L1-CQ03"
+      ]
+    },
+    {
+      "cq_id": "CQ04",
+      "question": "哪些流程支撑特定业务能力？",
+      "status": "ready",
+      "predicates": [
+        "realizes_capability"
+      ],
+      "types": [
+        "Process",
+        "BusinessCapability"
+      ],
+      "query": "process ->realizes_capability-> capability",
+      "tests": [
+        "L1-CQ04"
+      ]
+    },
+    {
+      "cq_id": "CQ05",
+      "question": "流程包含哪些工作活动？",
+      "status": "ready",
+      "predicates": [
+        "contains_activity"
+      ],
+      "types": [
+        "Process",
+        "Activity"
+      ],
+      "query": "process ->contains_activity-> activity",
+      "tests": [
+        "L1-CQ05"
+      ]
+    },
+    {
+      "cq_id": "CQ06",
+      "question": "哪些组织职能/单元承担这些活动？",
+      "status": "ready",
+      "predicates": [
+        "executes",
+        "performs",
+        "accountable_for"
+      ],
+      "types": [
+        "OrganizationUnit",
+        "Function",
+        "Role",
+        "Activity"
+      ],
+      "query": "activity <-executes- unit; activity <-performs- role; activity <-accountable_for- role|function",
+      "tests": [
+        "L1-CQ06"
+      ],
+      "notes": "executes 为本轮新增（DR-A13）；三种语义必须分别返回，不得合并"
+    },
+    {
+      "cq_id": "CQ07",
+      "question": "同一职能有哪些组织实现模式？",
+      "status": "ready",
+      "predicates": [
+        "realized_via",
+        "implemented_by"
+      ],
+      "types": [
+        "Function",
+        "OrganizationPattern",
+        "OrganizationUnit"
+      ],
+      "query": "function ->realized_via-> pattern ->implemented_by-> unit",
+      "tests": [
+        "L1-CQ07"
+      ],
+      "notes": "依赖 Q2（OrganizationPattern 是否入 P0）与 DR-A17",
+      "status_note": "Q2 已批准 OrganizationPattern 入首期；谓词 realized_via / implemented_by 启用"
+    },
+    {
+      "cq_id": "CQ08",
+      "question": "各模式适用条件是什么？",
+      "status": "ready",
+      "predicates": [],
+      "types": [
+        "OrganizationPattern"
+      ],
+      "query": "pattern.scope.conditions + condition-fields registry 求值",
+      "tests": [
+        "L1-CQ08"
+      ],
+      "notes": "依赖 Q2；条件求值函数见 contracts/scope-match.md §3",
+      "status_note": "Q2 已批准；条件由 condition-fields registry 求值"
+    },
+    {
+      "cq_id": "CQ09",
+      "question": "哪些岗位角色承担特定活动？",
+      "status": "ready",
+      "predicates": [
+        "fulfills_role",
+        "performs",
+        "belongs_to"
+      ],
+      "types": [
+        "Position",
+        "Role",
+        "Activity"
+      ],
+      "query": "position ->fulfills_role-> role ->performs-> activity",
+      "tests": [
+        "L1-CQ09"
+      ],
+      "notes": "Position 从 MVP-12 扩入（Q1）",
+      "status_note": "Q1：Position 已启用"
+    },
+    {
+      "cq_id": "CQ10",
+      "question": "角色主要职责是什么？",
+      "status": "ready",
+      "predicates": [
+        "has_responsibility"
+      ],
+      "types": [
+        "Role",
+        "Responsibility"
+      ],
+      "query": "role ->has_responsibility-> responsibility",
+      "tests": [
+        "L1-CQ10"
+      ],
+      "notes": "禁止沿 performs 传递出职责（02:83）"
+    },
+    {
+      "cq_id": "CQ11",
+      "question": "履职需要哪些专业知识和技能？",
+      "status": "deferred",
+      "predicates": [
+        "requires_competency",
+        "composed_of"
+      ],
+      "types": [
+        "Role",
+        "Competency",
+        "Skill",
+        "KnowledgeArea"
+      ],
+      "query": "role ->requires_competency-> competency ->composed_of-> skill|knowledge_area",
+      "tests": [
+        "L1-CQ11"
+      ],
+      "notes": "依赖 Q1（Skill/KnowledgeArea 是否入首期）；首期可只到 Competency 粒度（DR-A21）",
+      "status_note": "Q1：Skill/KnowledgeArea 未启用；首期只到 Competency 粒度（requires_competency 可用）"
+    },
+    {
+      "cq_id": "CQ12",
+      "question": "任职要求来自法规、职业标准还是企业实践？",
+      "status": "partial",
+      "predicates": [
+        "requires_qualification",
+        "constrained_by"
+      ],
+      "types": [
+        "Role",
+        "Position",
+        "Qualification",
+        "Requirement"
+      ],
+      "query": "role|position ->requires_qualification-> qualification; requirement.origin_subtype",
+      "tests": [
+        "L1-CQ12"
+      ],
+      "notes": "依赖 Q3/DR-C09（requirement 子类：external_regulation / internal_requirement / occupational_standard）",
+      "status_note": "Q1：Requirement 已启用（constrained_by 可答法规约束）；Qualification 未启用，任职准入维度延期"
+    },
+    {
+      "cq_id": "CQ13",
+      "question": "管理模式有哪些实践案例？",
+      "status": "deferred",
+      "predicates": [
+        "illustrates_pattern",
+        "addresses_problem"
+      ],
+      "types": [
+        "PracticeCase",
+        "ManagementPattern",
+        "ManagementProblem"
+      ],
+      "query": "pattern <-illustrates_pattern- case",
+      "tests": [
+        "L1-CQ13"
+      ],
+      "notes": "依赖 Q2（ManagementPattern 是否入 P0）",
+      "status_note": "Q2：ManagementPattern 延后完整实现；PracticeCase/illustrates_pattern 随之延期"
+    },
+    {
+      "cq_id": "CQ14",
+      "question": "是否存在反例或冲突证据？",
+      "status": "ready",
+      "predicates": [],
+      "types": [],
+      "query": "claim <-binding{relationship=contradicts}- evidence; conflicts by claim_id",
+      "tests": [
+        "L1-CQ14"
+      ],
+      "notes": "依赖 Conflict 表（migration）；G4 禁止用 unknown 通过反证检查",
+      "ir_objects": [
+        "Conflict",
+        "Evidence"
+      ]
+    },
+    {
+      "cq_id": "CQ15",
+      "question": "知识是否适用于指定客户情境？",
+      "status": "ready",
+      "predicates": [],
+      "types": [],
+      "query": "matchScope(claim.scope, customer_scope) ∈ {exact, compatible}",
+      "tests": [
+        "L0-scope-match S1-S7",
+        "L1-CQ15"
+      ],
+      "notes": "算法见 contracts/scope-match.md",
+      "ir_objects": [
+        "Scope"
+      ]
+    },
+    {
+      "cq_id": "CQ16",
+      "question": "两个行业共享哪些管理知识？",
+      "status": "ready",
+      "predicates": [
+        "scopes_archetype"
+      ],
+      "types": [
+        "Industry",
+        "EnterpriseArchetype"
+      ],
+      "query": "共享 = 同 archetype 或 scope.industry 维度含任一行业且 archetype 相交",
+      "tests": [
+        "L1-CQ16"
+      ],
+      "notes": "需 taxonomy 祖先闭包与多值 industry 语义；DR-A02 的 ❌ 由此解除"
+    },
+    {
+      "cq_id": "CQ17",
+      "question": "客户 AS-IS 与参考模型有何差异？",
+      "status": "ready",
+      "predicates": [
+        "has_organization_unit",
+        "executes",
+        "realizes_function"
+      ],
+      "types": [
+        "Enterprise",
+        "OrganizationUnit",
+        "Function"
+      ],
+      "query": "按 (subject, predicate) 对齐 enterprise claims 与 reference claims，输出存在/缺失/不同",
+      "tests": [
+        "L1-CQ17"
+      ]
+    },
+    {
+      "cq_id": "CQ18",
+      "question": "知识来自公开资料还是内部项目？",
+      "status": "ready",
+      "predicates": [],
+      "types": [],
+      "query": "claim -> binding -> evidence -> snapshot -> source.origin ∈ {public, project_internal, licensed}",
+      "tests": [
+        "L1-CQ18"
+      ],
+      "notes": "source_origin 为本轮新增（DR-A18 缺口）",
+      "ir_objects": [
+        "Source"
+      ]
+    },
+    {
+      "cq_id": "CQ19",
+      "question": "建议依赖哪些事实、推理和假设？",
+      "status": "ready",
+      "predicates": [],
+      "types": [],
+      "query": "claim.derivation.premises + inference.{assumptions, limitations}",
+      "tests": [
+        "L1-CQ19"
+      ],
+      "notes": "前提必须带 revision 与 dependency_hash（DR-A08）",
+      "ir_objects": [
+        "Claim",
+        "Inference"
+      ]
+    },
+    {
+      "cq_id": "CQ20",
+      "question": "哪些问题尚未解决？",
+      "status": "ready",
+      "predicates": [],
+      "types": [],
+      "query": "knowledge_gaps where status ∈ {missing, partial, stale, disputed}",
+      "tests": [
+        "L1-CQ20"
+      ],
+      "notes": "KnowledgeGap 字段契约见 migration（DR-A37）",
+      "ir_objects": [
+        "KnowledgeGap"
+      ]
+    }
+  ],
+  "decision_note": "Q1/Q2 已批准：首期 16 类（含 ValueChain/Position/Requirement/OrganizationPattern）；ManagementPattern 延后完整实现；Skill/KnowledgeArea/Qualification/Metric 未启用。未启用类型对应的 CQ 标记 deferred（明确延期，不是失败），部分可答的标记 partial。",
+  "ir_object_kinds": [
+    "Claim",
+    "Scope",
+    "Evidence",
+    "Binding",
+    "Inference",
+    "Conflict",
+    "KnowledgeGap",
+    "Source",
+    "Snapshot",
+    "Patch",
+    "Release"
+  ],
+  "note": "types 只列实体类型（entity-types.json）；IR 对象列在 ir_objects，避免把 IR 对象当成实体类型。"
+}

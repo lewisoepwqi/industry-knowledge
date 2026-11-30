@@ -1,0 +1,1610 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dsh-industry-knowledge.local/spec/v1/ontology/predicates.json",
+  "title": "Relation Predicate Registry v1 (proposed freeze)",
+  "description": "谓词 registry。修订自 02 §3 的 22 条候选表：补齐 id/基数/inverse/传递性/循环策略/self-reference/scope 需求/evidence 需求/allowed_claim_types；显式化多值 domain/range（禁止 Entity 通配）；补注册 inverse；补 6 条 fixture/CQ 必需的谓词（见 source_gap）。任何未在此注册的谓词，G1 必须拒绝（IR06）。",
+  "registry_version": "1.1.0",
+  "generated_from": "spec/industry-knowledge-complete-v0.2/02-domain-ontology.md#3",
+  "freeze_status": "proposed",
+  "pending_decisions": [
+    "DR-A17",
+    "DR-A18",
+    "DR-A19",
+    "DR-A21",
+    "DR-A40"
+  ],
+  "source_gap": "02:81 自认「前序示例中的 recommended_function、实体所属企业等可能缺少候选 registry 定义，实施前补齐」——本文件即该补齐。",
+  "enums": {
+    "cardinality": [
+      "one",
+      "many"
+    ],
+    "status": [
+      "active",
+      "proposed",
+      "deprecated"
+    ],
+    "cycle_policy": [
+      "forbidden",
+      "allowed"
+    ],
+    "claim_type": [
+      "definition",
+      "descriptive",
+      "statistical",
+      "normative",
+      "explanatory",
+      "prescriptive"
+    ]
+  },
+  "constraints": {
+    "inverse_closure": "每个 inverse 必须指向本文件中 status!=deprecated 的谓词，且对方 inverse 指向自己（L0 测试 pred-inverse-closure）。",
+    "domain_check": "subject 实体类型必须 ∈ domain；domain 为多值时任一匹配即可。若 domain_any=true，G1 输出 domain_check=skipped（不得输出 pass）。",
+    "wildcard": "禁止 Entity 通配；受约束对象用显式类型集合表达（例 constrained_by）。",
+    "no_relation_via_text": "事实性关系必须通过 Claim 发布；不得使用 related_to 等万能谓词（D01）。",
+    "range_kind": "谓词默认 range_kind='entity'（object 必须是实体）。若 range_kind='literal'，object 必须是 common.schema.json#/$defs/literal 或 range（数值/区间/集合），此时 range 数组可为空。用于统计类与量化类主张（关闭 G-2）。"
+  },
+  "predicates": [
+    {
+      "id": "classified_as",
+      "label_zh": "归类为",
+      "semantics": "企业所属经济活动类别",
+      "domain": [
+        "Enterprise"
+      ],
+      "range": [
+        "Industry"
+      ],
+      "inverse": "has_classified_enterprise",
+      "cardinality": {
+        "subject": "many",
+        "object": "many"
+      },
+      "transitive": false,
+      "cycle_policy": "allowed",
+      "allowed_claim_types": [
+        "descriptive",
+        "definition"
+      ],
+      "requires_evidence": true,
+      "status": "active"
+    },
+    {
+      "id": "has_classified_enterprise",
+      "label_zh": "被归类的企业",
+      "semantics": "classified_as 的逆",
+      "domain": [
+        "Industry"
+      ],
+      "range": [
+        "Enterprise"
+      ],
+      "inverse": "classified_as",
+      "cardinality": {
+        "subject": "many",
+        "object": "many"
+      },
+      "transitive": false,
+      "cycle_policy": "allowed",
+      "allowed_claim_types": [
+        "descriptive"
+      ],
+      "requires_evidence": true,
+      "status": "active"
+    },
+    {
+      "id": "matches_archetype",
+      "label_zh": "符合经营原型",
+      "semantics": "企业符合某一经营原型（多对多）",
+      "domain": [
+        "Enterprise"
+      ],
+      "range": [
+        "EnterpriseArchetype"
+      ],
+      "inverse": "archetype_matched_by",
+      "cardinality": {
+        "subject": "many",
+        "object": "many"
+      },
+      "transitive": false,
+      "cycle_policy": "allowed",
+      "allowed_claim_types": [
+        "descriptive",
+        "explanatory"
+      ],
+      "requires_evidence": true,
+      "status": "active"
+    },
+    {
+      "id": "archetype_matched_by",
+      "label_zh": "原型匹配的企业",
+      "semantics": "matches_archetype 的逆",
+      "domain": [
+        "EnterpriseArchetype"
+      ],
+      "range": [
+        "Enterprise"
+      ],
+      "inverse": "matches_archetype",
+      "cardinality": {
+        "subject": "many",
+        "object": "many"
+      },
+      "transitive": false,
+      "cycle_policy": "allowed",
+      "allowed_claim_types": [
+        "descriptive"
+      ],
+      "requires_evidence": true,
+      "status": "active"
+    },
+    {
+      "id": "scopes_archetype",
+      "label_zh": "行业经营范围原型",
+      "semantics": "行业与经营原型的多对多关联（02:47「统计行业与原型可跨越、多对多」在 registry 中此前缺失）",
+      "domain": [
+        "Industry"
+      ],
+      "range": [
+        "EnterpriseArchetype"
+      ],
+      "inverse": "archetype_scoped_by",
+      "cardinality": {
+        "subject": "many",
+        "object": "many"
+      },
+      "transitive": false,
+      "cycle_policy": "allowed",
+      "allowed_claim_types": [
+        "definition",
+        "descriptive"
+      ],
+      "requires_evidence": true,
+      "status": "active",
+      "added_for": "CQ01 / DR-A16"
+    },
+    {
+      "id": "archetype_scoped_by",
+      "label_zh": "原型所属行业",
+      "semantics": "scopes_archetype 的逆",
+      "domain": [
+        "EnterpriseArchetype"
+      ],
+      "range": [
+        "Industry"
+      ],
+      "inverse": "scopes_archetype",
+      "cardinality": {
+        "subject": "many",
+        "object": "many"
+      },
+      "transitive": false,
+      "cycle_policy": "allowed",
+      "allowed_claim_types": [
+        "definition",
+        "descriptive"
+      ],
+      "requires_evidence": true,
+      "status": "active"
+    },
+    {
+      "id": "has_value_chain",
+      "label_zh": "具有价值链",
+      "semantics": "经营原型具有价值创造体系",
+      "domain": [
+        "EnterpriseArchetype"
+      ],
+      "range": [
+        "ValueChain"
+      ],
+      "inverse": "value_chain_of",
+      "cardinality": {
+        "subject": "many",
+        "object": "many"
+      },
+      "transitive": false,
+      "cycle_policy": "allowed",
+      "allowed_claim_types": [
+        "descriptive",
+        "definition"
+      ],
+      "requires_evidence": true,
+      "status": "active"
+    },
+    {
+      "id": "value_chain_of",
+      "label_zh": "价值链所属原型",
+      "semantics": "has_value_chain 的逆",
+      "domain": [
+        "ValueChain"
+      ],
+      "range": [
+        "EnterpriseArchetype"
+      ],
+      "inverse": "has_value_chain",
+      "cardinality": {
+        "subject": "many",
+        "object": "many"
+      },
+      "transitive": false,
+      "cycle_policy": "allowed",
+      "allowed_claim_types": [
+        "descriptive"
+      ],
+      "requires_evidence": true,
+      "status": "active"
+    },
+    {
+      "id": "contains_stage",
+      "label_zh": "包含环节",
+      "semantics": "价值链包含价值环节（多对多、非传递）",
+      "domain": [
+        "ValueChain"
+      ],
+      "range": [
+        "ValueStage"
+      ],
+      "inverse": "stage_of",
+      "cardinality": {
+        "subject": "many",
+        "object": "many"
+      },
+      "transitive": false,
+      "cycle_policy": "allowed",
+      "allowed_claim_types": [
+        "descriptive",
+        "definition"
+      ],
+      "requires_evidence": true,
+      "status": "active"
+    },
+    {
+      "id": "stage_of",
+      "label_zh": "属于价值链",
+      "semantics": "contains_stage 的逆",
+      "domain": [
+        "ValueStage"
+      ],
+      "range": [
+        "ValueChain"
+      ],
+      "inverse": "contains_stage",
+      "cardinality": {
+        "subject": "many",
+        "object": "many"
+      },
+      "transitive": false,
+      "cycle_policy": "allowed",
+      "allowed_claim_types": [
+        "descriptive"
+      ],
+      "requires_evidence": true,
+      "status": "active"
+    },
+    {
+      "id": "precedes_stage",
+      "label_zh": "环节先于",
+      "semantics": "价值环节的先后顺序；仅在同一价值链情境内有效",
+      "domain": [
+        "ValueStage"
+      ],
+      "range": [
+        "ValueStage"
+      ],
+      "inverse": "follows_stage",
+      "cardinality": {
+        "subject": "many",
+        "object": "many"
+      },
+      "transitive": false,
+      "cycle_policy": "forbidden",
+      "allowed_claim_types": [
+        "descriptive",
+        "definition"
+      ],
+      "requires_evidence": true,
+      "status": "active",
+      "added_for": "CQ02 / DR-A02"
+    },
+    {
+      "id": "follows_stage",
+      "label_zh": "环节后于",
+      "semantics": "precedes_stage 的逆",
+      "domain": [
+        "ValueStage"
+      ],
+      "range": [
+        "ValueStage"
+      ],
+      "inverse": "precedes_stage",
+      "cardinality": {
+        "subject": "many",
+        "object": "many"
+      },
+      "transitive": false,
+      "cycle_policy": "forbidden",
+      "allowed_claim_types": [
+        "descriptive"
+      ],
+      "requires_evidence": true,
+      "status": "active"
+    },
+    {
+      "id": "requires_capability",
+      "label_zh": "需要能力",
+      "semantics": "价值环节需要业务能力",
+      "domain": [
+        "ValueStage"
+      ],
+      "range": [
+        "BusinessCapability"
+      ],
+      "inverse": "capability_required_by_stage",
+      "cardinality": {
+        "subject": "many",
+        "object": "many"
+      },
+      "transitive": false,
+      "cycle_policy": "allowed",
+      "allowed_claim_types": [
+        "descriptive",
+        "explanatory"
+      ],
+      "requires_evidence": true,
+      "status": "active"
+    },
+    {
+      "id": "capability_required_by_stage",
+      "label_zh": "能力被环节需要",
+      "semantics": "requires_capability 的逆",
+      "domain": [
+        "BusinessCapability"
+      ],
+      "range": [
+        "ValueStage"
+      ],
+      "inverse": "requires_capability",
+      "cardinality": {
+        "subject": "many",
+        "object": "many"
+      },
+      "transitive": false,
+      "cycle_policy": "allowed",
+      "allowed_claim_types": [
+        "descriptive"
+      ],
+      "requires_evidence": true,
+      "status": "active"
+    },
+    {
+      "id": "realizes_capability",
+      "label_zh": "支撑能力",
+      "semantics": "流程支撑业务能力；能力可由流程/人员/组织/制度/系统共同实现，故非唯一实现",
+      "domain": [
+        "Process"
+      ],
+      "range": [
+        "BusinessCapability"
+      ],
+      "inverse": "capability_realized_by_process",
+      "cardinality": {
+        "subject": "many",
+        "object": "many"
+      },
+      "transitive": false,
+      "cycle_policy": "allowed",
+      "allowed_claim_types": [
+        "descriptive",
+        "explanatory"
+      ],
+      "requires_evidence": true,
+      "status": "active"
+    },
+    {
+      "id": "capability_realized_by_process",
+      "label_zh": "能力由流程支撑",
+      "semantics": "realizes_capability 的逆",
+      "domain": [
+        "BusinessCapability"
+      ],
+      "range": [
+        "Process"
+      ],
+      "inverse": "realizes_capability",
+      "cardinality": {
+        "subject": "many",
+        "object": "many"
+      },
+      "transitive": false,
+      "cycle_policy": "allowed",
+      "allowed_claim_types": [
+        "descriptive"
+      ],
+      "requires_evidence": true,
+      "status": "active"
+    },
+    {
+      "id": "contains_activity",
+      "label_zh": "包含活动",
+      "semantics": "流程包含工作活动（多对多、非传递）",
+      "domain": [
+        "Process"
+      ],
+      "range": [
+        "Activity"
+      ],
+      "inverse": "activity_of",
+      "cardinality": {
+        "subject": "many",
+        "object": "many"
+      },
+      "transitive": false,
+      "cycle_policy": "allowed",
+      "allowed_claim_types": [
+        "descriptive",
+        "definition"
+      ],
+      "requires_evidence": true,
+      "status": "active"
+    },
+    {
+      "id": "activity_of",
+      "label_zh": "属于流程",
+      "semantics": "contains_activity 的逆（02:81 已声明但此前未注册）",
+      "domain": [
+        "Activity"
+      ],
+      "range": [
+        "Process"
+      ],
+      "inverse": "contains_activity",
+      "cardinality": {
+        "subject": "many",
+        "object": "many"
+      },
+      "transitive": false,
+      "cycle_policy": "allowed",
+      "allowed_claim_types": [
+        "descriptive"
+      ],
+      "requires_evidence": true,
+      "status": "active"
+    },
+    {
+      "id": "precedes",
+      "label_zh": "活动先于",
+      "semantics": "活动先后；限定流程情境，非传递",
+      "domain": [
+        "Activity"
+      ],
+      "range": [
+        "Activity"
+      ],
+      "inverse": "follows",
+      "cardinality": {
+        "subject": "many",
+        "object": "many"
+      },
+      "transitive": false,
+      "cycle_policy": "forbidden",
+      "allowed_claim_types": [
+        "descriptive"
+      ],
+      "requires_evidence": true,
+      "status": "active"
+    },
+    {
+      "id": "follows",
+      "label_zh": "活动后于",
+      "semantics": "precedes 的逆",
+      "domain": [
+        "Activity"
+      ],
+      "range": [
+        "Activity"
+      ],
+      "inverse": "precedes",
+      "cardinality": {
+        "subject": "many",
+        "object": "many"
+      },
+      "transitive": false,
+      "cycle_policy": "forbidden",
+      "allowed_claim_types": [
+        "descriptive"
+      ],
+      "requires_evidence": true,
+      "status": "active"
+    },
+    {
+      "id": "supports_capability",
+      "label_zh": "职能支撑能力",
+      "semantics": "组织职能支撑业务能力",
+      "domain": [
+        "Function"
+      ],
+      "range": [
+        "BusinessCapability"
+      ],
+      "inverse": "capability_supported_by_function",
+      "cardinality": {
+        "subject": "many",
+        "object": "many"
+      },
+      "transitive": false,
+      "cycle_policy": "allowed",
+      "allowed_claim_types": [
+        "descriptive",
+        "explanatory"
+      ],
+      "requires_evidence": true,
+      "status": "active"
+    },
+    {
+      "id": "capability_supported_by_function",
+      "label_zh": "能力由职能支撑",
+      "semantics": "supports_capability 的逆",
+      "domain": [
+        "BusinessCapability"
+      ],
+      "range": [
+        "Function"
+      ],
+      "inverse": "supports_capability",
+      "cardinality": {
+        "subject": "many",
+        "object": "many"
+      },
+      "transitive": false,
+      "cycle_policy": "allowed",
+      "allowed_claim_types": [
+        "descriptive"
+      ],
+      "requires_evidence": true,
+      "status": "active"
+    },
+    {
+      "id": "accountable_for",
+      "label_zh": "结果责任",
+      "semantics": "角色/职能对活动或流程的结果承担责任；不得由「执行」推导「负责」",
+      "domain": [
+        "Role",
+        "Function"
+      ],
+      "range": [
+        "Activity",
+        "Process"
+      ],
+      "inverse": "accountable_party_of",
+      "cardinality": {
+        "subject": "many",
+        "object": "many"
+      },
+      "transitive": false,
+      "cycle_policy": "allowed",
+      "allowed_claim_types": [
+        "descriptive",
+        "normative",
+        "prescriptive"
+      ],
+      "requires_evidence": true,
+      "status": "active"
+    },
+    {
+      "id": "accountable_party_of",
+      "label_zh": "被承担责任者",
+      "semantics": "accountable_for 的逆",
+      "domain": [
+        "Activity",
+        "Process"
+      ],
+      "range": [
+        "Role",
+        "Function"
+      ],
+      "inverse": "accountable_for",
+      "cardinality": {
+        "subject": "many",
+        "object": "many"
+      },
+      "transitive": false,
+      "cycle_policy": "allowed",
+      "allowed_claim_types": [
+        "descriptive"
+      ],
+      "requires_evidence": true,
+      "status": "active"
+    },
+    {
+      "id": "performs",
+      "label_zh": "执行活动",
+      "semantics": "角色/职能执行活动（与 accountable_for 语义分离）",
+      "domain": [
+        "Role",
+        "Function"
+      ],
+      "range": [
+        "Activity"
+      ],
+      "inverse": "performed_by",
+      "cardinality": {
+        "subject": "many",
+        "object": "many"
+      },
+      "transitive": false,
+      "cycle_policy": "allowed",
+      "allowed_claim_types": [
+        "descriptive",
+        "prescriptive"
+      ],
+      "requires_evidence": true,
+      "status": "active"
+    },
+    {
+      "id": "performed_by",
+      "label_zh": "被角色执行",
+      "semantics": "performs 的逆",
+      "domain": [
+        "Activity"
+      ],
+      "range": [
+        "Role",
+        "Function"
+      ],
+      "inverse": "performs",
+      "cardinality": {
+        "subject": "many",
+        "object": "many"
+      },
+      "transitive": false,
+      "cycle_policy": "allowed",
+      "allowed_claim_types": [
+        "descriptive"
+      ],
+      "requires_evidence": true,
+      "status": "active"
+    },
+    {
+      "id": "executes",
+      "label_zh": "组织单元执行活动",
+      "semantics": "实际组织单元执行某活动；企业级事实，不得与 Function 混用（02:49 Function≠OrganizationUnit）",
+      "domain": [
+        "OrganizationUnit"
+      ],
+      "range": [
+        "Activity"
+      ],
+      "inverse": "executed_by",
+      "cardinality": {
+        "subject": "many",
+        "object": "many"
+      },
+      "transitive": false,
+      "cycle_policy": "allowed",
+      "allowed_claim_types": [
+        "descriptive",
+        "normative"
+      ],
+      "requires_evidence": true,
+      "status": "active",
+      "added_for": "fixture C02–C04 / CQ06 / DR-A13"
+    },
+    {
+      "id": "executed_by",
+      "label_zh": "活动由组织单元执行",
+      "semantics": "executes 的逆",
+      "domain": [
+        "Activity"
+      ],
+      "range": [
+        "OrganizationUnit"
+      ],
+      "inverse": "executes",
+      "cardinality": {
+        "subject": "many",
+        "object": "many"
+      },
+      "transitive": false,
+      "cycle_policy": "allowed",
+      "allowed_claim_types": [
+        "descriptive"
+      ],
+      "requires_evidence": true,
+      "status": "active"
+    },
+    {
+      "id": "realizes_function",
+      "label_zh": "组织单元承担职能",
+      "semantics": "实际组织承担职能（异名部门可承载同一职能，但主体身份不合并）",
+      "domain": [
+        "OrganizationUnit"
+      ],
+      "range": [
+        "Function"
+      ],
+      "inverse": "function_realized_by",
+      "cardinality": {
+        "subject": "many",
+        "object": "many"
+      },
+      "transitive": false,
+      "cycle_policy": "allowed",
+      "allowed_claim_types": [
+        "descriptive",
+        "normative"
+      ],
+      "requires_evidence": true,
+      "status": "active"
+    },
+    {
+      "id": "function_realized_by",
+      "label_zh": "职能由组织单元承担",
+      "semantics": "realizes_function 的逆",
+      "domain": [
+        "Function"
+      ],
+      "range": [
+        "OrganizationUnit"
+      ],
+      "inverse": "realizes_function",
+      "cardinality": {
+        "subject": "many",
+        "object": "many"
+      },
+      "transitive": false,
+      "cycle_policy": "allowed",
+      "allowed_claim_types": [
+        "descriptive"
+      ],
+      "requires_evidence": true,
+      "status": "active"
+    },
+    {
+      "id": "has_organization_unit",
+      "label_zh": "设置组织单元",
+      "semantics": "企业设置某组织单元（企业级事实的唯一入口）",
+      "domain": [
+        "Enterprise"
+      ],
+      "range": [
+        "OrganizationUnit"
+      ],
+      "inverse": "organization_unit_of",
+      "cardinality": {
+        "subject": "many",
+        "object": "many"
+      },
+      "transitive": false,
+      "cycle_policy": "allowed",
+      "allowed_claim_types": [
+        "descriptive",
+        "normative"
+      ],
+      "requires_evidence": true,
+      "status": "active",
+      "added_for": "fixture C01 / DR-A16"
+    },
+    {
+      "id": "organization_unit_of",
+      "label_zh": "组织单元所属企业",
+      "semantics": "has_organization_unit 的逆",
+      "domain": [
+        "OrganizationUnit"
+      ],
+      "range": [
+        "Enterprise"
+      ],
+      "inverse": "has_organization_unit",
+      "cardinality": {
+        "subject": "one",
+        "object": "many"
+      },
+      "transitive": false,
+      "cycle_policy": "allowed",
+      "allowed_claim_types": [
+        "descriptive"
+      ],
+      "requires_evidence": true,
+      "status": "active"
+    },
+    {
+      "id": "part_of",
+      "label_zh": "隶属于",
+      "semantics": "组织单元层级（传递）",
+      "domain": [
+        "OrganizationUnit"
+      ],
+      "range": [
+        "OrganizationUnit"
+      ],
+      "inverse": "has_part",
+      "cardinality": {
+        "subject": "many",
+        "object": "many"
+      },
+      "transitive": true,
+      "cycle_policy": "forbidden",
+      "allowed_claim_types": [
+        "descriptive",
+        "normative"
+      ],
+      "requires_evidence": true,
+      "status": "active",
+      "added_for": "fixture C05 / DR-A16"
+    },
+    {
+      "id": "has_part",
+      "label_zh": "包含下级",
+      "semantics": "part_of 的逆（传递）",
+      "domain": [
+        "OrganizationUnit"
+      ],
+      "range": [
+        "OrganizationUnit"
+      ],
+      "inverse": "part_of",
+      "cardinality": {
+        "subject": "many",
+        "object": "many"
+      },
+      "transitive": true,
+      "cycle_policy": "forbidden",
+      "allowed_claim_types": [
+        "descriptive"
+      ],
+      "requires_evidence": true,
+      "status": "active"
+    },
+    {
+      "id": "belongs_to",
+      "label_zh": "岗位归属",
+      "semantics": "岗位归属组织单元",
+      "domain": [
+        "Position"
+      ],
+      "range": [
+        "OrganizationUnit"
+      ],
+      "inverse": "has_position",
+      "cardinality": {
+        "subject": "many",
+        "object": "many"
+      },
+      "transitive": false,
+      "cycle_policy": "allowed",
+      "allowed_claim_types": [
+        "descriptive",
+        "normative"
+      ],
+      "requires_evidence": true,
+      "status": "active"
+    },
+    {
+      "id": "has_position",
+      "label_zh": "设有岗位",
+      "semantics": "belongs_to 的逆",
+      "domain": [
+        "OrganizationUnit"
+      ],
+      "range": [
+        "Position"
+      ],
+      "inverse": "belongs_to",
+      "cardinality": {
+        "subject": "many",
+        "object": "many"
+      },
+      "transitive": false,
+      "cycle_policy": "allowed",
+      "allowed_claim_types": [
+        "descriptive"
+      ],
+      "requires_evidence": true,
+      "status": "active"
+    },
+    {
+      "id": "fulfills_role",
+      "label_zh": "承担角色",
+      "semantics": "实际岗位承担角色（岗位与角色多对多）",
+      "domain": [
+        "Position"
+      ],
+      "range": [
+        "Role"
+      ],
+      "inverse": "fulfilled_by_position",
+      "cardinality": {
+        "subject": "many",
+        "object": "many"
+      },
+      "transitive": false,
+      "cycle_policy": "allowed",
+      "allowed_claim_types": [
+        "descriptive",
+        "prescriptive"
+      ],
+      "requires_evidence": true,
+      "status": "active"
+    },
+    {
+      "id": "fulfilled_by_position",
+      "label_zh": "角色由岗位承担",
+      "semantics": "fulfills_role 的逆",
+      "domain": [
+        "Role"
+      ],
+      "range": [
+        "Position"
+      ],
+      "inverse": "fulfills_role",
+      "cardinality": {
+        "subject": "many",
+        "object": "many"
+      },
+      "transitive": false,
+      "cycle_policy": "allowed",
+      "allowed_claim_types": [
+        "descriptive"
+      ],
+      "requires_evidence": true,
+      "status": "active"
+    },
+    {
+      "id": "has_responsibility",
+      "label_zh": "具有职责",
+      "semantics": "角色具有职责",
+      "domain": [
+        "Role"
+      ],
+      "range": [
+        "Responsibility"
+      ],
+      "inverse": "responsibility_of",
+      "cardinality": {
+        "subject": "many",
+        "object": "many"
+      },
+      "transitive": false,
+      "cycle_policy": "allowed",
+      "allowed_claim_types": [
+        "descriptive",
+        "normative",
+        "prescriptive"
+      ],
+      "requires_evidence": true,
+      "status": "active"
+    },
+    {
+      "id": "responsibility_of",
+      "label_zh": "职责属于角色",
+      "semantics": "has_responsibility 的逆",
+      "domain": [
+        "Responsibility"
+      ],
+      "range": [
+        "Role"
+      ],
+      "inverse": "has_responsibility",
+      "cardinality": {
+        "subject": "many",
+        "object": "many"
+      },
+      "transitive": false,
+      "cycle_policy": "allowed",
+      "allowed_claim_types": [
+        "descriptive"
+      ],
+      "requires_evidence": true,
+      "status": "active"
+    },
+    {
+      "id": "requires_competency",
+      "label_zh": "要求胜任力",
+      "semantics": "角色要求胜任力；学历/年限不等于胜任程度",
+      "domain": [
+        "Role"
+      ],
+      "range": [
+        "Competency"
+      ],
+      "inverse": "competency_required_by",
+      "cardinality": {
+        "subject": "many",
+        "object": "many"
+      },
+      "transitive": false,
+      "cycle_policy": "allowed",
+      "allowed_claim_types": [
+        "descriptive",
+        "normative",
+        "prescriptive"
+      ],
+      "requires_evidence": true,
+      "status": "active"
+    },
+    {
+      "id": "competency_required_by",
+      "label_zh": "胜任力被角色要求",
+      "semantics": "requires_competency 的逆",
+      "domain": [
+        "Competency"
+      ],
+      "range": [
+        "Role"
+      ],
+      "inverse": "requires_competency",
+      "cardinality": {
+        "subject": "many",
+        "object": "many"
+      },
+      "transitive": false,
+      "cycle_policy": "allowed",
+      "allowed_claim_types": [
+        "descriptive"
+      ],
+      "requires_evidence": true,
+      "status": "active"
+    },
+    {
+      "id": "requires_qualification",
+      "label_zh": "要求任职准入",
+      "semantics": "角色/岗位要求资质；Qualification 为 MVP 外类型",
+      "domain": [
+        "Role",
+        "Position"
+      ],
+      "range": [
+        "Qualification"
+      ],
+      "inverse": "qualification_required_by",
+      "cardinality": {
+        "subject": "many",
+        "object": "many"
+      },
+      "transitive": false,
+      "cycle_policy": "allowed",
+      "allowed_claim_types": [
+        "normative",
+        "descriptive"
+      ],
+      "requires_evidence": true,
+      "status": "proposed",
+      "gated_by": "Qualification 类型启用（DR-A14）"
+    },
+    {
+      "id": "qualification_required_by",
+      "label_zh": "任职准入被要求",
+      "semantics": "requires_qualification 的逆",
+      "domain": [
+        "Qualification"
+      ],
+      "range": [
+        "Role",
+        "Position"
+      ],
+      "inverse": "requires_qualification",
+      "cardinality": {
+        "subject": "many",
+        "object": "many"
+      },
+      "transitive": false,
+      "cycle_policy": "allowed",
+      "allowed_claim_types": [
+        "descriptive"
+      ],
+      "requires_evidence": true,
+      "status": "proposed"
+    },
+    {
+      "id": "measured_by",
+      "label_zh": "以指标衡量",
+      "semantics": "流程/能力由指标衡量（须带口径）",
+      "domain": [
+        "Process",
+        "BusinessCapability"
+      ],
+      "range": [
+        "Metric"
+      ],
+      "inverse": "measures",
+      "cardinality": {
+        "subject": "many",
+        "object": "many"
+      },
+      "transitive": false,
+      "cycle_policy": "allowed",
+      "allowed_claim_types": [
+        "descriptive",
+        "statistical"
+      ],
+      "requires_evidence": true,
+      "status": "proposed",
+      "gated_by": "Metric 类型（P1）"
+    },
+    {
+      "id": "measures",
+      "label_zh": "衡量",
+      "semantics": "measured_by 的逆",
+      "domain": [
+        "Metric"
+      ],
+      "range": [
+        "Process",
+        "BusinessCapability"
+      ],
+      "inverse": "measured_by",
+      "cardinality": {
+        "subject": "many",
+        "object": "many"
+      },
+      "transitive": false,
+      "cycle_policy": "allowed",
+      "allowed_claim_types": [
+        "descriptive"
+      ],
+      "requires_evidence": true,
+      "status": "proposed"
+    },
+    {
+      "id": "mitigates",
+      "label_zh": "降低风险",
+      "semantics": "控制措施降低风险",
+      "domain": [
+        "Control"
+      ],
+      "range": [
+        "Risk"
+      ],
+      "inverse": "mitigated_by",
+      "cardinality": {
+        "subject": "many",
+        "object": "many"
+      },
+      "transitive": false,
+      "cycle_policy": "allowed",
+      "allowed_claim_types": [
+        "descriptive",
+        "explanatory",
+        "prescriptive"
+      ],
+      "requires_evidence": true,
+      "status": "proposed",
+      "gated_by": "Control/Risk 类型（P1）"
+    },
+    {
+      "id": "mitigated_by",
+      "label_zh": "风险被控制",
+      "semantics": "mitigates 的逆",
+      "domain": [
+        "Risk"
+      ],
+      "range": [
+        "Control"
+      ],
+      "inverse": "mitigates",
+      "cardinality": {
+        "subject": "many",
+        "object": "many"
+      },
+      "transitive": false,
+      "cycle_policy": "allowed",
+      "allowed_claim_types": [
+        "descriptive"
+      ],
+      "requires_evidence": true,
+      "status": "proposed"
+    },
+    {
+      "id": "addresses_problem",
+      "label_zh": "解决问题",
+      "semantics": "管理模式解决管理问题",
+      "domain": [
+        "ManagementPattern"
+      ],
+      "range": [
+        "ManagementProblem"
+      ],
+      "inverse": "addressed_by",
+      "cardinality": {
+        "subject": "many",
+        "object": "many"
+      },
+      "transitive": false,
+      "cycle_policy": "allowed",
+      "allowed_claim_types": [
+        "descriptive",
+        "explanatory",
+        "prescriptive"
+      ],
+      "requires_evidence": true,
+      "status": "proposed",
+      "gated_by": "ManagementPattern/ManagementProblem 类型"
+    },
+    {
+      "id": "addressed_by",
+      "label_zh": "问题被解决",
+      "semantics": "addresses_problem 的逆",
+      "domain": [
+        "ManagementProblem"
+      ],
+      "range": [
+        "ManagementPattern"
+      ],
+      "inverse": "addresses_problem",
+      "cardinality": {
+        "subject": "many",
+        "object": "many"
+      },
+      "transitive": false,
+      "cycle_policy": "allowed",
+      "allowed_claim_types": [
+        "descriptive"
+      ],
+      "requires_evidence": true,
+      "status": "proposed"
+    },
+    {
+      "id": "illustrates_pattern",
+      "label_zh": "体现模式",
+      "semantics": "实践案例体现管理模式",
+      "domain": [
+        "PracticeCase"
+      ],
+      "range": [
+        "ManagementPattern"
+      ],
+      "inverse": "illustrated_by",
+      "cardinality": {
+        "subject": "many",
+        "object": "many"
+      },
+      "transitive": false,
+      "cycle_policy": "allowed",
+      "allowed_claim_types": [
+        "descriptive",
+        "explanatory"
+      ],
+      "requires_evidence": true,
+      "status": "proposed",
+      "gated_by": "PracticeCase/ManagementPattern 类型"
+    },
+    {
+      "id": "illustrated_by",
+      "label_zh": "模式由案例体现",
+      "semantics": "illustrates_pattern 的逆",
+      "domain": [
+        "ManagementPattern"
+      ],
+      "range": [
+        "PracticeCase"
+      ],
+      "inverse": "illustrates_pattern",
+      "cardinality": {
+        "subject": "many",
+        "object": "many"
+      },
+      "transitive": false,
+      "cycle_policy": "allowed",
+      "allowed_claim_types": [
+        "descriptive"
+      ],
+      "requires_evidence": true,
+      "status": "proposed"
+    },
+    {
+      "id": "constrained_by",
+      "label_zh": "受规范约束",
+      "semantics": "对象受规范要求约束；02:79 的 Entity 通配被改为显式类型集合（DR-A12）",
+      "domain": [
+        "Process",
+        "Activity",
+        "Role",
+        "OrganizationUnit",
+        "BusinessCapability",
+        "Position"
+      ],
+      "range": [
+        "Requirement"
+      ],
+      "inverse": "constrains",
+      "cardinality": {
+        "subject": "many",
+        "object": "many"
+      },
+      "transitive": false,
+      "cycle_policy": "allowed",
+      "allowed_claim_types": [
+        "normative",
+        "descriptive"
+      ],
+      "requires_evidence": true,
+      "status": "active"
+    },
+    {
+      "id": "constrains",
+      "label_zh": "约束对象",
+      "semantics": "constrained_by 的逆",
+      "domain": [
+        "Requirement"
+      ],
+      "range": [
+        "Process",
+        "Activity",
+        "Role",
+        "OrganizationUnit",
+        "BusinessCapability",
+        "Position"
+      ],
+      "inverse": "constrained_by",
+      "cardinality": {
+        "subject": "many",
+        "object": "many"
+      },
+      "transitive": false,
+      "cycle_policy": "allowed",
+      "allowed_claim_types": [
+        "normative"
+      ],
+      "requires_evidence": true,
+      "status": "active"
+    },
+    {
+      "id": "recommends_function",
+      "label_zh": "建议设置职能",
+      "semantics": "指导性主张：某经营原型在给定条件下宜设置某职能。仅允许 prescriptive 类型（DR-A18，待确认）",
+      "domain": [
+        "EnterpriseArchetype",
+        "Enterprise"
+      ],
+      "range": [
+        "Function"
+      ],
+      "inverse": "function_recommended_for",
+      "cardinality": {
+        "subject": "many",
+        "object": "many"
+      },
+      "transitive": false,
+      "cycle_policy": "allowed",
+      "allowed_claim_types": [
+        "prescriptive"
+      ],
+      "requires_evidence": true,
+      "requires_scope": [
+        "archetype"
+      ],
+      "status": "proposed",
+      "pending_decision": "DR-A18"
+    },
+    {
+      "id": "function_recommended_for",
+      "label_zh": "职能被建议用于",
+      "semantics": "recommends_function 的逆",
+      "domain": [
+        "Function"
+      ],
+      "range": [
+        "EnterpriseArchetype",
+        "Enterprise"
+      ],
+      "inverse": "recommends_function",
+      "cardinality": {
+        "subject": "many",
+        "object": "many"
+      },
+      "transitive": false,
+      "cycle_policy": "allowed",
+      "allowed_claim_types": [
+        "prescriptive"
+      ],
+      "requires_evidence": true,
+      "status": "proposed"
+    },
+    {
+      "id": "realized_via",
+      "label_zh": "经由组织模式实现",
+      "semantics": "职能的组织实现模式（DR-A17，待确认）",
+      "domain": [
+        "Function"
+      ],
+      "range": [
+        "OrganizationPattern"
+      ],
+      "inverse": "realizes_organization",
+      "cardinality": {
+        "subject": "many",
+        "object": "many"
+      },
+      "transitive": false,
+      "cycle_policy": "allowed",
+      "allowed_claim_types": [
+        "descriptive",
+        "prescriptive"
+      ],
+      "requires_evidence": true,
+      "status": "proposed",
+      "pending_decision": "DR-A17"
+    },
+    {
+      "id": "realizes_organization",
+      "label_zh": "模式实现职能",
+      "semantics": "realized_via 的逆",
+      "domain": [
+        "OrganizationPattern"
+      ],
+      "range": [
+        "Function"
+      ],
+      "inverse": "realized_via",
+      "cardinality": {
+        "subject": "many",
+        "object": "many"
+      },
+      "transitive": false,
+      "cycle_policy": "allowed",
+      "allowed_claim_types": [
+        "descriptive"
+      ],
+      "requires_evidence": true,
+      "status": "proposed"
+    },
+    {
+      "id": "implemented_by",
+      "label_zh": "由组织单元实现",
+      "semantics": "组织模式由具体组织单元实现（DR-A17，待确认）",
+      "domain": [
+        "OrganizationPattern"
+      ],
+      "range": [
+        "OrganizationUnit"
+      ],
+      "inverse": "implements_pattern",
+      "cardinality": {
+        "subject": "many",
+        "object": "many"
+      },
+      "transitive": false,
+      "cycle_policy": "allowed",
+      "allowed_claim_types": [
+        "descriptive"
+      ],
+      "requires_evidence": true,
+      "status": "proposed",
+      "pending_decision": "DR-A17"
+    },
+    {
+      "id": "implements_pattern",
+      "label_zh": "组织单元实现模式",
+      "semantics": "implemented_by 的逆",
+      "domain": [
+        "OrganizationUnit"
+      ],
+      "range": [
+        "OrganizationPattern"
+      ],
+      "inverse": "implemented_by",
+      "cardinality": {
+        "subject": "many",
+        "object": "many"
+      },
+      "transitive": false,
+      "cycle_policy": "allowed",
+      "allowed_claim_types": [
+        "descriptive"
+      ],
+      "requires_evidence": true,
+      "status": "proposed"
+    },
+    {
+      "id": "composed_of",
+      "label_zh": "由…构成",
+      "semantics": "胜任力由知识与技能构成（DR-A21）",
+      "domain": [
+        "Competency"
+      ],
+      "range": [
+        "Skill",
+        "KnowledgeArea"
+      ],
+      "inverse": "component_of_competency",
+      "cardinality": {
+        "subject": "many",
+        "object": "many"
+      },
+      "transitive": false,
+      "cycle_policy": "forbidden",
+      "allowed_claim_types": [
+        "definition",
+        "descriptive"
+      ],
+      "requires_evidence": true,
+      "status": "proposed",
+      "pending_decision": "DR-A21"
+    },
+    {
+      "id": "component_of_competency",
+      "label_zh": "构成胜任力",
+      "semantics": "composed_of 的逆",
+      "domain": [
+        "Skill",
+        "KnowledgeArea"
+      ],
+      "range": [
+        "Competency"
+      ],
+      "inverse": "composed_of",
+      "cardinality": {
+        "subject": "many",
+        "object": "many"
+      },
+      "transitive": false,
+      "cycle_policy": "forbidden",
+      "allowed_claim_types": [
+        "definition",
+        "descriptive"
+      ],
+      "requires_evidence": true,
+      "status": "proposed"
+    },
+    {
+      "id": "has_statistical_value",
+      "label_zh": "具有统计值",
+      "semantics": "某对象在给定口径下的统计量（规模、比率、数量、指标值）。object 为 literal/range，必须带单位、分母（如适用）与时点。",
+      "domain": [
+        "Industry",
+        "EnterpriseArchetype",
+        "Enterprise",
+        "ValueStage",
+        "BusinessCapability",
+        "Process",
+        "Activity"
+      ],
+      "range": [],
+      "range_kind": "literal",
+      "inverse": "statistical_value_of",
+      "cardinality": {
+        "subject": "many",
+        "object": "many"
+      },
+      "transitive": false,
+      "cycle_policy": "allowed",
+      "allowed_claim_types": [
+        "statistical",
+        "descriptive"
+      ],
+      "requires_evidence": true,
+      "status": "active",
+      "added_for": "G-2 / IR07 / DR-A40：此前无任何 active 谓词允许 statistical"
+    },
+    {
+      "id": "statistical_value_of",
+      "label_zh": "统计值所属对象",
+      "semantics": "has_statistical_value 的逆（只用于查询投影，不作为主张谓词）",
+      "domain": [],
+      "range": [
+        "Industry",
+        "EnterpriseArchetype",
+        "Enterprise",
+        "ValueStage",
+        "BusinessCapability",
+        "Process",
+        "Activity"
+      ],
+      "range_kind": "entity",
+      "inverse": "has_statistical_value",
+      "cardinality": {
+        "subject": "many",
+        "object": "many"
+      },
+      "transitive": false,
+      "cycle_policy": "allowed",
+      "allowed_claim_types": [
+        "descriptive"
+      ],
+      "requires_evidence": true,
+      "status": "proposed",
+      "pending_decision": "逆谓词通常不在主张中使用；若实现需要查询投影再启用"
+    }
+  ]
+}

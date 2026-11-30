@@ -1,0 +1,284 @@
+{
+  "schema_version": "1.0.0",
+  "task_id": "task:exp1_osat_planning_probe",
+  "spec_revision": 1,
+  "trigger": {
+    "type": "demand",
+    "ref": "req:exp1_probe_2026_11_30"
+  },
+  "original_request": "研究半导体封装测试（OSAT）服务企业生产运营中的生产计划职能：其组织实现模式、适用条件、岗位职责与能力要求，用于验证「行业管理知识与咨询能力引擎」在陌生行业中的知识生产效率与可靠性。本任务为 EXP1 首次真实知识生产探针，只产出候选知识、缺口与成本数据，不发布任何结论。",
+  "decision_context": {
+    "consulting_domain": "operations_and_organization_design",
+    "intended_use": "reference_research",
+    "risk": "medium"
+  },
+  "target_scope": {
+    "industry_ids": [],
+    "archetype_ids": [
+      "archetype:osat_service_candidate"
+    ],
+    "jurisdiction": [
+      "CN"
+    ],
+    "excluded": [
+      "独立晶圆制造（Foundry）与芯片设计（Fabless）业务",
+      "封测设备与封装材料的制造",
+      "企业财务、资本市场表现与并购事项",
+      "产品级工艺参数与设备选型细节"
+    ],
+    "as_of": "2026-11-30",
+    "assumptions": [
+      "archetype 尚未解析注册：archetype:osat_service_candidate 为候选 ID，仅用于本轮引用；不得视为已注册或已获知识库接受的经营原型。",
+      "industry 维度记为 unknown（industry_ids 为空数组不等于 any）；不得因目标未定而放宽 scope（Scope unknown≠any）。",
+      "研究对象限定为「生产运营价值链 → 生产计划职能 → 活动 → 组织实现模式 → 岗位职责与能力要求」这一条链，不向上扩展到公司治理，不向下扩展到工艺技术。",
+      "jurisdiction 仅 CN；境外实践只作对照，且必须在主张 scope 或 limitations 中显式标注管辖地与情境差异。",
+      "本任务无 base release，base_release_id=release:empty；存量复用检查在 S02 记为 N/A。"
+    ]
+  },
+  "knowledge_domains": [
+    "value_chain",
+    "capability",
+    "process",
+    "organization",
+    "workforce",
+    "performance"
+  ],
+  "questions": [
+    "OSAT 服务企业的生产运营价值链中，生产计划职能承担哪些工作活动，与哪些业务能力相关？（对应 CQ04 / CQ06）",
+    "生产计划职能由哪些组织单元承担，存在哪些可识别的组织实现模式，各模式的适用条件是什么？（对应 CQ07 / CQ08；CQ07 在 cq-registry 中为 blocked_by_decision，本轮只作为研究目标，不声明为已获支持的能力问题）",
+    "生产计划相关岗位（Position）如何设置、承担哪些职责、要求哪些胜任力（Competency）？招聘信息最多能支持到什么程度？（对应 CQ09 / CQ10 / CQ11）",
+    "是否存在与上述模式相反的组织安排或反例？成效证据是否可获得；若不可获得，应如何记录为缺口而不是结论？（对应 CQ13 的实践案例部分与 CQ14 的反证部分）"
+  ],
+  "eligibility": {
+    "include": [
+      "公开可获取且可定位原文的材料：企业年报/官网/公开组织说明、行业标准与认证要求、行业协会公开资料、可核查的案例研究或访谈记录",
+      "与封测或可比合同制造服务原型相关的生产计划、供应链计划、排产组织的管理实践材料"
+    ],
+    "exclude": [
+      "无明确发布主体或主体不可核验的营销转载与内容农场",
+      "仅描述设备与工艺参数、不含管理内容的材料",
+      "只能获得搜索摘要而无法获取原文的条目（只可作为线索，不可作为证据）",
+      "含客户机密、未授权内部资料或需绕过访问控制的材料"
+    ],
+    "languages": [
+      "zh",
+      "en"
+    ],
+    "date_policy": "current_for_normative; historical_allowed_for_cases"
+  },
+  "source_policy_id": "source-policy-exp1-v1",
+  "budget": {
+    "max_units": 2,
+    "max_search_calls": 16,
+    "max_fetch_attempts": 16,
+    "max_model_calls": 12,
+    "max_input_output_tokens": 120000,
+    "max_elapsed_seconds": 3600,
+    "max_cost": null,
+    "max_verifier_rounds": 6
+  },
+  "review_policy_id": "review-policy-exp1-v1",
+  "output_requirements": [
+    "source_snapshot_index",
+    "search_log",
+    "screening_decision_log",
+    "evidence_index",
+    "candidate_claims",
+    "knowledge_patch",
+    "conflict_report",
+    "verification_report",
+    "repair_requests",
+    "gap_report",
+    "coverage_report",
+    "metrics",
+    "cost_log",
+    "handoff_ledger"
+  ],
+  "base_release_id": "release:empty",
+  "created_at": "2026-11-30T11:40:00Z",
+  "supersedes_spec_revision": null,
+  "units": [
+    {
+      "unit_id": "unit:01",
+      "spec_revision": 1,
+      "question": "在 OSAT 服务企业的生产运营价值链中，生产计划职能由哪些组织单元承担、以何种组织实现模式分层，各模式在什么条件下出现，是否有可核查的成效证据？（cq=CQ07；适用条件参考 CQ08；成效部分落在绩效域，允许以缺口结束）",
+      "cq_id": "CQ07",
+      "scope_id": "scope:exp1_unit01",
+      "required_answer_slots": [
+        {
+          "slot_id": "slot:u01_pattern_existence",
+          "description": "模式存在性：是否存在可识别、可命名的生产计划组织实现模式（职能归属层级与计划分层方式的组合）。只要求给出模式清单与存在性判断，不要求评价优劣；若只观察到单企业安排，只能表达为企业级安排而非模式。",
+          "required": true,
+          "acceptance_rule_id": "accept:existence_named",
+          "allowed_claim_types": [
+            "descriptive"
+          ],
+          "scope_requirement": "compatible_with_unit",
+          "counterevidence_strategy": "required"
+        },
+        {
+          "slot_id": "slot:u01_unit_function_mapping",
+          "description": "组织单元与职能对应：哪些 OrganizationUnit 承担生产计划职能，及其与 Function、Activity 的对应关系；executes、realizes_function、accountable_for 三种语义必须分别给出，不得合并为一条关系（CQ06 注记）。",
+          "required": true,
+          "acceptance_rule_id": "accept:mapping_separated",
+          "allowed_claim_types": [
+            "descriptive"
+          ],
+          "scope_requirement": "compatible_with_unit",
+          "counterevidence_strategy": "required"
+        },
+        {
+          "slot_id": "slot:u01_applicability_conditions",
+          "description": "适用条件：模式出现或适用的条件（企业规模、业务模式、生产组织方式、自动化与系统化程度等），须表达为 scope.conditions 或显式的边界陈述；不得用「通常」「一般」替代条件（参考 CQ08）。",
+          "required": true,
+          "acceptance_rule_id": "accept:conditions_explicit",
+          "allowed_claim_types": [
+            "descriptive",
+            "explanatory"
+          ],
+          "scope_requirement": "compatible_with_unit",
+          "counterevidence_strategy": "required"
+        },
+        {
+          "slot_id": "slot:u01_effectiveness",
+          "description": "成效证据：模式与计划稳定性、交付、库存或产能利用等结果之间的关系证据。须给出样本范围、分母、时间与统计方法，或明确标注为待验证假说；Metric 类型当前未启用，本 slot 只允许以 statistical 或 explanatory 承载，不得凭空撰写量化效果。",
+          "required": true,
+          "acceptance_rule_id": "accept:effect_with_basis",
+          "allowed_claim_types": [
+            "explanatory",
+            "statistical"
+          ],
+          "scope_requirement": "compatible_with_unit",
+          "counterevidence_strategy": "required"
+        }
+      ],
+      "expected_claim_types": [
+        "descriptive",
+        "explanatory",
+        "statistical"
+      ],
+      "evidence_requirements": [
+        "每条模式或组织单元主张必须绑定至少 1 条可定位证据（source snapshot + locator），并记录企业主体身份与有效时间窗口；单企业观察只能表达企业级事实。",
+        "招聘信息最多支持「该企业对外发布的任职或岗位描述」这一受限主张，不能证明实际组织架构、实际汇报关系或实际任职者能力（04 §5）。",
+        "同一模式的多个来源若属转载、同源简报或同一发布者多域名，按 source lineage 合并为一条支持，不计为独立证据（04 §6）。",
+        "统计或成效主张必须提供 statistical_basis；缺少分母、样本范围或统计方法的主张只能为 candidate，并标记 needs_evidence，不得写成结论。",
+        "每个模式主张须执行至少 1 次反证检索（寻找未采用该模式或采用相反安排的证据），并在 SearchLog 中记录查询与结论；豁免须按 protocol §4.3 记录理由。"
+      ],
+      "dependency_ids": [],
+      "priority": 1,
+      "budget_allocation": {
+        "search_calls": 8,
+        "fetch_attempts": 8,
+        "included_sources": 6,
+        "tokens": 60000,
+        "verifier_rounds": 2,
+        "wall_clock_seconds": 1500,
+        "agent_invocations": 5
+      },
+      "stop_policy": {
+        "max_rounds": 4,
+        "saturation_rounds": 2,
+        "saturation_definition": "no_new_effective_evidence_and_key_strategies_attempted"
+      },
+      "status": "pending"
+    },
+    {
+      "unit_id": "unit:02",
+      "spec_revision": 1,
+      "question": "在 OSAT 服务企业的生产运营中，生产计划相关岗位（Position）如何设置、承担哪些活动与职责、要求哪些胜任力（Competency），并随组织实现模式与情境如何变化？（主 CQ09；职责对应 CQ10，能力对应 CQ11；CQ11 在当前 registry 中为 blocked_by_decision，本轮只研究到 Competency 粒度）",
+      "cq_id": "CQ09",
+      "scope_id": "scope:exp1_unit02",
+      "required_answer_slots": [
+        {
+          "slot_id": "slot:u02_position_existence",
+          "description": "岗位设置存在性：生产计划相关岗位的类型与所属组织单元（belongs_to），以及岗位到角色（fulfills_role）的对应；招聘信息不得单独作为实际设置存在的充分证据。",
+          "required": true,
+          "acceptance_rule_id": "accept:existence_named",
+          "allowed_claim_types": [
+            "descriptive"
+          ],
+          "scope_requirement": "compatible_with_unit",
+          "counterevidence_strategy": "required"
+        },
+        {
+          "slot_id": "slot:u02_activity_position_mapping",
+          "description": "活动—角色—岗位对应：生产计划活动（Activity）由哪些 Role 与 Position 承担（performs、accountable_for、fulfills_role 链）；须与 unit:01 的组织单元层区分，不得把单元层结论直接降级为岗位层结论。",
+          "required": true,
+          "acceptance_rule_id": "accept:position_role_chain",
+          "allowed_claim_types": [
+            "descriptive"
+          ],
+          "scope_requirement": "compatible_with_unit",
+          "counterevidence_strategy": "required"
+        },
+        {
+          "slot_id": "slot:u02_responsibilities",
+          "description": "职责内容：角色与岗位的主要职责（has_responsibility），须为可独立核验的原子职责条目；不得沿 performs 传递推导职责（CQ10 注记）。",
+          "required": true,
+          "acceptance_rule_id": "accept:responsibility_atomic",
+          "allowed_claim_types": [
+            "descriptive",
+            "normative"
+          ],
+          "scope_requirement": "compatible_with_unit",
+          "counterevidence_strategy": "required"
+        },
+        {
+          "slot_id": "slot:u02_competency",
+          "description": "胜任力要求：履职所需的 Competency 粒度要求（requires_competency），以及规范性来源（标准、认证或法规的具体条款，如适用）；Skill 与 KnowledgeArea 未启用，不得写入。",
+          "required": true,
+          "acceptance_rule_id": "accept:competency_with_source",
+          "allowed_claim_types": [
+            "descriptive",
+            "normative",
+            "prescriptive"
+          ],
+          "scope_requirement": "compatible_with_unit",
+          "counterevidence_strategy": "required"
+        },
+        {
+          "slot_id": "slot:u02_applicability_boundary",
+          "description": "职责与能力要求的适用边界：随组织实现模式、企业规模、产品与工艺复杂度、客户结构变化的差异；若证据不足，须明确记为未解决问题，不得以「通常如此」填补。",
+          "required": true,
+          "acceptance_rule_id": "accept:boundary_documented",
+          "allowed_claim_types": [
+            "descriptive",
+            "explanatory"
+          ],
+          "scope_requirement": "compatible_with_unit",
+          "counterevidence_strategy": "required"
+        }
+      ],
+      "expected_claim_types": [
+        "descriptive",
+        "explanatory",
+        "normative",
+        "prescriptive"
+      ],
+      "evidence_requirements": [
+        "岗位与职责主张须区分 Position、Role、Responsibility 三类对象；岗位到活动的链必须显式给出中间角色，不得跳跃。",
+        "能力要求只到 Competency 粒度；Skill / KnowledgeArea / Qualification 在当前 entity-types 中 mvp_enabled=false，不得作为实体写入，只能以文本限制说明。",
+        "规范性要求（认证、培训、法规义务）必须给出 instrument_id、具体条款、生效时间与管辖地；条款缺失即视为无有效依据，不得作为 normative 主张。",
+        "招聘广告可以支持「对外发布的任职要求表述」这一受限主张，但须在 scope 或 limitations 中显式声明其证明边界，且不得与其他证据合并计为独立支持。",
+        "prescriptive 主张必须有同情境实践证据、替代方案、前提、代价与反例记录；没有效果证据不得宣称最优（04 §5）。"
+      ],
+      "dependency_ids": [],
+      "priority": 2,
+      "budget_allocation": {
+        "search_calls": 7,
+        "fetch_attempts": 7,
+        "included_sources": 5,
+        "tokens": 50000,
+        "verifier_rounds": 2,
+        "wall_clock_seconds": 1200,
+        "agent_invocations": 5
+      },
+      "stop_policy": {
+        "max_rounds": 4,
+        "saturation_rounds": 2,
+        "saturation_definition": "no_new_effective_evidence_and_key_strategies_attempted"
+      },
+      "status": "pending"
+    }
+  ]
+}

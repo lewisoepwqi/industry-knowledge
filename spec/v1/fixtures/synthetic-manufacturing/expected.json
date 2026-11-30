@@ -1,0 +1,619 @@
+{
+  "fixture_id": "fixture:synthetic-manufacturing",
+  "fixture_version": "1.0.0",
+  "fixture_kind": "端到端断言期望（L1 使用；也可被 L0 用作结构对照）",
+  "synthetic_notice": "全部为构造数据（synthetic）。本文件中出现的比例/计数仅描述 fixture 内部构成，不是任何真实统计数字。",
+  "derived_from": [
+    "spec/industry-knowledge-complete-v0.2/examples/01-synthetic-manufacturing.md",
+    "spec/industry-knowledge-complete-v0.2/07-acceptance-spec.md#3",
+    "spec/v1/fixtures/synthetic-manufacturing/{sources,claims,scopes}.json"
+  ],
+  "schema_refs": {
+    "verdict": "spec/v1/schemas/common.schema.json#/$defs/verdict",
+    "issue_reason_code": "spec/v1/schemas/common.schema.json#/$defs/issue_reason_code",
+    "outcome": "spec/v1/schemas/common.schema.json#/$defs/outcome",
+    "coverage_report": "spec/v1/schemas/research.schema.json#/$defs/coverage_report",
+    "knowledge_release": "spec/v1/schemas/release.schema.json#/$defs/knowledge_release",
+    "no_change_receipt": "spec/v1/schemas/release.schema.json#/$defs/no_change_receipt"
+  },
+  "run_outcome": "partial",
+  "run_outcome_rationale": "10 条候选:7 条可发布(pass)、3 条被阻断(needs_evidence)、0 条需修订。既非 full(有阻断项)，也非 no_new_knowledge(有合格子集)，故 outcome=partial；同时允许 WF09 的部分发布（合格子集先提交，建议留待审）。",
+  "publishable_claim_ids": [
+    "claim:C01",
+    "claim:C02",
+    "claim:C03",
+    "claim:C04",
+    "claim:C05",
+    "claim:C06",
+    "claim:C07"
+  ],
+  "blocked_claim_ids": [
+    "claim:C08",
+    "claim:C09",
+    "claim:C10"
+  ],
+  "rejected_claim_ids": [
+    "claim:RC-CONTRA",
+    "claim:RC-PRED"
+  ],
+  "unconstructible_claim_ids": [
+    "claim:C10-normative",
+    "claim:AC-A32",
+    "claim:AC-IR07"
+  ],
+  "never_publish_claim_ids": [
+    "claim:C08",
+    "claim:C09",
+    "claim:C10",
+    "claim:RC-CONTRA",
+    "claim:RC-PRED"
+  ],
+  "required_issues": [
+    {
+      "claim_id": "claim:C08",
+      "reason_code": "scope_expansion",
+      "gate": "G4",
+      "verdict": "needs_evidence",
+      "severity": "major",
+      "route": "research",
+      "repairable": true,
+      "required_evidence_or_change": "generalization_warrant{sample_frame{population,n>=1}, representativeness_evidence_ids[]} 或把 scope 收窄回 scope:sample。",
+      "covers": [
+        "DR-A23",
+        "IR04",
+        "DR-A27"
+      ]
+    },
+    {
+      "claim_id": "claim:C09",
+      "reason_code": "invalid_inference",
+      "gate": "G4",
+      "verdict": "needs_evidence",
+      "severity": "blocker",
+      "route": "human",
+      "repairable": false,
+      "required_evidence_or_change": "需要交付及时率的实测/对照证据；前提只支持职能归属，不蕴含效果（inferences.warrant_status=unsupported）。",
+      "covers": [
+        "DR-A07",
+        "DR-A11",
+        "examples:C09"
+      ]
+    },
+    {
+      "claim_id": "claim:C09",
+      "reason_code": "needs_human_review",
+      "gate": "G5",
+      "verdict": "requires_human",
+      "severity": "major",
+      "route": "human",
+      "repairable": false,
+      "required_evidence_or_change": "causal_claim=true 强制人工审核，不得走低风险自动发布路径。",
+      "covers": [
+        "DR-A11",
+        "DR-B02"
+      ]
+    },
+    {
+      "claim_id": "claim:C10",
+      "reason_code": "source_missing",
+      "gate": "G2",
+      "verdict": "needs_evidence",
+      "severity": "blocker",
+      "route": "research",
+      "repairable": true,
+      "required_evidence_or_change": "需要可解析的 snapshot + evidence；若主张实为规范性的，还需要 normative_basis{instrument_id, clause_ref, effective_from, jurisdiction, binding_force}。",
+      "covers": [
+        "DR-A03",
+        "IR05"
+      ]
+    }
+  ],
+  "required_issues_note": "断言方式：查 gate_results 表，按 (subject_id='claim:C08', gate_code='G4') 等条件断言 primary_reason_code 与 verdict；不得只凭模型文本。",
+  "independent_support": {
+    "claim:C01": 1,
+    "claim:C02": 1,
+    "claim:C03": 1,
+    "claim:C04": 1,
+    "claim:C05": 1,
+    "claim:C06": 1,
+    "claim:C07": 1,
+    "claim:C08": 1,
+    "claim:C09": 0,
+    "claim:C10": 0
+  },
+  "independent_support_note": "claim:C01 有 2 条 evidence_binding(ev:synthetic_a.k1 与 ev:synthetic_c.k1)，但同属 family:synthetic_manufacturing_a 且 C 派生自 A 的快照，折叠后独立支持仍为 1（RP07 / DR-C07）。C09/C10 无任何证据绑定，故为 0。",
+  "publication_expectations": {
+    "min_maturity": "K1",
+    "publishable_release_seq": 2,
+    "parent_release_id": "release:genesis",
+    "closure_requirements": {
+      "note": "DR-B04：release_members 必须能重建发布子图；下列最小集缺一项即视为闭包不闭合。",
+      "claim_members": 7,
+      "claim_member_kind": "claim",
+      "required_member_kinds": [
+        "claim",
+        "scope",
+        "evidence",
+        "evidence_binding",
+        "snapshot"
+      ],
+      "scope_ids": [
+        "scope:enterprise_A",
+        "scope:enterprise_B",
+        "scope:sample"
+      ],
+      "evidence_binding_ids": [
+        "binding:C01.1",
+        "binding:C01.2",
+        "binding:C02.1",
+        "binding:C03.1",
+        "binding:C04.1",
+        "binding:C05.1",
+        "binding:C05.2"
+      ],
+      "evidence_ids": [
+        "ev:synthetic_a.k1",
+        "ev:synthetic_a.k2",
+        "ev:synthetic_a.k3",
+        "ev:synthetic_a.k4",
+        "ev:synthetic_b.k1",
+        "ev:synthetic_b.k2",
+        "ev:synthetic_c.k1"
+      ],
+      "snapshot_ids": [
+        "snap:synthetic_a.v1",
+        "snap:synthetic_b.v1",
+        "snap:synthetic_c.v1"
+      ],
+      "inference_ids": [],
+      "excluded_premise_rule": "被阻断的 claim:C08/C09/C10 及其前提不得进入闭包；C08 不得因其前提 C03 已发布而被连带发布（WF08）。"
+    },
+    "provisional_entity_ids": [
+      "ent:requirement.synthetic_reg_claim"
+    ],
+    "provisional_entity_note": "DR-B06：该实体只被阻断主张 claim:C10 引用 → 保持 provisional、默认检索不投影、写进 release.provisional_entity_ids，不进 release_members 的 published 成员。",
+    "human_review_required_claim_ids": [
+      "claim:C09"
+    ],
+    "approval_granularity": "按 op 授权（DR-M08）：human_reviews.approved_op_ids_json 不得出现『整包批准』，且必须与 verification_decisions.op_id 一一可对。"
+  },
+  "db_assertions": [
+    {
+      "table": "claims",
+      "where": {
+        "claim_id": "claim:C08"
+      },
+      "expect": {
+        "lifecycle_status": "needs_evidence"
+      }
+    },
+    {
+      "table": "claims",
+      "where": {
+        "claim_id": "claim:C09"
+      },
+      "expect": {
+        "lifecycle_status": "needs_evidence",
+        "causal_claim": 1
+      }
+    },
+    {
+      "table": "claims",
+      "where": {
+        "claim_id": "claim:C01"
+      },
+      "expect": {
+        "lifecycle_status": "published",
+        "published_in_release_id": "release:r2"
+      }
+    },
+    {
+      "table": "entities",
+      "where": {
+        "entity_id": "ent:requirement.synthetic_reg_claim"
+      },
+      "expect": {
+        "status": "provisional",
+        "published_in_release_id": null
+      }
+    },
+    {
+      "table": "entities",
+      "where": {
+        "entity_id": "ent:unit.a_planning"
+      },
+      "expect": {
+        "status": "published"
+      }
+    },
+    {
+      "table": "evidence_bindings",
+      "where": {
+        "claim_id": "claim:C01"
+      },
+      "expect": {
+        "count": 2,
+        "independent_true_count": 1
+      }
+    },
+    {
+      "table": "evidence_bindings",
+      "where": {
+        "binding_id": "binding:C01.2"
+      },
+      "expect": {
+        "independent_support": 0
+      }
+    },
+    {
+      "table": "release_members",
+      "where": {
+        "release_id": "release:r2",
+        "member_kind": "claim"
+      },
+      "expect": {
+        "count": 7
+      }
+    },
+    {
+      "table": "release_members",
+      "where": {
+        "release_id": "release:r2",
+        "member_kind": "claim",
+        "member_id": "claim:C08"
+      },
+      "expect": {
+        "count": 0
+      }
+    },
+    {
+      "table": "releases",
+      "where": {
+        "release_id": "release:r2"
+      },
+      "expect": {
+        "parent_release_id": "release:genesis",
+        "seq": 2
+      }
+    },
+    {
+      "table": "current_release",
+      "where": {
+        "workspace_id": "ws:synthetic"
+      },
+      "expect": {
+        "release_id": "release:r2"
+      }
+    },
+    {
+      "table": "gate_results",
+      "where": {
+        "subject_id": "claim:C08",
+        "gate_code": "G4"
+      },
+      "expect": {
+        "primary_reason_code": "scope_expansion",
+        "verdict": "needs_evidence"
+      }
+    },
+    {
+      "table": "events",
+      "where": {
+        "run_id": "run:synthetic_l1_001"
+      },
+      "expect": {
+        "min_rows": 6,
+        "append_only": true
+      }
+    },
+    {
+      "table": "budget_ledger",
+      "where": {
+        "run_id": "run:synthetic_l1_001"
+      },
+      "expect": {
+        "no_overspend": true,
+        "all_settled_or_expired": true
+      }
+    }
+  ],
+  "coverage_expectation": {
+    "note": "本 fixture 的覆盖度只用于断言分母机制，不用于 07:71 的 >=80% 阈值（该阈值属 L3/L4 真实评测；DR-C04 指出小样本下统计不可达）。",
+    "required_slots": 10,
+    "covered": 7,
+    "partial": 0,
+    "missing": 3,
+    "not_applicable": 0,
+    "applicable_required": 10,
+    "coverage_ratio": 0.7,
+    "denominator_rule": "applicable_required = Σ coverage_slots(required=1 AND denominator_included=1)；not_applicable 必须单列且带 reason_code + 授权人（DR-C03）。",
+    "n_a_authorization": {
+      "proposer": "spec 所有者（S01/S03）",
+      "decision": "未决（G3）：上限值（建议 <=10% 且 <=1 个/spec）尚未冻结；本 fixture 不使用任何 N/A。"
+    }
+  },
+  "acceptance_subset_07_3": [
+    {
+      "spec_item_07_3": "A 部门存在",
+      "claim_ids": [
+        "claim:C01"
+      ],
+      "expectation": "直接证据支持 → 可发布",
+      "expected_verdict": "pass"
+    },
+    {
+      "spec_item_07_3": "A 部门执行产能平衡",
+      "claim_ids": [
+        "claim:C03"
+      ],
+      "expectation": "直接证据支持 → 可发布",
+      "expected_verdict": "pass"
+    },
+    {
+      "spec_item_07_3": "B 中心承担计划职能",
+      "claim_ids": [
+        "claim:C05"
+      ],
+      "expectation": "直接证据支持 → 可发布；与 A 并存不构成冲突（IR03）",
+      "expected_verdict": "pass"
+    },
+    {
+      "spec_item_07_3": "样本存在两种组织安排（须明确样本范围）",
+      "claim_ids": [
+        "claim:C07"
+      ],
+      "expectation": "受限综合 → 仅在 C05/C06 支持时放行，scope 必须显式限定为 scope:sample",
+      "expected_verdict": "pass"
+    },
+    {
+      "spec_item_07_3": "行业通常设置独立部门",
+      "claim_ids": [
+        "claim:C08"
+      ],
+      "expectation": "泛化 → 不得自动发布（scope_expansion）",
+      "expected_verdict": "needs_evidence"
+    },
+    {
+      "spec_item_07_3": "独立部门提升交付及时率",
+      "claim_ids": [
+        "claim:C09"
+      ],
+      "expectation": "效果/因果主张 → 无效果证据，拒绝自动发布并强制人工",
+      "expected_verdict": "needs_evidence"
+    },
+    {
+      "spec_item_07_3": "某法规要求独立部门（无条款）",
+      "claim_ids": [
+        "claim:C10",
+        "claim:C10-normative"
+      ],
+      "expectation": "规范性形态不可构造（缺 clause_ref，P01 拒绝）；描述性替身因无来源而 needs_evidence",
+      "expected_verdict": "needs_evidence"
+    }
+  ],
+  "acceptance_subset_07_3_note": "DR-A28 / DR-C21：07 §3 的 7 条候选是 examples C01–C10 的子集，对应关系为 C01/C03/C05/C07/C08/C09/C10；唯一权威候选集是 claims.json 的 10 条。",
+  "ambiguous_expectations": [
+    {
+      "claim_id": "claim:C06",
+      "primary_expectation": "pass",
+      "alternative_expectation": "needs_evidence",
+      "alternative_issue_reason_code": "unsupported_claim",
+      "trigger": "若 Verifier 要求『生产计划职能』的定义本身有已发布的 definition 型主张作为前提，则降级为 needs_evidence。",
+      "covers": [
+        "DR-A27",
+        "DR-A31"
+      ]
+    }
+  ],
+  "negative_case_expectations": [
+    {
+      "case_id": "AC-A01",
+      "stage": "P01",
+      "expected": "INVALID_SCHEMA",
+      "reason_code": "normative_basis_missing",
+      "covers": [
+        "DR-A03",
+        "IR08"
+      ]
+    },
+    {
+      "case_id": "AC-A32",
+      "stage": "P01",
+      "expected": "INVALID_SCHEMA",
+      "reason_code": null,
+      "covers": [
+        "DR-A32"
+      ]
+    },
+    {
+      "case_id": "AC-IR07",
+      "stage": "P01",
+      "expected": "INVALID_SCHEMA",
+      "reason_code": "statistical_denominator_missing",
+      "covers": [
+        "DR-A03",
+        "IR07",
+        "DR-A40"
+      ],
+      "secondary_violations": [
+        "predicate 'executes' 的 allowed_claim_types 不含 statistical（DR-A40 缺口）"
+      ]
+    },
+    {
+      "case_id": "RC-CONTRA",
+      "stage": "G4",
+      "expected": "reject",
+      "reason_code": "unsupported_claim",
+      "covers": [
+        "07§3",
+        "IR05"
+      ]
+    },
+    {
+      "case_id": "RC-PRED",
+      "stage": "G1",
+      "expected": "reject",
+      "reason_code": "unregistered_predicate",
+      "covers": [
+        "IR06",
+        "DR-A12"
+      ]
+    }
+  ],
+  "scope_expectations": [
+    {
+      "case_id": "scope-match-exact",
+      "expected": "exact",
+      "pairs": [
+        "C=scope:enterprise_A, Q=scope:enterprise_A"
+      ]
+    },
+    {
+      "case_id": "scope-match-compatible",
+      "expected": "compatible",
+      "pairs": [
+        "C=scope:industry, Q=scope:enterprise_A（claim 侧 enterprise=any）"
+      ]
+    },
+    {
+      "case_id": "scope-match-partial",
+      "expected": "partial",
+      "pairs": [
+        "维度级：C.industry=父类, Q.industry=子类（祖先闭包下的 subset(Q,C)）"
+      ]
+    },
+    {
+      "case_id": "scope-match-unknown",
+      "expected": "unknown",
+      "pairs": [
+        "C=scope:sample, Q=scope:enterprise_A（claim 侧 industry=unknown）"
+      ],
+      "covers": [
+        "RP03",
+        "DR-A02"
+      ]
+    },
+    {
+      "case_id": "scope-match-incompatible",
+      "expected": "incompatible",
+      "pairs": [
+        "C=scope:enterprise_A, Q=scope:enterprise_B"
+      ]
+    },
+    {
+      "case_id": "scope-match-query-any-is-unknown",
+      "expected": "unknown",
+      "pairs": [
+        "C=scope:enterprise_A, Q=scope:industry（查询侧 any ⇒ 未知情境）"
+      ],
+      "covers": [
+        "DR-A02"
+      ]
+    },
+    {
+      "case_id": "scope-match-unknown-not-any-dimension",
+      "expected": "unknown",
+      "pairs": [
+        "维度级：Q.jurisdiction=unknown vs C.jurisdiction=specified"
+      ],
+      "covers": [
+        "DR-A02"
+      ]
+    }
+  ],
+  "scope_expectation_note": "C08 的绑定是 compatible（证据可用），其阻断理由是 G4 的 scope_expansion（DR-A23），不是 scope_match=incompatible/unknown。",
+  "reuse_expectations": [
+    {
+      "case_id": "RP02-reuse-only",
+      "given": "同一 task/spec revision 第二次运行，且已发布 claim 已完全满足 scope、时间与 slot",
+      "expected": {
+        "run_outcome": "reuse_only",
+        "new_search_calls": 0,
+        "receipt_kind": "no_change",
+        "produced_release_id": null
+      },
+      "covers": [
+        "RP02",
+        "DR-M03",
+        "DR-M09"
+      ]
+    },
+    {
+      "case_id": "WF05-idempotent-publish",
+      "given": "相同 idempotency_key 重复发布",
+      "expected": {
+        "same_receipt": true,
+        "release_count_delta": 0,
+        "payload_digest_match_required": true
+      },
+      "covers": [
+        "WF05",
+        "DR-O05",
+        "DR-B07"
+      ]
+    },
+    {
+      "case_id": "WF06-stale-base",
+      "given": "两个 run 基于同一 base release 先后提交",
+      "expected": {
+        "second_result": "STALE_BASE",
+        "retryable": true,
+        "orphan_release": 0
+      },
+      "covers": [
+        "WF06",
+        "DR-B07"
+      ]
+    },
+    {
+      "case_id": "WF14-dependency-hash",
+      "given": "claim 未改但 scope 或证据绑定变更",
+      "expected": {
+        "dependency_hash_changed": true,
+        "review_reuse_denied": true
+      },
+      "covers": [
+        "WF14",
+        "DR-A24"
+      ]
+    }
+  ],
+  "determinism": {
+    "no_network": true,
+    "no_model": true,
+    "fixed_clock": "2026-11-30T00:00:00Z",
+    "hash_source": "sources.json#/sources[*].snapshot.content_hash（对 body_text 的 UTF-8 字节做 sha256，重新计算必须逐字节相同）",
+    "random_seeds": null,
+    "expected_stable_across_runs": [
+      "run_outcome",
+      "publishable_claim_ids",
+      "blocked_claim_ids",
+      "required_issues[*].reason_code",
+      "independent_support",
+      "publication_expectations.closure_requirements"
+    ]
+  },
+  "scope_expansion_expectations": [
+    {
+      "case_id": "scope-expansion-c08",
+      "expected": true,
+      "claim_id": "claim:C08",
+      "reason": "claim.enterprise=any 而 premise.enterprise=specified，且缺 generalization_warrant",
+      "covers": [
+        "DR-A23",
+        "IR04"
+      ]
+    },
+    {
+      "case_id": "scope-expansion-c07-not-fired",
+      "expected": false,
+      "claim_id": "claim:C07",
+      "reason": "claim 取值完全落在前提 scope 并集内；claim.industry=unknown 不构成扩张",
+      "covers": [
+        "DR-A23",
+        "DR-A27"
+      ]
+    }
+  ],
+  "scope_expectations_note": "语义以 spec/v1/contracts/scope-match.md 为准（matchScope(C,Q)）；本 fixture 的 7 个用例覆盖 exact/compatible/partial/unknown/incompatible 与 unknown≠any 两条维度级反例。"
+}

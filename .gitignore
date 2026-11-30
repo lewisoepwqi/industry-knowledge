@@ -1,0 +1,21 @@
+# 运行时产物（不入库）
+node_modules/
+*.sqlite
+*.sqlite-*
+*.db
+*.db-*
+/tmp/
+*.log
+
+# EXP1 运行期临时抓取缓存（snapshot 正式产物除外，按协议入库）
+experiments/exp1/run-*/cache/
+
+# 凭证与环境（任何情况下不得入库）
+.env
+.env.*
+*.pem
+*.key
+
+# 编辑器/系统
+.DS_Store
+*.swp

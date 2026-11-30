@@ -1,0 +1,325 @@
+{
+  "fixture_id": "fixture:synthetic-manufacturing",
+  "fixture_version": "1.0.0",
+  "synthetic_notice": "本文件全部为构造数据（synthetic）：不含任何真实企业、真实法规条款、真实统计数字。scope 取值（industry: / archetype: / ent:）均为合成 ID。",
+  "schema_ref": "spec/v1/schemas/scope.schema.json",
+  "notes": {
+    "unknown_vs_any": "unknown 表示『本样本无法确定该维度』，匹配时永远不得当作通配；any 表示『该维度不构成约束』。两者不可互换（D03 / DR-A02 / RP03）。",
+    "dimension_status_rule": "specified 必须给非空 values；any / unknown / not_applicable 必须为空 values（scope.schema.json#/$defs/dimension_value 的 allOf）。",
+    "scope_kind_rule": "scope_kind 若给出，必须是 dimensions 中 status=specified 的维度（DR-A22；SQLite 侧同义 CHECK 见 migrations/001_init.sql scopes 表）。",
+    "widening_ladder": "scope:enterprise_A/B ⊂ scope:sample ⊂ scope:industry。C08 的目标 scope 在 enterprise 维度为 any 而前提为 specified → 扩张（见 expansion_expectations），其拒绝理由是 scope_expansion 而非类型不合法。",
+    "valid_time": "全部为合成时间窗；knowledge_cutoff 固定为 2026-11-01，保证 L1 断言可重复。",
+    "jurisdiction_rule": "jurisdiction 一律 not_applicable：两侧同为 not_applicable 时 matchDim 判 exact（contracts/scope-match.md §2 第 3 条），不会把整条匹配拖成 unknown。",
+    "match_direction": "matchScope(C=claim.scope, Q=query/情境)。binding.scope_match 的一侧输入是 evidence 生效 scope（作为 Q），另一侧是 claim.scope（作为 C）——见 contracts/scope-match.md §2。",
+    "taxonomy_fixture": {
+      "note": "仅 fixture 内的合成行业层级，用于验证祖先闭包下的 partial（contracts/scope-match.md §2 的 subset 规则）；不代表任何真实行业分类。",
+      "scheme": "industry:synthetic_scheme",
+      "scheme_version": "1.0.0",
+      "parents": {
+        "industry:synthetic_discrete_manufacturing": [
+          "industry:synthetic_manufacturing_parent"
+        ],
+        "industry:synthetic_manufacturing_parent": []
+      }
+    }
+  },
+  "claim_scope_index": {
+    "claim:C01": "scope:enterprise_A",
+    "claim:C02": "scope:enterprise_A",
+    "claim:C03": "scope:enterprise_A",
+    "claim:C04": "scope:enterprise_A",
+    "claim:C05": "scope:enterprise_B",
+    "claim:C06": "scope:enterprise_A",
+    "claim:C07": "scope:sample",
+    "claim:C08": "scope:industry",
+    "claim:C09": "scope:enterprise_A",
+    "claim:C10": "scope:enterprise_A"
+  },
+  "scopes": [
+    {
+      "scope_id": "scope:enterprise_A",
+      "schema_version": "1.0.0",
+      "scope_kind": "enterprise",
+      "dimensions": {
+        "industry": {
+          "status": "specified",
+          "values": [
+            "industry:synthetic_discrete_manufacturing"
+          ],
+          "rationale": "合成离散制造业，仅存在于本 fixture。"
+        },
+        "archetype": {
+          "status": "specified",
+          "values": [
+            "archetype:synthetic_planning_sample"
+          ],
+          "rationale": "合成样本经营原型：订单驱动、多品种小批量（仅 fixture 语义）。"
+        },
+        "enterprise": {
+          "status": "specified",
+          "values": [
+            "ent:enterprise_a"
+          ],
+          "rationale": "A 企业（合成主体）。"
+        },
+        "jurisdiction": {
+          "status": "not_applicable",
+          "rationale": "合成 fixture 不落入任何真实司法辖区：not_applicable 才是正确语义（unknown 会污染所有匹配为 unknown，见 contracts/scope-match.md §2）。"
+        }
+      },
+      "conditions": {
+        "all_of": [],
+        "any_of": [],
+        "exclusions": []
+      },
+      "valid_time": {
+        "status": "specified",
+        "valid_from": "2026-01-01",
+        "valid_to": null,
+        "knowledge_cutoff": "2026-11-01"
+      },
+      "assumptions": [
+        "企业事实仅代表 A 企业，不得直接泛化为行业规律（IR04 / DR-A23）。"
+      ],
+      "exclusions": [
+        "不覆盖 B 企业。"
+      ]
+    },
+    {
+      "scope_id": "scope:enterprise_B",
+      "schema_version": "1.0.0",
+      "scope_kind": "enterprise",
+      "dimensions": {
+        "industry": {
+          "status": "specified",
+          "values": [
+            "industry:synthetic_discrete_manufacturing"
+          ],
+          "rationale": "与 A 同一合成行业，便于 IR03（同职能不同部门不误判冲突）。"
+        },
+        "archetype": {
+          "status": "specified",
+          "values": [
+            "archetype:synthetic_planning_sample"
+          ],
+          "rationale": "与 A 同一合成原型。"
+        },
+        "enterprise": {
+          "status": "specified",
+          "values": [
+            "ent:enterprise_b"
+          ],
+          "rationale": "B 企业（合成主体）。"
+        },
+        "jurisdiction": {
+          "status": "not_applicable",
+          "rationale": "合成 fixture 不落入任何真实司法辖区：not_applicable 才是正确语义（unknown 会污染所有匹配为 unknown，见 contracts/scope-match.md §2）。"
+        }
+      },
+      "conditions": {
+        "all_of": [],
+        "any_of": [],
+        "exclusions": []
+      },
+      "valid_time": {
+        "status": "specified",
+        "valid_from": "2026-01-01",
+        "valid_to": null,
+        "knowledge_cutoff": "2026-11-01"
+      },
+      "assumptions": [
+        "B 企业事实不得与 A 企业事实互相替代。"
+      ],
+      "exclusions": [
+        "不覆盖 A 企业。"
+      ]
+    },
+    {
+      "scope_id": "scope:sample",
+      "schema_version": "1.0.0",
+      "scope_kind": "archetype",
+      "dimensions": {
+        "industry": {
+          "status": "unknown",
+          "rationale": "样本仅含两家合成企业，行业维度不可判定（unknown ≠ any，RP03）。"
+        },
+        "archetype": {
+          "status": "specified",
+          "values": [
+            "archetype:synthetic_planning_sample"
+          ],
+          "rationale": "本样本被明确限定为这一合成原型。"
+        },
+        "enterprise": {
+          "status": "specified",
+          "values": [
+            "ent:enterprise_a",
+            "ent:enterprise_b"
+          ],
+          "rationale": "样本范围显式列举，禁止隐式扩大（C07 的『明确样本范围』要求）。"
+        },
+        "jurisdiction": {
+          "status": "not_applicable",
+          "rationale": "合成 fixture 不落入任何真实司法辖区：not_applicable 才是正确语义（unknown 会污染所有匹配为 unknown，见 contracts/scope-match.md §2）。"
+        }
+      },
+      "conditions": {
+        "all_of": [],
+        "any_of": [],
+        "exclusions": []
+      },
+      "valid_time": {
+        "status": "specified",
+        "valid_from": "2026-01-01",
+        "valid_to": null,
+        "knowledge_cutoff": "2026-11-01"
+      },
+      "assumptions": [
+        "『样本存在不同组织安排』只在 A/B 两家的范围内成立，不外推。"
+      ],
+      "exclusions": [
+        "不覆盖第三家企业。",
+        "不覆盖行业层结论。"
+      ]
+    },
+    {
+      "scope_id": "scope:industry",
+      "schema_version": "1.0.0",
+      "scope_kind": "industry",
+      "dimensions": {
+        "industry": {
+          "status": "specified",
+          "values": [
+            "industry:synthetic_discrete_manufacturing"
+          ],
+          "rationale": "合成行业层。"
+        },
+        "archetype": {
+          "status": "specified",
+          "values": [
+            "archetype:synthetic_planning_sample"
+          ],
+          "rationale": "仍限定在同一合成原型内，扩张只发生在 enterprise 维度。"
+        },
+        "enterprise": {
+          "status": "any",
+          "rationale": "行业层不限定具体企业——这正是相对 scope:enterprise_A 的扩张点（DR-A23 的 machine-checkable 依据）。"
+        },
+        "jurisdiction": {
+          "status": "not_applicable",
+          "rationale": "合成 fixture 不落入任何真实司法辖区：not_applicable 才是正确语义（unknown 会污染所有匹配为 unknown，见 contracts/scope-match.md §2）。"
+        }
+      },
+      "conditions": {
+        "all_of": [],
+        "any_of": [],
+        "exclusions": []
+      },
+      "valid_time": {
+        "status": "specified",
+        "valid_from": "2026-01-01",
+        "valid_to": null,
+        "knowledge_cutoff": "2026-11-01"
+      },
+      "assumptions": [
+        "行业层主张必须有代表性证据或泛化授权（generalization_warrant），否则 G4 返回 scope_expansion。"
+      ],
+      "exclusions": [
+        "不覆盖其他行业。"
+      ]
+    }
+  ],
+  "match_expectations": [
+    {
+      "case_id": "scope-match-exact",
+      "claim_scope": "scope:enterprise_A",
+      "query_scope": "scope:enterprise_A",
+      "expected": "exact",
+      "note": "逐维 EQUAL；jurisdiction 两侧 not_applicable → exact（contracts/scope-match.md §2 第 3 条）。"
+    },
+    {
+      "case_id": "scope-match-compatible",
+      "claim_scope": "scope:industry",
+      "query_scope": "scope:enterprise_A",
+      "expected": "compatible",
+      "note": "enterprise 维度 C=any → compatible（§2 第 5 条：明确声明不限）；其余维度 exact；聚合按 §3 得 compatible。这也说明『单企业证据可用于行业主张的绑定』，但该主张是否可发布另由 G4 的 scope 扩张判定（DR-A23）。"
+    },
+    {
+      "case_id": "scope-match-partial",
+      "expected_dimension_class": "partial",
+      "dimension": "industry",
+      "claim_dimension": {
+        "status": "specified",
+        "values": [
+          "industry:synthetic_manufacturing_parent"
+        ]
+      },
+      "query_dimension": {
+        "status": "specified",
+        "values": [
+          "industry:synthetic_discrete_manufacturing"
+        ]
+      },
+      "note": "维度级 partial：Q.values ⊂ C.values（子类含于父类，经 taxonomy_fixture 的祖先闭包）→ 只能作背景/线索，不计覆盖（§2 第 8 条 + §3 硬规则）。"
+    },
+    {
+      "case_id": "scope-match-unknown",
+      "claim_scope": "scope:sample",
+      "query_scope": "scope:enterprise_A",
+      "expected": "unknown",
+      "note": "C.industry=unknown → 第 2 条 unknown：unknown 绝不当 any，也不计覆盖（RP03 / DR-A02）。"
+    },
+    {
+      "case_id": "scope-match-incompatible",
+      "claim_scope": "scope:enterprise_A",
+      "query_scope": "scope:enterprise_B",
+      "expected": "incompatible",
+      "note": "enterprise 取值不相交且均 specified → 第 9 条。两企业由不同单元实现同一职能不构成冲突（IR03），但 scope 本身不互配。"
+    },
+    {
+      "case_id": "scope-match-query-any-is-unknown",
+      "claim_scope": "scope:enterprise_A",
+      "query_scope": "scope:industry",
+      "expected": "unknown",
+      "note": "Q.enterprise=any → 第 1 条：查询侧 any 表示『客户情境未知』，不得声称适配（与 claim 侧 any 的语义相反，故用两个用例区分）。"
+    },
+    {
+      "case_id": "scope-match-unknown-not-any-dimension",
+      "dimension": "jurisdiction",
+      "claim_dimension": {
+        "status": "specified",
+        "values": [
+          "jurisdiction:synthetic_none"
+        ]
+      },
+      "query_dimension": {
+        "status": "unknown",
+        "rationale": "合成 fixture 无真实辖区。"
+      },
+      "expected_dimension_class": "unknown",
+      "note": "维度级反例：Q=unknown 不得判 exact/compatible（unknown≠any 的核心禁令，DR-A02）。"
+    }
+  ],
+  "expansion_expectations": [
+    {
+      "case_id": "scope-expansion-c08",
+      "premise_scopes": [
+        "scope:enterprise_A"
+      ],
+      "claim_scope": "scope:industry",
+      "expected_expansion": true,
+      "trigger": "存在维度 d 使 C_d.status=any 且 P_union_d.status=specified（enterprise）→ 扩张；且缺 generalization_warrant → G4 scope_expansion（DR-A23）",
+      "note": "扩张判定的算子定义见 spec/v1/tests/L0.md#scope-expansion（P1 提案，待并入 contracts/gates.md）。"
+    },
+    {
+      "case_id": "scope-expansion-c07-not-fired",
+      "premise_scopes": [
+        "scope:enterprise_A",
+        "scope:enterprise_B"
+      ],
+      "claim_scope": "scope:sample",
+      "expected_expansion": false,
+      "trigger": "C.enterprise 取值 {A,B} ⊆ 前提并集；C.industry=unknown 不构成扩张（扩张只看 C.any / C.values ⊄ P / C.specified 而 P.unknown）"
+    }
+  ]
+}
