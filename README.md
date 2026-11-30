@@ -13,7 +13,8 @@
 - **P2a 确定性纵向切片已实现并通过**：`src/core/{store,state-machine,hashes,artifact-store,budget,gates,closure,publish,retrieval,scope-match,recovery,coverage}.mjs` + `src/agents/fake-agent.mjs`；
   `node --test spec/v1/tests/p2a-*.test.mjs` **135/135 通过**；`node tools/verify-spec.mjs` **18/18**；migration `user_version=5`（001..005）。
 - 端到端证据：`p2a-10-e2e-fake-agent.test.mjs` 用 fixture 产出 `expected.json` 的裁决（7 pass / 3 needs_evidence）与可发布集合，覆盖度 7/10=0.7，并验证二次研究 `reuse_only`。
-- 仍未成立（不得标通过）：角色隔离（PR-01）、真人审核通道、网络隔离、精确 token 计量。EXP1 只有 S01–S03 草案（H1/H2 待人工、S04 需凭证）。
+- **EXP1 run-001 已真实执行并收口**：2 个 unit / 9 个 slot；已核验主张 6 条（3 家企业：钜芯科技、气派科技、华润微），unit:02 为受限证据探针；正式覆盖率 0/9（EXP1 不发布，结构性原因），候选 5/9 仅作诊断。三轮独立审核共纠正 5 处问题。详见 [`experiments/exp1/run-001/SUMMARY.md`](experiments/exp1/run-001/SUMMARY.md)。
+- 仍未成立（不得标通过）：角色隔离（PR-01）、真人审核通道、网络隔离、精确 token 计量。
 - **PR-01 探针 v2 已就绪但未执行**：`experiments/dsh-probe-v2/`（三层隔离实现 + `RUNBOOK.md` 判据）；需用户注入凭证后在 `ik-headless` 跑通才能关闭 PR-01。
 
 ## 状态（P1.1 / P0.2 原记录）
