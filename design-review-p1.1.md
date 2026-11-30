@@ -145,7 +145,7 @@
 
 | 项 | 状态 | 阻断对象 |
 |---|---|---|
-| **PR-01 宿主工具泄漏** | **探针 v2 已就绪、未执行**：`experiments/dsh-probe-v2/`（三层实现 + RUNBOOK 判据）；实现侧已按「宿主不注册业务写工具 + preset 内注册 + restrict 兜底」落地 | **P3a 角色隔离**（DSH02/DSH03）；未跑通前不得声称隔离成立 |
+| **PR-01 宿主工具泄漏** | **已实测（2026-12-01）：部分关闭**。bash/edit/write/read/web_*/job_* 在角色子会话中已不可见（restrict 生效，9 项）；但 `subagent`/`subagent_fork`/`workflow` 与宿主能力型工具 `ik_iso_spawn` 仍泄漏，L2-ISO-3 未成立 → 仍**不得**宣称角色隔离已生效 | 见 `experiments/iso-probe-report-2026-12-01.json`；后续需把嵌套 spawn 与宿主能力型工具纳入 deny，并考虑在宿主层不注册 |
 | 真人通道验证（Q11 有条件） | 未验证（headless 无 answerer） | 高风险知识发布；fail-closed 生效中 |
 | `llm_calls` 可观测性 | 未验证 | 成本类结论只能标 `delegated_estimate` |
 | 网络隔离（B5） | 未实现 | P3a 真实网络接入 |

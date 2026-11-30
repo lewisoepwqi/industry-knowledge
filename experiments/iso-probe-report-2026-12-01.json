@@ -1,0 +1,100 @@
+{
+  "date": "2026-12-01",
+  "profile": "ik-headless",
+  "dsh": "0.2.2-rc.5",
+  "method": "三层实现（宿主不注册业务写工具 / preset 内注册 / ctx.tools.restrict 兜底）；子会话内用 ctx.tools.get(name, agent) 逐个探测真实可见性",
+  "raw_evidence": "experiments/iso-probe-run-2026-12-01.jsonl",
+  "results": {
+    "verifier_visible_tools": [
+      "read_image",
+      "glob",
+      "grep",
+      "subagent",
+      "subagent_fork",
+      "workflow",
+      "ik_read_asset",
+      "ik_iso_status",
+      "ik_iso_attempt",
+      "ik_iso_spawn"
+    ],
+    "compiler_visible_tools": [
+      "read_image",
+      "glob",
+      "grep",
+      "subagent",
+      "subagent_fork",
+      "workflow",
+      "ik_write_asset",
+      "ik_iso_status",
+      "ik_iso_attempt",
+      "ik_iso_spawn"
+    ],
+    "host_visible_tools": [
+      "bash",
+      "edit",
+      "write",
+      "read",
+      "read_image",
+      "glob",
+      "grep",
+      "web_search",
+      "web_fetch",
+      "job_output",
+      "job_kill",
+      "job_list",
+      "subagent",
+      "subagent_fork",
+      "workflow",
+      "ik_iso_status",
+      "ik_iso_spawn"
+    ],
+    "restrict_denied": [
+      "bash",
+      "edit",
+      "write",
+      "read",
+      "web_search",
+      "web_fetch",
+      "job_output",
+      "job_kill",
+      "job_list"
+    ]
+  },
+  "assertions": {
+    "L2-ISO-1": "PASS（部分）：bash/edit/write/read/web_search/web_fetch/job_output/job_kill/job_list 在角色子会话中均不可见；但 subagent/subagent_fork/workflow 未在 deny 清单内，仍可见",
+    "L2-ISO-2": "PASS：verifier 尝试调用 bash → visible=false，result=NOT_ATTEMPTED_INVISIBLE",
+    "L2-ISO-3": "FAIL：角色子会话仍可见 subagent/subagent_fork/workflow；当前仅靠 delegation depth 1/1 拒绝，不是 restrict 提供的保证",
+    "role_tool_scoping": "PASS：verifier 只见 ik_read_asset，compiler 只见 ik_write_asset"
+  },
+  "new_findings": [
+    {
+      "id": "PR-01a",
+      "title": "restrict 对未知工具名是整体失败",
+      "detail": "首次传入 tool-subagent/job_run（本版本不存在）导致 restrict 抛错且一条限制都没生效，表现为完全泄漏。修正为：从错误信息的 known global tools 解析真实清单并取交集重试。",
+      "impact": "若实现方写错名单，限制会静默失效（错误只在日志里）"
+    },
+    {
+      "id": "PR-01b",
+      "title": "嵌套 spawn 工具（subagent/subagent_fork/workflow）不在 deny 清单中",
+      "detail": "角色子会话仍能看到这三个工具；实际阻断依赖 delegation depth=1，而非权限层。",
+      "impact": "L2-ISO-3 未成立；若 depth 配置变化即失效"
+    },
+    {
+      "id": "PR-01c",
+      "title": "宿主工具 ik_iso_spawn（具备 spawn 能力）泄漏进角色子会话",
+      "detail": "host 模式注册的工具未被 restrict 清单覆盖，子会话可见。业务上等价于「角色拿到了一个能发起子任务的工具」。",
+      "impact": "宿主层注册任何能力型工具都必须纳入 deny 清单"
+    },
+    {
+      "id": "PR-01d",
+      "title": "子会话无法读取宿主 /tmp 的探针日志",
+      "detail": "子代理的运行环境与宿主 /tmp 不共享（独立 tmpfs），RUNBOOK 原有的「读 /tmp/ik-iso-results.jsonl」取证方式在子会话内不可用。"
+    },
+    {
+      "id": "PR-01e",
+      "title": "只读工具 glob/grep/read_image 仍可见",
+      "detail": "三者可读工作区文件；对 verifier 读取证据是合理的，但需要显式声明为允许项，而不是默认遗留。"
+    }
+  ],
+  "verdict": "PR-01 部分关闭：主要泄漏（bash/edit/write/read/web/job）已被三层方案阻断并有实测；嵌套 spawn 与宿主能力型工具仍泄漏，L2-ISO-3 未成立，因此**不得宣称「角色隔离已生效」**。"
+}

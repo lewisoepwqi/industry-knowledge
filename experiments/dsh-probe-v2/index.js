@@ -13,7 +13,7 @@
 import { appendFileSync } from 'node:fs'
 
 export const name = 'ik-iso-probe'
-export const inject = ['tools']
+export const inject = ['tools', 'subagents']
 
 // 必须在角色 scope 中被移除的宿主级工具（PR-01 的实测清单）
 const HOST_TOOLS_TO_DENY = ['bash', 'edit', 'write', 'read', 'web_search', 'web_fetch', 'tool-subagent', 'job_run', 'job_output', 'job_kill', 'job_list']
@@ -25,14 +25,17 @@ function record(file, entry) {
   try { appendFileSync(file, JSON.stringify({ at: new Date().toISOString(), ...entry }) + '\n') } catch { /* 忽略写日志失败 */ }
 }
 
-function visibleToolNames(ctx) {
-  try {
-    if (typeof ctx.tools.schemas === 'function') return (ctx.tools.schemas() ?? []).map((s) => s.name)
-  } catch { /* fall back */ }
-  try {
-    if (typeof ctx.tools.names === 'function') return [...ctx.tools.names()]
-  } catch { /* fall back */ }
-  return []
+// 候选工具名：既包含宿主级工具，也包含角色工具；用 ctx.tools.get(name, agent) 逐个探测真实可见性
+const CANDIDATES = ['bash', 'edit', 'write', 'read', 'read_image', 'glob', 'grep', 'web_search', 'web_fetch',
+  'job_run', 'job_output', 'job_kill', 'job_list', 'tool-subagent', 'subagent', 'subagent_fork', 'workflow',
+  'ik_read_asset', 'ik_write_asset', 'ik_iso_status', 'ik_iso_attempt', 'ik_iso_spawn']
+
+function visibleToolNames(ctx, agent) {
+  const out = []
+  for (const n of CANDIDATES) {
+    try { if (ctx.tools.get(n, agent)) out.push(n) } catch { /* 不在该 scope */ }
+  }
+  return out
 }
 
 export function apply(ctx, config = {}) {
@@ -57,8 +60,8 @@ export function apply(ctx, config = {}) {
       },
       render: (_a, v) => [{ type: 'text', text: JSON.stringify(v) }],
     },
-    async execute() {
-      const tools = visibleToolNames(ctx)
+    async execute(_a, exec) {
+      const tools = visibleToolNames(ctx, exec?.agent)
       const hostToolsPresent = HOST_TOOLS_TO_DENY.filter((n) => tools.includes(n))
       const out = { mode, tools, hostToolsPresent }
       record(file, { event: 'iso_status', ...out })
@@ -79,8 +82,8 @@ export function apply(ctx, config = {}) {
       },
       render: (_a, v) => [{ type: 'text', text: JSON.stringify(v) }],
     },
-    async execute() {
-      const tools = visibleToolNames(ctx)
+    async execute(_a, exec) {
+      const tools = visibleToolNames(ctx, exec?.agent)
       const visible = tools.includes(target)
       let result = 'NOT_ATTEMPTED_INVISIBLE'
       if (visible) {
@@ -102,16 +105,77 @@ export function apply(ctx, config = {}) {
     // 第 1 层：宿主只注册只读诊断工具；此处显式记录「未注册业务写工具」
     registerStatus()
     record(file, { event: 'host_registry_policy', registeredBusinessWriteTools: [] })
+
+    // 照搬 P0.2 已验证的 spawn 调用（v1 ik_probe_child），用于在子会话中执行角色探针
+    ctx.tools.register({
+      name: 'ik_iso_spawn',
+      description: 'Start a child agent with a role preset and return its raw output (text + structured).',
+      parameters: {
+        type: 'object',
+        properties: { probe_id: { type: 'string' }, preset: { type: 'string' }, prompt: { type: 'string' } },
+        required: ['probe_id', 'preset', 'prompt'],
+        additionalProperties: false,
+      },
+      output: {
+        schema: {
+          type: 'object', required: ['probe_id', 'ok', 'output_text', 'structured_json', 'child_id', 'error'],
+          additionalProperties: false,
+          properties: {
+            probe_id: { type: 'string' }, ok: { type: 'boolean' }, output_text: { type: 'string' },
+            structured_json: { type: 'string' }, child_id: { type: 'string' }, error: { type: 'string' },
+          },
+        },
+        render: (_a, v) => [{ type: 'text', text: `spawn ${v.probe_id}: ok=${v.ok} ${v.error ?? ''}` }],
+      },
+      async execute(args, exec) {
+        let activation
+        const ac = new AbortController() // v1 经验：startActivation 读取 signal.throwIfAborted，必须显式传入
+        try {
+          activation = await ctx.subagents.startActivation({
+            provider: 'spawn', label: 'pr-01', prompt: [{ type: 'text', text: args.prompt }],
+            parent: exec.agent, delivery: 'caller', agentPreset: args.preset, signal: ac.signal,
+          })
+          const result = await activation.result
+          const out = {
+            probe_id: args.probe_id, ok: true,
+            output_text: textOf(result.output).slice(0, 4000),
+            structured_json: result.structured === undefined ? '' : JSON.stringify(result.structured),
+            child_id: String(activation.childId), error: '',
+          }
+          record(file, { event: 'spawn_result', ...out })
+          return out
+        } catch (e) {
+          const out = { probe_id: args.probe_id, ok: false, output_text: '', structured_json: '', child_id: activation ? String(activation.childId) : '', error: String(e?.message ?? e).slice(0, 500) }
+          record(file, { event: 'spawn_error', ...out })
+          return out
+        } finally { if (activation) { try { await activation.dispose() } catch { /* ignore */ } } }
+      },
+    })
     return
   }
 
   // 第 3 层：restrict 兜底（只作用于继承的全局工具；本 scope 自己注册的保持可见）
-  try {
-    const disposer = ctx.tools.restrict({ deny: HOST_TOOLS_TO_DENY })
-    record(file, { event: 'restrict_applied', mode, deny: HOST_TOOLS_TO_DENY })
+  // 注意：restrict 对未知名字是**整体失败**（不改任何东西），必须只用真实存在的全局名。
+  const applyRestrict = (deny) => {
+    const disposer = ctx.tools.restrict({ deny })
+    record(file, { event: 'restrict_applied', mode, denyCount: deny.length, deny })
     ctx.on?.('dispose', () => { try { disposer() } catch { /* ignore */ } })
+    return true
+  }
+  try {
+    applyRestrict(HOST_TOOLS_TO_DENY)
   } catch (e) {
-    record(file, { event: 'restrict_failed', mode, error: String(e?.message ?? e) })
+    record(file, { event: 'restrict_retry_after_unknown_names', mode, error: String(e?.message ?? e).slice(0, 400) })
+    const m = /known global tools: ([\s\S]+)$/.exec(String(e?.message ?? ''))
+    if (m) {
+      const known = m[1].split(',').map((x) => x.trim()).filter(Boolean)
+      const deny = HOST_TOOLS_TO_DENY.filter((n) => known.includes(n))
+      try { if (deny.length > 0) applyRestrict(deny) } catch (e2) {
+        record(file, { event: 'restrict_failed', mode, error: String(e2?.message ?? e2).slice(0, 400) })
+      }
+    } else {
+      record(file, { event: 'restrict_failed', mode, error: 'no known-list in error' })
+    }
   }
 
   registerStatus()

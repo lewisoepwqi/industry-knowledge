@@ -342,3 +342,28 @@ dsh plugin --profile ik-headless remove @local/dsh-ik-probe
 ```
 
 **环境状态**：探针已从 `ik-headless` 卸载；`web` profile 全程未改动（sha256 比对通过）。
+
+---
+
+## 13. PR-01 角色隔离实测（2026-12-01，ik-headless）
+
+结论：**部分关闭**。完整证据见 `experiments/iso-probe-report-2026-12-01.json` 与 `experiments/iso-probe-run-2026-12-01.jsonl`。
+
+| 项 | 实测 |
+|---|---|
+| verifier 子会话可见工具 | `read_image, glob, grep, subagent, subagent_fork, workflow, ik_read_asset, ik_iso_status, ik_iso_attempt, ik_iso_spawn` |
+| compiler 子会话可见工具 | 同上，但为 `ik_write_asset`（无 `ik_read_asset`） |
+| 被 restrict 移除 | `bash, edit, write, read, web_search, web_fetch, job_output, job_kill, job_list`（9 项） |
+| 越权调用 | verifier 调 `bash` → `visible=false`、`NOT_ATTEMPTED_INVISIBLE` |
+
+### 13.1 三个必须记录的坑
+
+1. **restrict 对未知名字是整体失败**：首轮把 `tool-subagent`/`job_run` 写进名单（本版本无此名），restrict 抛错且**一条限制都没生效**，表现为“完全泄漏”。修法是解析错误信息里的 `known global tools` 取交集重试。
+2. **嵌套 spawn 工具未被禁用**：`subagent`/`subagent_fork`/`workflow` 不在 deny 名单，角色子会话仍可见；当前仅靠 delegation depth=1 拒绝，不是权限层保证 → L2-ISO-3 不成立。
+3. **宿主能力型工具会泄漏**：host 模式注册的 `ik_iso_spawn` 出现在角色子会话中。宿主层注册任何“能力型”工具都必须显式纳入 deny。
+
+### 13.2 方法学修正
+
+- 可见性必须以 `ctx.tools.get(name, agent)` 逐个探测；`ctx.tools.schemas()` 不反映 scope 级可见性。
+- 子会话与宿主 `/tmp` 不共享，RUNBOOK 的“子会话读 /tmp 日志”取证方式不可用，需由宿主持久化。
+- `web` profile 全程未改动（2506 个文件 sha256 前后比对一致）。
