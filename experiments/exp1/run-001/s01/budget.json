@@ -1,0 +1,193 @@
+{
+  "budget_id": "budget:exp1_first_run",
+  "task_id": "task:exp1_osat_planning_probe",
+  "spec_revision": 1,
+  "contract_ref": "spec/v1/contracts/budget.md",
+  "status": "draft_for_execution",
+  "note": "本文件是 EXP1 的预算参数与记账口径。全局候选上限来自 contracts/budget.md §1（proposed，Q5 待确认）；首次实验实际配置是它的严格子集。任何上调必须走 spec 修订（spec_revision + 1）并留痕，不允许执行期静默放宽。",
+  "global_candidate_upper_bounds": {
+    "source": "contracts/budget.md §1（proposed）",
+    "max_units": 4,
+    "max_search_calls": 60,
+    "max_fetch_attempts": 60,
+    "max_model_calls": 60,
+    "max_input_output_tokens": 400000,
+    "max_elapsed_seconds_wall": 3600,
+    "max_elapsed_seconds_active": 2400,
+    "max_cost": null,
+    "max_verifier_rounds": 12
+  },
+  "first_run_actual": {
+    "rationale_scope": "首次真实探针：2 个 Unit、9 个 required slot，目标是打通链路并拿到可核查的真实知识资产，不是拿满覆盖。",
+    "max_units": 2,
+    "max_search_calls": 16,
+    "max_fetch_attempts": 16,
+    "max_included_sources": 12,
+    "max_model_calls": 12,
+    "max_input_output_tokens": 120000,
+    "max_chars": 480000,
+    "max_elapsed_seconds_wall": 3600,
+    "max_elapsed_seconds_active": 2400,
+    "max_cost": null,
+    "max_verifier_rounds": 6,
+    "delta_vs_global": {
+      "max_units": "4 → 2（只研究 1 条职能链，不做行业面）",
+      "max_search_calls": "60 → 16（2 Unit × 8 上限，含反证检索）",
+      "max_fetch_attempts": "60 → 16（与搜索同量；实测 ~30% 失败率下仍够 11 份入选）",
+      "max_model_calls": "60 → 12（每 Unit 5 次委派：研究 2 + 编译 1 + 验证 2，另留 2 次返修）",
+      "max_input_output_tokens": "400000 → 120000（约 480k 字符硬闸；无 usage 回传时按字符计）",
+      "max_verifier_rounds": "12 → 6（2 Unit × 2 轮 + 2 轮全局返修余量）",
+      "elapsed": "保持 3600 wall / 2400 active；首次实验靠 Unit 串行控制实际耗时"
+    }
+  },
+  "unit_allocations": [
+    {
+      "unit_id": "unit:01",
+      "search_calls": 8,
+      "fetch_attempts": 8,
+      "included_sources": 6,
+      "tokens": 60000,
+      "verifier_rounds": 2,
+      "wall_clock_seconds": 1500,
+      "required_slot_count": 4,
+      "min_viable_check": "search_calls 8 ≥ 4、model_calls 5 ≥ 4、verifier_rounds 2 ≥ 1（通过）",
+      "agent_invocations": 5
+    },
+    {
+      "unit_id": "unit:02",
+      "search_calls": 7,
+      "fetch_attempts": 7,
+      "included_sources": 5,
+      "tokens": 50000,
+      "verifier_rounds": 2,
+      "wall_clock_seconds": 1200,
+      "required_slot_count": 5,
+      "min_viable_check": "search_calls 7 ≥ 5、model_calls 5 ≥ 4、verifier_rounds 2 ≥ 1（通过）",
+      "agent_invocations": 5
+    }
+  ],
+  "sum_check": {
+    "search_calls": 15,
+    "fetch_attempts": 15,
+    "included_sources": 11,
+    "tokens": 110000,
+    "verifier_rounds": 4,
+    "wall_clock_seconds": 2700,
+    "against_limits": {
+      "search_calls": "15 ≤ 16",
+      "fetch_attempts": "15 ≤ 16",
+      "included_sources": "11 ≤ 12",
+      "tokens": "110000 ≤ 120000",
+      "verifier_rounds": "4 ≤ 6",
+      "wall_clock_seconds": "2700 ≤ 3600",
+      "agent_invocations": "10 ≤ 12"
+    },
+    "verdict": "PLAN_VALID（S03 仍需用同一算法重算一次，不得引用本文件结论代替校验）",
+    "agent_invocations": 10
+  },
+  "gates": {
+    "workspace": {
+      "max_concurrent_external_calls": 2,
+      "contract_default": 4,
+      "exp1_note": "首次实验取更小值，目的是让成本与调用可归因；跨 run 并发在 EXP1 只有 1 个 run。"
+    },
+    "run": {
+      "max_concurrent_units": 1,
+      "contract_default": 2,
+      "exp1_note": "两个 Unit 串行执行，避免并行时来源筛选与预算归因混淆；串行是实验选择，不是契约要求。"
+    },
+    "unit": {
+      "max_concurrent_calls": 1,
+      "contract_default": 1,
+      "exp1_note": "Unit 内串行轮次；限流类错误（429/超时）退避重试计入预算，权限与 Schema 类错误不重试。"
+    },
+    "ledger": {
+      "reserve_before_call": true,
+      "settle_after_return": true,
+      "crash_recovery": "reserved 且 attempt 已终止 → expired_unknown，settled_amount = reserved_amount（保守计入）",
+      "budget_exhausted_action": "不再发起新调用，保存现有产物，stop_reason=budget_exhausted"
+    }
+  },
+  "stop_params": {
+    "max_rounds_per_unit": 4,
+    "saturation_rounds": 2,
+    "saturation_definition": "no_new_effective_evidence_and_key_strategies_attempted",
+    "stalled_rule": "连续 2 轮 slot 状态集合不变，且新增证据全部来自同一来源家族或其 relationship 仅为 contextualizes",
+    "strategies_attempted_rule": "unit 的每条来源策略（含至少 1 条反证策略）都有对应 SearchLog 记录",
+    "min_viable": {
+      "search_calls_per_unit": "≥ required_slot 数",
+      "model_calls_per_unit": 4,
+      "verifier_rounds_per_unit": 1
+    },
+    "stop_reason_enum": [
+      "reuse_sufficient",
+      "coverage_sufficient",
+      "saturation",
+      "budget_exhausted",
+      "no_accessible_evidence",
+      "dependency_blocked",
+      "manual_cancel",
+      "technical_failure"
+    ],
+    "allow_ending_with_gaps": true,
+    "exp1_reuse_sufficient_reachable": false,
+    "exp1_reuse_note": "base_release_id=release:empty，S02 为 N/A，因此 reuse_sufficient 在 EXP1 不可达；出现该值应视为记账错误。",
+    "hard_caps_are_not_targets": "搜索与获取上限不是最低要求；覆盖率不是知识数量的代理指标。"
+  },
+  "accounting": {
+    "budget_mode": "counted_with_unknown_usage",
+    "budget_mode_meaning": "调次数（search/fetch/agent_invocation/verifier_round）为真实计数；token 与货币成本在 provider 不回传 usage 时记 unknown，并在报告中显式披露不可比。",
+    "budget_mode_enum": {
+      "counted": "全部调用均有真实 usage 回传",
+      "counted_with_unknown_usage": "调用次数真实，部分或全部 usage 缺失（EXP1 默认）",
+      "delegated_estimate": "按委派估算，参与成本对比时必须标「不可比」"
+    },
+    "separate_counters": {
+      "agent_invocations": "一次角色委派 execute = 1，含失败与重试（按 attempt 计）；对应 research.schema 的 model_calls",
+      "llm_calls": "角色内部模型往返次数；宿主不回传时记 unknown，若 provider 提供 usage 则按响应汇总，单独列示，不并入 agent_invocations",
+      "search_calls": "每次搜索 provider 调用 = 1（含空结果）",
+      "fetch_attempts": "每次抓取尝试 = 1（含 4xx/5xx/超时）",
+      "verifier_rounds": "一次完整独立验证轮次 = 1（首次验证与每次返修各计 1）"
+    },
+    "token_policy": {
+      "basis": "max_input_output_tokens 以 token 计；provider 无 usage 时以字符上限 × 1/4 作为等效硬闸（contracts/budget.md §6 的保守换算）",
+      "max_chars": 480000,
+      "chars_per_token_assumption": 4,
+      "overflow_action": "截断或拒绝继续，记录 truncated=true 与 unknown，不得静默超限",
+      "forbidden": "不得用模型自报 token 数代替运行计数"
+    },
+    "unknown_handling": [
+      "usage 缺失 → metrics.tokens_or_unknown = \"unknown\"，cost_or_unknown = \"unknown\"",
+      "崩溃或取消导致用量不可知 → ledger 行 status=expired_unknown，settled_amount 取 reserved_amount",
+      "报告中所有 unknown 必须成对出现（哪个计数项、为什么、影响哪个结论的可比性）",
+      "存在 unknown 时，成本结论只能用于内部效率判断，不得用于与外部基线做定量对比"
+    ],
+    "cost_log_fields": [
+      "record_id",
+      "run_id",
+      "unit_id",
+      "stage",
+      "role",
+      "attempt",
+      "call_kind",
+      "provider",
+      "model_id",
+      "started_at",
+      "ended_at",
+      "elapsed_ms",
+      "input_chars",
+      "output_chars",
+      "tokens_or_unknown",
+      "usage_source",
+      "cost_or_unknown",
+      "budget_mode",
+      "reserved_amount",
+      "settled_amount",
+      "ledger_status",
+      "error_code",
+      "artifact_refs",
+      "notes"
+    ]
+  },
+  "why_not_60_60_60": "60/60/60/400k/12 是 4 个 Unit、满返修、含行业面扫描的候选上限；EXP1 只做 1 条职能链（2 Unit / 9 slot），用满额配置会把「能否生产出可验证知识」这一核心问题淹没在成本与筛选噪声里，也无法判断单位知识成本，因此首次实验取壳子集并把差额留给 P4 扩容。"
+}

@@ -14,7 +14,8 @@
   },
   "target_scope": {
     "industry_ids": [],
-    "archetype_ids": [
+    "archetype_ids": [],
+    "candidate_archetype_ids": [
       "archetype:osat_service_candidate"
     ],
     "jurisdiction": [
@@ -45,7 +46,7 @@
   ],
   "questions": [
     "OSAT 服务企业的生产运营价值链中，生产计划职能承担哪些工作活动，与哪些业务能力相关？（对应 CQ04 / CQ06）",
-    "生产计划职能由哪些组织单元承担，存在哪些可识别的组织实现模式，各模式的适用条件是什么？（对应 CQ07 / CQ08；CQ07 在 cq-registry 中为 blocked_by_decision，本轮只作为研究目标，不声明为已获支持的能力问题）",
+    "生产计划职能由哪些组织单元承担，存在哪些可识别的组织实现模式，各模式的适用条件是什么？（对应 CQ07 / CQ08；Q2 已裁决，CQ07/CQ08 为 ready，realized_via/implemented_by 已启用——ADR-0009/ADR-0010，predicates registry 1.2.0）",
     "生产计划相关岗位（Position）如何设置、承担哪些职责、要求哪些胜任力（Competency）？招聘信息最多能支持到什么程度？（对应 CQ09 / CQ10 / CQ11）",
     "是否存在与上述模式相反的组织安排或反例？成效证据是否可获得；若不可获得，应如何记录为缺口而不是结论？（对应 CQ13 的实践案例部分与 CQ14 的反证部分）"
   ],
@@ -75,7 +76,9 @@
     "max_input_output_tokens": 120000,
     "max_elapsed_seconds": 3600,
     "max_cost": null,
-    "max_verifier_rounds": 6
+    "max_verifier_rounds": 6,
+    "max_chars": 480000,
+    "max_agent_invocations": 12
   },
   "review_policy_id": "review-policy-exp1-v1",
   "output_requirements": [
@@ -97,12 +100,59 @@
   "base_release_id": "release:empty",
   "created_at": "2026-11-30T11:40:00Z",
   "supersedes_spec_revision": null,
+  "scopes": [
+    {
+      "scope_id": "scope:exp1_unit01",
+      "schema_version": "1.0.0",
+      "dimensions": {
+        "industry": { "status": "unknown", "values": [], "rationale": "GB/T 4754 行业编码尚未解析；industry_ids 为空不等于 any（D03）" },
+        "archetype": { "status": "unknown", "values": [], "rationale": "archetype:osat_service_candidate 为候选 ID，未注册解析，不得视为已注册经营原型" },
+        "enterprise": { "status": "unknown", "values": [], "rationale": "本 Unit 研究组织实现模式，不绑定特定企业；单企业观察只能表达为企业级事实" },
+        "jurisdiction": { "status": "specified", "values": ["CN"] }
+      },
+      "conditions": { "all_of": [], "any_of": [], "exclusions": [] },
+      "valid_time": { "status": "specified", "valid_from": "2026-11-30", "valid_to": null, "knowledge_cutoff": "2026-11-30" },
+      "assumptions": [
+        "archetype 候选未解析；scope_match 由人工裁决并记 unknown，unknown 不作 compatible",
+        "境外实践只作对照，须在主张 scope 或 limitations 中显式标注管辖地与情境差异"
+      ],
+      "exclusions": [
+        "独立晶圆制造（Foundry）与芯片设计（Fabless）业务",
+        "封测设备与封装材料的制造",
+        "企业财务、资本市场表现与并购事项",
+        "产品级工艺参数与设备选型细节"
+      ]
+    },
+    {
+      "scope_id": "scope:exp1_unit02",
+      "schema_version": "1.0.0",
+      "dimensions": {
+        "industry": { "status": "unknown", "values": [], "rationale": "GB/T 4754 行业编码尚未解析；industry_ids 为空不等于 any（D03）" },
+        "archetype": { "status": "unknown", "values": [], "rationale": "archetype:osat_service_candidate 为候选 ID，未注册解析" },
+        "enterprise": { "status": "unknown", "values": [], "rationale": "岗位与职责研究不绑定特定企业；招聘信息只支持受限主张" },
+        "jurisdiction": { "status": "specified", "values": ["CN"] }
+      },
+      "conditions": { "all_of": [], "any_of": [], "exclusions": [] },
+      "valid_time": { "status": "specified", "valid_from": "2026-11-30", "valid_to": null, "knowledge_cutoff": "2026-11-30" },
+      "assumptions": [
+        "能力要求只到 Competency 粒度；Skill/KnowledgeArea/Qualification 未启用（CQ11 deferred、CQ12 partial）",
+        "scope_match 由人工裁决并记 unknown，unknown 不作 compatible"
+      ],
+      "exclusions": [
+        "独立晶圆制造（Foundry）与芯片设计（Fabless）业务",
+        "封测设备与封装材料的制造",
+        "企业财务、资本市场表现与并购事项",
+        "产品级工艺参数与设备选型细节"
+      ]
+    }
+  ],
   "units": [
     {
       "unit_id": "unit:01",
       "spec_revision": 1,
       "question": "在 OSAT 服务企业的生产运营价值链中，生产计划职能由哪些组织单元承担、以何种组织实现模式分层，各模式在什么条件下出现，是否有可核查的成效证据？（cq=CQ07；适用条件参考 CQ08；成效部分落在绩效域，允许以缺口结束）",
       "cq_id": "CQ07",
+      "cq_ids": ["CQ07", "CQ08"],
       "scope_id": "scope:exp1_unit01",
       "required_answer_slots": [
         {
@@ -162,7 +212,7 @@
         "招聘信息最多支持「该企业对外发布的任职或岗位描述」这一受限主张，不能证明实际组织架构、实际汇报关系或实际任职者能力（04 §5）。",
         "同一模式的多个来源若属转载、同源简报或同一发布者多域名，按 source lineage 合并为一条支持，不计为独立证据（04 §6）。",
         "统计或成效主张必须提供 statistical_basis；缺少分母、样本范围或统计方法的主张只能为 candidate，并标记 needs_evidence，不得写成结论。",
-        "每个模式主张须执行至少 1 次反证检索（寻找未采用该模式或采用相反安排的证据），并在 SearchLog 中记录查询与结论；豁免须按 protocol §4.3 记录理由。"
+        "每个模式主张须执行至少 1 次反证检索（寻找未采用该模式或采用相反安排的证据），并在 SearchLog 中记录查询与结论；豁免须按 protocol §4.1 记录理由。"
       ],
       "dependency_ids": [],
       "priority": 1,
@@ -185,8 +235,9 @@
     {
       "unit_id": "unit:02",
       "spec_revision": 1,
-      "question": "在 OSAT 服务企业的生产运营中，生产计划相关岗位（Position）如何设置、承担哪些活动与职责、要求哪些胜任力（Competency），并随组织实现模式与情境如何变化？（主 CQ09；职责对应 CQ10，能力对应 CQ11；CQ11 在当前 registry 中为 blocked_by_decision，本轮只研究到 Competency 粒度）",
+      "question": "在 OSAT 服务企业的生产运营中，生产计划相关岗位（Position）如何设置、承担哪些活动与职责、要求哪些胜任力（Competency），并随组织实现模式与情境如何变化？（主 CQ09；职责对应 CQ10，能力对应 CQ11；CQ11 在当前 registry 中为 deferred（Skill/KnowledgeArea 未启用），本轮只研究到 Competency 粒度）",
       "cq_id": "CQ09",
+      "cq_ids": ["CQ09", "CQ10", "CQ11"],
       "scope_id": "scope:exp1_unit02",
       "required_answer_slots": [
         {

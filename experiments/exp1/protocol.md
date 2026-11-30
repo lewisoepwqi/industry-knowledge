@@ -131,7 +131,7 @@ constraint: 不得用模型记忆或互联网常识代替「存量知识」，�
 
 - 只允许 `add_entity / propose_claim_revision / add_scope / attach_evidence_binding / add_inference / flag_conflict / propose_deprecation / propose_taxonomy_mapping`。
 - 实体归一：同名不等于同实体；异名同职能必须建可追溯映射而非合并（`OrganizationUnit` 必须带 enterprise 身份）。
-- 类型与谓词只能使用 `status=active` 且 `mvp_enabled=true` 的对象；`OrganizationPattern` 可用，但 `realized_via / implemented_by` 当前为 `proposed`，**不得使用**，模式关系只能用 `realizes_function / function_realized_by / executes / accountable_for / performs` 表达，表达不出的部分写入 `conflict-report.json` 的 `ontology_gap`。
+- 类型与谓词只能使用 `status=active` 且 `mvp_enabled=true` 的对象；`OrganizationPattern` 可用，`realized_via / implemented_by` 已按 ADR-0010（OCP-001，落地 Q2）转 active（predicates registry 1.2.0），模式关系可直接用其表达；`realizes_function / function_realized_by / executes / accountable_for / performs` 仍可用于单元—职能—活动对应。表达不出的部分写入 `conflict-report.json` 的 `ontology_gap`，不得自创谓词。
 - Scope 不得由 Compiler 放宽；unknown 不得改成 any。
 - 输出 patch 必须带 `base_release_id=release:empty`、`content_hash`、每操作的 `depends_on_op_ids`。
 
@@ -289,7 +289,7 @@ constraint: 不得用模型记忆或互联网常识代替「存量知识」，�
 
 | Unit | cq_id | 理由 | 偏离与处理 |
 |---|---|---|---|
-| unit:01 | CQ07 | 「同一职能有哪些组织实现模式」直接对应模式存在性、单元对应与适用条件 | CQ07 在 `cq-registry.json` 中为 `blocked_by_decision`，且其所需谓词 `realized_via` / `implemented_by` 为 `proposed`。本轮只用 active 谓词（`realizes_function` / `executes` / `accountable_for` / `performs`）编码；无法编码的模式关系写入 `conflict-report.ontology_gap`，不得自创谓词。 |
-| unit:02 | CQ09 | 「哪些岗位角色承担特定活动」覆盖岗位存在性、活动—岗位链与职责 | 同一 Unit 同时覆盖 CQ10（职责）与 CQ11（能力）；`cq_id` 为单值字段，无法表达多 CQ 覆盖，已在 `slot` 描述中逐条标注对应 CQ。CQ11 亦为 `blocked_by_decision`，本轮只到 Competency 粒度。 |
+| unit:01 | CQ07 | 「同一职能有哪些组织实现模式」直接对应模式存在性、单元对应与适用条件 | CQ07 已 ready（Q2 裁决，ADR-0009）；`realized_via` / `implemented_by` 已启用（ADR-0010，predicates registry 1.2.0），可直接编码模式关系；单元—职能—活动对应仍用 `executes` / `accountable_for` / `performs` / `realizes_function`。仍无法编码的关系写入 `conflict-report.ontology_gap`，不得自创谓词。 |
+| unit:02 | CQ09 | 「哪些岗位角色承担特定活动」覆盖岗位存在性、活动—岗位链与职责 | 同一 Unit 同时覆盖 CQ10（职责）与 CQ11（能力），已用 `cq_ids[]` 表达（v1.1）；CQ11 为 `deferred`（Skill/KnowledgeArea 未启用），本轮只到 Competency 粒度。 |
 
 EXP1 不对应 CQ 的 part：`CQ13`（实践案例）与 `CQ14`（反例）只作为研究问题 4 与反证策略的来源，不作为独立 Unit，以避免超出 2 Unit 的硬约束。

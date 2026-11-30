@@ -1,0 +1,29 @@
+{
+  "artifact_id": "artifact:exp1_001_s01_spec_frozen",
+  "artifact_type": "spec_frozen",
+  "schema_version": "1.0.0",
+  "run_id": "run:exp1_001",
+  "unit_id": null,
+  "stage": "S01",
+  "attempt": 1,
+  "parent_artifact_ids": [],
+  "created_at": "2026-11-30T12:07:28.395Z",
+  "payload_ref": "research-spec.json",
+  "spec_revision": 1,
+  "spec_hash": "sha256:13b86c27e8ba1103367ea7cc1d98e1715a22430a51c57c77d9a9d2724f431ddc",
+  "budget_hash": "sha256:9daf03a091163d2a9b1b3b334c6dfccd6b04d443a9440d3aefccfc22c37de5c1",
+  "hash_algorithm": "H('artifact', value) = sha256('dsh-ik:v1:artifact\\0' + CJ(value))；CJ 为 RFC 8785 JCS profile（contracts/hashes.md §1/§5；非整数必须 {\"$dec\":\"...\"}）；与 tools/verify-spec.mjs hash-vectors 参考实现一致",
+  "content_hash_projection": "content_hash = H(\"artifact\", {spec_hash, budget_hash, spec_revision, run_id, stage, attempt})",
+  "freeze_status": "draft_pending_H1",
+  "h1_check": {
+    "status": "pending",
+    "required_confirmations": [
+      "archetype 候选（archetype:osat_service_candidate）可接受，未当作已注册原型",
+      "排除项完整（Foundry/Fabless、设备材料制造、财务资本市场、工艺参数）",
+      "unknown 维度未被当作 any（industry/archetype/enterprise）",
+      "jurisdiction=CN 与 as_of=2026-11-30 正确"
+    ],
+    "note": "H1 未确认前不得进入 S04；本文件为草案冻结，确认后 freeze_status 改为 frozen 并记录 reviewer_id（人工，不得模型自报）"
+  },
+  "content_hash": "sha256:1501b992ee07a44251f96a1d75e4ff6d1460c31984d0b1fa36511d2cb77c7983"
+}

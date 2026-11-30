@@ -1,6 +1,6 @@
 # EXP1 — 首次真实知识生产探针（研究规格包）
 
-> 状态：**规格草案**（待 lead 与业务方确认后执行）。本包只含研究规格与问题，不含任何研究结论、证据或事实性主张。
+> 状态：**规格已对齐 v1.1 并通过 schema 校验**（2026-11-30）；`run-001/` 执行包已起草（S01–S03 草案），**H1/H2 人工检查点待确认，S04 未启动**。本包不含任何研究结论、证据或事实性主张。
 
 ## 1. 目的
 
@@ -75,18 +75,32 @@ EXP1 要在**不依赖完整插件与数据库**的前提下，用「文件交�
 | 覆盖率好看但来源同一家族 | 转载/同源未去重，独立性失效 | 按 lineage 重算 `included_sources`，把覆盖率降回真实值 |
 | 成本很低但主张很强 | 可能用常识补写 | 抽查引文与定位；任何无定位主张降为 `needs_evidence` |
 
-## 6. 与 `spec/v1` 的关系与已知缺口
+## 6. 与 `spec/v1` 的关系（原 8 项缺口已在 v1.1 关闭）
 
-本包按 `spec/v1` 的字段与枚举编写，并在实现过程中发现以下规格缺口（**只记录，不改 spec**）：
+本包原登记的 8 项 schema 缺口已全部在 `spec/v1` v1.1（P1.1）修复（见 `design-review-p1.1.md` §3）。2026-11-30 本包按 v1.1 对齐，并用固定校验器（Python jsonschema 4.10.3 + FormatChecker，`tools/validate_instance.py`）校验通过：
 
-1. `research_spec` 为 `additionalProperties:false` 且无 `units` 字段，而本任务要求 spec 内含 `units` → 本文件以「spec 字段 + `units`」组织，`units` 属 EXP1 局部扩展。
-2. `research_unit` 为 `additionalProperties:false` 且无 `notes` 字段，无法按任务要求在 `notes` 记录 CQ 映射理由或 `cq_id=null` 的原因 → 本包改用 `question` / `evidence_requirements` / `protocol.md §10` 承载。
-3. `research_unit.cq_id` 是单值，无法表达一个 Unit 覆盖多个 CQ（unit:02 实际覆盖 CQ09/CQ10/CQ11）→ 建议改为 `cq_ids[]` 或增加 `secondary_cq_ids`。
-4. `budget_allocation` 的 `properties` 用 `max_*` 前缀，`required` 却用无前缀的 `search_calls` 等 7 个键，在 `additionalProperties:false` 下**不可满足**；且 `max_rounds` 与 `stop_policy.max_rounds` 语义重叠 → 本包采用 `required` 列出的 7 个无前缀键。
-5. `research_spec` 不内嵌 Scope 对象，`unit.scope_id` 在 spec 内无法解析 → EXP1 只声明 scope 意图，`scope_match` 由人工裁决并记 `unknown`（unknown 不作 `compatible`）。
-6. `target_scope.archetype_ids` 只有字符串数组，无法区分「已注册原型」与「候选待解析」→ 本包用 `assumptions` 显式声明候选。
-7. `budget_limits` 无字符上限字段与货币单位字段（`budget.md §6` 要求 `max_chars`）→ 本包在 `budget.json` 侧补充 `max_chars`。
-8. `metrics` 无 `agent_invocations` / `llm_calls` 字段（只有 `model_calls`）→ 本包在 `metrics.json` 侧扩展两列，并在报告中声明。
+| # | 原缺口 | v1.1 状态 | 本包对齐动作 |
+|---|---|---|---|
+| 1 | `research_spec` 不允许内嵌 `units` | 已修：支持 `units`/`scopes` | `units` 保留内联 |
+| 2 | `research_unit` 无 `notes` | 已修 | CQ 映射理由仍由 `question`/`evidence_requirements`/`protocol.md §10` 承载 |
+| 3 | `cq_id` 单值无法表达多 CQ | 已修：`cq_ids[]` | unit:01 `cq_ids=[CQ07,CQ08]`；unit:02 `cq_ids=[CQ09,CQ10,CQ11]`；`cq_id` 保留为兼容字段 |
+| 4 | `budget_allocation` 属性名与 required 不一致 | 已修：统一无前缀 7 必填项 | 本包使用 7 必填项 |
+| 5 | 不内嵌 Scope，`unit.scope_id` 不可解析 | 已修：`scopes[]` | 新增 `scope:exp1_unit01/02` 两个内联 Scope（industry/archetype/enterprise=unknown，jurisdiction=CN），单独通过 `scope.schema.json` 校验 |
+| 6 | 无法区分候选原型 | 已修：`candidate_archetype_ids[]` | 候选 ID 从 `archetype_ids` 移入 `candidate_archetype_ids`，`archetype_ids=[]` |
+| 7 | `budget_limits` 缺 `max_chars`/货币单位 | 已修 | `spec.budget` 补 `max_chars=480000`、`max_agent_invocations=12` |
+| 8 | `metrics` 缺双计量字段 | 已修：`agent_invocations`/`llm_calls`/`llm_usage_known` | `metrics.json` 按 v1.1 字段产出 |
+
+另：`realized_via`/`implemented_by` 已按 ADR-0010（OCP-001，落地 Q2）转 active，`protocol.md §2.5/§10` 已同步；CQ07 为 ready，CQ11 为 deferred（原文「blocked_by_decision」表述已更正）。
+
+校验证据（2026-11-30）：
+
+```
+$ python3 tools/validate_instance.py research.schema.json experiments/exp1/research-spec.json
+VALID   experiments/exp1/research-spec.json
+$ python3 tools/validate_instance.py scope.schema.json /tmp/exp1-scope_exp1_unit01.json /tmp/exp1-scope_exp1_unit02.json
+VALID   /tmp/exp1-scope_exp1_unit01.json
+VALID   /tmp/exp1-scope_exp1_unit02.json
+```
 
 ## 7. 版本
 
@@ -95,4 +109,4 @@ EXP1 要在**不依赖完整插件与数据库**的前提下，用「文件交�
 | 规格版本 | `spec_revision = 1`，`schema_version = 1.0.0` |
 | 预算 | `budget:exp1_first_run`（2 Unit / 16 搜索 / 16 抓取 / 12 委派 / 120k tokens） |
 | 发布 | 不发布；`base_release_id = release:empty` |
-| 下一步 | 人工评审本规格包（执行前）→ 解除 P0 B1（凭证）→ 按 `protocol.md` 执行 run-001 |
+| 下一步 | **H1/H2 人工确认**（run-001/s01、s03 草案已备）→ 解除 P0 B1（凭证，用户环境变量注入）→ 按 `protocol.md` 执行 S04；当前无任何研究结论 |

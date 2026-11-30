@@ -1,0 +1,285 @@
+{
+  "artifact_id": "artifact:exp1_001_s03_plan",
+  "artifact_type": "research_plan",
+  "schema_version": "1.0.0",
+  "run_id": "run:exp1_001",
+  "unit_id": null,
+  "stage": "S03",
+  "attempt": 1,
+  "parent_artifact_ids": [
+    "artifact:exp1_001_s01_spec_frozen"
+  ],
+  "created_at": "2026-11-30T12:10:00Z",
+  "payload_ref": "plan.json",
+  "content_hash_projection": "content_hash = H('artifact', plan 去掉 content_hash 字段后的对象)；H/CJ 同 contracts/hashes.md（tools/freeze-spec.mjs 参考实现）",
+  "plan_status": "draft_pending_H2",
+  "spec_hash": "sha256:13b86c27e8ba1103367ea7cc1d98e1715a22430a51c57c77d9a9d2724f431ddc",
+  "execution_order": [
+    "unit:01",
+    "unit:02"
+  ],
+  "execution_note": "串行（budget.json gates.run.max_concurrent_units=1）；两 Unit 无硬依赖，串行为实验选择",
+  "unit_dag": [
+    {
+      "unit_id": "unit:01",
+      "dependency_ids": []
+    },
+    {
+      "unit_id": "unit:02",
+      "dependency_ids": []
+    }
+  ],
+  "units": [
+    {
+      "unit_id": "unit:01",
+      "required_slot_count": 4,
+      "keyword_matrix": {
+        "industry_synonyms": [
+          "半导体封装测试",
+          "封测",
+          "OSAT",
+          "封装测试",
+          "semiconductor assembly and test",
+          "outsourced semiconductor assembly and test"
+        ],
+        "management_concepts": [
+          "生产计划",
+          "生产控制",
+          "排产",
+          "计划部门",
+          "供应链计划",
+          "production planning",
+          "production control",
+          "scheduling",
+          "planning department"
+        ],
+        "source_types": [
+          "年报",
+          "官网 组织说明",
+          "行业协会",
+          "行业标准",
+          "认证要求",
+          "案例研究",
+          "annual report"
+        ],
+        "context_time": [
+          "CN",
+          "2020-2026",
+          "多品种小批量",
+          "产能紧张"
+        ]
+      },
+      "source_strategies": [
+        {
+          "strategy_id": "ss:u01_annual_report",
+          "source_type": "annual_report",
+          "purpose": "descriptive：企业公开披露的组织与职能说明",
+          "priority": 1
+        },
+        {
+          "strategy_id": "ss:u01_official_org",
+          "source_type": "official_website",
+          "purpose": "descriptive：官网组织说明（仅在其声明范围内有效）",
+          "priority": 2
+        },
+        {
+          "strategy_id": "ss:u01_industry_assoc",
+          "source_type": "industry_association",
+          "purpose": "descriptive/definition：行业协会公开资料",
+          "priority": 3
+        },
+        {
+          "strategy_id": "ss:u01_standard_cert",
+          "source_type": "standard_certification",
+          "purpose": "normative/definition：标准与认证要求的具体条款",
+          "priority": 4
+        },
+        {
+          "strategy_id": "ss:u01_ce01",
+          "counterevidence": "CE-01",
+          "required_for": "每个模式存在/占优类主张",
+          "queries": [
+            "未设置独立计划部门",
+            "计划职能 供应链 承担",
+            "计划 外包 共享服务中心",
+            "OSAT no independent planning department"
+          ]
+        },
+        {
+          "strategy_id": "ss:u01_ce02",
+          "counterevidence": "CE-02",
+          "queries": [
+            "多品种小批量 排产 失效",
+            "产能紧张 生产计划 调整",
+            "试产 计划 组织"
+          ]
+        },
+        {
+          "strategy_id": "ss:u01_ce03",
+          "counterevidence": "CE-03",
+          "queries": [
+            "APS MES 排产算法 替代 计划部门",
+            "项目制 客户驻厂 生产计划"
+          ]
+        }
+      ],
+      "slot_acceptance_rules": {
+        "slot:u01_pattern_existence": "accept:existence_named",
+        "slot:u01_unit_function_mapping": "accept:mapping_separated",
+        "slot:u01_applicability_conditions": "accept:conditions_explicit",
+        "slot:u01_effectiveness": "accept:effect_with_basis"
+      },
+      "budget_allocation": {
+        "search_calls": 8,
+        "fetch_attempts": 8,
+        "included_sources": 6,
+        "tokens": 60000,
+        "verifier_rounds": 2,
+        "wall_clock_seconds": 1500,
+        "agent_invocations": 5
+      }
+    },
+    {
+      "unit_id": "unit:02",
+      "required_slot_count": 5,
+      "keyword_matrix": {
+        "industry_synonyms": [
+          "半导体封装测试",
+          "封测",
+          "OSAT",
+          "封装测试",
+          "semiconductor assembly and test"
+        ],
+        "management_concepts": [
+          "生产计划员",
+          "计划工程师",
+          "PC 生产控制",
+          "岗位职责",
+          "胜任力",
+          "任职要求",
+          "production planner",
+          "production control engineer",
+          "job description",
+          "competency"
+        ],
+        "source_types": [
+          "招聘启事（受限主张）",
+          "年报 组织说明",
+          "职业标准",
+          "认证要求",
+          "行业协会",
+          "job posting"
+        ],
+        "context_time": [
+          "CN",
+          "2020-2026",
+          "多品种小批量",
+          "自动化程度"
+        ]
+      },
+      "source_strategies": [
+        {
+          "strategy_id": "ss:u02_job_posting",
+          "source_type": "job_posting",
+          "purpose": "受限 descriptive：仅支持对外发布的岗位名称与任职要求表述，不得证明实际组织",
+          "priority": 1
+        },
+        {
+          "strategy_id": "ss:u02_annual_report",
+          "source_type": "annual_report",
+          "purpose": "descriptive：企业公开披露的岗位与职责",
+          "priority": 2
+        },
+        {
+          "strategy_id": "ss:u02_occupational_standard",
+          "source_type": "occupational_standard",
+          "purpose": "normative/definition：职业标准具体条款（instrument+条款+生效时间+管辖地）",
+          "priority": 3
+        },
+        {
+          "strategy_id": "ss:u02_certification",
+          "source_type": "certification",
+          "purpose": "normative：认证培训要求",
+          "priority": 4
+        },
+        {
+          "strategy_id": "ss:u02_ce01",
+          "counterevidence": "CE-01",
+          "required_for": "岗位设置模式类主张",
+          "queries": [
+            "计划职能 合并 供应链岗位",
+            "无专职生产计划员",
+            "OSAT planner role combined supply chain"
+          ]
+        },
+        {
+          "strategy_id": "ss:u02_ce02",
+          "counterevidence": "CE-02",
+          "queries": [
+            "小批量 计划岗位 兼任",
+            "自动化 排产 岗位 变化"
+          ]
+        },
+        {
+          "strategy_id": "ss:u02_ce03",
+          "counterevidence": "CE-03",
+          "queries": [
+            "APS 替代 计划员",
+            "客户驻厂 计划 职责"
+          ]
+        }
+      ],
+      "slot_acceptance_rules": {
+        "slot:u02_position_existence": "accept:existence_named",
+        "slot:u02_activity_position_mapping": "accept:position_role_chain",
+        "slot:u02_responsibilities": "accept:responsibility_atomic",
+        "slot:u02_competency": "accept:competency_with_source",
+        "slot:u02_applicability_boundary": "accept:boundary_documented"
+      },
+      "budget_allocation": {
+        "search_calls": 7,
+        "fetch_attempts": 7,
+        "included_sources": 5,
+        "tokens": 50000,
+        "verifier_rounds": 2,
+        "wall_clock_seconds": 1200,
+        "agent_invocations": 5
+      }
+    }
+  ],
+  "sum_check": {
+    "note": "由 tools/exp1-plan-check.mjs 对 s01 冻结副本独立重算（不引用 budget.json 结论）",
+    "recomputed_by": "tools/exp1-plan-check.mjs",
+    "recomputed_at": "2026-11-30T12:08:43.176Z",
+    "sums": {
+      "search_calls": 15,
+      "fetch_attempts": 15,
+      "included_sources": 11,
+      "tokens": 110000,
+      "verifier_rounds": 4,
+      "wall_clock_seconds": 2700,
+      "agent_invocations": 10
+    },
+    "limits": {
+      "search_calls": 16,
+      "fetch_attempts": 16,
+      "included_sources": 12,
+      "tokens": 120000,
+      "verifier_rounds": 6,
+      "wall_clock_seconds": 3600,
+      "agent_invocations": 12
+    },
+    "result": "PLAN_VALID"
+  },
+  "h2_check": {
+    "status": "pending",
+    "required_confirmations": [
+      "预算分配与问题重要性匹配（unit:01 模式链 8 搜索 / unit:02 岗位链 7 搜索）",
+      "slot 验收规则可判（accept:* 见 protocol §2.7）",
+      "反证策略覆盖 CE-01（每 Unit 含 CE-01/02/03 三条）",
+      "招聘来源只用于受限主张（ss:u02_job_posting 已标注边界）"
+    ],
+    "note": "H2 未确认前不得进入 S04；任何预算上调必须 spec_revision+1 并重跑 S03"
+  },
+  "content_hash": "sha256:25e51683e35c546b4e4aa70e2b84dc56f1f5bbde8d181cb65d9611bc9a36832d"
+}
