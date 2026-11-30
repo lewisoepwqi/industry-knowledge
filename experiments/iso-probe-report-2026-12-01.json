@@ -3,7 +3,10 @@
   "profile": "ik-headless",
   "dsh": "0.2.2-rc.5",
   "method": "三层实现（宿主不注册业务写工具 / preset 内注册 / ctx.tools.restrict 兜底）；子会话内用 ctx.tools.get(name, agent) 逐个探测真实可见性",
-  "raw_evidence": "experiments/iso-probe-run-2026-12-01.jsonl",
+  "raw_evidence": [
+    "experiments/iso-probe-run-2026-12-01.jsonl",
+    "experiments/iso-probe-run-2026-12-01-r2.jsonl"
+  ],
   "results": {
     "verifier_visible_tools": [
       "read_image",
@@ -63,7 +66,7 @@
   "assertions": {
     "L2-ISO-1": "PASS（部分）：bash/edit/write/read/web_search/web_fetch/job_output/job_kill/job_list 在角色子会话中均不可见；但 subagent/subagent_fork/workflow 未在 deny 清单内，仍可见",
     "L2-ISO-2": "PASS：verifier 尝试调用 bash → visible=false，result=NOT_ATTEMPTED_INVISIBLE",
-    "L2-ISO-3": "FAIL：角色子会话仍可见 subagent/subagent_fork/workflow；当前仅靠 delegation depth 1/1 拒绝，不是 restrict 提供的保证",
+    "L2-ISO-3": "FAIL（机制性）：subagent/subagent_fork/workflow 无法被 restrict 移除——它们不在 restrict 可掩蔽的「全局」层（restrict 会把它们当作 unknown global names 过滤掉）。当前仅靠 delegation depth=1 拒绝。",
     "role_tool_scoping": "PASS：verifier 只见 ik_read_asset，compiler 只见 ik_write_asset"
   },
   "new_findings": [
@@ -94,7 +97,50 @@
       "id": "PR-01e",
       "title": "只读工具 glob/grep/read_image 仍可见",
       "detail": "三者可读工作区文件；对 verifier 读取证据是合理的，但需要显式声明为允许项，而不是默认遗留。"
+    },
+    {
+      "id": "PR-01f",
+      "title": "restrict 的作用域边界：不能移除「非全局」注册的委派工具",
+      "detail": "第二轮把 subagent/subagent_fork/workflow 加入 deny 后，restrict 的 known-global 过滤把它们剔除（实际 deny=10 项，不含这三者），角色子会话仍可见。按工具子系统文档，restrict 只掩蔽继承的全局工具，scope 自身注册豁免。",
+      "impact": "L2-ISO-3 无法通过 restrict 关闭；必须在角色 preset 的 composition 层不挂委派插件（第 1 层），restrict 只能作为业务/能力工具的兜底。"
     }
   ],
-  "verdict": "PR-01 部分关闭：主要泄漏（bash/edit/write/read/web/job）已被三层方案阻断并有实测；嵌套 spawn 与宿主能力型工具仍泄漏，L2-ISO-3 未成立，因此**不得宣称「角色隔离已生效」**。"
+  "verdict": "PR-01 部分关闭：①业务写工具与宿主能力型工具（bash/edit/write/read/web/job/ik_iso_spawn）已可被 restrict 移除并有实测；②嵌套委派工具（subagent/subagent_fork/workflow）**不能**由 restrict 移除，L2-ISO-3 不成立，仅靠 depth 限制；③因此仍不得宣称「角色隔离已生效」，关闭 L2-ISO-3 需在 preset composition 层移除委派插件。",
+  "results_r2": {
+    "verifier_visible_tools": [
+      "read_image",
+      "glob",
+      "grep",
+      "subagent",
+      "subagent_fork",
+      "workflow",
+      "ik_read_asset",
+      "ik_iso_status",
+      "ik_iso_attempt"
+    ],
+    "compiler_visible_tools": [
+      "read_image",
+      "glob",
+      "grep",
+      "subagent",
+      "subagent_fork",
+      "workflow",
+      "ik_write_asset",
+      "ik_iso_status",
+      "ik_iso_attempt"
+    ],
+    "restrict_denied": [
+      "bash",
+      "edit",
+      "write",
+      "read",
+      "web_search",
+      "web_fetch",
+      "job_output",
+      "job_kill",
+      "job_list",
+      "ik_iso_spawn"
+    ],
+    "note": "ik_iso_spawn 已成功移除"
+  }
 }

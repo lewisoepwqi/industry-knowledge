@@ -359,8 +359,8 @@ dsh plugin --profile ik-headless remove @local/dsh-ik-probe
 ### 13.1 三个必须记录的坑
 
 1. **restrict 对未知名字是整体失败**：首轮把 `tool-subagent`/`job_run` 写进名单（本版本无此名），restrict 抛错且**一条限制都没生效**，表现为“完全泄漏”。修法是解析错误信息里的 `known global tools` 取交集重试。
-2. **嵌套 spawn 工具未被禁用**：`subagent`/`subagent_fork`/`workflow` 不在 deny 名单，角色子会话仍可见；当前仅靠 delegation depth=1 拒绝，不是权限层保证 → L2-ISO-3 不成立。
-3. **宿主能力型工具会泄漏**：host 模式注册的 `ik_iso_spawn` 出现在角色子会话中。宿主层注册任何“能力型”工具都必须显式纳入 deny。
+2. **嵌套 spawn 工具无法被 restrict 移除**（第二轮实测）：把 `subagent`/`subagent_fork`/`workflow` 加入 deny 后，restrict 把它们当作“非全局”名字过滤掉（生效 deny 仅 10 项，不含这三者），角色子会话仍可见。按工具子系统文档，restrict 只掩蔽“继承的全局工具”，scope 自身注册豁免。→ **L2-ISO-3 不能靠 restrict 关闭**，必须在角色 preset 的 composition 层不挂委派插件；depth=1 只是兜底，不是权限保证。
+3. **宿主能力型工具会泄漏，但可被 deny 拦住**：host 模式注册的 `ik_iso_spawn` 首轮出现在角色子会话；第二轮纳入 deny 后被成功移除（deny=10 含 `ik_iso_spawn`）。结论：宿主层注册的能力型工具必须显式纳入 deny，restrict 对它有效。
 
 ### 13.2 方法学修正
 

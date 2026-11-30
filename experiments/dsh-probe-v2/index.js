@@ -16,7 +16,10 @@ export const name = 'ik-iso-probe'
 export const inject = ['tools', 'subagents']
 
 // 必须在角色 scope 中被移除的宿主级工具（PR-01 的实测清单）
-const HOST_TOOLS_TO_DENY = ['bash', 'edit', 'write', 'read', 'web_search', 'web_fetch', 'tool-subagent', 'job_run', 'job_output', 'job_kill', 'job_list']
+const HOST_TOOLS_TO_DENY = ['bash', 'edit', 'write', 'read', 'web_search', 'web_fetch',
+  'job_run', 'job_output', 'job_kill', 'job_list',
+  // 嵌套 spawn 与宿主能力型工具：角色不得具备发起子任务的能力（PR-01b/PR-01c）
+  'tool-subagent', 'subagent', 'subagent_fork', 'workflow', 'ik_iso_spawn']
 
 const textOf = (blocks) => (blocks ?? []).filter((b) => b && b.type === 'text').map((b) => b.text).join('')
 
