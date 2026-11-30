@@ -1,6 +1,6 @@
 # migrations — 纪律与版本
 
-- 当前版本：`user_version = 3`（`001_init.sql` → `002_p1_1_revisions.sql` → `003_run_resume_target.sql`）
+- 当前版本：`user_version = 4`（`001_init.sql` → `002_p1_1_revisions.sql` → `003_run_resume_target.sql` → `004_budget_ledger_v2_gates.sql`）
 - 目标运行时：Node 24 内建 `node:sqlite`（`DatabaseSync`），SQLite 3.x
 
 ## 版本历史
@@ -10,6 +10,7 @@
 | 1 | `001_init.sql` | 初始 schema（41 表 / 23 触发器 / 3 视图 / 103 索引） | 空库执行 |
 | 2 | `002_p1_1_revisions.sql` | P1.1 增量（release_kind、反证表、三层账本、N/A 提案、审核身份；+4 表 +2 视图） | 追加，不改既有语义 |
 | 3 | `003_run_resume_target.sql` | `runs.resume_target_state` 可空列（state-machines.md R23/R24 要求；P2a-01 红测试 EX-R23 暴露的 spec-DDL 缺口） | 追加可空列 + CHECK（取值 ⊆ run_state 枚举）；表数不变（45）；对已有 release 无影响；**不夹带**延期的 gate_verdict 列。需重跑：MIG-01/02/10、verify-spec#migration-exec/#enum-vs-db、p2a-01 两套测试 |
+| 4 | `004_budget_ledger_v2_gates.sql` | `budget_ledger_v2` 契约补齐：`call_key` + 部分唯一索引（BG-05 去重）、run 层 5 科目 + unit 层 5 科目超发触发器（committed_total 口径） | 追加可空列 + 索引 + 10 触发器；不改既有列/视图；表数不变（45）；workspace 层额度在 spec 中无权威来源，**不臆造触发器**，由应用层以 policy 传入校验（已登记缺口）。需重跑：verify-spec#migration-exec/#enum-vs-db、MIG-02、p2a-03-budget |
 
 ## 规则
 

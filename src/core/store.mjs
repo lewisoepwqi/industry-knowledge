@@ -21,6 +21,7 @@ const MIGRATIONS = [
   { version: 1, file: '001_init.sql' },
   { version: 2, file: '002_p1_1_revisions.sql' },
   { version: 3, file: '003_run_resume_target.sql' },
+  { version: 4, file: '004_budget_ledger_v2_gates.sql' },
 ]
 export const LATEST_VERSION = MIGRATIONS[MIGRATIONS.length - 1].version
 
