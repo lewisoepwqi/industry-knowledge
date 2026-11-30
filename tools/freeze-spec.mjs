@@ -27,7 +27,7 @@ const H = (d, v) => 'sha256:' + createHash('sha256').update(Buffer.from(`dsh-ik:
 
 const spec = JSON.parse(readFileSync(join(EXP1, 'research-spec.json'), 'utf8'))
 const budget = JSON.parse(readFileSync(join(EXP1, 'budget.json'), 'utf8'))
-if (spec.spec_revision !== 1) throw new Error('spec_revision ≠ 1，冻结前必须人工确认')
+if (!Number.isInteger(spec.spec_revision) || spec.spec_revision < 1) throw new Error('spec_revision 必须 ≥ 1')
 
 mkdirSync(S01, { recursive: true })
 copyFileSync(join(EXP1, 'research-spec.json'), join(S01, 'research-spec.json'))

@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "task_id": "task:exp1_osat_planning_probe",
-  "spec_revision": 1,
+  "spec_revision": 2,
   "trigger": {
     "type": "demand",
     "ref": "req:exp1_probe_2026_11_30"
@@ -13,7 +13,9 @@
     "risk": "medium"
   },
   "target_scope": {
-    "industry_ids": [],
+    "industry_ids": [
+      "industry:gb4754-2017.C3973"
+    ],
     "archetype_ids": [],
     "candidate_archetype_ids": [
       "archetype:osat_service_candidate"
@@ -29,6 +31,7 @@
     ],
     "as_of": "2026-11-30",
     "assumptions": [
+      "行业维度已解析：按 GB/T 4754-2017，封测服务属「计算机、通信和其他电子设备制造业（C39）」下的「集成电路制造（C3973）」，业务细分行业为集成电路封装和测试业。依据：甬矽电子（688362）2024Q1/2025Q1 报告与 2025 年报均自述同一归类；GB/T 4754 代码表列 C3973=集成电路制造。spec_revision 由 1 升为 2（范围变更，按 protocol §2.1 需重跑 S03）。",
       "archetype 尚未解析注册：archetype:osat_service_candidate 为候选 ID，仅用于本轮引用；不得视为已注册或已获知识库接受的经营原型。",
       "industry 维度记为 unknown（industry_ids 为空数组不等于 any）；不得因目标未定而放宽 scope（Scope unknown≠any）。",
       "研究对象限定为「生产运营价值链 → 生产计划职能 → 活动 → 组织实现模式 → 岗位职责与能力要求」这一条链，不向上扩展到公司治理，不向下扩展到工艺技术。",
@@ -99,20 +102,49 @@
   ],
   "base_release_id": "release:empty",
   "created_at": "2026-11-30T11:40:00Z",
-  "supersedes_spec_revision": null,
+  "supersedes_spec_revision": 1,
   "scopes": [
     {
       "scope_id": "scope:exp1_unit01",
       "schema_version": "1.0.0",
       "dimensions": {
-        "industry": { "status": "unknown", "values": [], "rationale": "GB/T 4754 行业编码尚未解析；industry_ids 为空不等于 any（D03）" },
-        "archetype": { "status": "unknown", "values": [], "rationale": "archetype:osat_service_candidate 为候选 ID，未注册解析，不得视为已注册经营原型" },
-        "enterprise": { "status": "unknown", "values": [], "rationale": "本 Unit 研究组织实现模式，不绑定特定企业；单企业观察只能表达为企业级事实" },
-        "jurisdiction": { "status": "specified", "values": ["CN"] }
+        "industry": {
+          "status": "specified",
+          "values": [
+            "industry:gb4754-2017.C3973"
+          ],
+          "rationale": "GB/T 4754-2017 C3973 集成电路制造（封测为其次级业务细分）；规格已解析，不再记 unknown"
+        },
+        "archetype": {
+          "status": "unknown",
+          "values": [],
+          "rationale": "archetype:osat_service_candidate 为候选 ID，未注册解析，不得视为已注册经营原型"
+        },
+        "enterprise": {
+          "status": "unknown",
+          "values": [],
+          "rationale": "本 Unit 研究组织实现模式，不绑定特定企业；单企业观察只能表达为企业级事实"
+        },
+        "jurisdiction": {
+          "status": "specified",
+          "values": [
+            "CN"
+          ]
+        }
       },
-      "conditions": { "all_of": [], "any_of": [], "exclusions": [] },
-      "valid_time": { "status": "specified", "valid_from": "2026-11-30", "valid_to": null, "knowledge_cutoff": "2026-11-30" },
+      "conditions": {
+        "all_of": [],
+        "any_of": [],
+        "exclusions": []
+      },
+      "valid_time": {
+        "status": "specified",
+        "valid_from": "2026-11-30",
+        "valid_to": null,
+        "knowledge_cutoff": "2026-11-30"
+      },
       "assumptions": [
+        "行业编码 GB/T 4754-2017 scheme_version=2017，C3973；不属于半导体分立器件制造（C3972）。",
         "archetype 候选未解析；scope_match 由人工裁决并记 unknown，unknown 不作 compatible",
         "境外实践只作对照，须在主张 scope 或 limitations 中显式标注管辖地与情境差异"
       ],
@@ -127,14 +159,43 @@
       "scope_id": "scope:exp1_unit02",
       "schema_version": "1.0.0",
       "dimensions": {
-        "industry": { "status": "unknown", "values": [], "rationale": "GB/T 4754 行业编码尚未解析；industry_ids 为空不等于 any（D03）" },
-        "archetype": { "status": "unknown", "values": [], "rationale": "archetype:osat_service_candidate 为候选 ID，未注册解析" },
-        "enterprise": { "status": "unknown", "values": [], "rationale": "岗位与职责研究不绑定特定企业；招聘信息只支持受限主张" },
-        "jurisdiction": { "status": "specified", "values": ["CN"] }
+        "industry": {
+          "status": "specified",
+          "values": [
+            "industry:gb4754-2017.C3973"
+          ],
+          "rationale": "GB/T 4754-2017 C3973 集成电路制造（封测为其次级业务细分）；规格已解析，不再记 unknown"
+        },
+        "archetype": {
+          "status": "unknown",
+          "values": [],
+          "rationale": "archetype:osat_service_candidate 为候选 ID，未注册解析"
+        },
+        "enterprise": {
+          "status": "unknown",
+          "values": [],
+          "rationale": "岗位与职责研究不绑定特定企业；招聘信息只支持受限主张"
+        },
+        "jurisdiction": {
+          "status": "specified",
+          "values": [
+            "CN"
+          ]
+        }
       },
-      "conditions": { "all_of": [], "any_of": [], "exclusions": [] },
-      "valid_time": { "status": "specified", "valid_from": "2026-11-30", "valid_to": null, "knowledge_cutoff": "2026-11-30" },
+      "conditions": {
+        "all_of": [],
+        "any_of": [],
+        "exclusions": []
+      },
+      "valid_time": {
+        "status": "specified",
+        "valid_from": "2026-11-30",
+        "valid_to": null,
+        "knowledge_cutoff": "2026-11-30"
+      },
       "assumptions": [
+        "行业编码 GB/T 4754-2017 scheme_version=2017，C3973；不属于半导体分立器件制造（C3972）。",
         "能力要求只到 Competency 粒度；Skill/KnowledgeArea/Qualification 未启用（CQ11 deferred、CQ12 partial）",
         "scope_match 由人工裁决并记 unknown，unknown 不作 compatible"
       ],
@@ -152,7 +213,10 @@
       "spec_revision": 1,
       "question": "在 OSAT 服务企业的生产运营价值链中，生产计划职能由哪些组织单元承担、以何种组织实现模式分层，各模式在什么条件下出现，是否有可核查的成效证据？（cq=CQ07；适用条件参考 CQ08；成效部分落在绩效域，允许以缺口结束）",
       "cq_id": "CQ07",
-      "cq_ids": ["CQ07", "CQ08"],
+      "cq_ids": [
+        "CQ07",
+        "CQ08"
+      ],
       "scope_id": "scope:exp1_unit01",
       "required_answer_slots": [
         {
@@ -237,7 +301,11 @@
       "spec_revision": 1,
       "question": "在 OSAT 服务企业的生产运营中，生产计划相关岗位（Position）如何设置、承担哪些活动与职责、要求哪些胜任力（Competency），并随组织实现模式与情境如何变化？（主 CQ09；职责对应 CQ10，能力对应 CQ11；CQ11 在当前 registry 中为 deferred（Skill/KnowledgeArea 未启用），本轮只研究到 Competency 粒度）",
       "cq_id": "CQ09",
-      "cq_ids": ["CQ09", "CQ10", "CQ11"],
+      "cq_ids": [
+        "CQ09",
+        "CQ10",
+        "CQ11"
+      ],
       "scope_id": "scope:exp1_unit02",
       "required_answer_slots": [
         {

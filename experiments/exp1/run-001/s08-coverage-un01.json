@@ -1,7 +1,7 @@
 {
   "run_id": "run:exp1_001",
   "unit_id": "unit:01",
-  "spec_revision": 1,
+  "spec_revision": 2,
   "required_slots": 4,
   "covered": 0,
   "partial": 0,
@@ -10,7 +10,7 @@
   "applicable_required": 4,
   "coverage_ratio": 0,
   "denominator_rule": "applicable_required = required − not_applicable；覆盖率按 coverage.md §2 机械求值",
-  "diagnostic": "覆盖率为 0 的原因是 scope_match=unknown（行业维度未解析），不是「证据不存在」；这正是 EXP1 要暴露的问题：先把 scope 解析（GB/T 4754 编码）做好，才能计覆盖。",
+  "diagnostic": "覆盖率严格口径 0/4：①不发布（结构性）；②适用条件与成效两 slot 缺证据（来源可访问性受限）。两者必须分开陈述，不得合并成「覆盖率低」一句话。",
   "slots": [
     {
       "slot_id": "slot:u01_pattern_existence",
@@ -27,6 +27,37 @@
     {
       "slot_id": "slot:u01_effectiveness",
       "status": "missing"
+    }
+  ],
+  "industry_resolution": {
+    "code": "C3973",
+    "scheme": "GB/T 4754-2017",
+    "basis": "甬矽电子披露自述同归类；GB/T 4754 代码表 C3973=集成电路制造"
+  },
+  "coverage_ratio_strict": 0,
+  "strict_note": "coverage.md §2 规定只有 lifecycle_status=published 的主张计入覆盖；EXP1 不发布（protocol §2.6），故严格口径恒为 0。这不是「没找到证据」，而是指标与实验设计不兼容。",
+  "coverage_ratio_candidate": 0.75,
+  "candidate_note": "候选口径：≥1 条带 admitted 证据、maturity≥K1 的候选主张视为该 slot 有候选支撑。仅供诊断，不得与任何 published 口径的覆盖率比较。",
+  "slots_candidate": [
+    {
+      "slot_id": "slot:u01_pattern_existence",
+      "candidate_support": "claim:exp1.u01.c1",
+      "note": "单一企业；不可外推"
+    },
+    {
+      "slot_id": "slot:u01_unit_function_mapping",
+      "candidate_support": "claim:exp1.u01.c1",
+      "note": "仅见「资材部下设计划科」，未见汇报关系"
+    },
+    {
+      "slot_id": "slot:u01_applicability_conditions",
+      "candidate_support": null,
+      "note": "未取得适用条件证据"
+    },
+    {
+      "slot_id": "slot:u01_effectiveness",
+      "candidate_support": null,
+      "note": "未检索到成效数据"
     }
   ]
 }

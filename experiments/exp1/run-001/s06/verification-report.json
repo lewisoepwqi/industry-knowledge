@@ -1,0 +1,103 @@
+{
+  "report_id": "verification:exp1_001.s06.r1",
+  "run_id": "run:exp1_001",
+  "unit_id": "unit:01",
+  "verifier_run": {
+    "agent": "subagent:exp1-verifier",
+    "fresh_session": true,
+    "saw_my_conclusions": false,
+    "input_given": [
+      "来源 URL",
+      "两条引文原文",
+      "核验步骤"
+    ],
+    "checked_at": "2026-12-01T00:40:00Z"
+  },
+  "decisions": [
+    {
+      "claim_id": "claim:exp1.u01.c1",
+      "verdict": "pass",
+      "checks": [
+        {
+          "check": "verbatim",
+          "result": "pass",
+          "basis": "逐字一致（表格单元格换行拼接后完全相同）"
+        },
+        {
+          "check": "locator",
+          "result": "pass",
+          "basis": "p.25 部门职责表 第4行「资材部」"
+        },
+        {
+          "check": "context",
+          "result": "pass_with_condition",
+          "basis": "若用于说明外协规模/性质，必须同引同页「外协或外包情况」的限定：产能紧张时才外协、仅非核心工序/少量成品、主要工序自主生产"
+        }
+      ],
+      "conditions": [
+        "不得据此主张公司以外协为主或核心工序外协"
+      ]
+    },
+    {
+      "claim_id": "claim:exp1.u01.c2",
+      "verdict": "pass",
+      "checks": [
+        {
+          "check": "verbatim",
+          "result": "pass",
+          "basis": "引文句逐字一致"
+        },
+        {
+          "check": "locator",
+          "result": "pass",
+          "basis": "p.25「（2）生产流程」首段"
+        },
+        {
+          "check": "context",
+          "result": "pass_with_condition",
+          "basis": "原文紧接补充按重点客户备货需求预测远期订单、下达生产备货指令；不得据此主张「计划完全不看需求预测」"
+        }
+      ],
+      "conditions": [
+        "描述计划依据时须同时承认需求预测/备货指令的存在"
+      ]
+    },
+    {
+      "claim_id": "claim:exp1.u01.c3",
+      "verdict": "needs_evidence",
+      "checks": [
+        {
+          "check": "evidence_sufficiency",
+          "result": "fail",
+          "basis": "「两种组织安排」的后半段（并入生产管理）只有未验证线索，未取得全文"
+        }
+      ],
+      "route": "research"
+    },
+    {
+      "claim_id": "claim:exp1.u02.c4",
+      "verdict": "needs_evidence",
+      "checks": [
+        {
+          "check": "usage_boundary",
+          "result": "pass",
+          "basis": "已声明招聘信息只支持对外表述"
+        },
+        {
+          "check": "role_chain",
+          "result": "unknown",
+          "basis": "Position→Role→Activity 链未补齐"
+        }
+      ],
+      "route": "research"
+    }
+  ],
+  "summary": {
+    "pass": 2,
+    "needs_evidence": 2,
+    "reject": 0,
+    "disputed": 0
+  },
+  "verifier_note": "本次核验对象为东方财富 HTML 正文转写文本，未与 PDF 版式原件逐页比对；版式类信息不在核验范围。",
+  "independence_note": "审核员为独立子会话，仅收到 URL 与引文，未接收研究者的结论；其判定未被我修改。"
+}

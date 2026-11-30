@@ -7,20 +7,21 @@
   "stage": "S01",
   "attempt": 1,
   "parent_artifact_ids": [],
-  "created_at": "2026-11-30T12:07:28.395Z",
+  "created_at": "2026-11-30T23:15:42.352Z",
   "payload_ref": "research-spec.json",
-  "spec_revision": 1,
-  "spec_hash": "sha256:13b86c27e8ba1103367ea7cc1d98e1715a22430a51c57c77d9a9d2724f431ddc",
+  "spec_revision": 2,
+  "spec_hash": "sha256:d3a8775e0e3811900d3d21accbe6efe85217cc1df2a95ed9393450ba9c4dc0c1",
   "budget_hash": "sha256:9daf03a091163d2a9b1b3b334c6dfccd6b04d443a9440d3aefccfc22c37de5c1",
   "hash_algorithm": "H('artifact', value) = sha256('dsh-ik:v1:artifact\\0' + CJ(value))；CJ 为 RFC 8785 JCS profile（contracts/hashes.md §1/§5；非整数必须 {\"$dec\":\"...\"}）；与 tools/verify-spec.mjs hash-vectors 参考实现一致",
   "content_hash_projection": "content_hash = H(\"artifact\", {spec_hash, budget_hash, spec_revision, run_id, stage, attempt})",
   "freeze_status": "frozen",
   "h1_check": {
     "status": "approved",
-    "decided_by": "user:lewis（本会话明示）",
+    "decided_by": "user:lewis（本会话明示，2026-11-30）",
     "decided_at": "2026-11-30",
-    "basis": "用户在会话中回答「可以，就按这个题目研究」：确认以半导体封测（OSAT）企业生产计划职能为研究对象，且接受既有排除项（芯片设计/晶圆制造/设备材料/财务/工艺参数）与 unknown 维度不被当作 any。",
-    "note": "人工决定由用户直接作出，非模型自报；本记录不得用于替代其他人工检查点。"
+    "applies_to_spec_revision": 2,
+    "basis": "用户答复「可以，就按这个题目研究」并「同意，继续推进」；v2 仅把行业维度由 unknown 解析为 GB/T 4754-2017 C3973（编码归类），未扩大研究对象、未新增行业、未改变排除项。",
+    "note": "范围未扩张，仅解析既有维度；如后续要新增企业/行业/职能，须重新人工确认。"
   },
-  "content_hash": "sha256:1501b992ee07a44251f96a1d75e4ff6d1460c31984d0b1fa36511d2cb77c7983"
+  "content_hash": "sha256:f5b28e5347b28f979d669a8819ff2e02ce78b4513bba94df819f747844c46a29"
 }

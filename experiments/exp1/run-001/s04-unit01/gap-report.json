@@ -22,5 +22,21 @@
       "next_action": "转向行业协会统计、券商深度报告或企业访谈；不得以个案推算行业效果"
     }
   ],
-  "not_applicable_count": 0
+  "not_applicable_count": 0,
+  "spec_gaps": [
+    {
+      "id": "G-EXP1-1",
+      "title": "coverage 只认 published，与 EXP1「不发布」设计不兼容",
+      "detail": "coverage.md §2 的 slot 判定要求 lifecycle_status=published；EXP1 protocol §2.6 明确不发布，故 EXP1 的覆盖率严格口径恒为 0，指标失去信息量。",
+      "impact": "EXP1 只能报告候选级诊断值，且不可与正式覆盖率比较",
+      "suggested_fix": "为实验态定义独立指标（如 candidate_coverage），或在 coverage.md 增加「实验模式」口径并强制标注不可比"
+    },
+    {
+      "id": "G-EXP1-2",
+      "title": "抓取通道不支持 PDF 与动态页面",
+      "detail": "web_fetch 对 application/pdf 直接报 unsupported content type；对 JS 渲染页返回空正文。上市公司公告多为 PDF，构成系统性瓶颈。",
+      "impact": "证据提取失败率高（本轮 6 次抓取中 3 次无效）",
+      "suggested_fix": "接入 PDF 解析与文本抽取；优先选择静态 HTML 镜像并记录镜像与原文的对应关系"
+    }
+  ]
 }
