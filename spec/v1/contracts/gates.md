@@ -121,6 +121,17 @@ function isExpansion(C, P): boolean
 - `unknown → specified` 与 `unknown → any` 均视为扩张，不得「提升」未知范围。
 - 该算子必须与 `contracts/scope-match.md` 的通知一致：扩张判定用**包含关系**，不用 match 枚举直接替代。
 
+### 5.1 实现澄清（第 2 步的判据收紧，2026-11-30）
+
+第 2 步原文「若不存在任何单个前提 `p ∈ Pset` 使 `C ⊆ p`，则视为跨前提拼接」在字面上会把 fixture 的
+C07（`premises=[A,B]` → `C=sample`，`enterprise={A,B}` 恰为两前提并集，期望 `expansion=false`）误判为拼接。
+
+实现按「拼接」的本意收紧为：**C 的每个维度都能被某个单前提完整覆盖，但没有任何单前提覆盖全部维度**，才判拼接
+（对应 L0-SCOPE-X1：`ind` 来自前提1、`arch` 来自前提2）。若某维度无法被任何单前提覆盖（C07 的 `enterprise`），
+属逐维缺口而非拼接，不在此判扩张。证据：`spec/v1/tests/p2a-04-gates.test.mjs` 的 S11 与 X1 同时通过。
+
+> 本澄清不改变第 1 步与「有 warrant 仍须人工」的规则，也不放宽任何门禁。
+
 ## 6. L0/L1 断言
 
 1. 高风险 claim 无人工审核 → G5 拒绝，无 release 行（AT-07）。

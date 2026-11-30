@@ -154,8 +154,10 @@ check('migration-exec', () => {
   const v3 = db.prepare('PRAGMA user_version').get().user_version
   db.exec(readFileSync('spec/v1/migrations/004_budget_ledger_v2_gates.sql', 'utf8'))
   const v4 = db.prepare('PRAGMA user_version').get().user_version
+  db.exec(readFileSync('spec/v1/migrations/005_gate_verdict.sql', 'utf8'))
+  const v5 = db.prepare('PRAGMA user_version').get().user_version
   const tables = db.prepare("select count(*) c from sqlite_master where type='table'").get().c
-  assert(v1 === 1 && v2 === 2 && v3 === 3 && v4 === 4, `user_version ${v1}->${v2}->${v3}->${v4} 非 1->2->3->4`)
+  assert(v1 === 1 && v2 === 2 && v3 === 3 && v4 === 4 && v5 === 5, `user_version ${v1}->${v2}->${v3}->${v4}->${v5} 非 1..5`)
   db.prepare(`insert into workspaces(workspace_id,name,schema_version,ontology_version,predicate_registry_version,policy_version,settings_json,created_at) values (?,?,?,?,?,?,?,?)`)
     .run('ws1','W','1.0.0','1','1.1.0','p1','{}','2026-11-30T00:00:00Z')
   db.prepare(`insert into events(event_id,workspace_id,seq,event_type,actor,actor_type,payload_json,recorded_at) values (?,?,?,?,?,?,?,?)`)
@@ -165,7 +167,7 @@ check('migration-exec', () => {
   assert(blocked, 'events UPDATE 未被拒绝')
   const cols = db.prepare('PRAGMA table_info(claims)').all().map(c => c.name)
   assert(cols.includes('release_kind'), 'claims 缺 release_kind')
-  return `${tables} tables, v4`
+  return `${tables} tables, v5`
 })
 
 // ---------- 8. fixture sha256 复算 ----------
@@ -287,7 +289,7 @@ check('exp1-budget-sum', () => {
 
 // ---------- 13. schema ↔ migration 枚举一致性（关键列） ----------
 check('enum-vs-db', () => {
-  const sql = readFileSync('spec/v1/migrations/001_init.sql', 'utf8') + readFileSync('spec/v1/migrations/002_p1_1_revisions.sql', 'utf8') + readFileSync('spec/v1/migrations/003_run_resume_target.sql', 'utf8') + readFileSync('spec/v1/migrations/004_budget_ledger_v2_gates.sql', 'utf8')
+  const sql = readFileSync('spec/v1/migrations/001_init.sql', 'utf8') + readFileSync('spec/v1/migrations/002_p1_1_revisions.sql', 'utf8') + readFileSync('spec/v1/migrations/003_run_resume_target.sql', 'utf8') + readFileSync('spec/v1/migrations/004_budget_ledger_v2_gates.sql', 'utf8') + readFileSync('spec/v1/migrations/005_gate_verdict.sql', 'utf8')
   const pairs = [
     ['claim_type', 'definition\',\'descriptive', 'claims.claim_type'],
     ['maturity', 'K0', 'claims.maturity'],
