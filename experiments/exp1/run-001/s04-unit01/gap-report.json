@@ -1,0 +1,26 @@
+{
+  "run_id": "run:exp1_001",
+  "unit_id": "unit:01",
+  "generated_at": "2026-11-30T16:00:00Z",
+  "gaps": [
+    {
+      "slot_id": "slot:u01_applicability_conditions",
+      "reason_code": "parse_failed",
+      "detail": "气派科技招股意向书 HTML 抓取被截断、PDF 链接不被抓取工具支持（unsupported content type），未取得「计划部」职责表原文",
+      "next_action": "改用支持 PDF 解析的通道，或从上交所/巨潮获取可解析文本"
+    },
+    {
+      "slot_id": "slot:u01_pattern_existence",
+      "reason_code": "access_denied",
+      "detail": "通富微电 2025 半年报正文为动态渲染，未能取得部门清单；2016 年旧版虽含部门清单，但时效不足以支持现状主张",
+      "next_action": "用可解析的定期报告原文核对现行组织；或改以访谈/内部资料补充"
+    },
+    {
+      "slot_id": "slot:u01_effectiveness",
+      "reason_code": "source_missing",
+      "detail": "未检索到封测企业公开披露的「计划组织方式 → 交付/库存/产能利用」效果数据",
+      "next_action": "转向行业协会统计、券商深度报告或企业访谈；不得以个案推算行业效果"
+    }
+  ],
+  "not_applicable_count": 0
+}

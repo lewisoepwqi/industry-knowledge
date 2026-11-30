@@ -1,0 +1,24 @@
+{
+  "unit_id": "unit:01",
+  "run_id": "run:exp1_001",
+  "rounds": 3,
+  "slot_self_assessment": {
+    "slot:u01_pattern_existence": "partial",
+    "slot:u01_unit_function_mapping": "partial",
+    "slot:u01_applicability_conditions": "missing",
+    "slot:u01_effectiveness": "missing"
+  },
+  "self_assessment_note": "自评不生效：由 Verifier 与 S08 独立重算",
+  "new_effective_evidence": 3,
+  "unmet_slots": [
+    "slot:u01_applicability_conditions",
+    "slot:u01_effectiveness"
+  ],
+  "next_action": "search_missing",
+  "stop_reason": null,
+  "budget_used": {
+    "search_calls": 9,
+    "fetch_attempts": 6,
+    "agent_invocations": 0
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "run_id": "run:exp1_001",
+  "unit_id": "unit:01",
+  "spec_revision": 1,
+  "required_slots": 4,
+  "covered": 0,
+  "partial": 0,
+  "missing": 4,
+  "not_applicable": 0,
+  "applicable_required": 4,
+  "coverage_ratio": 0,
+  "denominator_rule": "applicable_required = required − not_applicable；覆盖率按 coverage.md §2 机械求值",
+  "diagnostic": "覆盖率为 0 的原因是 scope_match=unknown（行业维度未解析），不是「证据不存在」；这正是 EXP1 要暴露的问题：先把 scope 解析（GB/T 4754 编码）做好，才能计覆盖。",
+  "slots": [
+    {
+      "slot_id": "slot:u01_pattern_existence",
+      "status": "missing"
+    },
+    {
+      "slot_id": "slot:u01_unit_function_mapping",
+      "status": "missing"
+    },
+    {
+      "slot_id": "slot:u01_applicability_conditions",
+      "status": "missing"
+    },
+    {
+      "slot_id": "slot:u01_effectiveness",
+      "status": "missing"
+    }
+  ]
+}
