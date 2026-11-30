@@ -1,0 +1,43 @@
+{
+  "report_id": "verification:exp1_001.s06.r3",
+  "run_id": "run:exp1_001",
+  "unit_id": "unit:01",
+  "verifier_run": {
+    "agent": "subagent:exp1-verifier-3",
+    "fresh_session": true,
+    "saw_my_conclusions": false,
+    "input_given": [
+      "来源 URL",
+      "四段引文原文",
+      "核验步骤"
+    ],
+    "checked_at": "2026-12-01T08:12:00Z"
+  },
+  "document": {
+    "title": "华润微电子有限公司2020年度向特定对象发行A股股票募集说明书（申报稿）",
+    "date": "2021-01-06（封面二〇二〇年十一月，数据截至2020-09-30）"
+  },
+  "decisions": [
+    {
+      "claim_id": "claim:exp1.u01.c8",
+      "verdict": "pass",
+      "conditions": [
+        "引文1 专属「产品与方案」板块，不得扩大为全公司",
+        "引文2 字面主语为公司但结构上属「制造与服务」板块",
+        "引文3/4 仅覆盖封测代工执行层",
+        "须标注版本与时点（2021 申报稿 / 2020 数据）"
+      ]
+    }
+  ],
+  "summary": {
+    "pass": 4,
+    "needs_evidence": 0,
+    "reject": 0
+  },
+  "corrections_to_my_work": [
+    "我原先写成「公司级由运营中心统筹制定生产计划」，属跨板块放大；已改为按板块分别陈述",
+    "未标注文件为「申报稿」且数据为 2020 时点；已写入 limitations"
+  ],
+  "layering_interpretation": "产品与方案板块=综合计划部（依销售计划）制定生产计划；制造与服务板块=运营中心制定生产计划、综合计划部做承接量评估与执行安排。原文无全公司统一表述。",
+  "verdict": "pass"
+}

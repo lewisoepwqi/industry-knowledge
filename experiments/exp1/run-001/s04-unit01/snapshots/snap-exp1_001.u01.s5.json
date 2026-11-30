@@ -1,0 +1,20 @@
+{
+  "snapshot_id": "snap:exp1_001.u01.s5",
+  "run_id": "run:exp1_001",
+  "unit_id": "unit:01",
+  "source_url": "http://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?stockid=688396&id=6831422",
+  "retrieved_at": "2026-12-01T07:58:00Z",
+  "http_status": 200,
+  "mime": "text/html",
+  "publisher": "新浪财经（公告转载）",
+  "original_publisher": "华润微电子有限公司（2020 年度向特定对象发行 A 股股票募集说明书·申报稿，2021-01-06）",
+  "role": "secondary",
+  "lineage_note": "财经门户转载发行人披露文件；与原始公告同源，只计 1 次独立支持。",
+  "extraction_status": "complete_for_target_sections",
+  "target_sections": [
+    "（三）主要业务模式 → 1、产品与方案业务板块（采购和生产模式）",
+    "2、制造与服务业务板块（3）生产模式（含封装测试业务）"
+  ],
+  "content_hash": "sha256:cae8b04f492a0b60b96a92fbc83906154b08e6057b8aaf9a7cd029c7dd051d0e",
+  "hash_scope": "覆盖本快照登记的四段引文原文"
+}
