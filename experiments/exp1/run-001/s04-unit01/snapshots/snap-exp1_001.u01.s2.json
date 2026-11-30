@@ -1,0 +1,18 @@
+{
+  "snapshot_id": "snap:exp1_001.u01.s2",
+  "run_id": "run:exp1_001",
+  "unit_id": "unit:01",
+  "source_url": "https://xinsanban.eastmoney.com/Article/NoticeContent?id=AN202412111641258264&pageIndex=25",
+  "retrieved_at": "2026-11-30T15:32:00Z",
+  "http_status": 200,
+  "mime": "text/html",
+  "publisher": "东方财富网（新三板公告）",
+  "original_publisher": "钜芯科技股份有限公司（公开转让说明书，2024-12-11）",
+  "role": "secondary",
+  "lineage_note": "财经门户转载发行人披露文件；原始为公开转让说明书。与原始披露同源，独立支持只计 1 次。",
+  "extraction_status": "complete_for_target_section",
+  "target_section": "第二节 公司基本情况 → 部门职责表（第 3–8 行）＋主要业务流程（采购/生产）",
+  "content_hash": "sha256:58218d6c1ac3aec79062e994bdce4891bbcf6ab0080f4795cd6dbde9377d1b2d",
+  "hash_scope": "本 hash 覆盖本快照登记的两段引文原文（非整页字节）；整页未落盘，故不声称全文 hash。",
+  "note": "页面为分页 HTML（pageIndex=25），目标表格与生产流程段落完整可读。"
+}
