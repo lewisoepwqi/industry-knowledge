@@ -43,6 +43,35 @@ const UNIT_LIMIT_FIELD = {
   verifier_rounds: 'verifier_rounds',
 }
 
+
+/**
+ * 独立可复用的「超期预留回收」（P2a-08 recovery 与 createBudgetLedger.reapExpired 共用）。
+ * reserved 且 expires_at<=now → expired_unknown，settled=reserved（保守），usage_known=0，并记事件。
+ */
+export function reapExpiredLedgerRows(db, { workspaceId, now }) {
+  db.exec('BEGIN IMMEDIATE')
+  try {
+    const rows = db.prepare(`SELECT ledger_id, run_id, unit_id, subject, reserved_amount FROM budget_ledger_v2
+                              WHERE workspace_id=? AND status='reserved' AND expires_at IS NOT NULL AND expires_at <= ?`).all(workspaceId, now)
+    for (const r of rows) {
+      db.prepare(`UPDATE budget_ledger_v2 SET status='expired_unknown', settled_amount=reserved_amount, settled_at=?, usage_known=0 WHERE ledger_id=?`)
+        .run(now, r.ledger_id)
+      db.prepare(`INSERT INTO events(event_id,workspace_id,seq,run_id,unit_id,event_type,actor,actor_type,payload_json,recorded_at)
+                  VALUES(?,?,?,?,?,?,?,?,?,?)`).run(
+        `event:expired_unknown.${r.ledger_id.replace(/[:.]/g, '_')}`, workspaceId,
+        db.prepare('SELECT COALESCE(MAX(seq),0)+1 s FROM events WHERE workspace_id=?').get(workspaceId).s,
+        r.run_id, r.unit_id, 'budget_expired_unknown', 'core', 'system',
+        JSON.stringify({ ledgerId: r.ledger_id, subject: r.subject, settled: r.reserved_amount }), now,
+      )
+    }
+    db.exec('COMMIT')
+    return rows.length
+  } catch (e) {
+    try { db.exec('ROLLBACK') } catch { /* 已回滚 */ }
+    throw e
+  }
+}
+
 export function createBudgetLedger({ db, workspaceId, clock = () => new Date().toISOString() }) {
   /** 读 run 层额度（含 token/agent_invocations 的 json_extract 回退）。 */
   function runLimits(runId) {
@@ -205,27 +234,7 @@ export function createBudgetLedger({ db, workspaceId, clock = () => new Date().t
    * 返回处理行数。
    */
   function reapExpired({ now = clock() } = {}) {
-    db.exec('BEGIN IMMEDIATE')
-    try {
-      const rows = db.prepare(`SELECT ledger_id, run_id, unit_id, subject, reserved_amount FROM budget_ledger_v2
-                                WHERE workspace_id=? AND status='reserved' AND expires_at IS NOT NULL AND expires_at <= ?`).all(workspaceId, now)
-      for (const r of rows) {
-        db.prepare(`UPDATE budget_ledger_v2 SET status='expired_unknown', settled_amount=reserved_amount, settled_at=?, usage_known=0 WHERE ledger_id=?`)
-          .run(now, r.ledger_id)
-        db.prepare(`INSERT INTO events(event_id,workspace_id,seq,run_id,unit_id,event_type,actor,actor_type,payload_json,recorded_at)
-                    VALUES(?,?,?,?,?,?,?,?,?,?)`).run(
-          `event:expired_unknown.${r.ledger_id.replace(/[:.]/g, '_')}`, workspaceId,
-          db.prepare('SELECT COALESCE(MAX(seq),0)+1 s FROM events WHERE workspace_id=?').get(workspaceId).s,
-          r.run_id, r.unit_id, 'budget_expired_unknown', 'core', 'system',
-          JSON.stringify({ ledgerId: r.ledger_id, subject: r.subject, settled: r.reserved_amount }), now,
-        )
-      }
-      db.exec('COMMIT')
-      return rows.length
-    } catch (e) {
-      try { db.exec('ROLLBACK') } catch { /* 已回滚 */ }
-      throw e
-    }
+    return reapExpiredLedgerRows(db, { workspaceId, now })
   }
 
   /** 用量汇总：按 subject×level 聚合 + budget_mode 披露（Q6：agent_invocations 与 llm_calls 分列）。 */
