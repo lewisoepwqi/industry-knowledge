@@ -3,7 +3,7 @@
 本目录是 `spec/industry-knowledge-complete-v0.2/` 的**实施级补齐**：后者保留为语义与决策基线（不可改），本目录负责把其中的逻辑契约转成**可机检**的 schema、registry、状态机、事务与测试规格。
 
 - 状态：**v1.1（Q1–Q12 已裁决，本期范围可冻结；四项能力仍未验证，见 `design-review-p1.1.md` §4）**。
-- 版本：schema `1.0.0`（含 P1.1 增量）；migration `user_version=2`（001+002）；predicate registry `1.2.0`；CQ registry `1.2.0`（ADR-0010/OCP-001：realized_via/implemented_by 转 active，落地 Q2；无 DDL 变更，user_version 不递增）。
+- 版本：schema `1.0.0`（含 P1.1 增量）；migration `user_version=3`（001+002+003；003 补 `runs.resume_target_state`，P2a-01 红测试暴露的 spec-DDL 缺口）；predicate registry `1.2.0`；CQ registry `1.2.0`（ADR-0010/OCP-001：realized_via/implemented_by 转 active，落地 Q2；该变更无 DDL 改动）。
 - 本轮新增：`inference.schema.json`、`ontology/template-registry.json`、`contracts/release-model.md`、`migrations/002_p1_1_revisions.sql`、`tests/L0-p1.1.md`、`tools/verify-spec.mjs`。
 - 决策基线：PD01–PD06、D01–D08 未被修改；被细化的 ED 见 ADR-0002/0004/0005/0006/0007/0008。
 
@@ -39,6 +39,7 @@
 | `contracts/errors.json` | 错误码 + retryable + budget 记账 | DR-N05 |
 | `migrations/001_init.sql` | SQLite DDL（表、约束、触发器、索引） | 05 §10、DR-N09 |
 | `migrations/002_p1_1_revisions.sql` | P1.1 增量（release_kind、反证表、三层账本、N/A 提案、审核身份） | Q3/Q6/Q8/Q10/Q11 |
+| `migrations/003_run_resume_target.sql` | `runs.resume_target_state`（R23/R24；P2a-01 红测试暴露的 spec-DDL 缺口） | P2a-01 |
 | `tests/L0-p1.1.md` | 定向修订后的新增断言 | III.1–III.10 |
 | `../tools/verify-spec.mjs` | 确定性验收脚本（18 项） | P1.1 退出 |
 | `migrations/README.md` | 迁移纪律（备份/单事务/禁降级/自检） | DR-M20 |

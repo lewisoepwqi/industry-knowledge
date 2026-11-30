@@ -8,7 +8,7 @@ import { DatabaseSync } from 'node:sqlite'
 import { readFileSync } from 'node:fs'
 import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { migrate } from '../../../src/core/store.mjs'
+import { migrate, bootstrapGenesis } from '../../../src/core/store.mjs'
 import {
   RUN_TRANSITIONS, UNIT_TRANSITIONS, CLAIM_TRANSITIONS, ENTITY_TRANSITIONS,
   createRunExecutor, createUnitExecutor,
@@ -24,16 +24,16 @@ const CLAIM_STATES = common.$defs.claim_status.enum
 const md = readFileSync(join(ROOT, 'spec/v1/state-machines.md'), 'utf8')
 
 function seedRun(db, state = 'created') {
-  db.prepare(`INSERT INTO workspaces(workspace_id,name,ontology_version,predicate_registry_version,policy_version,created_at) VALUES(?,?,?,?,?,?)`).run(WS, 'test', '1.0.0', '1.2.0', 'policy:test', T0)
-  db.prepare(`INSERT INTO tasks(task_id,workspace_id,original_request,decision_context_json,trigger_type,created_at,updated_at) VALUES(?,?,?,?,?,?,?)`).run(TASK, WS, 'r', '{}', 'demand', T0, T0)
-  db.prepare(`INSERT INTO research_specs(task_id,spec_revision,workspace_id,trigger_type,original_request,decision_context_json,target_scope_json,knowledge_domains_json,questions_json,eligibility_json,source_policy_id,budget_json,review_policy_id,output_requirements_json,base_release_id,created_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`).run(TASK, 1, WS, 'demand', 'r', '{}', '{}', '[]', '[]', '{}', 'p', '{}', 'p', '[]', 'release:empty', T0)
-  db.prepare(`INSERT INTO runs(run_id,workspace_id,task_id,spec_revision,base_release_id,started_at,state) VALUES(?,?,?,?,?,?,?)`).run(RUN, WS, TASK, 1, 'release:empty', T0, state)
+  bootstrapGenesis(db, { workspaceId: WS, taskId: TASK, runId: RUN, now: T0, workspaceName: 'test', policyVersion: 'policy:test', spec: { original_request: 'r', source_policy_id: 'p', review_policy_id: 'p' } })
+  if (state !== 'created') db.prepare('UPDATE runs SET state=? WHERE run_id=?').run(state, RUN)
 }
 function seedUnit(db, status = 'pending') {
+  db.prepare(`INSERT INTO scopes(scope_id,workspace_id,dimensions_json,conditions_json,valid_time_json,scope_hash,recorded_at) VALUES(?,?,?,?,?,?,?)`)
+    .run('scope:test', WS, '{}', '{}', '{}', 'sha256:' + '0'.repeat(64), T0)
   db.prepare(`INSERT INTO units(unit_id,run_id,workspace_id,spec_revision,question,scope_id,expected_claim_types_json,stop_policy_json,status) VALUES(?,?,?,?,?,?,?,?,?)`)
     .run('unit:test', RUN, WS, 1, 'q', 'scope:test', '[]', '{}', status)
 }
-const fresh = () => { const db = new DatabaseSync(':memory:'); db.exec('PRAGMA foreign_keys=ON'); migrate(db, 2); return db }
+const fresh = () => { const db = new DatabaseSync(':memory:'); db.exec('PRAGMA foreign_keys=ON'); migrate(db); return db }
 const byId = (table, id) => table.find(t => t.id === id)
 const strip = (s) => s.replace(/`/g, '').trim()
 
@@ -49,7 +49,8 @@ test('ST-01 RUN_TRANSITIONS 覆盖 R01–R28，具体 from/to 与 md 表格一�
       assert.equal(impl.from, r.from, `${r.id} from`)
       assert.equal(impl.to, r.to, `${r.id} to`)
       assert.ok(RUN_STATES.includes(r.from), `${r.from} 不在枚举`)
-      assert.ok(RUN_STATES.includes(r.to), `${r.to} 不在枚举`)
+      // R24 的 to 是动态占位符 resume_target_state（state-machines.md §1.2），不是具体状态
+      if (r.to !== 'resume_target_state') assert.ok(RUN_STATES.includes(r.to), `${r.to} 不在枚举`)
     }
   }
 })

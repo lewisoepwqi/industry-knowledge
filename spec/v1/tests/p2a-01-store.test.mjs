@@ -5,11 +5,12 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { DatabaseSync } from 'node:sqlite'
+import { createHash } from 'node:crypto'
 import { mkdtempSync, readFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { openStore, migrate, appendEvent } from '../../../src/core/store.mjs'
+import { openStore, migrate, appendEvent, bootstrapGenesis } from '../../../src/core/store.mjs'
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '../../..')
 const MIG = join(ROOT, 'spec/v1/migrations')
@@ -25,14 +26,12 @@ const sql002 = readFileSync(join(MIG, '002_p1_1_revisions.sql'), 'utf8')
 const count = (db, t) => db.prepare('SELECT count(*) n FROM sqlite_master WHERE type=?').get(t).n
 
 function seedBase(db) {
-  db.prepare(`INSERT INTO workspaces(workspace_id,name,ontology_version,predicate_registry_version,policy_version,created_at) VALUES(?,?,?,?,?,?)`)
-    .run(WS, 'test', '1.0.0', '1.2.0', 'policy:test', T0)
-  db.prepare(`INSERT INTO tasks(task_id,workspace_id,original_request,decision_context_json,trigger_type,created_at,updated_at) VALUES(?,?,?,?,?,?,?)`)
-    .run(TASK, WS, 'test request', '{}', 'demand', T0, T0)
-  db.prepare(`INSERT INTO research_specs(task_id,spec_revision,workspace_id,trigger_type,original_request,decision_context_json,target_scope_json,knowledge_domains_json,questions_json,eligibility_json,source_policy_id,budget_json,review_policy_id,output_requirements_json,base_release_id,created_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`)
-    .run(TASK, 1, WS, 'demand', 'test request', '{}', '{}', '[]', '[]', '{}', 'policy:test', '{}', 'policy:test', '[]', 'release:empty', T0)
-  db.prepare(`INSERT INTO runs(run_id,workspace_id,task_id,spec_revision,base_release_id,started_at) VALUES(?,?,?,?,?,?)`)
-    .run(RUN, WS, TASK, 1, 'release:empty', T0)
+  // genesis 引导：物化 release:genesis（seq=1）+ patch:genesis + current_release 指针，
+  // 使 research_specs/runs.base_release_id 有合法外键目标（001_init.sql 注释 6）。
+  bootstrapGenesis(db, {
+    workspaceId: WS, taskId: TASK, runId: RUN, now: T0, workspaceName: 'test', policyVersion: 'policy:test',
+    spec: { original_request: 'test request', source_policy_id: 'policy:test', review_policy_id: 'policy:test' },
+  })
 }
 function seedScope(db, id = 'scope:test') {
   db.prepare(`INSERT INTO scopes(scope_id,workspace_id,dimensions_json,conditions_json,valid_time_json,scope_hash,recorded_at) VALUES(?,?,?,?,?,?,?)`)
@@ -51,11 +50,12 @@ function seedSourceSnapshot(db) {
 }
 function seedPatch(db, id = 'patch:test') {
   db.prepare(`INSERT INTO patches(patch_id,workspace_id,run_id,base_release_id,ontology_version,predicate_registry_version,policy_version,created_at,content_hash) VALUES(?,?,?,?,?,?,?,?,?)`)
-    .run(id, WS, RUN, 'release:empty', '1.0.0', '1.2.0', 'policy:test', T0, HASH0)
+    .run(id, WS, RUN, 'release:genesis', '1.0.0', '1.2.0', 'policy:test', T0, HASH0)
 }
-function seedRelease(db, id = 'release:test', patchId = 'patch:test') {
+function seedRelease(db, id = 'release:test', patchId = 'patch:test', seq = 2) {
+  const manifestHash = 'sha256:' + createHash('sha256').update(id).digest('hex')
   db.prepare(`INSERT INTO releases(release_id,workspace_id,seq,published_at,patch_id,committed_operation_ids_json,closure_refs_json,ontology_version,predicate_registry_version,policy_version,manifest_hash,created_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)`)
-    .run(id, WS, 1, T0, patchId, '[]', '{}', '1.0.0', '1.2.0', 'policy:test', HASH0, T0)
+    .run(id, WS, seq, T0, patchId, '[]', '{}', '1.0.0', '1.2.0', 'policy:test', manifestHash, T0)
 }
 const fresh = () => { const db = new DatabaseSync(':memory:'); db.exec('PRAGMA foreign_keys=ON'); return db }
 
@@ -70,13 +70,13 @@ test('MIG-01 001 空库执行：41 表 / 23 触发器 / 3 视图 / 103 索引 / 
   db.close()
 })
 
-test('MIG-02 文件型库 PRAGMA：v2 / foreign_keys=1 / busy_timeout=5000 / wal / synchronous=FULL', () => {
+test('MIG-02 文件型库 PRAGMA：v3（001+002+003）/ foreign_keys=1 / busy_timeout=5000 / wal / synchronous=FULL', () => {
   const dir = mkdtempSync(join(tmpdir(), 'ik-p2a01-'))
   const store = openStore(join(dir, 'test.sqlite'))
   const g = (p) => store.db.prepare(`PRAGMA ${p}`).get()
-  assert.equal(g('user_version').user_version, 2)
+  assert.equal(g('user_version').user_version, 3)
   assert.equal(g('foreign_keys').foreign_keys, 1)
-  assert.equal(g('busy_timeout').busy_timeout, 5000)
+  assert.equal(g('busy_timeout').timeout, 5000)
   assert.equal(g('journal_mode').journal_mode, 'wal')
   assert.equal(g('synchronous').synchronous, 2)
   store.close()
@@ -84,12 +84,11 @@ test('MIG-02 文件型库 PRAGMA：v2 / foreign_keys=1 / busy_timeout=5000 / wal
 
 test('MIG-03 defer_foreign_keys 单事务插入链可提交；current_release 恰一行', () => {
   const db = fresh(); migrate(db, 2)
-  db.exec('PRAGMA defer_foreign_keys=ON')
-  db.exec('BEGIN')
-  seedBase(db); seedPatch(db); seedRelease(db)
-  db.prepare(`INSERT INTO current_release(workspace_id,release_id,seq,updated_at) VALUES(?,?,?,?)`).run(WS, 'release:test', 1, T0)
-  db.exec('COMMIT')
+  // genesis 引导链：workspaces→tasks→research_specs→runs→patches→releases→current_release，
+  // 单事务 + defer_foreign_keys=ON，COMMIT 时一次性校验全部外键（001_init.sql 注释 6）。
+  bootstrapGenesis(db, { workspaceId: WS, taskId: TASK, runId: RUN, now: T0, spec: { original_request: 'test request' } })
   assert.equal(db.prepare('SELECT count(*) n FROM current_release').get().n, 1)
+  assert.equal(db.prepare('PRAGMA foreign_key_check').all().length, 0)
   db.close()
 })
 
@@ -131,9 +130,9 @@ test('MIG-08 releases/scopes/snapshots 不可变（UPDATE 被拒）', () => {
   for (const trg of ['trg_releases_immutable_update', 'trg_scopes_immutable_update', 'trg_snapshots_immutable_update']) {
     assert.equal(db.prepare('SELECT count(*) n FROM sqlite_master WHERE type=? AND name=?').get('trigger', trg).n, 1, trg)
   }
-  assert.throws(() => db.prepare('UPDATE releases SET seq=9 WHERE release_id=?').run('release:test'), /immutable|不可变|禁止/)
-  assert.throws(() => db.prepare('UPDATE scopes SET dimensions_json=? WHERE scope_id=?').run('{}', 'scope:imm'), /immutable|不可变|禁止/)
-  assert.throws(() => db.prepare('UPDATE snapshots SET content_hash=? WHERE snapshot_id=?').run(HASH0, 'snapshot:test'), /immutable|不可变|禁止/)
+  assert.throws(() => db.prepare('UPDATE releases SET seq=9 WHERE release_id=?').run('release:test'), /不可变/)
+  assert.throws(() => db.prepare('UPDATE scopes SET dimensions_json=? WHERE scope_id=?').run('{}', 'scope:imm'), /不可原地修改/)
+  assert.throws(() => db.prepare('UPDATE snapshots SET content_hash=? WHERE snapshot_id=?').run(HASH0, 'snapshot:test'), /内容不可变/)
   db.close()
 })
 

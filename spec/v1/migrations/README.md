@@ -1,7 +1,15 @@
 # migrations — 纪律与版本
 
-- 当前版本：`user_version = 1`（`001_init.sql`）
+- 当前版本：`user_version = 3`（`001_init.sql` → `002_p1_1_revisions.sql` → `003_run_resume_target.sql`）
 - 目标运行时：Node 24 内建 `node:sqlite`（`DatabaseSync`），SQLite 3.x
+
+## 版本历史
+
+| 版本 | 文件 | 内容 | 兼容性 |
+|---|---|---|---|
+| 1 | `001_init.sql` | 初始 schema（41 表 / 23 触发器 / 3 视图 / 103 索引） | 空库执行 |
+| 2 | `002_p1_1_revisions.sql` | P1.1 增量（release_kind、反证表、三层账本、N/A 提案、审核身份；+4 表 +2 视图） | 追加，不改既有语义 |
+| 3 | `003_run_resume_target.sql` | `runs.resume_target_state` 可空列（state-machines.md R23/R24 要求；P2a-01 红测试 EX-R23 暴露的 spec-DDL 缺口） | 追加可空列 + CHECK（取值 ⊆ run_state 枚举）；表数不变（45）；对已有 release 无影响；**不夹带**延期的 gate_verdict 列。需重跑：MIG-01/02/10、verify-spec#migration-exec/#enum-vs-db、p2a-01 两套测试 |
 
 ## 规则
 
