@@ -1,0 +1,22 @@
+{
+  "run_id": "run:exp1_001",
+  "spec_revision": 2,
+  "search_calls": 15,
+  "fetch_attempts": 10,
+  "agent_invocations": 3,
+  "llm_calls": "unknown",
+  "tokens_or_unknown": "unknown",
+  "cost_or_unknown": "unknown",
+  "llm_usage_known": false,
+  "budget_mode": "counted_with_unknown_usage",
+  "unknown_fields": [
+    "llm_calls",
+    "tokens",
+    "cost"
+  ],
+  "comparability": "存在 unknown：成本与 token 结论不可与外部基线比较",
+  "wall_clock_seconds": null,
+  "active_elapsed_seconds": null,
+  "verifier_rounds": 3,
+  "notes": "verifier_rounds 计 3 次独立审核（r1 钜芯 2 条、r2 气派 3 条、r3 华润微 4 条引文）"
+}

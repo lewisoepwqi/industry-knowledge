@@ -1,0 +1,21 @@
+{
+  "snapshot_id": "snap:exp1_001.u02.s1",
+  "run_id": "run:exp1_001",
+  "unit_id": "unit:02",
+  "source_url": "https://www.liepin.com/job/1971680437.shtml",
+  "retrieved_at": "2026-12-01T08:25:00Z",
+  "http_status": 200,
+  "mime": "text/html",
+  "publisher": "猎聘（招聘平台）",
+  "original_publisher": "长电科技管理有限公司（HR 认证发布）",
+  "role": "primary",
+  "usage_limit": "job_posting_restricted",
+  "lineage_note": "招聘信息只支持「该企业对外发布的岗位名称、职责与任职要求表述」，不得证明实际组织架构、汇报关系、在岗人数或任职者能力（protocol §3.1 规则1）。",
+  "extraction_status": "complete_for_target_sections",
+  "target_sections": [
+    "职位介绍-岗位职责",
+    "职位介绍-任职要求"
+  ],
+  "content_hash": "sha256:d4fc0e89fe27b53fa0499b3b8c0557471496dd5b6315972b44274d5eac3385e9",
+  "hash_scope": "覆盖两段引文原文"
+}

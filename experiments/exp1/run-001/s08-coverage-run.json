@@ -1,0 +1,97 @@
+{
+  "run_id": "run:exp1_001",
+  "spec_revision": 2,
+  "industry_code": "GB/T 4754-2017 C3973",
+  "units": {
+    "unit:01": {
+      "required": 4,
+      "covered_strict": 0,
+      "candidate_supported": 3,
+      "slots": [
+        {
+          "slot_id": "slot:u01_pattern_existence",
+          "status": "missing"
+        },
+        {
+          "slot_id": "slot:u01_unit_function_mapping",
+          "status": "missing"
+        },
+        {
+          "slot_id": "slot:u01_applicability_conditions",
+          "status": "missing"
+        },
+        {
+          "slot_id": "slot:u01_effectiveness",
+          "status": "missing"
+        }
+      ],
+      "candidate_support": {
+        "slot:u01_pattern_existence": [
+          "claim:exp1.u01.c1",
+          "claim:exp1.u01.c5"
+        ],
+        "slot:u01_unit_function_mapping": [
+          "claim:exp1.u01.c1",
+          "claim:exp1.u01.c6"
+        ],
+        "slot:u01_applicability_conditions": [
+          "claim:exp1.u01.c8"
+        ],
+        "slot:u01_effectiveness": []
+      },
+      "note": "strict=0 因不发布；candidate 3/4（成效 slot 缺）"
+    },
+    "unit:02": {
+      "required": 5,
+      "covered_strict": 0,
+      "candidate_supported": 2,
+      "slots": [
+        {
+          "slot_id": "slot:u02_position_existence",
+          "status": "missing",
+          "candidate_support": [
+            "claim:exp1.u02.c1"
+          ],
+          "note": "仅招聘信息（受限），不证实际设置"
+        },
+        {
+          "slot_id": "slot:u02_activity_position_mapping",
+          "status": "missing",
+          "candidate_support": [],
+          "note": "缺 Position→Role→Activity 链"
+        },
+        {
+          "slot_id": "slot:u02_responsibilities",
+          "status": "missing",
+          "candidate_support": [
+            "claim:exp1.u02.c1"
+          ],
+          "note": "职责来自招聘信息（受限）"
+        },
+        {
+          "slot_id": "slot:u02_competency",
+          "status": "missing",
+          "candidate_support": [
+            "claim:exp1.u02.c2"
+          ],
+          "note": "仅任职要求表述，无职业标准/认证条款"
+        },
+        {
+          "slot_id": "slot:u02_applicability_boundary",
+          "status": "missing",
+          "candidate_support": [],
+          "note": "缺边界证据"
+        }
+      ],
+      "note": "unit:02 仅做受限证据级探针，未完成"
+    }
+  },
+  "run_totals": {
+    "required": 9,
+    "covered_strict": 0,
+    "candidate_supported": 5,
+    "coverage_ratio_strict": 0,
+    "coverage_ratio_candidate": 0.56
+  },
+  "comparability": "strict 与 candidate 不可混用；对外只引用 strict 并说明「EXP1 不发布」"
+}
