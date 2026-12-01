@@ -1,6 +1,6 @@
 # DSH 行业管理知识引擎 POC — 第一阶段（P0/P1）交付物
 
-本仓库当前包含**规格输入**与**第一阶段交付物**两部分。插件业务代码尚未开发（按 `HANDOFF.md` 要求）。
+本仓库当前包含**规格输入**、**第一阶段交付物**与 **P2a 确定性实现**。
 
 ## 输入（只读基线，未修改）
 
@@ -8,14 +8,31 @@
 |---|---|
 | `spec/industry-knowledge-complete-v0.2/` | 完整规格库 V0.2（16 份文件）：PD01–PD06、D01–D08 为不可变更基线 |
 
-## 状态（截至 2026-11-30：P1.1/P0.2 完成，P2a 实现已绿）
+## V0.3 设计与计划（2026-12-01）
+
+P2a.1 定向审查用 22 个可执行负例复现了发布门禁/检索/隔离的信任边界缺陷（`tools/p2a1-probes.mjs` 17/17、`tools/p2a1-guard-probes.mjs` 5/5）。**既有 135/135 绿测试只证明组件链路，不证明门禁可信**；B1（CC-01–06）完成前不进入真实发布。
+
+| 文件 | 内容 |
+|---|---|
+| [`poc-review-v0.3.md`](poc-review-v0.3.md) | 定向审查：F1–F17、证据行号、22 个负例、准入结论 |
+| [`core-correctness-backlog.md`](core-correctness-backlog.md) | CC-01–CC-14：红测试 → 修复 → 验收顺序 |
+| [`pilot-product-spec.md`](pilot-product-spec.md) | 试运行产品规格、H04/H05、范围与非目标 |
+| [`p3a-integration-plan.md`](p3a-integration-plan.md) | 真实 Agent/搜索/抓取/PDF/三角色/发布/检索集成 |
+| [`exp2-research-spec.md`](exp2-research-spec.md) | 半导体封测生产运营知识链、四套覆盖率、假设检验 |
+| [`exp3-reuse-evaluation.md`](exp3-reuse-evaluation.md) | 只读 Consulting Agent、独立咨询任务、三组对照 |
+| [`exp4-transfer-evaluation.md`](exp4-transfer-evaluation.md) | 跨行业迁移与错误泛化拦截 |
+| [`acceptance-matrix-v0.3.md`](acceptance-matrix-v0.3.md) | V0.3 验收矩阵（增量，不改原语义） |
+
+---
+
+## 状态（截至 2026-12-01：P1.1/P0.2 完成，P2a 组件测试绿；信任边界见 V0.3 审查）
 
 - **P2a 确定性纵向切片已实现并通过**：`src/core/{store,state-machine,hashes,artifact-store,budget,gates,closure,publish,retrieval,scope-match,recovery,coverage}.mjs` + `src/agents/fake-agent.mjs`；
   `node --test spec/v1/tests/p2a-*.test.mjs` **135/135 通过**；`node tools/verify-spec.mjs` **18/18**；migration `user_version=5`（001..005）。
 - 端到端证据：`p2a-10-e2e-fake-agent.test.mjs` 用 fixture 产出 `expected.json` 的裁决（7 pass / 3 needs_evidence）与可发布集合，覆盖度 7/10=0.7，并验证二次研究 `reuse_only`。
 - **EXP1 run-001 已真实执行并收口**：2 个 unit / 9 个 slot；已核验主张 6 条（3 家企业：钜芯科技、气派科技、华润微），unit:02 为受限证据探针；正式覆盖率 0/9（EXP1 不发布，结构性原因），候选 5/9 仅作诊断。三轮独立审核共纠正 5 处问题。详见 [`experiments/exp1/run-001/SUMMARY.md`](experiments/exp1/run-001/SUMMARY.md)。
-- 仍未成立（不得标通过）：角色隔离（PR-01）、真人审核通道、网络隔离、精确 token 计量。
-- **PR-01 探针 v2 已就绪但未执行**：`experiments/dsh-probe-v2/`（三层隔离实现 + `RUNBOOK.md` 判据）；需用户注入凭证后在 `ik-headless` 跑通才能关闭 PR-01。
+- 仍未成立（不得标通过）：角色隔离（仅调用层，`subagent/workflow` 仍可见）、真人审核通道、网络隔离、精确 token 计量。
+- **PR-01 探针 v2 已执行三轮（2026-12-01）**：`experiments/dsh-probe-v2/` 的 L2-ISO-1/2/3 在调用层达成（`compatibility.md §13.3`）；残留 `subagent`/`subagent_fork`/`workflow` 可见性，隔离依赖 guard。P2a.1 进一步发现 guard 的 allowlist/初始化/判据缺口（`poc-review-v0.3.md` F12）。
 
 ## 状态（P1.1 / P0.2 原记录）
 
