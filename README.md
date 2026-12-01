@@ -24,6 +24,7 @@ P2a.1 定向审查用 22 个可执行负例复现了发布门禁/检索/隔离�
 | [`exp3-reuse-evaluation.md`](exp3-reuse-evaluation.md) | 只读 Consulting Agent、独立咨询任务、三组对照 |
 | [`exp4-transfer-evaluation.md`](exp4-transfer-evaluation.md) | 跨行业迁移与错误泛化拦截 |
 | [`acceptance-matrix-v0.3.md`](acceptance-matrix-v0.3.md) | V0.3 验收矩阵（增量，不改原语义） |
+| [`STATUS-v0.3.md`](STATUS-v0.3.md) | **当前状态快照**：HEAD、测试计数、剩余项、下一步 |
 
 ---
 
