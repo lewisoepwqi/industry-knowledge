@@ -4,8 +4,12 @@
       name: dsh-industry-knowledge
       config:
         mode: host
+    # 只在宿主尚未提供 agentPresets 服务时自建注册表：web-app 等产品 bundle 已自带
+    # `agent-preset-registry`，再插入一个同名服务实例会在挂载时报
+    # `service "agentPresets" has been registered` 并使该 entry 不激活。
     - id: agent-preset-registry-ik
       name: '@deepseek-ai/dsh-agent-preset-registry'
+      disabled: !!js ctx.get('agentPresets') != null
       config:
         default: ik-consulting
     - id: preset-ik-consulting

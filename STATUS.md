@@ -42,7 +42,9 @@
 
 - **DSH 正式插件包（根目录可安装）**：
   - [package.json](package.json)（`exports` / `files` / `dsh.bundle.patch`）、[cordis.patch.yml](cordis.patch.yml)（`host` + `ik-consulting` / `ik-verifier` / `ik-compiler` / `ik-researcher` 4 个 preset）与 [src/plugin/index.mjs](src/plugin/index.mjs)（`host` 只读检索 + 角色 `restrict` + `role-guard` fail-closed + `consulting` 5 工具）。
-  - 实测（2026-12-01 10:35 复验）：`dsh plugin --profile ik-poc add "$PWD"` 成功，`dsh --profile ik-poc --dump-config` exit 0，组合树含 `dsh-ik-host` + `ik-consulting`/`ik-verifier`/`ik-compiler`/`ik-researcher` 4 个 preset；当前**保持安装**（ik-poc 依赖 `dsh-industry-knowledge: link:`）。web profile 安装前后全目录 sha256 一致（`64cf12e6…`），未污染。单测 [plugin-entry.test.mjs](spec/v1/tests/p3a/plugin-entry.test.mjs) 3/3 通过。
+  - 实测（2026-12-01 10:35 复验）：`dsh plugin --profile ik-poc add "$PWD"` 成功，`dsh --profile ik-poc --dump-config` exit 0，组合树含 `dsh-ik-host` + `ik-consulting`/`ik-verifier`/`ik-compiler`/`ik-researcher` 4 个 preset；ik-poc 依赖 `dsh-industry-knowledge: link:`。单测 [plugin-entry.test.mjs](spec/v1/tests/p3a/plugin-entry.test.mjs) 3/3 通过。
+  - 修复（2026-12-01 10:45）：`agent-preset-registry-ik` 加 `disabled: !!js ctx.get('agentPresets') != null`。此前在 ik-poc 真实启动时报 `service "agentPresets" has been registered`（`@deepseek-ai/dsh-web-app` 自带注册表），该 entry 不激活；条件化后 ik-poc 启动无告警。
+  - web 实装（2026-12-01 10:46）：`dsh plugin --profile web add "$PWD"` 已写入 web 的 dependencies 与 `dsh.profile.bundles`；用 web profile 副本（`ik-web-verify`，node_modules 软链）在随机端口启动验证：无 `did not activate`、组合含 `dsh-ik-host` + 4 preset，验证后副本已删。**当前运行中的 3080 进程尚未重启**，故 GUI 里还没有这些工具与 preset；web 的 `cordis.patch.yml` 未改，`dbPath` 未配（`knowledge_search` 会报 `WORKSPACE_NOT_CONFIGURED`）。
 
 ---
 

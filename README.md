@@ -18,13 +18,37 @@ npm run check
 #   npm run probes  -> node tools/p2a1-probes.mjs && node tools/p2a1-guard-probes.mjs (0/17 + 0/5 红队负例)
 ```
 
-## 作为 DSH 插件安装（隔离 profile）
+## 作为 DSH 插件安装
+
+`dsh plugin --profile <name> add "$PWD"` 把仓库根作为 bundle 装进目标 profile（本地目录以 `link:` 落盘，改 JS 后重启进程生效）。
+
+**隔离 profile（POC 默认）**
 
 ```bash
 dsh plugin --profile ik-poc add "$PWD"
 dsh --profile ik-poc --dump-config | grep -A 6 dsh-ik-host
 # 卸载：
 dsh plugin --profile ik-poc remove dsh-industry-knowledge
+```
+
+**web-app 系 profile（含当前 GUI 的 `web`）**
+
+- bundle 中的 `agent-preset-registry-ik` 已条件化：`disabled: !!js ctx.get('agentPresets') != null`。web-app 自带 `agent-preset-registry`（默认 preset `standard`），不会重复注册；只有没有注册表的 headless 系 profile 才自建注册表（默认 `ik-consulting`）。
+- 装完必须重启进程，`package.json` 的 `dsh.profile.bundles` 变化不热生效：
+
+```bash
+dsh plugin --profile web add "$PWD"
+# 然后重启 dsh web
+```
+
+- host 插件默认未配 `dbPath`，`knowledge_search` 会报 `WORKSPACE_NOT_CONFIGURED`；需要检索时在 profile 的 `cordis.patch.yml` 覆盖（override 会整体替换 `config`，字段写全）：
+
+```yaml
+- id: dsh-ik-host
+  config:
+    mode: host
+    dbPath: /abs/path/to/ik.sqlite
+    workspaceId: workspace:default
 ```
 
 ---
