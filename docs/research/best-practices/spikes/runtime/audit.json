@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 7,
+  "tableCount": 46,
+  "tablesWithoutLiteralNameInSrc": [
+    "answer_slots",
+    "conflicts",
+    "cq_registry",
+    "entity_type_registry",
+    "knowledge_gaps",
+    "screening_decisions",
+    "slot_adjustment_proposals",
+    "staging_ops"
+  ],
+  "zeroReuse": {
+    "reuseHitRate": null,
+    "searchReductionRatio": 0.5,
+    "falseReuseRate": 0,
+    "accuracyDelta": 0,
+    "costReport": {
+      "baseline": {
+        "costKnown": false,
+        "tokens": null,
+        "status": "unknown"
+      },
+      "treatment": {
+        "costKnown": false,
+        "tokens": null,
+        "status": "unknown"
+      }
+    },
+    "h04Verdict": "supported"
+  },
+  "dilution": {
+    "reuseHitRate": 0.01,
+    "searchReductionRatio": 0.5,
+    "falseReuseRate": 0.01,
+    "accuracyDelta": 0,
+    "costReport": {
+      "baseline": {
+        "costKnown": false,
+        "tokens": null,
+        "status": "unknown"
+      },
+      "treatment": {
+        "costKnown": false,
+        "tokens": null,
+        "status": "unknown"
+      }
+    },
+    "h04Verdict": "supported"
+  }
+}

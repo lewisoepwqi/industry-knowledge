@@ -1,0 +1,30 @@
+✔ PT-02 同 key 重放：返回原 receipt 且 replayed=true，不因 base 前移误报 STALE_BASE (34.798325ms)
+✔ PT-04 同 key 不同 op 子集 → IDEMPOTENCY_CONFLICT (27.650346ms)
+✔ PT-06 期望 base 与当前指针不符 → STALE_BASE，无 release 行 (21.928745ms)
+✔ PT-01 两连接同 base 并发 → 一个成功、一个 STALE_BASE (170.914604ms)
+✔ PT-03 闭包成员不可用 → 回滚：无 release 行、指针未变 (21.475558ms)
+✔ PT-12 patch content_hash 被篡改 → PATCH_HASH_MISMATCH (15.109953ms)
+✔ PT-09 只批准子集：release_members 只含已批准 claim，其余保持 verified (16.420014ms)
+✔ PT-07 提交成功后 publish_guard 已清理；claims 只在事务内被写为 published (16.879084ms)
+✔ PT-08 published 需 maturity ≥ K1：K0 子集被拒绝 (21.340314ms)
+✔ PT-11 闭包不完整（前提未发布）→ CLOSURE_SEED_UNAVAILABLE (21.645656ms)
+✔ RLM-01/02 stateAt(R1) 不含 R2 内容；两次计算结果 byte-equal (17.51791ms)
+✔ RLM-04 链断裂（无法回溯到 genesis）→ fail-closed (14.642737ms)
+✔ 干净 run（状态与最后事件一致）→ 无 AUDIT_GAP (32.283457ms)
+✔ 状态已前移但无对应事件 → AUDIT_GAP（只报告，不改数据） (22.309879ms)
+✔ committing 且存在 release 行 → 视为已提交（不回滚）；无 release 行 → 需按 STALE_BASE 重试 (23.284604ms)
+✔ reserved 超期账本行 → scan 转 expired_unknown（保守计入） (22.090118ms)
+✔ 孤儿 blob（无 stage_artifacts 引用且超期）→ 只报告为 GC 候选，不删除 (14.675699ms)
+✔ scan 报告结构稳定（runs/budgetReaped/gcCandidates），无 run 时不报错 (14.114449ms)
+✔ CC-05a normative 无审核 → 拒绝，claim 保持 pending_review (29.92359ms)
+✔ CC-05b 审核存在但 channel 未受信 → 仍拒绝 (16.229929ms)
+✔ CC-05c 受信 channel + 五元组绑定 → 发布并写入 review_refs (18.372739ms)
+✔ CC-05d 审核属于别的 patch / 已过期 → 不生效 (41.310114ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 22
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 466.663399

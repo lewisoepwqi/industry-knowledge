@@ -1,0 +1,19 @@
+SP01 evidence records, Turtle triples, profile round-trips: 12 157 12
+edited excerpts with quote_note: 3
+bare OA full records retained: 0
+fields requiring extension in this profile: ['extraction', 'locator', 'quote_hash', 'quote_note', 'status', 'supports_hint', 'usage_limit', 'verification']
+SP02 EXP1 candidates, input bindings, GraphRAG output edges: 11 15 15
+GraphRAG columns: ['source', 'target', 'description', 'text_unit_ids', 'weight']
+relationship-only flip produces identical aggregation: True
+encoding relation in description preserves lexical difference: True
+KAG same binding name + two conflicting scalar values, resulting count/value: 1 contradicts
+KAG same binding name + two conflicting scalar values, resulting count/value: 1 supports
+✔ L0-HASH-T4 / H4 改 binding.relationship → dependency_hash 变化 (2.436282ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 61.999775

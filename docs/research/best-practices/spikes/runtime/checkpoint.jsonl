@@ -1,0 +1,3 @@
+{"phase": "start", "next": ["review"], "state": {"approved": false}, "attempts": 1, "effects": 1}
+{"phase": "resume", "next": [], "state": {"approved": true}, "attempts": 2, "effects": 1}
+{"phase": "inspect", "next": [], "state": {"approved": true}, "attempts": 2, "effects": 1}

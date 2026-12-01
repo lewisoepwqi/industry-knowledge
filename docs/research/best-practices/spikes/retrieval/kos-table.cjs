@@ -1,0 +1,12 @@
+// Reuse the already installed Knowledge OS backend from its local checkout.
+const { createRequire } = require('node:module')
+const { resolve } = require('node:path')
+const { readFileSync } = require('node:fs')
+const kosRequire = createRequire(resolve(process.argv[2], 'apps/server/package.json'))
+const { extractPagesMarkdown } = kosRequire('@firecrawl/pdf-inspector')
+const parsed = extractPagesMarkdown(readFileSync(process.argv[3]), [4])
+const rows = parsed.pages[0].markdown.split('\n').filter(line => line.startsWith('|'))
+console.log('physical page', parsed.pages[0].page + 1)
+console.log('empty header cells', rows[0].slice(1,-1).split('|').filter(cell => !cell.trim()).length)
+console.log('expected tuples matched', ['存储芯片封测产能提升项目|88,837.47|80,000.00','晶圆级封测产能提升项目|74,330.26|69,500.00'].filter(item => rows.some(row => row.includes(item))).length)
+console.log('footnote appears in total row', rows.some(row => row.includes('合计') && row.includes('注：')))

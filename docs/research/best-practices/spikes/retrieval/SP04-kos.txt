@@ -1,0 +1,4 @@
+physical page 5
+empty header cells 2
+expected tuples matched 2
+footnote appears in total row true

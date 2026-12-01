@@ -1,0 +1,17 @@
+686ad0d39568c57b26a3c0297c564cbcf374f6f497ca1bc0e1f7f3207cf06e75  experiments/exp1/run-001/s04-unit01/snapshots/snap-exp1_001.u01.s1.json
+048865e559e917bb9395af69923fdc155931023713108341e5685874961b1d7c  experiments/exp1/run-001/s04-unit01/snapshots/snap-exp1_001.u01.s2.json
+d5bbed8a4542c63397da6647d89b5415e08b857bddf7650527675f3959741a55  experiments/exp1/run-001/s04-unit01/snapshots/snap-exp1_001.u01.s3.json
+c32780a77c9a6d1371924717f94955867e3a8d6874d1adda636c578afab6e04a  experiments/exp1/run-001/s04-unit01/snapshots/snap-exp1_001.u01.s4.json
+fe95aa520737b0d4d3e5431444f8bd52740e8ced5e1f77ab45ca42f0f4e17c44  experiments/exp1/run-001/s04-unit01/snapshots/snap-exp1_001.u01.s5.json
+e2056c2bc9519f88e749203ac56f18f4707de569fac5d79f072decf94259c674  experiments/exp1/run-001/s04-unit02/snapshots/snap-exp1_001.u02.s1.json
+19061124972fce6681a7abc85b1fa6d19bd87b90a25fffc33e40d10c0f8b5b23  experiments/exp1/run-001/s04-unit01/evidence.jsonl
+71cc52c5d8a5a5661c848221014e6da23c080b970e05643cde375c8252801808  experiments/exp1/run-001/s04-unit02/evidence.jsonl
+fbdf526d1497b03135ad0ae5e4a264a1c384bac12fe26f958b1c4bc210ef6bdc  experiments/exp1/run-001/s04-unit01/candidate-claims.jsonl
+2390fd68a74fb9fe3f47d4b15d951f5d1dc8c29d9ff54597aa3538ca749f159f  experiments/exp1/run-001/s04-unit02/candidate-claims.jsonl
+027af499b7c925cfa4b37561dcc15510d43b2760569632c3ed01dd3a1e48034d  experiments/exp2/run-001/sources/tongfu-microelectronics-prospectus-2026-06-05.pdf
+5b25ed57869ab35594f45d360ac167a970a05f0ed1f7313e12c793ae8bcdbeb6  experiments/exp1/run-001/s01/spec-frozen.json
+58bc81011ae4586ee2017047af31d6fc1d4931b69b70de02e41d0c0accac80b0  experiments/exp1/run-001/s03/plan.json
+9094be86cdc15f9bd709c1c83ba04af3edec2dbd342b697aa4e7a00a180831ae  experiments/exp1/run-001/s06/verification-report-r3.json
+83ffa43cd550d678137438dc27372c20a8e3b1f1a8b45b41b103ed5fc9b4be96  experiments/exp1/run-001/s04-unit01/search-log.jsonl
+8b6aaffab6c04017d1443452320b794a5f467c388c5b9c6916e83a818c6b6200  experiments/exp1/run-001/s04-unit01/screening-decisions.jsonl
+abe734bf769d931ca874cc5b481058187cff60f49a8d829860ce430dc3e051f9  experiments/exp1/run-001/s04-unit01/unit-report.json

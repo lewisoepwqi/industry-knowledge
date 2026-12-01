@@ -1,0 +1,4 @@
+synthetic page=1 nodes=3 edges=2 text_chars=0
+tesseract_cli=False
+review_required=True
+accepted_edges_from_text=0

@@ -1,0 +1,28 @@
+{
+  "trace": {
+    "logged_queries": 4,
+    "unit_report_search_calls": 13,
+    "screened_by_round": {
+      "1": 10,
+      "3": 1
+    },
+    "queries_with_counterevidence_tag": 1
+  },
+  "scenarios": {
+    "no_novel_evidence": {
+      "storm_completed_turns": 4,
+      "ike_first_stop": [
+        2,
+        "saturation"
+      ]
+    },
+    "new_independent_source_each_turn": {
+      "storm_completed_turns": 4,
+      "ike_first_stop": null
+    },
+    "writer_ends_after_first_turn": {
+      "storm_completed_turns": 1,
+      "ike_first_stop": null
+    }
+  }
+}

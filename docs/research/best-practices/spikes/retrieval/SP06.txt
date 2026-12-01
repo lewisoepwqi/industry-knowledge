@@ -1,0 +1,6 @@
+谁负责物料采购计划 passage [["ev:exp1_001.u01.e1",12],["ev:exp1_001.u01.e4",6],["ev:exp1_001.u02.e2",6]]
+谁负责物料采购计划 claim+passage [["ev:exp1_001.u01.e1",12],["ev:exp1_001.u01.e4",6],["ev:exp1_001.u02.e1",6]]
+哪些因素影响排产 passage [["ev:exp1_001.u01.e3",2]]
+哪些因素影响排产 claim+passage [["ev:exp1_001.u01.e3",2]]
+汽车工厂能否照搬资材部设置 passage [["ev:exp1_001.u01.e1",4],["ev:exp1_001.u01.e4",2]]
+汽车工厂能否照搬资材部设置 claim+passage [["ev:exp1_001.u01.e7",6],["ev:exp1_001.u01.e9",6],["ev:exp1_001.u01.e1",4]]

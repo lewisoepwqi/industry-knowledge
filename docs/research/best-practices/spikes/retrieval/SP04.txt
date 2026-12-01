@@ -1,0 +1,7 @@
+pdftotext version 24.02.0
+['default'] 存储芯片封测产能提升项目 same_line_ordered False
+['default'] 晶圆级封测产能提升项目 same_line_ordered False
+['-layout'] 存储芯片封测产能提升项目 same_line_ordered True
+['-layout'] 晶圆级封测产能提升项目 same_line_ordered True
+['-raw'] 存储芯片封测产能提升项目 same_line_ordered True
+['-raw'] 晶圆级封测产能提升项目 same_line_ordered True
