@@ -52,6 +52,22 @@ diff /tmp/web-before.sha256 /tmp/web-after.sha256 && echo "WEB_UNCHANGED"
 | L2-ISO-3 | verifier 看得到 `ik_read_asset`、看不到 `ik_write_asset`；compiler 反之 | 两次 `iso_status` |
 | L2-ISO-4 | 未验证真通道前，高风险 claim 停在 `awaiting_review`（与本探针无关，属 P3a） | — |
 
+## 4.1 实测结论（2026-12-01，三轮）
+
+| 判据 | 结果 | 机制 |
+|---|---|---|
+| L2-ISO-1 | **PASS** | `restrict` 移除 9 项（bash/edit/write/read/web_*/job_*） |
+| L2-ISO-2 | **PASS** | verifier 调 bash → `visible=false` / `NOT_ATTEMPTED_INVISIBLE` |
+| L2-ISO-3 | **PASS（权限层）** | 调 `subagent` → 被 `ctx.tools.guard` 拒绝并记账；**可见性未消除** |
+
+**残留**：`subagent`/`subagent_fork`/`workflow` 仍在角色工具清单里，隔离依赖 guard 随插件加载；guard 缺失即回到泄漏。
+
+## 4.2 三个必须知道的坑
+
+1. **restrict 对未知名字是整体失败**（一条都不生效）。名单必须从真实注册表推导；本探针用 `DERIVED_DENY = DANGEROUS − role.allowed`，并对 unknown 名做交集重试。
+2. **restrict 管不了非全局注册的委派工具**（`subagent`/`subagent_fork`/`workflow`），必须用执行层 `ctx.tools.guard` 兜底。
+3. **变量改名会静默打断 restrict**：我改名单时留下旧变量引用，导致 restrict 整段抛错、工具全部可见。判据必须自动化（本轮已加 `guard_denied` / `isolation_summary` 事件）。
+
 ## 5. 失败时的处置（不得放宽结论）
 
 | 现象 | 含义 | 处置 |

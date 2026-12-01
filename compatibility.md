@@ -367,3 +367,21 @@ dsh plugin --profile ik-headless remove @local/dsh-ik-probe
 - 可见性必须以 `ctx.tools.get(name, agent)` 逐个探测；`ctx.tools.schemas()` 不反映 scope 级可见性。
 - 子会话与宿主 `/tmp` 不共享，RUNBOOK 的“子会话读 /tmp 日志”取证方式不可用，需由宿主持久化。
 - `web` profile 全程未改动（2506 个文件 sha256 前后比对一致）。
+
+### 13.3 第三轮：guard 兜底（2026-12-01）
+
+在角色 scope 注册 `ctx.tools.guard`（单调、只能减权）后：
+
+| 动作 | 结果 |
+|---|---|
+| verifier 可见工具 | `read, read_image, glob, grep, subagent, subagent_fork, workflow, ik_read_asset, ik_iso_status, ik_iso_attempt` |
+| verifier 调用 `bash` | `visible=false` → `NOT_ATTEMPTED_INVISIBLE` |
+| verifier 调用 `subagent` | **被拒**：`role=verifier 不允许调用工具 "subagent"（PR-01 role isolation guard）`，并写入 `guard_denied` 事件 |
+
+判定：L2-ISO-1/2/3 均达成；但 `subagent/subagent_fork/workflow` 的**可见性仍在**，隔离由 guard 承担。若探针/guard 未加载，即回到泄漏状态。因此准确表述是「调用层受限」，不是「工具集已移除」。
+
+### 13.4 三个实现坑（写给后来者）
+
+1. `restrict` 遇到未知工具名会**整体失败**（一条限制都不生效）→ 名单必须从注册表推导 + 交集重试。
+2. `restrict` 只掩蔽「继承的全局工具」，管不了 `subagent/workflow` 这类非全局注册 → 需 `ctx.tools.guard` 兜底。
+3. 改名/重构后残留引用会静默打断限制 → 判据必须自动化（`guard_denied` + `isolation_summary`）。

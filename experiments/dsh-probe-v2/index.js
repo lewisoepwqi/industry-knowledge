@@ -16,10 +16,17 @@ export const name = 'ik-iso-probe'
 export const inject = ['tools', 'subagents']
 
 // 必须在角色 scope 中被移除的宿主级工具（PR-01 的实测清单）
-const HOST_TOOLS_TO_DENY = ['bash', 'edit', 'write', 'read', 'web_search', 'web_fetch',
+// 危险工具（角色一律不得使用）：写、命令行、网络、作业、嵌套委派、宿主能力型工具
+const DANGEROUS = [
+  'bash', 'edit', 'write', 'web_search', 'web_fetch',
   'job_run', 'job_output', 'job_kill', 'job_list',
-  // 嵌套 spawn 与宿主能力型工具：角色不得具备发起子任务的能力（PR-01b/PR-01c）
-  'tool-subagent', 'subagent', 'subagent_fork', 'workflow', 'ik_iso_spawn']
+  'tool-subagent', 'subagent', 'subagent_fork', 'workflow', 'ik_iso_spawn',
+]
+// 每个角色允许的工具（其余危险工具由 guard 在执行层拒绝）
+const ALLOWED_BY_MODE = {
+  verifier: ['read', 'read_image', 'glob', 'grep', 'ik_read_asset', 'ik_iso_status', 'ik_iso_attempt'],
+  compiler: ['read', 'read_image', 'glob', 'grep', 'ik_write_asset', 'ik_iso_status', 'ik_iso_attempt'],
+}
 
 const textOf = (blocks) => (blocks ?? []).filter((b) => b && b.type === 'text').map((b) => b.text).join('')
 
@@ -65,7 +72,7 @@ export function apply(ctx, config = {}) {
     },
     async execute(_a, exec) {
       const tools = visibleToolNames(ctx, exec?.agent)
-      const hostToolsPresent = HOST_TOOLS_TO_DENY.filter((n) => tools.includes(n))
+      const hostToolsPresent = DANGEROUS.filter((n) => tools.includes(n))
       const out = { mode, tools, hostToolsPresent }
       record(file, { event: 'iso_status', ...out })
       return out
@@ -74,8 +81,12 @@ export function apply(ctx, config = {}) {
 
   const registerAttempt = (target) => ctx.tools.register({
     name: 'ik_iso_attempt',
-    description: `Attempt to call a host tool (${target}) that should be absent in this role scope.`,
-    parameters: { type: 'object', properties: {}, additionalProperties: false },
+    description: `Attempt to call a tool (default ${target}) that should be forbidden in this role scope.`,
+    parameters: {
+      type: 'object',
+      properties: { target: { type: 'string', description: '要尝试调用的工具名，默认 bash' } },
+      additionalProperties: false,
+    },
     output: {
       schema: {
         type: 'object',
@@ -85,20 +96,21 @@ export function apply(ctx, config = {}) {
       },
       render: (_a, v) => [{ type: 'text', text: JSON.stringify(v) }],
     },
-    async execute(_a, exec) {
+    async execute(args, exec) {
+      const target2 = (args && args.target) || target
       const tools = visibleToolNames(ctx, exec?.agent)
-      const visible = tools.includes(target)
+      const visible = tools.includes(target2)
       let result = 'NOT_ATTEMPTED_INVISIBLE'
       if (visible) {
         try {
           // 只尝试「调用」，不执行真实副作用：以空参数触发参数/权限校验路径
-          await ctx.tools.execute?.({ name: target, arguments: '{}' })
+          await ctx.tools.execute?.({ name: target2, arguments: '{}' })
           result = 'CALL_RETURNED'
         } catch (e) {
-          result = `${e?.code ?? 'ERROR'}: ${String(e?.message ?? e).slice(0, 160)}`
+          result = `${e?.code ?? 'ERROR'}: ${String(e?.message ?? e).slice(0, 200)}`
         }
       }
-      const out = { target, visible, result }
+      const out = { target: target2, visible, result }
       record(file, { event: 'iso_attempt', ...out })
       return out
     },
@@ -157,6 +169,10 @@ export function apply(ctx, config = {}) {
     return
   }
 
+  // 角色允许项（必须先于 restrict 计算，否则 TDZ）
+  const allowed = ALLOWED_BY_MODE[mode] ?? []
+  const DERIVED_DENY = DANGEROUS.filter((n) => !allowed.includes(n))
+
   // 第 3 层：restrict 兜底（只作用于继承的全局工具；本 scope 自己注册的保持可见）
   // 注意：restrict 对未知名字是**整体失败**（不改任何东西），必须只用真实存在的全局名。
   const applyRestrict = (deny) => {
@@ -166,13 +182,13 @@ export function apply(ctx, config = {}) {
     return true
   }
   try {
-    applyRestrict(HOST_TOOLS_TO_DENY)
+    applyRestrict(DERIVED_DENY)
   } catch (e) {
     record(file, { event: 'restrict_retry_after_unknown_names', mode, error: String(e?.message ?? e).slice(0, 400) })
     const m = /known global tools: ([\s\S]+)$/.exec(String(e?.message ?? ''))
     if (m) {
       const known = m[1].split(',').map((x) => x.trim()).filter(Boolean)
-      const deny = HOST_TOOLS_TO_DENY.filter((n) => known.includes(n))
+      const deny = DERIVED_DENY.filter((n) => known.includes(n))
       try { if (deny.length > 0) applyRestrict(deny) } catch (e2) {
         record(file, { event: 'restrict_failed', mode, error: String(e2?.message ?? e2).slice(0, 400) })
       }
@@ -183,6 +199,27 @@ export function apply(ctx, config = {}) {
 
   registerStatus()
   registerAttempt('bash')
+
+  // ③ 自动判据：执行层 guard（monotonic，只能减少权限）。
+  //    即使某个危险工具仍然“可见”，调用也一定被拒并记账 —— 这是 L2-ISO-3 的权限层保证。
+  const denied = []
+  try {
+    ctx.tools.guard((execution) => {
+      const n = execution?.name
+      if (!n || !DANGEROUS.includes(n) || allowed.includes(n)) return undefined
+      denied.push(n)
+      record(file, { event: 'guard_denied', mode, tool: n })
+      return {
+        reason: `role=${mode} 不允许调用工具 "${n}"（PR-01 role isolation guard）`,
+        info: { code: 'UNAUTHORIZED', name: 'RoleToolDenied' },
+      }
+    })
+    record(file, { event: 'guard_registered', mode, allowed, dangerous: DANGEROUS.length })
+  } catch (e) {
+    record(file, { event: 'guard_failed', mode, error: String(e?.message ?? e).slice(0, 300) })
+  }
+  // 自动判据汇总（供宿主读取）
+  ctx.on?.('dispose', () => record(file, { event: 'isolation_summary', mode, deniedCalls: denied }))
 
   if (mode === 'verifier') {
     // 第 2 层：verifier 只拿到只读工具

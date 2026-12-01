@@ -145,7 +145,7 @@
 
 | 项 | 状态 | 阻断对象 |
 |---|---|---|
-| **PR-01 宿主工具泄漏** | **已实测（2026-12-01）：部分关闭**。bash/edit/write/read/web_*/job_* 在角色子会话中已不可见（restrict 生效，9 项）；但 `subagent`/`subagent_fork`/`workflow` 与宿主能力型工具 `ik_iso_spawn` 仍泄漏，L2-ISO-3 未成立 → 仍**不得**宣称角色隔离已生效 | 见 `experiments/iso-probe-report-2026-12-01.json`；后续需把嵌套 spawn 与宿主能力型工具纳入 deny，并考虑在宿主层不注册 |
+| **PR-01 宿主工具泄漏** | **已实测（2026-12-01，三轮）：三条判据达成，但机制与设计不同**——bash/edit/write/read/web_*/job_* 由 `restrict` 移除（9 项）；`subagent` 调用由执行层 `ctx.tools.guard` 拒绝并记账；`subagent/subagent_fork/workflow` 仍**可见**（restrict 对非全局注册无效）。可宣称「调用层受限」，仍不得宣称「工具集已移除」 | 见 `experiments/iso-probe-report-2026-12-01.json` 与 `iso-probe-run-*-r3.jsonl`；后续在 preset composition 层不挂委派插件才能消除可见性 |
 | 真人通道验证（Q11 有条件） | 未验证（headless 无 answerer） | 高风险知识发布；fail-closed 生效中 |
 | `llm_calls` 可观测性 | 未验证 | 成本类结论只能标 `delegated_estimate` |
 | 网络隔离（B5） | 未实现 | P3a 真实网络接入 |

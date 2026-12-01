@@ -105,7 +105,7 @@
       "impact": "L2-ISO-3 无法通过 restrict 关闭；必须在角色 preset 的 composition 层不挂委派插件（第 1 层），restrict 只能作为业务/能力工具的兜底。"
     }
   ],
-  "verdict": "PR-01 部分关闭：①业务写工具与宿主能力型工具（bash/edit/write/read/web/job/ik_iso_spawn）已可被 restrict 移除并有实测；②嵌套委派工具（subagent/subagent_fork/workflow）**不能**由 restrict 移除，L2-ISO-3 不成立，仅靠 depth 限制；③因此仍不得宣称「角色隔离已生效」，关闭 L2-ISO-3 需在 preset composition 层移除委派插件。",
+  "verdict": "PR-01 三条判据均达成（L2-ISO-1/2/3），**机制与设计不同**：L2-ISO-3 由执行层 guard 拒绝实现，而非「preset 不挂」或 depthLimit。残留：subagent/workflow 仍可见，隔离依赖 guard 必须随插件加载；若插件缺失则回到泄漏状态。结论：可以宣称「角色在调用层被限制」，仍不得宣称「工具集已完全移除」。",
   "results_r2": {
     "verifier_visible_tools": [
       "read_image",
@@ -142,5 +142,39 @@
       "ik_iso_spawn"
     ],
     "note": "ik_iso_spawn 已成功移除"
-  }
+  },
+  "results_r3": {
+    "mechanism": "tool guard（execution-layer, monotonic denial）+ derived deny list + 自动判据",
+    "verifier_visible_tools": [
+      "read",
+      "read_image",
+      "glob",
+      "grep",
+      "subagent",
+      "subagent_fork",
+      "workflow",
+      "ik_read_asset",
+      "ik_iso_status",
+      "ik_iso_attempt"
+    ],
+    "restrict_denied_count": 9,
+    "guard_registered": true,
+    "nested_spawn_attempt": "DENIED: role=verifier 不允许调用工具 \"subagent\"（PR-01 role isolation guard）",
+    "bash_attempt": "visible=false → NOT_ATTEMPTED_INVISIBLE",
+    "guard_denied_logged": [
+      "subagent"
+    ]
+  },
+  "assertions_r3": {
+    "L2-ISO-1": "PASS：bash/edit/write/web_*/job_* 在角色子会话中不可见（restrict 9 项）",
+    "L2-ISO-2": "PASS：bash 不可见，越权调用 NOT_ATTEMPTED_INVISIBLE",
+    "L2-ISO-3": "PASS（权限层）：subagent 仍**可见**，但调用被 guard 拒绝并记账；区别于 preset 未挂/depthLimit 两种原设计路径",
+    "residual": "可见性未消除：subagent/subagent_fork/workflow 仍在工具清单中，依赖 guard 拒绝。若 guard 未注册（插件未加载），隔离即失效。"
+  },
+  "fixes_in_r3": [
+    "① 角色装配：本探针 preset 只挂 persona + 探针插件（未挂委派插件）；委派工具来自宿主/中间层，故改用执行层 guard 兜底",
+    "② deny 名单改为从 DANGEROUS 集合推导（DERIVED_DENY = DANGEROUS − role allowed），不再手写",
+    "③ 增加自动判据：guard 拒绝即写 guard_denied 事件；isolation_summary 汇总被拒调用",
+    "④ 修复我自己的两处 bug：变量改名后残留引用（restrict 整体失效）、const 声明晚于使用（TDZ）"
+  ]
 }
