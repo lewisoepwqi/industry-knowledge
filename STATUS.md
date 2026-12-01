@@ -40,6 +40,10 @@
 - **Wave 4（EXP4 迁移）**：
   - [transfer.mjs](src/core/transfer.mjs)：`evaluateTransfer`（blocking 差异强制 `reject`、无证据强制 `unknown`、adaptable 降级 `adapt`）与 `scoreTransferBatch`。
 
+- **DSH 正式插件包（根目录可安装）**：
+  - [package.json](package.json)（`exports` / `files` / `dsh.bundle.patch`）、[cordis.patch.yml](cordis.patch.yml)（`host` + `ik-consulting` / `ik-verifier` / `ik-compiler` / `ik-researcher` 4 个 preset）与 [src/plugin/index.mjs](src/plugin/index.mjs)（`host` 只读检索 + 角色 `restrict` + `role-guard` fail-closed + `consulting` 5 工具）。
+  - 实测：`dsh plugin --profile ik-poc add "$PWD"`、`--dump-config`、`remove` 均已跑通；单测 [plugin-entry.test.mjs](spec/v1/tests/p3a/plugin-entry.test.mjs) 3/3 通过。
+
 ---
 
 ## 3. 可复现的验证
@@ -48,12 +52,12 @@
 npm run check
 # 等价于：
 node tools/verify-spec.mjs                                                            # 18 passed, 0 failed (46 tables, v7)
-node --test spec/v1/tests/*.test.mjs spec/v1/tests/p2a1/*.test.mjs spec/v1/tests/p3a/*.test.mjs  # 200 tests / 200 pass / 0 fail
+node --test spec/v1/tests/*.test.mjs spec/v1/tests/p2a1/*.test.mjs spec/v1/tests/p3a/*.test.mjs  # 203 tests / 203 pass / 0 fail
 node tools/p2a1-probes.mjs                                                            # 0/17 reproduced
 node tools/p2a1-guard-probes.mjs                                                      # 0/5 reproduced
 ```
 
-- 测试分布：135（P2a）+ 54（P2a.1 / Wave 0）+ 11（Wave 1–4 `spec/v1/tests/p3a/`）= **200 项**。
+- 测试分布：135（P2a）+ 54（P2a.1 / Wave 0）+ 14（Wave 1–4 & DSH 插件 `spec/v1/tests/p3a/`）= **203 项**。
 - 红队证据：[experiments/p2a1-probe-report-2026-12-01.json](experiments/p2a1-probe-report-2026-12-01.json)。
 - 迁移版本：`user_version=7`（001..007）；`PRAGMA foreign_key_check` 由 `openStore/migrate` 与 `verify-spec` 保证。
 

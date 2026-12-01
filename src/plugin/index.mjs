@@ -1,0 +1,256 @@
+// src/plugin/index.mjs — DSH 行业管理知识引擎正式插件入口
+//
+// 权威：docs/adr/0001-plugin-form-and-layering.md + docs/adr/0003-role-isolation-via-spawn-and-preset.md
+// 纪律：
+//   * host 模式不注册业务写工具（PR-01 第 1 层）；
+//   * 角色模式（researcher/compiler/verifier/consulting）强制 restrict + allowlist guard（fail-closed）；
+//   * 所有 SQLite 连接通过 ctx.on('dispose') 自动关闭。
+
+import { existsSync } from 'node:fs'
+import { openStore } from '../core/store.mjs'
+import { createRetrieval } from '../core/retrieval.mjs'
+import { createConsultingAgent } from '../agents/consulting-agent.mjs'
+import {
+  DANGEROUS_TOOLS,
+  ALLOWED_BY_MODE,
+  createRoleGuard,
+  enumerateVisibleTools,
+} from './role-guard.mjs'
+
+export const name = 'dsh-industry-knowledge'
+export const inject = ['tools', 'subagents']
+
+const err = (code, message) => Object.assign(new Error(message), { code })
+
+const FALLBACK_CANDIDATES = [
+  ...DANGEROUS_TOOLS,
+  'read', 'read_image', 'glob', 'grep',
+  'ik_read_asset', 'ik_write_asset', 'ik_iso_status', 'ik_search', 'ik_fetch',
+  'knowledge_search', 'knowledge_get', 'knowledge_coverage', 'knowledge_reuse', 'research_request_create',
+]
+
+export function apply(ctx, config = {}) {
+  const mode = config.mode ?? 'host'
+  const dbPath = config.dbPath ?? null
+  const workspaceId = config.workspaceId ?? 'workspace:default'
+  const configuredReleaseId = config.releaseId ?? null
+
+  let openedStore = null
+  const getDb = () => {
+    if (!dbPath) throw err('WORKSPACE_NOT_CONFIGURED', '插件未配置 dbPath（只读查询需指向已初始化的 SQLite 库）')
+    if (!existsSync(dbPath)) throw err('NOT_FOUND', `SQLite 库不存在: ${dbPath}`)
+    if (!openedStore) {
+      openedStore = openStore(dbPath)
+      ctx.on?.('dispose', () => {
+        try { openedStore?.close() } catch { /* ignore */ }
+        openedStore = null
+      })
+    }
+    return openedStore.db
+  }
+
+  const resolveActiveReleaseId = (db) => {
+    if (configuredReleaseId) return configuredReleaseId
+    const row = db.prepare('SELECT release_id FROM current_release WHERE workspace_id=?').get(workspaceId)
+    if (!row) throw err('NO_CURRENT_RELEASE', `workspace ${workspaceId} 无 current_release`)
+    return row.release_id
+  }
+
+  const registerDisposer = (disposer) => {
+    if (typeof disposer === 'function') {
+      ctx.on?.('dispose', () => { try { disposer() } catch { /* ignore */ } })
+    }
+  }
+
+  const registerIsoStatus = () => registerDisposer(ctx.tools.register({
+    name: 'ik_iso_status',
+    description: 'Report tools visible in this agent scope and any unexpected host tools present.',
+    parameters: { type: 'object', properties: {}, additionalProperties: false },
+    output: {
+      schema: {
+        type: 'object',
+        required: ['mode', 'tools', 'hostToolsPresent', 'enumerated'],
+        additionalProperties: false,
+        properties: {
+          mode: { type: 'string' },
+          tools: { type: 'array', items: { type: 'string' } },
+          hostToolsPresent: { type: 'array', items: { type: 'string' } },
+          enumerated: { type: 'boolean' },
+        },
+      },
+      render: (_a, v) => [{ type: 'text', text: JSON.stringify(v) }],
+    },
+    async execute(_a, exec) {
+      const { tools, enumerated } = enumerateVisibleTools(ctx, exec?.agent, FALLBACK_CANDIDATES)
+      const allowed = ALLOWED_BY_MODE[mode] ?? []
+      const hostToolsPresent = mode === 'host' ? [] : tools.filter(n => !allowed.includes(n))
+      return { mode, tools, hostToolsPresent, enumerated }
+    },
+  }))
+
+  const registerKnowledgeSearch = (lockedRelease) => registerDisposer(ctx.tools.register({
+    name: 'knowledge_search',
+    description: 'Search published industry knowledge claims in the configured workspace.',
+    parameters: {
+      type: 'object',
+      required: ['query'],
+      properties: {
+        query: { type: 'string' },
+        limit: { type: 'integer', minimum: 1, maximum: 50 },
+      },
+      additionalProperties: false,
+    },
+    output: {
+      schema: {
+        type: 'object',
+        required: ['releaseId', 'items'],
+        properties: {
+          releaseId: { type: 'string' },
+          items: { type: 'array' },
+        },
+      },
+      render: (_a, v) => [{ type: 'text', text: JSON.stringify(v) }],
+    },
+    async execute(args) {
+      const db = getDb()
+      if (lockedRelease) {
+        const agent = createConsultingAgent({ db, workspaceId, releaseId: resolveActiveReleaseId(db) })
+        return agent.knowledge_search(args)
+      }
+      const retrieval = createRetrieval({ db, workspaceId })
+      return retrieval.search({
+        query: args.query,
+        limit: args.limit ?? 20,
+        releaseSelector: configuredReleaseId ? { kind: 'exact', value: configuredReleaseId } : { kind: 'latest' },
+      })
+    },
+  }))
+
+  if (mode === 'host') {
+    registerIsoStatus()
+    registerKnowledgeSearch(false)
+    return
+  }
+
+  if (!ALLOWED_BY_MODE[mode]) {
+    throw err('INVALID_ARGUMENT', `未知插件 mode: ${mode}`)
+  }
+
+  // 角色模式：第 3 层 restrict + 执行层 allowlist guard（fail-closed）
+  const allowed = ALLOWED_BY_MODE[mode]
+  const derivedDeny = DANGEROUS_TOOLS.filter(n => !allowed.includes(n))
+  try {
+    registerDisposer(ctx.tools.restrict?.({ deny: derivedDeny }))
+  } catch (e) {
+    const m = /known global tools: ([\s\S]+)$/.exec(String(e?.message ?? ''))
+    if (m) {
+      const known = m[1].split(',').map(x => x.trim()).filter(Boolean)
+      const deny = derivedDeny.filter(n => known.includes(n))
+      if (deny.length > 0) {
+        try { registerDisposer(ctx.tools.restrict?.({ deny })) } catch { /* fallback to guard */ }
+      }
+    }
+  }
+
+  const { guardFn } = createRoleGuard({ mode, allowed })
+  try {
+    registerDisposer(ctx.tools.guard(guardFn))
+  } catch (e) {
+    throw Object.assign(new Error(`角色隔离不可用：guard 注册失败（${String(e?.message ?? e)}）`), {
+      code: 'ISOLATION_UNAVAILABLE',
+    })
+  }
+
+  registerIsoStatus()
+
+  if (mode === 'consulting') {
+    registerKnowledgeSearch(true)
+
+    registerDisposer(ctx.tools.register({
+      name: 'knowledge_get',
+      description: 'Get a published claim and its evidence bindings from the active release.',
+      parameters: {
+        type: 'object',
+        required: ['claimId'],
+        properties: { claimId: { type: 'string' } },
+        additionalProperties: false,
+      },
+      output: {
+        schema: { type: 'object', required: ['claimId', 'releaseId', 'revision'] },
+        render: (_a, v) => [{ type: 'text', text: JSON.stringify(v) }],
+      },
+      async execute(args) {
+        const db = getDb()
+        const agent = createConsultingAgent({ db, workspaceId, releaseId: resolveActiveReleaseId(db) })
+        return agent.knowledge_get(args)
+      },
+    }))
+
+    registerDisposer(ctx.tools.register({
+      name: 'knowledge_coverage',
+      description: 'Compute four diagnostic coverage metrics for the active release.',
+      parameters: {
+        type: 'object',
+        properties: {
+          slots: { type: 'array' },
+          scope: { type: 'object' },
+        },
+        additionalProperties: false,
+      },
+      output: {
+        schema: { type: 'object', required: ['publishedCoverage'] },
+        render: (_a, v) => [{ type: 'text', text: JSON.stringify(v) }],
+      },
+      async execute(args) {
+        const db = getDb()
+        const agent = createConsultingAgent({ db, workspaceId, releaseId: resolveActiveReleaseId(db) })
+        return agent.knowledge_coverage(args)
+      },
+    }))
+
+    registerDisposer(ctx.tools.register({
+      name: 'knowledge_reuse',
+      description: 'Generate a read-only gap report for a ResearchSpec against the active release.',
+      parameters: {
+        type: 'object',
+        required: ['spec'],
+        properties: { spec: { type: 'object' } },
+        additionalProperties: false,
+      },
+      output: {
+        schema: { type: 'object', required: ['basisReleaseId', 'slots'] },
+        render: (_a, v) => [{ type: 'text', text: JSON.stringify(v) }],
+      },
+      async execute(args) {
+        const db = getDb()
+        const agent = createConsultingAgent({ db, workspaceId, releaseId: resolveActiveReleaseId(db) })
+        return agent.knowledge_reuse(args)
+      },
+    }))
+
+    registerDisposer(ctx.tools.register({
+      name: 'research_request_create',
+      description: 'Create an unpersisted ResearchSpec draft from knowledge gaps.',
+      parameters: {
+        type: 'object',
+        required: ['title', 'questions'],
+        properties: {
+          title: { type: 'string' },
+          questions: { type: 'array', items: { type: 'string' } },
+          targetScope: { type: 'object' },
+          gapSlotIds: { type: 'array', items: { type: 'string' } },
+        },
+        additionalProperties: false,
+      },
+      output: {
+        schema: { type: 'object', required: ['draft', 'persisted', 'questions'] },
+        render: (_a, v) => [{ type: 'text', text: JSON.stringify(v) }],
+      },
+      async execute(args) {
+        const db = getDb()
+        const agent = createConsultingAgent({ db, workspaceId, releaseId: resolveActiveReleaseId(db) })
+        return agent.research_request_create(args)
+      },
+    }))
+  }
+}

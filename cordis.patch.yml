@@ -1,0 +1,74 @@
+- insert:
+    # 宿主层：只注册只读检索与隔离诊断工具，不注册业务写工具（PR-01 第 1 层）。
+    - id: dsh-ik-host
+      name: dsh-industry-knowledge
+      config:
+        mode: host
+    - id: agent-preset-registry-ik
+      name: '@deepseek-ai/dsh-agent-preset-registry'
+      config:
+        default: ik-consulting
+    - id: preset-ik-consulting
+      name: '@deepseek-ai/dsh-agent-preset'
+      config:
+        id: ik-consulting
+        name: IK Consulting Agent
+        description: Read-only consulting agent backed by published industry knowledge releases.
+        order: 90
+        plugins:
+          - id: persona
+            name: '@deepseek-ai/dsh-persona'
+            config:
+              prefix: You are a read-only consulting agent. Cite published claims with [K]/[I]/[G]/[P]/[H] tags only.
+          - id: dsh-ik-consulting
+            name: dsh-industry-knowledge
+            config:
+              mode: consulting
+    - id: preset-ik-verifier
+      name: '@deepseek-ai/dsh-agent-preset'
+      config:
+        id: ik-verifier
+        name: IK Verifier
+        description: Independent read-only verifier role with allowlist isolation.
+        order: 91
+        plugins:
+          - id: persona
+            name: '@deepseek-ai/dsh-persona'
+            config:
+              prefix: You are an independent verifier. Verify quotes against source snapshots; do not modify claims or run shell commands.
+          - id: dsh-ik-verifier
+            name: dsh-industry-knowledge
+            config:
+              mode: verifier
+    - id: preset-ik-compiler
+      name: '@deepseek-ai/dsh-agent-preset'
+      config:
+        id: ik-compiler
+        name: IK Compiler
+        description: Scoped compiler role with allowlist isolation.
+        order: 92
+        plugins:
+          - id: persona
+            name: '@deepseek-ai/dsh-persona'
+            config:
+              prefix: You are a knowledge compiler. Compile admitted evidence into candidate claims and bindings only.
+          - id: dsh-ik-compiler
+            name: dsh-industry-knowledge
+            config:
+              mode: compiler
+    - id: preset-ik-researcher
+      name: '@deepseek-ai/dsh-agent-preset'
+      config:
+        id: ik-researcher
+        name: IK Researcher
+        description: Scoped researcher role with allowlist isolation.
+        order: 93
+        plugins:
+          - id: persona
+            name: '@deepseek-ai/dsh-persona'
+            config:
+              prefix: You are an industry researcher. Gather verifiable sources and evidence snippets only.
+          - id: dsh-ik-researcher
+            name: dsh-industry-knowledge
+            config:
+              mode: researcher

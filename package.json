@@ -3,6 +3,20 @@
   "version": "0.3.0-poc",
   "private": true,
   "type": "module",
+  "exports": {
+    ".": "./src/plugin/index.mjs"
+  },
+  "files": [
+    "src/",
+    "spec/v1/migrations/",
+    "spec/v1/ontology/",
+    "cordis.patch.yml"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
   "engines": {
     "node": ">=24.19.0"
   },

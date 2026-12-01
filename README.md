@@ -14,8 +14,17 @@
 npm run check
 # 依次执行：
 #   npm run verify  -> node tools/verify-spec.mjs (18 项契约/schema/migration v7 检查)
-#   npm test        -> node --test (189 项确定性核心与信任边界测试)
+#   npm test        -> node --test (203 项确定性核心、信任边界与插件测试)
 #   npm run probes  -> node tools/p2a1-probes.mjs && node tools/p2a1-guard-probes.mjs (0/17 + 0/5 红队负例)
+```
+
+## 作为 DSH 插件安装（隔离 profile）
+
+```bash
+dsh plugin --profile ik-poc add "$PWD"
+dsh --profile ik-poc --dump-config | grep -A 6 dsh-ik-host
+# 卸载：
+dsh plugin --profile ik-poc remove dsh-industry-knowledge
 ```
 
 ---
