@@ -10,7 +10,8 @@
     "src/",
     "spec/v1/migrations/",
     "spec/v1/ontology/",
-    "cordis.patch.yml"
+    "cordis.patch.yml",
+    "cordis.registry.patch.yml"
   ],
   "dsh": {
     "bundle": {

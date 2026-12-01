@@ -33,7 +33,13 @@ dsh plugin --profile ik-poc remove dsh-industry-knowledge
 
 **web-app 系 profile（含当前 GUI 的 `web`）**
 
-- bundle 中的 `agent-preset-registry-ik` 已条件化：`disabled: !!js ctx.get('agentPresets') != null`。web-app 自带 `agent-preset-registry`（默认 preset `standard`），不会重复注册；只有没有注册表的 headless 系 profile 才自建注册表（默认 `ik-consulting`）。
+- bundle 本身**不插入** `agent-preset-registry`：web-app 自带该实例（默认 preset `standard`），再插一个会报 `service "agentPresets" has been registered`，并留下一个 failed entry（GUI 会提示移除）。4 个 `preset-ik-*` 仍会注册进 web-app 已有的注册表。
+- 没有 `agentPresets` 的 profile（`base` / `headless` 等）另加注册表 overlay：
+
+```bash
+dsh --profile ik-headless --patch /path/to/cordis.registry.patch.yml "..."
+```
+
 - 装完必须重启进程，`package.json` 的 `dsh.profile.bundles` 变化不热生效：
 
 ```bash

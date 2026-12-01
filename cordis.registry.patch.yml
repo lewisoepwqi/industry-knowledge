@@ -1,0 +1,13 @@
+# cordis.registry.patch.yml — 给「没有 agentPresets 服务」的 profile 补注册表
+#
+# 只在 base/headless 这类没有自带的 profile 里用，例如：
+#   dsh --profile ik-headless --patch /path/to/dsh-industry-knowledge/cordis.registry.patch.yml "task"
+#
+# web-app 系 profile（web、ik-poc 等）已经自带 @deepseek-ai/dsh-web-app 的
+# `agent-preset-registry`；再插入本文件的实例会报
+# `service "agentPresets" has been registered`，并把该 entry 标成 failed。
+- insert:
+    - id: agent-preset-registry-ik
+      name: '@deepseek-ai/dsh-agent-preset-registry'
+      config:
+        default: ik-consulting

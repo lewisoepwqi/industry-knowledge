@@ -43,8 +43,8 @@
 - **DSH 正式插件包（根目录可安装）**：
   - [package.json](package.json)（`exports` / `files` / `dsh.bundle.patch`）、[cordis.patch.yml](cordis.patch.yml)（`host` + `ik-consulting` / `ik-verifier` / `ik-compiler` / `ik-researcher` 4 个 preset）与 [src/plugin/index.mjs](src/plugin/index.mjs)（`host` 只读检索 + 角色 `restrict` + `role-guard` fail-closed + `consulting` 5 工具）。
   - 实测（2026-12-01 10:35 复验）：`dsh plugin --profile ik-poc add "$PWD"` 成功，`dsh --profile ik-poc --dump-config` exit 0，组合树含 `dsh-ik-host` + `ik-consulting`/`ik-verifier`/`ik-compiler`/`ik-researcher` 4 个 preset；ik-poc 依赖 `dsh-industry-knowledge: link:`。单测 [plugin-entry.test.mjs](spec/v1/tests/p3a/plugin-entry.test.mjs) 3/3 通过。
-  - 修复（2026-12-01 10:45）：`agent-preset-registry-ik` 加 `disabled: !!js ctx.get('agentPresets') != null`。此前在 ik-poc 真实启动时报 `service "agentPresets" has been registered`（`@deepseek-ai/dsh-web-app` 自带注册表），该 entry 不激活；条件化后 ik-poc 启动无告警。
-  - web 实装（2026-12-01 10:46）：`dsh plugin --profile web add "$PWD"` 已写入 web 的 dependencies 与 `dsh.profile.bundles`；用 web profile 副本（`ik-web-verify`，node_modules 软链）在随机端口启动验证：无 `did not activate`、组合含 `dsh-ik-host` + 4 preset，验证后副本已删。**当前运行中的 3080 进程尚未重启**，故 GUI 里还没有这些工具与 preset；web 的 `cordis.patch.yml` 未改，`dbPath` 未配（`knowledge_search` 会报 `WORKSPACE_NOT_CONFIGURED`）。
+  - 修复（2026-12-01 11:15）：`agent-preset-registry-ik` 从 bundle patch 中**移除**，改由可选 overlay [cordis.registry.patch.yml](cordis.registry.patch.yml) 提供给没有 `agentPresets` 的 profile。此前的 `disabled: !!js ctx.get('agentPresets') != null` 被证明不可靠：web 重启后该 row 仍是 `fiberPhase: failed`（`service "agentPresets" has been registered`），GUI 因此提示移除；原因是 `disabled` 在挂载决策时求值，web-app 的注册表服务此时尚未 provide。4 个 `preset-ik-*` 不受影响，它们在 web 上均为 active（注册进 web-app 自带注册表）。
+  - web 实装（2026-12-01 10:46，11:10 重启）：`dsh plugin --profile web add "$PWD"` 已写入 web 的 dependencies 与 `dsh.profile.bundles`；web 上 `dsh-ik-host` 与 4 个 preset 均 active。`dbPath` 未配（`knowledge_search` 报 `WORKSPACE_NOT_CONFIGURED`）。移除 registry row 的改动需**再重启一次** 3080 进程才生效。
 
 ---
 

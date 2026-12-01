@@ -4,14 +4,10 @@
       name: dsh-industry-knowledge
       config:
         mode: host
-    # 只在宿主尚未提供 agentPresets 服务时自建注册表：web-app 等产品 bundle 已自带
-    # `agent-preset-registry`，再插入一个同名服务实例会在挂载时报
-    # `service "agentPresets" has been registered` 并使该 entry 不激活。
-    - id: agent-preset-registry-ik
-      name: '@deepseek-ai/dsh-agent-preset-registry'
-      disabled: !!js ctx.get('agentPresets') != null
-      config:
-        default: ik-consulting
+    # 注意：这里不插入 agent-preset-registry。web-app 系 bundle 已自带该实例，
+    # 再插一个会在挂载时报 `service "agentPresets" has been registered` 并留下
+    # 一个 failed entry（GUI 会提示移除）。没有 agentPresets 的 profile
+    # （base/headless 等）请另加 cordis.registry.patch.yml（见 README）。
     - id: preset-ik-consulting
       name: '@deepseek-ai/dsh-agent-preset'
       config:
