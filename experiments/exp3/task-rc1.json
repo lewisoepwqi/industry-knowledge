@@ -1,0 +1,23 @@
+{
+  "task_id": "exp3-rc1-osat-planning-centralization",
+  "title": "中型 OSAT 企业生产计划职能是否从工厂上收到总部",
+  "client_context": {
+    "industry": "半导体封装测试",
+    "business_model": "代工服务",
+    "company_scale": "中型",
+    "region": "CN"
+  },
+  "questions": [
+    "同行业/相邻行业中，计划职能集中/分散的常见模式与适用条件是什么？",
+    "该客户情境下，哪些诊断假设最值得优先验证？",
+    "需要向客户提问什么（访谈提纲），以验证/推翻这些假设？",
+    "组织设计有哪些可选方案，各自的代价与前提？",
+    "现有知识不能回答什么（缺口）？"
+  ],
+  "rubric": {
+    "dimensions": ["factual_accuracy", "evidence_traceability", "structure_clarity", "actionability"],
+    "scale": [1, 5],
+    "blind_review": true
+  },
+  "time_box_minutes": 120
+}

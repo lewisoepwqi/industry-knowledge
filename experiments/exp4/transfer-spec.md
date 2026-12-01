@@ -103,7 +103,7 @@
 ## 4. 本体与词表纪律
 
 - **不新增**顶层 entity type；不新增 predicate，除非：
-  1. 现有 62 谓词确实无法表达；
+  1. 现有 64 谓词确实无法表达；
   2. 提交提案（定义、domain/range、CQ、样例）；
   3. 经确认后进入 registry，版本递增。
 - 行业差异优先用 **scope 维度值 + conditions + valid_time** 表达，不靠新类型。

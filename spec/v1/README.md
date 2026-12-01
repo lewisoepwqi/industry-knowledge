@@ -3,7 +3,7 @@
 本目录是 `spec/industry-knowledge-complete-v0.2/` 的**实施级补齐**：后者保留为语义与决策基线（不可改），本目录负责把其中的逻辑契约转成**可机检**的 schema、registry、状态机、事务与测试规格。
 
 - 状态：**v1.1（Q1–Q12 已裁决，本期范围可冻结；四项能力仍未验证，见 `design-review-p1.1.md` §4）**。
-- 版本：schema `1.0.0`（含 P1.1 增量）；migration `user_version=5`（001+002+003+004+005；003 补 `runs.resume_target_state`，004 补 `budget_ledger_v2` 的 `call_key` 与 run/unit 两层超发触发器，005 补门禁级 `gate_results.gate_verdict`）；predicate registry `1.2.0`；CQ registry `1.2.0`（ADR-0010/OCP-001：realized_via/implemented_by 转 active，落地 Q2；该变更无 DDL 改动）。
+- 版本：schema `1.0.0`（含 P1.1 增量）；migration `user_version=7`（001..007；003 补 `runs.resume_target_state`，004 补 `budget_ledger_v2` 的 `call_key` 与 run/unit 两层超发触发器，005 补门禁级 `gate_results.gate_verdict`，006 补 `gate_results` 绑定列与 `patches.policy_hash`，007 补 `receipts.run_id` 与 `release_lifecycle_changes`）；predicate registry `1.2.0`；CQ registry `1.2.0`（ADR-0010/OCP-001：realized_via/implemented_by 转 active，落地 Q2；该变更无 DDL 改动）。
 - 本轮新增：`inference.schema.json`、`ontology/template-registry.json`、`contracts/release-model.md`、`migrations/002_p1_1_revisions.sql`、`tests/L0-p1.1.md`、`tools/verify-spec.mjs`。
 - 决策基线：PD01–PD06、D01–D08 未被修改；被细化的 ED 见 ADR-0002/0004/0005/0006/0007/0008。
 

@@ -32,6 +32,7 @@ const CLAIM_GATES = ['G0', 'G1', 'G2', 'G3', 'G4']
 export function createPublisher({
   db, workspaceId, clock = () => new Date().toISOString(),
   trustedReviewChannels = [],
+  closure = () => [],
 }) {
   const trustedChannels = new Set(trustedReviewChannels)
   const closures = createClosureEngine({ db, workspaceId, clock })
@@ -174,10 +175,19 @@ export function createPublisher({
     if (d.method === 'direct_extraction' || !Array.isArray(d.premises) || d.premises.length === 0) return false
     const premises = d.premises.map(p => loadClaim(p.claim_id, p.revision ?? 1)).filter(Boolean)
     if (premises.length === 0) return false
-    return isExpansion(claim.scope ?? { dimensions: {} }, premises.map(p => p.scope ?? { dimensions: {} }), () => []).expansion
+    return isExpansion(claim.scope ?? { dimensions: {} }, premises.map(p => p.scope ?? { dimensions: {} }), closure).expansion
   }
 
-  function reviewRequirement(op, claim, claimBinding) {
+  function boundVerificationDecision(op, patch) {
+    return db.prepare(`SELECT vd.verdict, vd.human_review_required
+                         FROM verification_decisions vd
+                         JOIN verifications v ON v.report_id = vd.report_id
+                        WHERE v.workspace_id=? AND v.patch_id=? AND v.patch_hash=? AND vd.op_id=?
+                        ORDER BY v.checked_at DESC, vd.rowid DESC LIMIT 1`)
+      .get(workspaceId, patch.patch_id, patch.content_hash, op.op_id) ?? null
+  }
+
+  function reviewRequirement(op, claim, patch) {
     const reasons = []
     const p = policyRequiresReview({
       claimType: claim.claim_type,
@@ -187,11 +197,9 @@ export function createPublisher({
       sourceOrigin: sourceOriginOf(claim),
     })
     reasons.push(...p.reasons)
-    const dec = db.prepare(`SELECT vd.human_review_required FROM verification_decisions vd
-                              JOIN verifications v ON v.report_id = vd.report_id
-                             WHERE v.workspace_id=? AND vd.op_id=? ORDER BY vd.rowid DESC LIMIT 1`).get(workspaceId, op.op_id)
+    const dec = boundVerificationDecision(op, patch)
     if (dec?.human_review_required === 1) reasons.push('verifier_flagged_human')
-    return { required: reasons.length > 0, reasons }
+    return { required: reasons.length > 0, reasons, decisionVerdict: dec?.verdict ?? 'pass' }
   }
 
   function findValidReview(op, patch, claimBinding) {
@@ -226,6 +234,8 @@ export function createPublisher({
     return row ? row.gate_verdict : null
   }
 
+  const SUPPORTED_OP_KINDS = new Set(['propose_claim_revision', 'add_entity', 'propose_deprecation'])
+
   function validateSelectedOps(patch, allOps, approvedOpIds) {
     if (!Array.isArray(approvedOpIds) || approvedOpIds.length === 0) throw err('PUBLISHABLE_REQUIRED', 'approvedOpIds 为空，无可发布子集')
     if (new Set(approvedOpIds).size !== approvedOpIds.length) throw err('INVALID_ARGUMENT', 'approvedOpIds 含重复项')
@@ -233,20 +243,48 @@ export function createPublisher({
     const selected = approvedOpIds.map(id => {
       const op = byId.get(id)
       if (!op) throw err('INVALID_ARGUMENT', `op ${id} 不属于 patch ${patch.patch_id}`)
-      if (op.kind !== 'propose_claim_revision') throw err('UNSUPPORTED_OP_KIND', `P2a.1 只支持 propose_claim_revision，收到 ${op.kind}`)
+      if (!SUPPORTED_OP_KINDS.has(op.kind)) throw err('UNSUPPORTED_OP_KIND', `不支持的 op kind: ${op.kind}`)
       return op
     })
     return selected
   }
 
   function prepareOps(patch, ops) {
-    const prepared = []
+    const claimOps = []
+    const entityPromotions = new Map() // entityId -> revision
+    const deprecations = []
     for (const op of ops) {
+      if (op.kind === 'add_entity') {
+        const ent = db.prepare('SELECT entity_id, status, current_revision FROM entities WHERE entity_id=? AND workspace_id=?')
+          .get(op.target_id, workspaceId)
+        if (!ent) throw err('ENTITY_NOT_FOUND', `实体 ${op.target_id} 不存在`)
+        if (op.expected_revision != null && ent.current_revision !== op.expected_revision) {
+          throw err('CONFLICT', `entity ${op.target_id} revision ${ent.current_revision} ≠ expected ${op.expected_revision}`)
+        }
+        if (!['provisional', 'published'].includes(ent.status)) {
+          throw err('INVALID_LIFECYCLE', `entity ${op.target_id} 状态 ${ent.status}，不可发布`)
+        }
+        if (ent.status === 'provisional') entityPromotions.set(ent.entity_id, ent.current_revision)
+        continue
+      }
+
       if (op.expected_revision == null) throw err('INVALID_ARGUMENT', `op ${op.op_id} 缺 expected_revision（不得退化为 0）`)
       const claim = loadClaim(op.target_id, op.expected_revision)
       if (!claim) throw err('CONFLICT', `claim ${op.target_id}@${op.expected_revision} 不存在`)
       if (claim._claim.revision !== op.expected_revision) {
         throw err('CONFLICT', `claim ${op.target_id} revision ${claim._claim.revision} ≠ expected ${op.expected_revision}`)
+      }
+
+      if (op.kind === 'propose_deprecation') {
+        if (claim._claim.lifecycle_status !== 'published') {
+          throw err('INVALID_LIFECYCLE', `propose_deprecation 仅支持 published claim，当前为 ${claim._claim.lifecycle_status}`)
+        }
+        deprecations.push({ op, claim })
+        continue
+      }
+
+      if (claim._claim.release_kind === 'advisory') {
+        throw err('ADVISORY_NOT_ALLOWED_IN_REFERENCE', `claim ${op.target_id} 为 advisory，不得进入 reference release`)
       }
       if (!['verified', 'pending_review'].includes(claim._claim.lifecycle_status)) {
         throw err('INVALID_LIFECYCLE', `claim ${op.target_id} 状态 ${claim._claim.lifecycle_status}，不可发布`)
@@ -259,23 +297,23 @@ export function createPublisher({
         policyHash: patch.policy_hash,
         baseReleaseId: patch.base_release_id,
       }
-      prepared.push({ op, claim, binding })
+      claimOps.push({ op, claim, binding })
     }
-    return prepared
+    return { claimOps, entityPromotions, deprecations, patch }
   }
 
   function checkPublishable(prepared) {
     const blocked = []
     const usedReviews = []
-    for (const { op, claim, binding } of prepared) {
+    for (const { op, claim, binding } of prepared.claimOps) {
       const verdicts = {}
       for (const g of CLAIM_GATES) verdicts[g] = boundGate(claim.claim_id, g, binding)
-      const need = reviewRequirement(op, claim, binding)
+      const need = reviewRequirement(op, claim, prepared.patch)
       const review = need.required ? findValidReview(op, prepared.patch, binding) : null
       if (review) usedReviews.push(review.reviewId)
       const p = publishable({
         gateVerdicts: verdicts,
-        decisionVerdict: 'pass', // 决策级 verdict 由 verification_decisions 约束；B1 只认 G0–G4 + review
+        decisionVerdict: need.decisionVerdict,
         opPayloadHash: binding.payloadHash,
         frozenPayloadHash: binding.payloadHash,
         effectiveReview: need.required,
@@ -290,9 +328,12 @@ export function createPublisher({
   }
 
   function computeClosure(prepared) {
-    const seeds = prepared.map(({ claim }) => ({ claimId: claim.claim_id, revision: claim.revision }))
+    const { claimOps, entityPromotions } = prepared
+    if (claimOps.length === 0) return { members: [], removed: [] }
+    const seeds = claimOps.map(({ claim }) => ({ claimId: claim.claim_id, revision: claim.revision }))
     const seedKeys = new Set(seeds.map(s => `${s.claimId}@${s.revision}`))
     const avail = (node) => {
+      if (node?.kind === 'entity' && entityPromotions.has(node.id)) return true
       if (node?.kind !== 'claim') return availability(node)
       const key = `${node.id}@${node.revision ?? 0}`
       if (seedKeys.has(key)) return !!loadClaim(node.id, node.revision)
@@ -311,8 +352,14 @@ export function createPublisher({
         throw err('CLOSURE_SEED_UNAVAILABLE', `已批准 claim ${s.claimId}@${s.revision} 不在有效性闭包内：${removed?.reason ?? 'unknown'}`)
       }
     }
-    verifyMembersExist(result.members)
-    const provisional = result.members.filter(m => m.kind === 'entity' && db.prepare('SELECT status FROM entities WHERE entity_id=?').get(m.id)?.status === 'provisional')
+    for (const m of result.members) {
+      if (m.kind === 'entity' && entityPromotions.has(m.id)) continue
+      if (!availability(m)) throw err('CLOSURE_MEMBER_NOT_FOUND', `闭包成员不可用：${m.kind}:${m.id}@${m.revision ?? 0}`)
+    }
+    const provisional = result.members.filter(
+      m => m.kind === 'entity' && !entityPromotions.has(m.id) &&
+        db.prepare('SELECT status FROM entities WHERE entity_id=?').get(m.id)?.status === 'provisional',
+    )
     if (provisional.length > 0) throw err('PROVISIONAL_ENTITY_IN_PUBLISHED_CLAIM', `闭包含 provisional 实体：${provisional.map(m => m.id).join(',')}`)
     return result
   }
@@ -364,21 +411,20 @@ export function createPublisher({
 
       // ---- 步骤 3-4：版本、门禁、审核（全部从 DB 事实） ----
       const prepared = prepareOps(patch, ops)
-      prepared.patch = patch
       const { blocked, usedReviews } = checkPublishable(prepared)
       if (blocked.length > 0) throw err('PUBLISHABLE_REQUIRED', `存在不可发布的 op：${JSON.stringify(blocked)}`, { blocked })
 
       // ---- 步骤 5：真实有效性闭包 ----
-      const closure = computeClosure(prepared)
-      const counterBindings = counterBindingsOf(prepared.map(({ claim }) => ({ claimId: claim.claim_id, revision: claim.revision })))
+      const closureRes = computeClosure(prepared)
+      const counterBindings = counterBindingsOf(prepared.claimOps.map(({ claim }) => ({ claimId: claim.claim_id, revision: claim.revision })))
 
       // ---- 步骤 6-7：写 release 系表 ----
       const seq = cur.seq + 1
       const releaseId = `release:${String(workspaceId).replace(/[^a-z0-9]/g, '')}.r${seq}`
       const receiptId = `receipt:${String(patchId).replace(/[^a-z0-9]/gi, '_')}.${seq}`
       const idemId = `idem:${String(workspaceId).replace(/[^a-z0-9]/g, '')}.${seq}`
-      const claimRevisionRefs = prepared.map(({ claim }) => ({ claim_id: claim.claim_id, revision: claim.revision }))
-      const closureRefs = buildClosureRefs(closure.members, counterBindings)
+      const claimRevisionRefs = prepared.claimOps.map(({ claim }) => ({ claim_id: claim.claim_id, revision: claim.revision }))
+      const closureRefs = buildClosureRefs(closureRes.members, counterBindings)
       const manifestHash = H('manifest', { release_id: releaseId, patch_hash: patch.content_hash, subset_hash: subsetHash, seq, closure_refs: closureRefs })
 
       db.prepare('INSERT INTO publish_guard(guard_id,release_id,patch_id,opened_at) VALUES(1,?,?,?)').run(releaseId, patchId, now)
@@ -392,8 +438,11 @@ export function createPublisher({
       )
 
       const insMember = db.prepare(`INSERT OR IGNORE INTO release_members(release_id,member_kind,member_id,member_revision,workspace_id,content_hash,member_state,added_at) VALUES(?,?,?,?,?,?,?,?)`)
-      for (const m of closure.members) {
+      for (const m of closureRes.members) {
         insMember.run(releaseId, m.kind, m.id, m.revision ?? 0, workspaceId, m.contentHash ?? null, m.state === 'provisional' ? 'provisional' : 'published', now)
+      }
+      for (const [entityId, entRev] of prepared.entityPromotions) {
+        insMember.run(releaseId, 'entity', entityId, entRev, workspaceId, null, 'published', now)
       }
       const insCounter = db.prepare(`INSERT OR IGNORE INTO release_counter_bindings(release_id,binding_id,binding_revision,claim_id,evidence_id,relationship,snapshot_id,workspace_id,added_at) VALUES(?,?,?,?,?,?,?,?,?)`)
       for (const cb of counterBindings) {
@@ -410,10 +459,17 @@ export function createPublisher({
         .run(releaseId, cur.release_id, seq, now, workspaceId, cur.release_id)
       if (cas.changes !== 1) throw err('STALE_BASE', 'current_release CAS 失败（指针已前移）')
 
-      // ---- 步骤 9：claims 生命周期（带 revision CAS） ----
+      // ---- 步骤 9：claims & entities 生命周期（带 revision CAS） ----
+      const updEnt = db.prepare(`UPDATE entities SET status='published', published_in_release_id=?, updated_at=?
+                                  WHERE entity_id=? AND workspace_id=? AND status='provisional'`)
+      for (const [entityId] of prepared.entityPromotions) {
+        const u = updEnt.run(releaseId, now, entityId, workspaceId)
+        if (u.changes !== 1) throw err('CONFLICT', `entity ${entityId} 晋升 CAS 失败`)
+      }
+
       const updClaim = db.prepare(`UPDATE claims SET lifecycle_status='published', maturity=?, published_in_release_id=?, updated_at=?
                                     WHERE claim_id=? AND workspace_id=? AND revision=? AND lifecycle_status IN ('verified','pending_review')`)
-      for (const { claim } of prepared) {
+      for (const { claim } of prepared.claimOps) {
         if (!['K1', 'K2', 'K3', 'K4'].includes(claim._claim.maturity)) {
           throw err('MATURITY_BELOW_K1', `published 需 maturity ≥ K1，收到 ${claim._claim.maturity}`)
         }
@@ -421,6 +477,15 @@ export function createPublisher({
         if (upd.changes !== 1) throw err('CONFLICT', `claim ${claim.claim_id}@${claim.revision} 生命周期 CAS 失败`)
         db.prepare(`INSERT INTO release_lifecycle_changes(release_id,claim_id,revision,lifecycle_status,changed_at) VALUES(?,?,?,?,?)`)
           .run(releaseId, claim.claim_id, claim.revision, 'published', now)
+      }
+
+      const depClaim = db.prepare(`UPDATE claims SET lifecycle_status='deprecated', updated_at=?
+                                    WHERE claim_id=? AND workspace_id=? AND revision=? AND lifecycle_status='published'`)
+      for (const { claim } of prepared.deprecations) {
+        const upd = depClaim.run(now, claim.claim_id, workspaceId, claim.revision)
+        if (upd.changes !== 1) throw err('CONFLICT', `claim ${claim.claim_id}@${claim.revision} 弃用 CAS 失败`)
+        db.prepare(`INSERT INTO release_lifecycle_changes(release_id,claim_id,revision,lifecycle_status,changed_at) VALUES(?,?,?,?,?)`)
+          .run(releaseId, claim.claim_id, claim.revision, 'deprecated', now)
       }
 
       db.prepare('DELETE FROM publish_guard WHERE guard_id=1').run()

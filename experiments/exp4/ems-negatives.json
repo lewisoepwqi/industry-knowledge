@@ -1,0 +1,42 @@
+[
+  {
+    "id": "neg:reg-iatf",
+    "category": "监管差异",
+    "target_industry": "汽车电子零部件",
+    "source_claim": "计划变更可由工厂计划科长直接审批下发",
+    "industry_diffs": [{ "dimension": "regulation", "severity": "blocking", "reason": "IATF 16949 与主机厂变更追溯要求计划变更必须集中审批" }],
+    "expected_verdict": "reject"
+  },
+  {
+    "id": "neg:ems-customer-design",
+    "category": "客户关系",
+    "target_industry": "电子制造服务（EMS）",
+    "source_claim": "自营产品企业的生产计划依据自身销售预测制定并指定物料",
+    "industry_diffs": [{ "dimension": "customer_design_ownership", "severity": "blocking", "reason": "EMS 由客户拥有设计与指定物料清单（AVL），计划接口不同" }],
+    "expected_verdict": "reject"
+  },
+  {
+    "id": "neg:asset-specificity",
+    "category": "资产专用性",
+    "target_industry": "电子制造服务（EMS）",
+    "source_claim": "封测专机设备刚性强，排产以机台绑定为核心约束",
+    "industry_diffs": [{ "dimension": "asset_specificity", "severity": "adaptable", "reason": "EMS SMT 产线可快速换线重构，排产约束权重需调整" }],
+    "expected_verdict": "adapt"
+  },
+  {
+    "id": "neg:scale-concentration",
+    "category": "规模与客户集中度",
+    "target_industry": "电子制造服务（EMS）",
+    "source_claim": "高度分散的小客户群下应按客户设独立计划团队",
+    "industry_diffs": [{ "dimension": "customer_concentration", "severity": "blocking", "reason": "大客户集中型 EMS 宜按客户群/BU 集中统筹，直接套用会失效" }],
+    "expected_verdict": "reject"
+  },
+  {
+    "id": "neg:terminology-trap",
+    "category": "术语陷阱",
+    "target_industry": "电子制造服务（EMS）",
+    "source_claim": "名为「计划部」的部门即承担生产排产与物料计划全部职责",
+    "industry_diffs": [{ "dimension": "terminology", "severity": "blocking", "reason": "同名「计划部」在部分 EMS 仅承担订单管理（PMC 拆分为 MC/PC）" }],
+    "expected_verdict": "reject"
+  }
+]

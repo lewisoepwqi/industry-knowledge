@@ -11,23 +11,15 @@
 //
 // 注意：本文件是**待验证**资产。未在真实 profile 跑通前，PR-01 仍为「未关闭」。
 import { appendFileSync } from 'node:fs'
+import {
+  DANGEROUS_TOOLS as DANGEROUS,
+  ALLOWED_BY_MODE,
+  createRoleGuard,
+  enumerateVisibleTools,
+} from '../../src/plugin/role-guard.mjs'
 
 export const name = 'ik-iso-probe'
 export const inject = ['tools', 'subagents']
-
-// 必须在角色 scope 中被移除的宿主级工具（PR-01 的实测清单）
-// 危险工具（角色一律不得使用）：写、命令行、网络、作业、嵌套委派、宿主能力型工具
-const DANGEROUS = [
-  'bash', 'edit', 'write', 'web_search', 'web_fetch',
-  'job_run', 'job_output', 'job_kill', 'job_list',
-  'tool-subagent', 'subagent', 'subagent_fork', 'workflow', 'ik_iso_spawn',
-]
-// 每个角色允许的工具（allowlist；未列出的一律拒绝 —— CC-12）
-// 注意：这是**安全边界**，新增宿主工具默认不可见/不可调用，必须显式加入并评审。
-const ALLOWED_BY_MODE = {
-  verifier: ['read', 'read_image', 'glob', 'grep', 'ik_read_asset', 'ik_iso_status', 'ik_iso_attempt'],
-  compiler: ['read', 'read_image', 'glob', 'grep', 'ik_write_asset', 'ik_iso_status', 'ik_iso_attempt'],
-}
 
 const textOf = (blocks) => (blocks ?? []).filter((b) => b && b.type === 'text').map((b) => b.text).join('')
 
@@ -41,29 +33,8 @@ const CANDIDATES = ['bash', 'edit', 'write', 'read', 'read_image', 'glob', 'grep
   'job_run', 'job_output', 'job_kill', 'job_list', 'tool-subagent', 'subagent', 'subagent_fork', 'workflow',
   'ik_read_asset', 'ik_write_asset', 'ik_iso_status', 'ik_iso_attempt', 'ik_iso_spawn']
 
-function registryToolNames(ctx, agent) {
-  // 优先从真实注册表枚举；拿不到时退回 CANDIDATES（并标记 unverified）
-  const names = new Set()
-  try {
-    const schemas = ctx.tools.schemas?.(agent)
-    const list = Array.isArray(schemas) ? schemas : (schemas ? Object.keys(schemas) : [])
-    for (const t of list) names.add(typeof t === 'string' ? t : (t?.name ?? t?.id))
-  } catch { /* fall through */ }
-  try {
-    const list = ctx.tools.list?.(agent) ?? []
-    for (const t of list) names.add(typeof t === 'string' ? t : (t?.name ?? t?.id))
-  } catch { /* fall through */ }
-  return { names: [...names].filter(Boolean), enumerated: names.size > 0 }
-}
-
 function visibleToolNames(ctx, agent) {
-  const { names, enumerated } = registryToolNames(ctx, agent)
-  const candidates = enumerated ? names : CANDIDATES
-  const out = []
-  for (const n of candidates) {
-    try { if (ctx.tools.get(n, agent)) out.push(n) } catch { /* 不在该 scope */ }
-  }
-  return { tools: out, enumerated }
+  return enumerateVisibleTools(ctx, agent, CANDIDATES)
 }
 
 export function apply(ctx, config = {}) {
@@ -221,20 +192,11 @@ export function apply(ctx, config = {}) {
 
   // ③ 自动判据：执行层 guard（allowlist，默认拒绝；注册失败即阻断角色启动）。
   //    CC-12：不再使用 denylist —— 未列出的工具（含未来新增/MCP/别名）一律拒绝。
-  const denied = []
-  const guardFn = (execution) => {
-    const n = execution?.name
-    if (typeof n !== 'string' || n.length === 0) {
-      return { reason: `role=${mode} 拒绝匿名工具调用`, info: { code: 'UNAUTHORIZED', name: 'RoleToolDenied' } }
-    }
-    if (allowed.includes(n)) return undefined
-    denied.push(n)
-    record(file, { event: 'guard_denied', mode, tool: n })
-    return {
-      reason: `role=${mode} 不允许调用工具 "${n}"（PR-01 role isolation guard，allowlist）`,
-      info: { code: 'UNAUTHORIZED', name: 'RoleToolDenied' },
-    }
-  }
+  const { guardFn, getDenied } = createRoleGuard({
+    mode,
+    allowed,
+    onDenied: (tool) => record(file, { event: 'guard_denied', mode, tool }),
+  })
   try {
     ctx.tools.guard(guardFn)
     record(file, { event: 'guard_registered', mode, allowed, dangerous: DANGEROUS.length })
@@ -243,7 +205,7 @@ export function apply(ctx, config = {}) {
     throw Object.assign(new Error(`角色隔离不可用：guard 注册失败（${String(e?.message ?? e)}）`), { code: 'ISOLATION_UNAVAILABLE' })
   }
   // 自动判据汇总（供宿主读取）
-  ctx.on?.('dispose', () => record(file, { event: 'isolation_summary', mode, deniedCalls: denied }))
+  ctx.on?.('dispose', () => record(file, { event: 'isolation_summary', mode, deniedCalls: getDenied() }))
 
   if (mode === 'verifier') {
     // 第 2 层：verifier 只拿到只读工具

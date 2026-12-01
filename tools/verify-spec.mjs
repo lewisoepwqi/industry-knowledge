@@ -146,18 +146,24 @@ check('template-registry', () => {
 // ---------- 7. migration 可执行 + 版本 ----------
 check('migration-exec', () => {
   const db = new DatabaseSync(':memory:')
-  db.exec(readFileSync('spec/v1/migrations/001_init.sql', 'utf8'))
-  const v1 = db.prepare('PRAGMA user_version').get().user_version
-  db.exec(readFileSync('spec/v1/migrations/002_p1_1_revisions.sql', 'utf8'))
-  const v2 = db.prepare('PRAGMA user_version').get().user_version
-  db.exec(readFileSync('spec/v1/migrations/003_run_resume_target.sql', 'utf8'))
-  const v3 = db.prepare('PRAGMA user_version').get().user_version
-  db.exec(readFileSync('spec/v1/migrations/004_budget_ledger_v2_gates.sql', 'utf8'))
-  const v4 = db.prepare('PRAGMA user_version').get().user_version
-  db.exec(readFileSync('spec/v1/migrations/005_gate_verdict.sql', 'utf8'))
-  const v5 = db.prepare('PRAGMA user_version').get().user_version
+  const migFiles = [
+    '001_init.sql',
+    '002_p1_1_revisions.sql',
+    '003_run_resume_target.sql',
+    '004_budget_ledger_v2_gates.sql',
+    '005_gate_verdict.sql',
+    '006_gate_bindings.sql',
+    '007_receipt_run_lifecycle.sql',
+  ]
+  const versions = []
+  for (const f of migFiles) {
+    db.exec(readFileSync(`spec/v1/migrations/${f}`, 'utf8'))
+    versions.push(db.prepare('PRAGMA user_version').get().user_version)
+  }
+  assert(versions.every((v, i) => v === i + 1), `user_version 序列异常: ${versions.join('->')}`)
+  const fk = db.prepare('PRAGMA foreign_key_check').all()
+  assert(fk.length === 0, `foreign_key_check 非空: ${JSON.stringify(fk)}`)
   const tables = db.prepare("select count(*) c from sqlite_master where type='table'").get().c
-  assert(v1 === 1 && v2 === 2 && v3 === 3 && v4 === 4 && v5 === 5, `user_version ${v1}->${v2}->${v3}->${v4}->${v5} 非 1..5`)
   db.prepare(`insert into workspaces(workspace_id,name,schema_version,ontology_version,predicate_registry_version,policy_version,settings_json,created_at) values (?,?,?,?,?,?,?,?)`)
     .run('ws1','W','1.0.0','1','1.1.0','p1','{}','2026-11-30T00:00:00Z')
   db.prepare(`insert into events(event_id,workspace_id,seq,event_type,actor,actor_type,payload_json,recorded_at) values (?,?,?,?,?,?,?,?)`)
@@ -165,9 +171,15 @@ check('migration-exec', () => {
   let blocked = false
   try { db.prepare('update events set event_type=? where event_id=?').run('x','ev1') } catch { blocked = true }
   assert(blocked, 'events UPDATE 未被拒绝')
-  const cols = db.prepare('PRAGMA table_info(claims)').all().map(c => c.name)
-  assert(cols.includes('release_kind'), 'claims 缺 release_kind')
-  return `${tables} tables, v5`
+  const colNames = (t) => db.prepare(`PRAGMA table_info(${t})`).all().map(c => c.name)
+  assert(colNames('claims').includes('release_kind'), 'claims 缺 release_kind')
+  for (const c of ['payload_hash', 'dependency_hash', 'base_release_id']) {
+    assert(colNames('gate_results').includes(c), `gate_results 缺 ${c}`)
+  }
+  assert(colNames('patches').includes('policy_hash'), 'patches 缺 policy_hash')
+  assert(colNames('receipts').includes('run_id'), 'receipts 缺 run_id')
+  assert(db.prepare("select 1 from sqlite_master where type='table' and name='release_lifecycle_changes'").get(), '缺 release_lifecycle_changes 表')
+  return `${tables} tables, v7`
 })
 
 // ---------- 8. fixture sha256 复算 ----------
@@ -289,7 +301,8 @@ check('exp1-budget-sum', () => {
 
 // ---------- 13. schema ↔ migration 枚举一致性（关键列） ----------
 check('enum-vs-db', () => {
-  const sql = readFileSync('spec/v1/migrations/001_init.sql', 'utf8') + readFileSync('spec/v1/migrations/002_p1_1_revisions.sql', 'utf8') + readFileSync('spec/v1/migrations/003_run_resume_target.sql', 'utf8') + readFileSync('spec/v1/migrations/004_budget_ledger_v2_gates.sql', 'utf8') + readFileSync('spec/v1/migrations/005_gate_verdict.sql', 'utf8')
+  const sql = ['001_init.sql', '002_p1_1_revisions.sql', '003_run_resume_target.sql', '004_budget_ledger_v2_gates.sql', '005_gate_verdict.sql', '006_gate_bindings.sql', '007_receipt_run_lifecycle.sql']
+    .map(f => readFileSync(`spec/v1/migrations/${f}`, 'utf8')).join('\n')
   const pairs = [
     ['claim_type', 'definition\',\'descriptive', 'claims.claim_type'],
     ['maturity', 'K0', 'claims.maturity'],

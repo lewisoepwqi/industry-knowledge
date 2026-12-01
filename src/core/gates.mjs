@@ -235,8 +235,11 @@ export function isExpansion(C, Pset, closure = () => []) {
 
   for (const k of dimKeys) {
     const c = C.dimensions?.[k]
-    if (!c) continue
     const U = unionDimension(Pset, k)
+    if (!c) {
+      if (U.status === 'specified') hits.push({ dimension: k, kind: 'dimension_omitted' })
+      continue
+    }
     if (c.status === 'any' && U.status === 'specified') { hits.push({ dimension: k, kind: 'any_over_specified' }); continue }
     if (c.status === 'specified' && U.status === 'unknown') { hits.push({ dimension: k, kind: 'specified_over_unknown' }); continue }
     if (c.status === 'not_applicable' && U.status !== 'not_applicable') { hits.push({ dimension: k, kind: 'na_over_applicable' }); continue }

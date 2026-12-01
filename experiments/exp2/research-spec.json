@@ -1,0 +1,37 @@
+{
+  "task_id": "exp2-semiconductor-ops-planning",
+  "trigger_type": "demand",
+  "original_request": "半导体封测行业生产运营与生产计划管理的组织知识链（经营模式->计划职能归属假设检验）",
+  "target_scope": {
+    "industry": "半导体封装测试",
+    "business_model": ["自营产品", "代工服务", "混合"],
+    "region": "CN",
+    "valid_time": { "status": "specified", "valid_from": "2023-01-01" }
+  },
+  "knowledge_domains": ["value_chain", "capability", "process", "organization", "role", "competency"],
+  "slots": [
+    { "slotId": "S-01", "layer": "EnterpriseArchetype", "question": "企业/板块的经营模式是自营产品、代工服务还是混合？", "required": true },
+    { "slotId": "S-02", "layer": "ValueChain", "question": "在半导体封测价值链的哪一段及前后向延伸？", "required": true },
+    { "slotId": "S-03", "layer": "BusinessCapability", "question": "支撑该经营模式的关键生产运营能力是什么？", "required": true },
+    { "slotId": "S-04", "layer": "Process/Activity", "question": "生产计划主流程与关键活动（S&OP/周计划/日排产）是什么？", "required": true },
+    { "slotId": "S-05", "layer": "Function", "question": "计划职能归属哪个部门、汇报给谁、与销售/生产/采购如何接口？", "required": true },
+    { "slotId": "S-06", "layer": "OrganizationPattern", "question": "计划职能集中/分散模式及与经营模式的权变关系？", "required": true },
+    { "slotId": "S-07", "layer": "Role/Responsibility", "question": "计划岗位的职责、权限与任职要求？", "required": false },
+    { "slotId": "S-08", "layer": "Competency", "question": "计划岗位所需知识、技能与经验要求？", "required": false }
+  ],
+  "questions": [
+    "计划职能在不同经营模式下放在哪里、向谁汇报？",
+    "计划与销售/生产/采购的接口如何随模式变化？",
+    "计划岗位的职责与能力要求有哪些共性/差异？",
+    "哪些结论只在单家企业成立，不能泛化？"
+  ],
+  "source_policy": "public_first_with_interview_supplement",
+  "budget": {
+    "max_search_calls": 60,
+    "max_fetch_attempts": 40,
+    "max_agent_invocations": 30,
+    "max_cost": null
+  },
+  "review_policy": "high_risk_requires_human",
+  "output_requirements": ["knowledge_chain", "evidence_index", "coverage_report", "gap_register"]
+}

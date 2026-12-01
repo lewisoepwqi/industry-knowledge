@@ -59,36 +59,64 @@ export function createRetrieval({ db, workspaceId, closure = () => [] }) {
     return row ? { dimensions: JSON.parse(row.dimensions_json).dimensions ?? JSON.parse(row.dimensions_json) } : null
   }
 
-  /** 该 claim revision 的可检索文本（递归前提，带环保护）。 */
-  function searchableText(claimId, revision, seen = new Set()) {
+  function entityInfo(entityId, cache) {
+    if (cache.has(entityId)) return cache.get(entityId)
+    const e = db.prepare('SELECT canonical_name, status FROM entities WHERE entity_id=? AND workspace_id=?').get(entityId, workspaceId)
+    const rev = db.prepare('SELECT aliases_json FROM entity_revisions WHERE entity_id=? AND workspace_id=? ORDER BY revision DESC LIMIT 1').get(entityId, workspaceId)
+    let aliases = []
+    if (rev?.aliases_json) {
+      try { const a = JSON.parse(rev.aliases_json); if (Array.isArray(a)) aliases = a } catch { /* ignore */ }
+    }
+    const info = { entityId, canonicalName: e?.canonical_name ?? null, status: e?.status ?? null, aliases }
+    cache.set(entityId, info)
+    return info
+  }
+
+  function loadRevision(claimId, revision, revCache) {
+    const key = `${claimId}@${revision}`
+    if (revCache.has(key)) return revCache.get(key)
+    const row = db.prepare('SELECT claim_type, scope_id, expression_json, derivation_json FROM claim_revisions WHERE claim_id=? AND revision=? AND workspace_id=?')
+      .get(claimId, revision, workspaceId)
+    const parsed = row ? {
+      claimType: row.claim_type,
+      scopeId: row.scope_id,
+      expr: JSON.parse(row.expression_json ?? '{}'),
+      der: JSON.parse(row.derivation_json ?? '{}'),
+    } : null
+    revCache.set(key, parsed)
+    return parsed
+  }
+
+  /** 该 claim revision 的可检索文本（递归 release 视图内已发布前提，带环保护）。 */
+  function searchableText(claimId, revision, stateClaims, revCache, entCache, seen = new Set()) {
     const key = `${claimId}@${revision}`
     if (seen.has(key)) return ''
     seen.add(key)
-    const row = db.prepare('SELECT expression_json, derivation_json FROM claim_revisions WHERE claim_id=? AND revision=? AND workspace_id=?').get(claimId, revision, workspaceId)
+    const row = loadRevision(claimId, revision, revCache)
     if (!row) return ''
-    const expr = JSON.parse(row.expression_json ?? '{}')
-    const der = JSON.parse(row.derivation_json ?? '{}')
+    const { expr, der } = row
     const parts = [claimId, expr.text, expr.triple?.predicate, expr.predicate, der.method]
-    const entityIds = entityRefsOf(expr)
-    for (const id of entityIds) {
-      const e = db.prepare('SELECT canonical_name FROM entities WHERE entity_id=? AND workspace_id=?').get(id, workspaceId)
-      if (e?.canonical_name) parts.push(e.canonical_name)
+    for (const id of entityRefsOf(expr)) {
+      const info = entityInfo(id, entCache)
+      if (info.canonicalName) parts.push(info.canonicalName)
+      if (info.aliases.length > 0) parts.push(...info.aliases)
       parts.push(id)
     }
     const ev = db.prepare(`SELECT e.original_text FROM evidence_bindings b JOIN evidence e ON e.evidence_id=b.evidence_id
                             WHERE b.workspace_id=? AND b.claim_id=? AND b.claim_revision=?`).all(workspaceId, claimId, revision)
     for (const e of ev) if (e.original_text) parts.push(e.original_text)
     for (const p of der.premises ?? []) {
-      // 只递归已发布前提，避免把 candidate 的文本带进默认检索
-      const pub = db.prepare('SELECT lifecycle_status FROM claims WHERE claim_id=? AND workspace_id=?').get(p.claim_id, workspaceId)
-      if (pub?.lifecycle_status === 'published') parts.push(searchableText(p.claim_id, p.revision ?? 1, seen))
+      const st = stateClaims[p.claim_id]
+      if (st?.lifecycle_status === 'published') {
+        parts.push(searchableText(p.claim_id, p.revision ?? st.revision ?? 1, stateClaims, revCache, entCache, seen))
+      }
     }
     return parts.filter(Boolean).join(' ')
   }
 
   /**
    * knowledge_search（默认 visibility=published）。
-   * returns { releaseId, items: [{claimId, revision, claimType, scopeMatch, countsForCoverage}] }
+   * returns { releaseId, items: [{claimId, revision, claimType, scopeMatch, countsForCoverage, matchedEntities}] }
    */
   function search({ query, scope = null, claimTypes = null, limit = 20, releaseSelector = { kind: 'latest' } } = {}) {
     if (typeof query !== 'string' || query.length === 0) throw err('INVALID_ARGUMENT', 'query 必填')
@@ -97,32 +125,46 @@ export function createRetrieval({ db, workspaceId, closure = () => [] }) {
     if (tokens.length === 0) return { releaseId, items: [] }
 
     const state = view.stateAt(releaseId)
+    const releaseEntityState = new Map(state.entities.map(e => [e.id, e.state]))
     const provisional = provisionalEntityIds()
+    const revCache = new Map()
+    const entCache = new Map()
 
     const items = []
     for (const claimId of Object.keys(state.claims)) {
       const entry = state.claims[claimId]
       if (entry.lifecycle_status !== 'published') continue // 默认只返回发布视图中的 published
-      const c = db.prepare('SELECT claim_type, scope_id FROM claim_revisions WHERE claim_id=? AND revision=? AND workspace_id=?')
-        .get(claimId, entry.revision, workspaceId)
-      if (!c) continue
-      if (claimTypes && !claimTypes.includes(c.claim_type)) continue
-      const expr = expressionOf(claimId, entry.revision)
-      if (entityRefsOf(expr).some(e => provisional.has(e))) continue // provisional 实体不进默认检索
+      const rev = loadRevision(claimId, entry.revision, revCache)
+      if (!rev) continue
+      if (claimTypes && !claimTypes.includes(rev.claimType)) continue
+      const refs = entityRefsOf(rev.expr)
+      if (refs.some(e => {
+        const relState = releaseEntityState.get(e)
+        return relState ? relState === 'provisional' : provisional.has(e)
+      })) continue // provisional 实体不进默认检索
 
       let scopeMatch = 'unknown'
       if (scope) {
-        const cs = scopeOf(c.scope_id)
+        const cs = scopeOf(rev.scopeId)
         scopeMatch = cs ? matchScope(cs, scope, closure) : 'unknown'
         if (scopeMatch === 'incompatible') continue
       }
-      const text = searchableText(claimId, entry.revision)
+      const text = searchableText(claimId, entry.revision, state.claims, revCache, entCache)
       const m = scoreText(tokens, text)
       if (m.score === 0) continue // query 不匹配：不返回
+      const seenEnt = new Set()
+      const matchedEntities = []
+      for (const id of refs) {
+        if (seenEnt.has(id)) continue
+        seenEnt.add(id)
+        const info = entityInfo(id, entCache)
+        if (info.canonicalName) matchedEntities.push({ entityId: id, canonicalName: info.canonicalName })
+      }
       items.push({
-        claimId, revision: entry.revision, claimType: c.claim_type,
+        claimId, revision: entry.revision, claimType: rev.claimType,
         scopeMatch, countsForCoverage: countsForCoverage(scopeMatch),
         matchScore: m.score, matchReasons: m.matched.slice(0, 8).map(t => `text:${t}`),
+        matchedEntities,
       })
     }
     items.sort((a, b) => (b.matchScore - a.matchScore) || (a.claimId < b.claimId ? -1 : a.claimId > b.claimId ? 1 : 0))

@@ -64,3 +64,72 @@ test('CC-11d 复用 receipt 可作为 R04 的 noChangeReceiptId，驱动 checkin
   assert.equal(res.state, 'assessing')
   close()
 })
+
+test('CC-11e E2E 全链：R1 状态机研究→发布→R2 复用完成 / R3 缺口进入规划', () => {
+  const { db, close } = setup()
+  try {
+    addScope(db, 'scope:e2e', { industry: { status: 'specified', values: ['半导体封装测试'] } })
+    const exec = createRunExecutor(db, { workspaceId: WS, clock: () => T0 })
+
+    // R1: created -> scoping -> checking_existing -> planning -> researching -> compiling -> verifying -> committing -> assessing -> completed
+    exec.apply(RUN, 'R01', { requestAccepted: true, specDraftConstructible: true })
+    exec.apply(RUN, 'R02', { specFrozen: true, g0Pass: true })
+    exec.apply(RUN, 'R03', { gapReportProduced: true, hasOpenSlots: true })
+    exec.apply(RUN, 'R05', { dagAcyclic: true, unitsHaveSlots: true, budgetWithinGlobal: true, g1Pass: true })
+
+    addClaim(db, 'claim:e2e1', {
+      scopeId: 'scope:e2e',
+      expression: { text: '半导体封装测试企业的计划科负责周排产与物料协调' },
+    })
+    const p1 = addPatch(db, {
+      patchId: 'patch:e2e1',
+      ops: [{ opId: 'op:e2e1', targetId: 'claim:e2e1', expectedRevision: 1, payloadHash: sha('e2e1') }],
+    })
+    const row = db.prepare('SELECT dependency_hash FROM claim_revisions WHERE claim_id=? AND revision=1').get('claim:e2e1')
+    const gates = createGateRunner({ db, workspaceId: WS, clock: () => T0 })
+    recordBoundGates(gates, {
+      claimId: 'claim:e2e1', revision: 1, payloadHash: sha('e2e1'),
+      dependencyHash: row.dependency_hash, policyHash: p1.policyHash, baseReleaseId: 'release:genesis',
+    })
+
+    exec.apply(RUN, 'R06', { allUnitsTerminated: true, hasCandidateBundle: true })
+    exec.apply(RUN, 'R07', { patchFrozen: true, g1Pass: true, g3PrecheckPass: true })
+    exec.apply(RUN, 'R11', { noHumanReviewNeeded: true, hasPublishableSubset: true })
+
+    const r1 = createPublisher({ db, workspaceId: WS, clock: () => T0 }).commit({ patchId: 'patch:e2e1', approvedOpIds: ['op:e2e1'] })
+    exec.apply(RUN, 'R19', { publishTransactionCommitted: true })
+    exec.apply(RUN, 'R22', { coverageAndSummaryWritten: true, outcomeDecided: true })
+    assert.equal(db.prepare('SELECT state FROM runs WHERE run_id=?').get(RUN).state, 'completed')
+
+    const retrieval = createRetrieval({ db, workspaceId: WS })
+    const reuse = createReuse({ retrieval })
+
+    // R2: 新 ResearchSpec 命中 R1 已发布知识 -> reuse_only -> R04 -> assessing
+    db.prepare(`INSERT INTO runs(run_id,workspace_id,task_id,spec_revision,base_release_id,started_at) VALUES(?,?,?,?,?,?)`)
+      .run('run:e2e2', WS, 'task:p2a1', 1, r1.releaseId, T0)
+    exec.apply('run:e2e2', 'R01', { requestAccepted: true, specDraftConstructible: true })
+    exec.apply('run:e2e2', 'R02', { specFrozen: true, g0Pass: true })
+    const d2 = reuse.decideReuse({
+      spec: { questions: ['计划科负责什么排产'], target_scope: { dimensions: { industry: { status: 'specified', values: ['半导体封装测试'] } } } },
+      basisReleaseId: r1.releaseId, runId: 'run:e2e2',
+    })
+    assert.equal(d2.outcome, 'reuse_only')
+    exec.apply('run:e2e2', 'R04', { allRequiredCovered: true, noChangeReceiptId: d2.receiptId })
+    assert.equal(db.prepare('SELECT state FROM runs WHERE run_id=?').get('run:e2e2').state, 'assessing')
+    assert.equal(retrieval.outcomeForRun('run:e2e2'), 'reuse_only')
+
+    // R3: 未覆盖问题 -> research -> R03 -> planning，不产生 receipt
+    db.prepare(`INSERT INTO runs(run_id,workspace_id,task_id,spec_revision,base_release_id,started_at) VALUES(?,?,?,?,?,?)`)
+      .run('run:e2e3', WS, 'task:p2a1', 1, r1.releaseId, T0)
+    exec.apply('run:e2e3', 'R01', { requestAccepted: true, specDraftConstructible: true })
+    exec.apply('run:e2e3', 'R02', { specFrozen: true, g0Pass: true })
+    const d3 = reuse.decideReuse({
+      spec: { questions: ['汽车电子召回监管体系'], target_scope: { dimensions: { industry: { status: 'specified', values: ['半导体封装测试'] } } } },
+      basisReleaseId: r1.releaseId, runId: 'run:e2e3',
+    })
+    assert.equal(d3.outcome, 'research')
+    exec.apply('run:e2e3', 'R03', { gapReportProduced: true, hasOpenSlots: true })
+    assert.equal(db.prepare('SELECT state FROM runs WHERE run_id=?').get('run:e2e3').state, 'planning')
+    assert.equal(retrieval.outcomeForRun('run:e2e3'), null)
+  } finally { close() }
+})

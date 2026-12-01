@@ -21,7 +21,7 @@
 
 | 能力 | 证据 | 说明 |
 |---|---|---|
-| **全链路自动跑通** | 135 项自动测试全过；18 项规格验收全过 | 从研究任务 → 找资料 → 生成主张 → 逐条核验 → 通过才入正式知识 |
+| **全链路自动跑通** | 189 项自动测试（135 P2a + 54 P2a.1/Wave0）全过；18 项规格验收全过；22 个红队负例 0 复现 | 从研究任务 → 找资料 → 生成主张 → 逐条核验 → 绑定门禁后才入正式知识 |
 | **知识必须有出处，且扣得住** | 6 条结论经**独立审核员**逐字复核通过 | 审核员是全新会话，只给网址和引文、不给我们的判断 |
 | **不会让 AI 自己给自己打分** | 三轮审核共纠正我方 **5 处**问题 | 包括：章节定位错、引文截断未标注、把一个不存在的部门名当成事实、把局部结论说成全公司结论、没标注资料年份 |
 | **谁都不能偷偷改知识** | 发布有唯一入口 + 并发冲突会被拒 + 篡改会被拒 | 相当于「记账只能走财务系统」，绕过就报错 |
@@ -68,11 +68,11 @@
 
 | 内容 | 位置 |
 |---|---|
-| 研究总结（本次真实研究） | [`experiments/exp1/run-001/SUMMARY.md`](experiments/exp1/run-001/SUMMARY.md) |
+| 研究总结（本次真实研究） | [`experiments/exp1/run-001/SUMMARY.md`](../../experiments/exp1/run-001/SUMMARY.md) |
 | 三条结论的原文与定位 | `experiments/exp1/run-001/s04-unit01/evidence.jsonl` |
 | 独立审核记录（三轮） | `experiments/exp1/run-001/s06/verification-report*.json` |
-| 权限实测与残留风险 | [`compatibility.md`](compatibility.md) §13、`experiments/iso-probe-report-2026-12-01.json` |
-| 自动验收脚本 | `node tools/verify-spec.mjs`（18 项）、`node --test spec/v1/tests/`（135 项） |
+| 权限实测与残留风险 | [`compatibility.md`](../architecture/compatibility.md) §13、`experiments/iso-probe-report-2026-12-01.json` |
+| 自动验收脚本 | `npm run check`（`verify-spec` 18 项、`node --test` 189 项、红队探针 0/17 + 0/5） |
 
 ---
 

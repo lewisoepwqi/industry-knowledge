@@ -1,0 +1,292 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { mkdtempSync, writeFileSync, symlinkSync, rmSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+
+import { setup, T0, WS, RUN, addScope, addClaim, addEvidenceBundle, addBinding, addPatch, gateAll } from '../p2a1/fixture.mjs'
+import { createArtifactStore } from '../../../../src/core/artifact-store.mjs'
+import { createBudgetLedger } from '../../../../src/core/budget.mjs'
+import { createPublisher } from '../../../../src/core/publish.mjs'
+import { createOrchestrator } from '../../../../src/core/orchestrator.mjs'
+import { parsePdfBuffer, parseHtml, verifyQuote } from '../../../../src/providers/parser.mjs'
+import { createAgentExecutor } from '../../../../src/providers/agent-executor.mjs'
+import { createSearchProvider } from '../../../../src/providers/search.mjs'
+import { createFetchProvider } from '../../../../src/providers/fetch.mjs'
+import { createImporter } from '../../../../src/providers/importer.mjs'
+
+function buildMinimalPdf(text = null) {
+  const esc = (s) => s.replace(/\\/g, '\\\\').replace(/\(/g, '\\(').replace(/\)/g, '\\)')
+  const streamContent = text ? `BT /F1 12 Tf 72 720 Td (${esc(text)}) Tj ET` : ''
+  const objects = [
+    '1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj\n',
+    '2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj\n',
+    '3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >> endobj\n',
+    `4 0 obj << /Length ${Buffer.byteLength(streamContent, 'ascii')} >> stream\n${streamContent}\nendstream endobj\n`,
+    '5 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj\n',
+  ]
+  let pdf = '%PDF-1.4\n'
+  const offsets = [0]
+  for (const obj of objects) {
+    offsets.push(Buffer.byteLength(pdf, 'ascii'))
+    pdf += obj
+  }
+  const xrefPos = Buffer.byteLength(pdf, 'ascii')
+  pdf += `xref\n0 ${objects.length + 1}\n0000000000 65535 f \n`
+  for (let i = 1; i < offsets.length; i++) {
+    pdf += String(offsets[i]).padStart(10, '0') + ' 00000 n \n'
+  }
+  pdf += `trailer << /Size ${objects.length + 1} /Root 1 0 R >>\nstartxref\n${xrefPos}\n%%EOF\n`
+  return Buffer.from(pdf, 'ascii')
+}
+
+test('P3a-04: parsePdfBuffer 提取真实文本层与页码，空页标记 requiresVisualReview', () => {
+  const withText = parsePdfBuffer(buildMinimalPdf('Semiconductor OSAT Production Planning Department'))
+  assert.equal(withText.ok, true)
+  assert.equal(withText.textAvailable, true)
+  assert.equal(withText.requiresVisualReview, false)
+  assert.equal(withText.pages.length, 1)
+  assert.ok(withText.fullText.includes('Production Planning Department'))
+
+  const q = verifyQuote(withText, { kind: 'pdf', page: 1 }, 'Production Planning Department')
+  assert.equal(q.matched, true)
+
+  const blankPdf = parsePdfBuffer(buildMinimalPdf(null))
+  assert.equal(blankPdf.ok, true)
+  assert.equal(blankPdf.textAvailable, false)
+  assert.equal(blankPdf.requiresVisualReview, true)
+})
+
+test('P3a-04: parseHtml 静态抽取与 SPA 动态空壳拒绝 + verifyQuote', () => {
+  const html = '<html><head><title>年报</title></head><body><h1>组织架构</h1><p>公司设有独立的计划部，统筹生产排产与物料协调。</p></body></html>'
+  const parsed = parseHtml(html)
+  assert.equal(parsed.ok, true)
+  assert.equal(parsed.sections.length, 1)
+  assert.deepEqual(parsed.sections[0].locator, { kind: 'html', section: '组织架构', paragraph_index: 0 })
+  assert.equal(verifyQuote(parsed, parsed.sections[0].locator, '独立的计划部').matched, true)
+
+  const spa = '<html><body><div id="root"></div><script>window.__NEXT_DATA__={}</script></body></html>'
+  const spaRes = parseHtml(spa)
+  assert.equal(spaRes.ok, false)
+  assert.equal(spaRes.errorCode, 'DYNAMIC_PAGE_UNSUPPORTED')
+  assert.equal(spaRes.requiresVisualReview, true)
+})
+
+test('P3a-05: importer 正常导入、幂等复用、缺失 rights 拒绝与路径/符号链接逃逸拒绝', () => {
+  const { db, close } = setup()
+  const wsDir = mkdtempSync(join(tmpdir(), 'ik-imp-'))
+  const outsideFile = join(tmpdir(), `ik-out-${Date.now()}.txt`)
+  try {
+    writeFileSync(join(wsDir, 'policy.txt'), '计划部负责周计划排产与物料协同。', 'utf8')
+    writeFileSync(outsideFile, 'secret', 'utf8')
+    symlinkSync(outsideFile, join(wsDir, 'escape-link.txt'))
+
+    const store = createArtifactStore({ db, workspaceDir: wsDir, workspaceId: WS, runId: RUN, clock: () => T0 })
+    const importer = createImporter({ db, workspaceId: WS, workspaceDir: wsDir, runId: RUN, artifactStore: store, clock: () => T0 })
+
+    const r1 = importer.importFile({
+      relativePath: 'policy.txt',
+      sourceId: 'src:internal1',
+      sourceFamilyId: 'fam:internal',
+      rights: { usage_scope: 'internal_analysis_only' },
+    })
+    assert.equal(r1.replayed, false)
+    assert.equal(r1.textAvailable, true)
+
+    const r2 = importer.importFile({
+      relativePath: 'policy.txt',
+      sourceId: 'src:internal1',
+      sourceFamilyId: 'fam:internal',
+      rights: { usage_scope: 'internal_analysis_only' },
+    })
+    assert.equal(r2.replayed, true)
+    assert.equal(r2.snapshotId, r1.snapshotId)
+
+    assert.throws(() => importer.importFile({
+      relativePath: 'policy.txt', sourceId: 'src:x', sourceFamilyId: 'fam:x', rights: {},
+    }), (e) => e.code === 'INVALID_ARGUMENT')
+
+    assert.throws(() => importer.importFile({
+      relativePath: '../escape.txt', sourceId: 'src:x', sourceFamilyId: 'fam:x', rights: { usage_scope: 'ok' },
+    }), (e) => e.code === 'PATH_UNSAFE')
+
+    assert.throws(() => importer.importFile({
+      relativePath: 'escape-link.txt', sourceId: 'src:x', sourceFamilyId: 'fam:x', rights: { usage_scope: 'ok' },
+    }), (e) => e.code === 'PATH_UNSAFE')
+
+    const secEvents = db.prepare("SELECT count(*) n FROM events WHERE event_type='security_path_rejected'").get().n
+    assert.equal(secEvents, 2)
+  } finally {
+    close()
+    rmSync(wsDir, { recursive: true, force: true })
+    rmSync(outsideFile, { force: true })
+  }
+})
+
+test('P3a-02 & P3a-03: search allowlist/幂等 + fetch 快照落库与失败分类', async () => {
+  const { db, close } = setup()
+  const wsDir = mkdtempSync(join(tmpdir(), 'ik-fetch-'))
+  try {
+    db.prepare(`UPDATE research_specs SET budget_json=? WHERE task_id='task:p2a1'`).run(JSON.stringify({
+      max_search_calls: 5, max_fetch_attempts: 5, max_agent_invocations: 5, max_model_calls: 5,
+    }))
+    const budget = createBudgetLedger({ db, workspaceId: WS, clock: () => T0 })
+    const store = createArtifactStore({ db, workspaceDir: wsDir, workspaceId: WS, runId: RUN, clock: () => T0 })
+
+    let searchCalls = 0
+    const searchProv = createSearchProvider({
+      db, workspaceId: WS, runId: RUN, budget,
+      allowlist: ['cninfo.com.cn'],
+      transport: async () => {
+        searchCalls++
+        return [
+          { url: 'https://www.cninfo.com.cn/doc/1.html', title: '公告' },
+          { url: 'https://evil.example.com/2.html', title: '越界域' },
+        ]
+      },
+      clock: () => T0,
+    })
+
+    await assert.rejects(
+      () => searchProv.search({ query: '气派科技', filters: { domain: 'evil.com' } }),
+      (e) => e.code === 'UNAUTHORIZED',
+    )
+    const s1 = await searchProv.search({ query: '气派科技 计划部' })
+    assert.equal(s1.cached, false)
+    assert.equal(s1.candidates.length, 1)
+    assert.equal(s1.networkIsolated, true)
+
+    const s2 = await searchProv.search({ query: '气派科技 计划部' })
+    assert.equal(s2.cached, true)
+    assert.equal(searchCalls, 1)
+
+    const fetchProv = createFetchProvider({
+      db, workspaceId: WS, runId: RUN, artifactStore: store, budget,
+      allowlist: ['cninfo.com.cn'],
+      transport: async (url) => {
+        if (url.includes('403')) return { status: 403, body: '' }
+        return { status: 200, mime: 'text/html', body: '<html><body><p>气派科技设有独立计划部负责生产排产。</p></body></html>' }
+      },
+      clock: () => T0,
+    })
+
+    await assert.rejects(
+      () => fetchProv.fetch({ sourceId: 'src:bad', url: 'https://evil.com/a.html' }),
+      (e) => e.code === 'UNAUTHORIZED',
+    )
+    await assert.rejects(
+      () => fetchProv.fetch({ sourceId: 'src:403', url: 'https://www.cninfo.com.cn/403' }),
+      (e) => e.code === 'UNAUTHORIZED',
+    )
+
+    const f1 = await fetchProv.fetch({
+      sourceId: 'src:qipai',
+      url: 'https://www.cninfo.com.cn/qipai.html',
+      sourceMeta: { sourceFamilyId: 'fam:qipai', publisher: '巨潮' },
+    })
+    assert.equal(f1.textAvailable, true)
+    assert.ok(f1.contentHash.startsWith('sha256:'))
+    const snapRow = db.prepare('SELECT content_hash, text_available FROM snapshots WHERE snapshot_id=?').get(f1.snapshotId)
+    assert.equal(snapRow.content_hash, f1.contentHash)
+    assert.equal(snapRow.text_available, 1)
+  } finally {
+    close()
+    rmSync(wsDir, { recursive: true, force: true })
+  }
+})
+
+test('P3a-01 & P3a-06: AgentExecutor spawn 冷会话、结构修复重试、abort 丢弃、未知用量不按 0 计', async () => {
+  const { db, close } = setup()
+  try {
+    let calls = 0
+    let disposed = 0
+    const subagents = {
+      async startActivation({ provider, signal }) {
+        calls++
+        if (provider !== 'spawn') throw new Error('must use spawn')
+        return {
+          dispose: async () => { disposed++ },
+          result: new Promise((resolve) => {
+            if (calls <= 2) {
+              // 第 1 次返回非法结构，第 2 次修复成功（无 token usage）
+              resolve({
+                output: [{ type: 'text', text: '{}' }],
+                structured: calls === 1 ? { bad: true } : { ok: true, claims: [] },
+              })
+            } else if (calls === 3 || calls === 4) {
+              resolve({ output: [], structured: { bad: true } })
+            } else {
+              setTimeout(() => resolve({ output: [], structured: { late: true } }), 200)
+            }
+          }),
+        }
+      },
+    }
+
+    const exec = createAgentExecutor({ subagents, db, workspaceId: WS, runId: RUN, clock: () => T0 })
+    const res = await exec.invoke({
+      role: 'compiler',
+      presetId: 'ik-compiler',
+      prompt: 'compile',
+      schemaValidate: (s) => (s?.ok === true ? { ok: true } : { ok: false, reason: 'missing ok' }),
+    })
+    assert.equal(res.attempts, 2)
+    assert.equal(res.usage.known, false)
+    assert.equal(res.usage.tokens, null)
+    assert.equal(res.budgetMode, 'counted_with_unknown_usage')
+
+    await assert.rejects(
+      () => exec.invoke({
+        role: 'compiler', presetId: 'ik-compiler', prompt: 'compile',
+        schemaValidate: () => ({ ok: false, reason: 'always invalid' }),
+      }),
+      (e) => e.code === 'INVALID_SCHEMA',
+    )
+
+    const ac = new AbortController()
+    setTimeout(() => ac.abort(), 10)
+    await assert.rejects(
+      () => exec.invoke({ role: 'researcher', presetId: 'ik-researcher', prompt: 'slow', signal: ac.signal }),
+      (e) => e.code === 'ABORTED',
+    )
+    assert.ok(disposed >= 5)
+  } finally { close() }
+})
+
+test('P3a-11 & P3a-12: Orchestrator 诚实披露报告与指针回滚（不删历史 release）', () => {
+  const { db, close } = setup()
+  try {
+    addScope(db, 'scope:s1', { industry: { status: 'specified', values: ['半导体封装测试'] } })
+    const gates = createGateRunnerForTest(db)
+    const c1 = addClaim(db, 'claim:c1', { scopeId: 'scope:s1', expression: { text: '计划科', slot_id: 'slot:1' } })
+    const ev1 = addEvidenceBundle(db, { suffix: '1' })
+    addBinding(db, { bindingId: 'bind:1', claimId: 'claim:c1', evidenceId: ev1.evidenceId })
+    const p1 = addPatch(db, { patchId: 'patch:1', ops: [{ opId: 'op:1', targetId: 'claim:c1', expectedRevision: 1 }] })
+    gateAll(gates, p1, { 'claim:c1': c1 })
+
+    const pub = createPublisher({ db, workspaceId: WS, clock: () => T0 })
+    const r1 = pub.commit({ patchId: p1.patchId, approvedOpIds: ['op:1'] })
+
+    const orch = createOrchestrator({ db, workspaceId: WS, clock: () => T0 })
+    const rep = orch.buildRunReport({
+      runId: RUN,
+      releaseId: r1.releaseId,
+      slots: [{ slotId: 'slot:1', required: true }],
+    })
+    assert.equal(rep.publishedClaimsCount, 1)
+    assert.equal(rep.disclosures.network_isolated, false)
+    assert.equal(rep.disclosures.human_review_channel, 'unverified_fail_closed')
+    assert.equal(rep.disclosures.budget_mode, 'counted_with_unknown_usage')
+
+    const rb = orch.rollbackPointer({ targetReleaseId: 'release:genesis', actor: 'human:admin', reason: 'test' })
+    assert.equal(rb.toReleaseId, 'release:genesis')
+    assert.equal(db.prepare('SELECT release_id FROM current_release WHERE workspace_id=?').get(WS).release_id, 'release:genesis')
+    // 历史 release 行依然不可变存在
+    assert.ok(db.prepare('SELECT 1 FROM releases WHERE release_id=?').get(r1.releaseId))
+  } finally { close() }
+})
+
+import { createGateRunner } from '../../../../src/core/gates.mjs'
+function createGateRunnerForTest(db) {
+  return createGateRunner({ db, workspaceId: WS, clock: () => T0 })
+}

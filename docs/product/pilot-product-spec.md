@@ -3,7 +3,7 @@
 - 日期：2026-12-01
 - 基线：PD01–PD06、D01–D08、Q1–Q12 不变；`spec/v1/` 的契约继续作为可执行基线。
 - 定位：**咨询知识引擎的试运行版**，不是「行业百科」，不是「知识治理平台」。
-- 关联：[`p3a-integration-plan.md`](p3a-integration-plan.md)、[`exp2-research-spec.md`](exp2-research-spec.md)、[`exp3-reuse-evaluation.md`](exp3-reuse-evaluation.md)、[`acceptance-matrix-v0.3.md`](acceptance-matrix-v0.3.md)。
+- 关联：[`p3a-integration-plan.md`](../architecture/p3a-integration-plan.md)、[`research-spec.md`](../../experiments/exp2/research-spec.md)、[`evaluation-spec.md`](../../experiments/exp3/evaluation-spec.md)、[`acceptance-matrix-v0.3.md`](../planning/acceptance-matrix-v0.3.md)。
 
 ---
 
@@ -52,7 +52,7 @@ V0.3 的成功不是「知识条目多」，而是三件事同时成立：
 | 图数据库 / 向量数据库 | SQLite + 确定性匹配足够验证最小闭环 |
 | 全行业自动采集 / 大规模爬虫 | 先证明单行业质量，再谈规模 |
 | 提前迁移 Knowledge OS | 契约未稳定，迁移会掩盖正确性问题 |
-| 顶层本体扩张 | 保留 16 类/62 谓词；新概念走提案 |
+| 顶层本体扩张 | 保留 16 类/64 谓词；新概念走提案 |
 | 自动发布高风险知识 | 真人审核通道未验证（PR-02） |
 | 精确 Token/成本核算 | 运行环境不提供逐次用量；只给区间并标注未知 |
 
@@ -148,4 +148,4 @@ H04/H05 的判定必须来自**独立任务**，不能用 EXP2 自己的研究�
 | EXP3 | 复用与咨询对照 | H04/H05 是否成立 |
 | EXP4 | 跨行业迁移 | 通用知识是否可迁移 |
 
-进入下一阶段的条件写在 [`acceptance-matrix-v0.3.md`](acceptance-matrix-v0.3.md) §6；不以「文档完成」代替「真实验证」。
+进入下一阶段的条件写在 [`acceptance-matrix-v0.3.md`](../planning/acceptance-matrix-v0.3.md) §6；不以「文档完成」代替「真实验证」。

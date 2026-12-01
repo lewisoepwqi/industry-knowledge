@@ -58,7 +58,8 @@ test('CC-14 状态判据从真实注册表枚举：未列出的工具必须出�
 })
 
 test('CC-14b 源码不得再用 denylist 作为唯一判据', () => {
-  const src = readFileSync(pluginPath, 'utf8')
-  assert.ok(/allowed\.includes\(n\)/.test(src), 'guard 必须基于 allowlist')
-  assert.ok(/ISOLATION_UNAVAILABLE/.test(src), 'guard 失败必须抛稳定错误码')
+  const pluginSrc = readFileSync(pluginPath, 'utf8')
+  const guardSrc = readFileSync(join(process.cwd(), 'src/plugin/role-guard.mjs'), 'utf8')
+  assert.ok(/allowed\.includes\(n\)/.test(guardSrc), 'guard 必须基于 allowlist')
+  assert.ok(/ISOLATION_UNAVAILABLE/.test(pluginSrc), 'guard 失败必须抛稳定错误码')
 })
