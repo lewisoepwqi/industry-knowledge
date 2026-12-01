@@ -1,7 +1,7 @@
 # STATUS.md — 当前状态快照（Wave 0–4 工程底座完成后）
 
 - 记录时间：2026-12-01（Asia/Shanghai）
-- 分支：`main`（`origin/main` 落后本地提交，未推送）
+- 分支：`main`（本地跟踪引用与 `origin/main` 一致，0/0；未做 fetch 复核）
 - 用途：仓库唯一活状态快照（Single Source of Truth）；动态数字与阶段状态以本文件为准。
 
 ---
@@ -45,6 +45,7 @@
   - 实测（2026-12-01 10:35 复验）：`dsh plugin --profile ik-poc add "$PWD"` 成功，`dsh --profile ik-poc --dump-config` exit 0，组合树含 `dsh-ik-host` + `ik-consulting`/`ik-verifier`/`ik-compiler`/`ik-researcher` 4 个 preset；ik-poc 依赖 `dsh-industry-knowledge: link:`。单测 [plugin-entry.test.mjs](spec/v1/tests/p3a/plugin-entry.test.mjs) 3/3 通过。
   - 修复（2026-12-01 11:15）：`agent-preset-registry-ik` 从 bundle patch 中**移除**，改由可选 overlay [cordis.registry.patch.yml](cordis.registry.patch.yml) 提供给没有 `agentPresets` 的 profile。此前的 `disabled: !!js ctx.get('agentPresets') != null` 被证明不可靠：web 重启后该 row 仍是 `fiberPhase: failed`（`service "agentPresets" has been registered`），GUI 因此提示移除；原因是 `disabled` 在挂载决策时求值，web-app 的注册表服务此时尚未 provide。4 个 `preset-ik-*` 不受影响，它们在 web 上均为 active（注册进 web-app 自带注册表）。
   - web 实装（2026-12-01 10:46，11:10 重启）：`dsh plugin --profile web add "$PWD"` 已写入 web 的 dependencies 与 `dsh.profile.bundles`；web 上 `dsh-ik-host` 与 4 个 preset 均 active。`dbPath` 未配（`knowledge_search` 报 `WORKSPACE_NOT_CONFIGURED`）。移除 registry row 的改动需**再重启一次** 3080 进程才生效。
+  - 调试热重载（2026-12-01 11:52，web 进程 pid 4078010 未重启）：web profile 的 `cordis.patch.yml` 追加 `hmr` 的 `root: [".", "/home/lewis/coding/dsh-industry-knowledge/src"]`。`dsh-hmr` 默认 `root: []` 只 watch 配置层，加根后 `src/**` 保存即重导入 `dsh-ik-host`（与 preset 共用同一模块）。实测：临时把 `ik_iso_status` 返回的 `mode` 改成 `host#hmr-probe-1647`，保存后下一次工具调用即返回新值；还原文件后又变回 `host`，工作树 clean。补充两点更正：① profile patch 的改动会由 hmr 自身热应用，**不需要重启**；② 需要 recomposition 或重启的只是 bundle 自己的 `cordis.patch.yml`（不是模块，不在 watch 范围）。日志 `~/.dsh/remote-web-3080.log` 不打印 hmr 行，验证靠行为或 `/proc/<pid>/fdinfo` 的 inotify watch。
 
 ---
 

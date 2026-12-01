@@ -20,7 +20,7 @@ npm run check
 
 ## 作为 DSH 插件安装
 
-`dsh plugin --profile <name> add "$PWD"` 把仓库根作为 bundle 装进目标 profile（本地目录以 `link:` 落盘，改 JS 后重启进程生效）。
+`dsh plugin --profile <name> add "$PWD"` 把仓库根作为 bundle 装进目标 profile（本地目录以 `link:` 落盘）。开启 HMR 且 `hmr.root` 覆盖本仓库 `src/` 的 profile（见下节，web 已开）改 JS 后保存即热替换；未开 HMR 的 profile 仍需重启进程。
 
 **隔离 profile（POC 默认）**
 
@@ -40,11 +40,11 @@ dsh plugin --profile ik-poc remove dsh-industry-knowledge
 dsh --profile ik-headless --patch /path/to/cordis.registry.patch.yml "..."
 ```
 
-- 装完必须重启进程，`package.json` 的 `dsh.profile.bundles` 变化不热生效：
+- `package.json` 的 `dsh.profile.bundles` 变化在开启 HMR 时会随 profile manifest watch 热应用（web 已开）；没开 HMR 的 profile 装完需重启进程：
 
 ```bash
 dsh plugin --profile web add "$PWD"
-# 然后重启 dsh web
+# HMR 开启时无需重启；未开启时重启 dsh web
 ```
 
 - host 插件默认未配 `dbPath`，`knowledge_search` 会报 `WORKSPACE_NOT_CONFIGURED`；需要检索时在 profile 的 `cordis.patch.yml` 覆盖（override 会整体替换 `config`，字段写全）：
@@ -56,6 +56,24 @@ dsh plugin --profile web add "$PWD"
     dbPath: /abs/path/to/ik.sqlite
     workspaceId: workspace:default
 ```
+
+### 本地调试热重载（web profile 已开）
+
+`dsh-hmr` 默认只 watch profile 层配置（`package.json` 的 bundles、profile/home 的 `cordis.patch.yml`），插件源码要显式加 watch 根。在 profile 的 `cordis.patch.yml` 追加：
+
+```yaml
+- id: hmr
+  disabled: false
+  config:
+    root:
+      - "."
+      - "/abs/path/to/dsh-industry-knowledge/src"
+```
+
+- 生效后改 `src/**` 保存即重新导入 `dsh-ik-host`（共用该模块的 preset entry 一起换），**不重启进程、不刷新页面**。2026-12-01 实测：临时改 `ik_iso_status` 返回的 `mode`，下一次工具调用即见新值；还原文件后又变回原值。
+- 不在 watch 范围：bundle 自己的 `cordis.patch.yml` —— 它不是模块。改它需要触发一次 recomposition（改一行 profile patch，或在 Plugins 页 toggle 一次）或重启进程。
+- `~/.dsh/remote-web-3080.log` 不打印 hmr 日志；验证看行为，或查 `/proc/<pid>/fdinfo` 里是否有目标目录的 inotify watch。
+- `root` 是路径数组：新增其它 `link:` 包、或把代码挪到 `lib/` 时，要把对应目录追加进去。
 
 ---
 
