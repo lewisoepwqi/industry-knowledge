@@ -1,0 +1,22 @@
+[
+  {
+    "id": "T1",
+    "slots": [
+      {"slotId":"S-1","question":"钜芯科技在 2024-12-11 的公开转让说明书中，计划科隶属哪个部门？","company":"ent:juxin","date":"2024-12-11","evidence":["juxin-2024"],"claimId":"claim:reference-v04.juxin-planning-section","answer":"资材部"},
+      {"slotId":"S-2","question":"气派科技在 2025-11-20 的募集说明书中是否列有计划部？","company":"ent:qipai","date":"2025-11-20","evidence":["qipai-2025"],"claimId":"claim:reference-v04.qipai-planning-department","answer":"计划部"}
+    ]
+  },
+  {
+    "id": "T2",
+    "slots": [
+      {"slotId":"S-1","question":"气派科技在 2026-09-09 的募集说明书中，大批量生产流程是否披露计划部？请以该日文件为据。","company":"ent:qipai","date":"2026-09-09","evidence":["qipai-2025","qipai-2026-production"],"claimId":"claim:reference-v04.qipai-planning-department-2026","answer":"计划部"}
+    ]
+  },
+  {
+    "id": "T3",
+    "slots": [
+      {"slotId":"S-1","question":"仅依据 2026-09-09 的披露，气派科技的大批量生产流程涉及计划部吗？","company":"ent:qipai","date":"2026-09-09","evidence":["qipai-2026-production"],"claimId":"claim:reference-v04.qipai-planning-department-2026","answer":"计划部"},
+      {"slotId":"S-2","question":"这两家企业的 2026 年公开材料能否确定由谁批准加急插单或调整已经确定的排产计划？区分合作意向审核、订单承接、生产周期管理以及加急或调整审批；缺证时将本槽列为问题，勿推断责任人。","company":"ent:qipai","date":"2026-09-09","evidence":["qipai-2026-production","qipai-2026-approval","tongfu-2026"],"answer":null}
+    ]
+  }
+]

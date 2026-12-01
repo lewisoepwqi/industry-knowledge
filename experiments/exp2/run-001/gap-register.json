@@ -1,0 +1,88 @@
+{
+  "run_id": "run:exp2_001",
+  "sample_id": "sample:exp2.tongfu.p35",
+  "generated_at": "2026-12-01T03:54:18Z",
+  "scope_id": "scope:exp2_tongfu",
+  "slot_state": {
+    "S-01": {
+      "layer": "EnterpriseArchetype",
+      "state": "evidence_present",
+      "note": "第 35 页自述「以销定产」、按客户产品定制化生产；仅企业级，不外推行业。"
+    },
+    "S-02": {
+      "layer": "ValueChain",
+      "state": "missing",
+      "note": "本样本只取「生产模式」段落，未登记价值链位置证据。"
+    },
+    "S-03": {
+      "layer": "BusinessCapability",
+      "state": "missing",
+      "note": "生产管理体系的存在性有自述，但能力清单与效果未取。"
+    },
+    "S-04": {
+      "layer": "Process/Activity",
+      "state": "evidence_present",
+      "note": "需求归集→滚动需求计划→月/周生产计划→生产周期控制→制造执行；仅流程分工，不含 S&OP 会议机制、排产规则与系统。"
+    },
+    "S-05": {
+      "layer": "Function",
+      "state": "partial",
+      "note": "已登记四个单元的分工；汇报关系、编制、审批权限未披露。"
+    },
+    "S-06": {
+      "layer": "OrganizationPattern",
+      "state": "missing",
+      "note": "单家企业单份披露不足以判定集中/分散模式，需 EXP2 多企业对照。"
+    },
+    "S-07": {
+      "layer": "Role/Responsibility",
+      "state": "missing",
+      "note": "未取岗位说明书或 JD；本样本不登记岗位级职责。"
+    },
+    "S-08": {
+      "layer": "Competency",
+      "state": "missing",
+      "note": "未取任职要求；本样本不登记能力要求。"
+    }
+  },
+  "gaps": [
+    {
+      "gap_id": "G-EXP2-TF-01",
+      "slot_id": "S-05",
+      "reason_code": "insufficient_disclosure",
+      "detail": "第 35 页只写生管中心「根据交货期要求对生产周期进行管理控制」，未写插单、延期或计划变更由谁批准；全文检索未出现「插单」「计划变更」，「延期」「审批」只出现在募投设备采购、行政许可等其他语境。",
+      "next_action": "按 interview-questions.md Q-EXP2-TF-01 访谈；在取得访谈记录或授权矩阵前，不得登记审批权主张。",
+      "blocking": true
+    },
+    {
+      "gap_id": "G-EXP2-TF-02",
+      "slot_id": "S-05",
+      "reason_code": "insufficient_disclosure",
+      "detail": "业务中心、运营中心、生管中心、制造部之间的汇报线未披露；募集说明书不含组织架构图。",
+      "next_action": "访谈或索取组织架构图；单份文字披露不足以证明汇报关系。",
+      "blocking": false
+    },
+    {
+      "gap_id": "G-EXP2-TF-03",
+      "slot_id": "S-07",
+      "reason_code": "source_missing",
+      "detail": "计划相关岗位的编制、KPI、任职要求未在本页披露。",
+      "next_action": "检索通富微电招聘 JD、岗位说明书；JD 只能证明岗位对外描述，不能单独证明组织归属。",
+      "blocking": false
+    },
+    {
+      "gap_id": "G-EXP2-TF-04",
+      "slot_id": "S-06",
+      "reason_code": "source_missing",
+      "detail": "组织分工结论目前只有发行人单份募集说明书一个来源；高影响组织结论按 EXP2 规格需至少 2 条独立来源。",
+      "next_action": "补年报/官网/访谈等独立来源；在补齐前保持 candidate，不进入 verified/published。",
+      "blocking": true
+    }
+  ],
+  "not_attempted": [
+    {
+      "item": "行业级 generalization（所有封测企业都如何分工）",
+      "reason": "单家企业单份披露不能支撑行业规律；EXP2 需要多企业对照与反例。"
+    }
+  ]
+}

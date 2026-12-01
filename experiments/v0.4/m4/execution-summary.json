@@ -1,0 +1,129 @@
+{
+  "basisReleaseId": "release:workspacereferencev04.r3",
+  "fixedCorpus": [
+    {
+      "id": "JX",
+      "physicalPages": 263
+    },
+    {
+      "id": "Q25",
+      "physicalPages": 112
+    },
+    {
+      "id": "Q26",
+      "physicalPages": 126
+    },
+    {
+      "id": "TF",
+      "physicalPages": 164
+    },
+    {
+      "id": "CR",
+      "physicalPages": 242
+    },
+    {
+      "id": "QC",
+      "physicalPages": 289
+    }
+  ],
+  "parsingMs": 1418,
+  "completedArms": 4,
+  "modelFixed": true,
+  "realDiscovery": {
+    "queries": 6,
+    "successfulQueries": 6,
+    "downloaded": 4,
+    "failedDownloads": 2
+  },
+  "rows": [
+    {
+      "arm": "A",
+      "complete": true,
+      "failure": null,
+      "model": {
+        "provider": "ali-bailian",
+        "model": "deepseek-v4.1-flash-1017"
+      },
+      "heldOutQuestions": 7,
+      "citedContexts": 3,
+      "elapsedMs": 113095,
+      "modelCalls": 2,
+      "totalTokens": 46532,
+      "observedTokenFloor": 46532,
+      "effectiveReuse": null,
+      "pilot": {
+        "failure": null,
+        "modelCalls": 1,
+        "observedTokens": 29198
+      }
+    },
+    {
+      "arm": "B",
+      "complete": true,
+      "failure": null,
+      "model": {
+        "provider": "ali-bailian",
+        "model": "deepseek-v4.1-flash-1017"
+      },
+      "heldOutQuestions": 7,
+      "citedContexts": 6,
+      "elapsedMs": 29604,
+      "modelCalls": 1,
+      "totalTokens": 17685,
+      "observedTokenFloor": 17685,
+      "effectiveReuse": null,
+      "pilot": {
+        "failure": {
+          "code": "INVALID_SCHEMA",
+          "message": "角色 researcher 结构化输出校验失败（已重试 1 次）：schema mismatch"
+        },
+        "modelCalls": 2,
+        "observedTokens": 37955
+      }
+    },
+    {
+      "arm": "C",
+      "complete": true,
+      "failure": null,
+      "model": {
+        "provider": "ali-bailian",
+        "model": "deepseek-v4.1-flash-1017"
+      },
+      "heldOutQuestions": 7,
+      "citedContexts": 6,
+      "elapsedMs": 31037,
+      "modelCalls": 1,
+      "totalTokens": 22512,
+      "observedTokenFloor": 22512,
+      "effectiveReuse": 0,
+      "pilot": {
+        "failure": null,
+        "modelCalls": 1,
+        "observedTokens": 24821
+      }
+    },
+    {
+      "arm": "D",
+      "complete": true,
+      "failure": null,
+      "model": {
+        "provider": "ali-bailian",
+        "model": "deepseek-v4.1-flash-1017"
+      },
+      "heldOutQuestions": 7,
+      "citedContexts": 6,
+      "elapsedMs": 19993,
+      "modelCalls": 1,
+      "totalTokens": 18771,
+      "observedTokenFloor": 18771,
+      "effectiveReuse": null,
+      "pilot": {
+        "failure": null,
+        "modelCalls": 2,
+        "observedTokens": 44697
+      }
+    }
+  ],
+  "humanScores": null,
+  "monetaryCost": null
+}

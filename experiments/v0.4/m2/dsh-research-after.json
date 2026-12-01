@@ -1,0 +1,6 @@
+{
+  "error": {
+    "code": "AGENT_PROVIDER_FAILED",
+    "message": "DSH stop reason: error"
+  }
+}

@@ -1,0 +1,114 @@
+{
+  "workspaceDir": "/tmp/ik-v04-m3.1mZlH4",
+  "historical": "release:workspacereferencev04.r2",
+  "current": "release:workspacereferencev04.r3",
+  "priorClaimCount": 2,
+  "currentClaimCount": 3,
+  "dateFilter": {
+    "earlier": [
+      {
+        "claimId": "claim:reference-v04.qipai-planning-department",
+        "scopeMatch": "unknown"
+      }
+    ],
+    "later": [
+      {
+        "claimId": "claim:reference-v04.qipai-planning-department-2026",
+        "scopeMatch": "unknown"
+      }
+    ]
+  },
+  "traces": [
+    {
+      "releaseId": "release:workspacereferencev04.r2",
+      "claimId": "claim:reference-v04.qipai-planning-department",
+      "revision": 1,
+      "scope": {
+        "dimensions": {
+          "enterprise": {
+            "status": "specified",
+            "values": [
+              "ent:qipai"
+            ]
+          },
+          "industry": {
+            "status": "unknown"
+          },
+          "archetype": {
+            "status": "unknown"
+          },
+          "jurisdiction": {
+            "status": "unknown"
+          }
+        },
+        "valid_time": {
+          "status": "specified",
+          "valid_from": "2025-11-20",
+          "valid_to": "2025-11-20",
+          "knowledge_cutoff": "2025-11-20"
+        }
+      },
+      "page": 36,
+      "sourceFamilyId": "family:qipai",
+      "rawHash": "sha256:a773b675a631e7141055679a225345cdcd902ecdc4b85da30e56ead14e06b0db",
+      "reopened": true
+    },
+    {
+      "releaseId": "release:workspacereferencev04.r3",
+      "claimId": "claim:reference-v04.qipai-planning-department-2026",
+      "revision": 1,
+      "scope": {
+        "dimensions": {
+          "enterprise": {
+            "status": "specified",
+            "values": [
+              "ent:qipai"
+            ]
+          },
+          "industry": {
+            "status": "unknown"
+          },
+          "archetype": {
+            "status": "unknown"
+          },
+          "jurisdiction": {
+            "status": "unknown"
+          }
+        },
+        "valid_time": {
+          "status": "specified",
+          "valid_from": "2026-09-09",
+          "valid_to": "2026-09-09",
+          "knowledge_cutoff": "2026-09-09"
+        }
+      },
+      "page": 42,
+      "sourceFamilyId": "family:qipai",
+      "rawHash": "sha256:91f229d6eeba9eb3eae5f845861326197f1b8c0ad5c21bf4e15678384c180af9",
+      "reopened": true
+    }
+  ],
+  "promotionRun": {
+    "runId": "run:m3.t2.context.hybrid",
+    "state": "completed",
+    "outcome": "partial"
+  },
+  "promotionTransitions": [
+    "R01",
+    "R02",
+    "R03",
+    "U01",
+    "R05",
+    "U05",
+    "U06",
+    "R06",
+    "R07",
+    "R09",
+    "R07",
+    "R11",
+    "R19",
+    "R22"
+  ],
+  "modelCalls": 4,
+  "integrity": []
+}

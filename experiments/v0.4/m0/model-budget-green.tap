@@ -1,0 +1,22 @@
+TAP version 13
+# Subtest: real-request budget blocks a second model dispatch inside a single agent activation
+ok 1 - real-request budget blocks a second model dispatch inside a single agent activation
+  ---
+  duration_ms: 19.893039
+  type: 'test'
+  ...
+# Subtest: recovery can correlate failed model streams with a provider receipt without storing response bodies
+ok 2 - recovery can correlate failed model streams with a provider receipt without storing response bodies
+  ---
+  duration_ms: 17.359131
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 86.182523

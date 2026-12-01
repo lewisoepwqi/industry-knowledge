@@ -13,6 +13,8 @@
 //          本模块在应用层校验；未传则不校验 workspace 层（已在迁移 004 注释与本文件登记为缺口）。
 // 纪律：所有写操作在 BEGIN IMMEDIATE 单事务内完成（DR-M13 原子校验）。
 
+import { appendEvent } from './store.mjs'
+
 const err = (code, message, extra = {}) => Object.assign(new Error(message), { code, ...extra })
 
 // subject → 限额键（run 层/unit 层/policy 层共用命名）
@@ -20,7 +22,7 @@ const LIMIT_KEY = {
   search: 'search_calls',
   fetch: 'fetch_attempts',
   agent_invocation: 'agent_invocations',
-  llm_call: null, // 无可观测硬闸：llm_call 由 agent_invocation + token 间接约束（Q6 §3.1）
+  llm_call: 'model_calls', // 由模型流入口在每次派发前预留
   token: 'tokens',
   verifier_round: 'verifier_rounds',
   cost: 'cost',
@@ -30,6 +32,7 @@ const RUN_LIMIT_FIELD = {
   search_calls: 'max_search_calls',
   fetch_attempts: 'max_fetch_attempts',
   agent_invocations: 'max_agent_invocations',
+  model_calls: 'max_model_calls',
   tokens: 'max_input_output_tokens',
   verifier_rounds: 'max_verifier_rounds',
   cost: 'max_cost',
@@ -90,6 +93,7 @@ export function createBudgetLedger({ db, workspaceId, clock = () => new Date().t
       fetch_attempts: row.max_fetch_attempts,
       // agent_invocation 的硬闸是 max_agent_invocations（Q6 §3.1），缺省回退 max_model_calls
       agent_invocations: row.max_agent_invocations ?? row.max_model_calls,
+      model_calls: row.max_model_calls,
       tokens: row.max_input_output_tokens,
       verifier_rounds: row.max_verifier_rounds,
       cost: row.max_cost,
@@ -181,7 +185,7 @@ export function createBudgetLedger({ db, workspaceId, clock = () => new Date().t
    * 结算（返回后）。允许 actual > reserved；若超该层额度 → budget_overdraft 事件 + stopDispatch=true，
    * 但保留已完成工作（行仍为 settled）。
    */
-  function settle({ ledgerId, actualAmount, usageKnown = true }) {
+  function settle({ ledgerId, actualAmount, usageKnown = true, modelReceipt = null }) {
     if (actualAmount != null && (!Number.isInteger(actualAmount) || actualAmount < 0)) {
       throw err('INVALID_ARGUMENT', 'actualAmount 必须是非负整数')
     }
@@ -195,6 +199,13 @@ export function createBudgetLedger({ db, workspaceId, clock = () => new Date().t
       const known = usageKnown ? 1 : 0
       db.prepare('UPDATE budget_ledger_v2 SET settled_amount=?, status=?, settled_at=?, usage_known=? WHERE ledger_id=?')
         .run(settled, 'settled', now, known, ledgerId)
+
+      if (modelReceipt && row.subject === 'llm_call') {
+        appendEvent(db, {
+          workspaceId, runId: row.run_id, unitId: row.unit_id, eventType: 'model_dispatch_receipt', actor: 'core',
+          payload: { ...modelReceipt, ledgerId, callKey: row.call_key, usageKnown }, now,
+        })
+      }
 
       // 超发检测：用 committed_total（max(reserved,settled)）
       let overdraft = false, layer = null, limit = null, used = null
@@ -256,13 +267,16 @@ export function createBudgetLedger({ db, workspaceId, clock = () => new Date().t
     const unknownFields = []
     for (const s of subjects) if (s.unknown_rows > 0) unknownFields.push(`${s.level}.${s.subject}`)
     const hasUnknown = unknownFields.length > 0
+    const models = subjects.filter(s => s.subject === 'llm_call')
+    const agentInvocations = subjects.filter(s => s.subject === 'agent_invocation').reduce((sum, s) => sum + s.granted_total, 0)
+    const modelUsageKnown = (models.length > 0 || agentInvocations === 0) && models.every(s => s.unknown_rows === 0)
     return {
       subjects,
-      agent_invocations: subjects.filter(s => s.subject === 'agent_invocation').reduce((a, s) => a + s.granted_total, 0),
-      llm_calls_or_unknown: hasUnknown && subjects.some(s => s.subject === 'llm_call')
+      agent_invocations: agentInvocations,
+      llm_calls_or_unknown: !modelUsageKnown
         ? 'unknown'
-        : subjects.filter(s => s.subject === 'llm_call').reduce((a, s) => a + s.granted_total, 0),
-      llm_usage_known: !subjects.some(s => s.subject === 'llm_call' && s.unknown_rows > 0),
+        : models.reduce((sum, s) => sum + s.granted_total, 0),
+      llm_usage_known: modelUsageKnown,
       budget_mode: hasUnknown ? 'counted_with_unknown_usage' : 'counted',
       unknown_fields: unknownFields,
     }

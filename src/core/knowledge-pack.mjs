@@ -5,6 +5,8 @@
 //   * 两次调用输出（JSON 与 Markdown）必须 byte-equal；
 //   * 明确列出缺口（missing / partial），不用模型常识补齐。
 
+import { claimEvidence } from './evidence-access.mjs'
+import { createRetrieval } from './retrieval.mjs'
 import { createReleaseView } from './release-view.mjs'
 import { computeFourCoverages } from './coverage-v3.mjs'
 
@@ -15,6 +17,7 @@ export function exportKnowledgePack({
   slots = [],
   scope = null,
   closure = () => [],
+  semanticVerifier = null,
 }) {
   if (!releaseId) throw Object.assign(new Error('releaseId 必填'), { code: 'INVALID_ARGUMENT' })
   const relRow = db.prepare('SELECT release_id, manifest_hash, published_at FROM releases WHERE release_id=? AND workspace_id=?')
@@ -22,31 +25,22 @@ export function exportKnowledgePack({
   if (!relRow) throw Object.assign(new Error(`release ${releaseId} 不存在`), { code: 'RELEASE_NOT_FOUND' })
 
   const state = createReleaseView({ db, workspaceId }).stateAt(releaseId)
-  const coverages = computeFourCoverages({ db, workspaceId, releaseId, slots, scope, closure })
+  const coverages = computeFourCoverages({ db, workspaceId, releaseId, slots, scope, closure, semanticVerifier, operation: 'export' })
 
+  const retrieval = createRetrieval({ db, workspaceId, closure })
   const claims = []
   const evidenceMap = new Map()
 
   for (const claimId of Object.keys(state.claims).sort()) {
     const entry = state.claims[claimId]
-    if (entry.lifecycle_status !== 'published') continue
+    if (!retrieval.accessible(claimId, state.claims, 'export')) continue
     const rev = db.prepare(`SELECT claim_type, scope_id, expression_json, derivation_json
                               FROM claim_revisions WHERE claim_id=? AND revision=? AND workspace_id=?`)
       .get(claimId, entry.revision, workspaceId)
     const sc = rev?.scope_id
       ? db.prepare('SELECT dimensions_json FROM scopes WHERE scope_id=? AND workspace_id=?').get(rev.scope_id, workspaceId)
       : null
-    const bindings = db.prepare(`
-      SELECT eb.binding_id, eb.evidence_id, eb.relationship, eb.directness, eb.scope_match,
-             e.snapshot_id, e.locator_kind, e.locator_json, e.original_text,
-             sn.uri, sn.content_hash, sn.retrieved_at, sn.rights_snapshot_json, s.origin
-        FROM evidence_bindings eb
-        JOIN evidence e ON e.evidence_id = eb.evidence_id AND e.workspace_id = eb.workspace_id
-        JOIN snapshots sn ON sn.snapshot_id = e.snapshot_id AND sn.workspace_id = e.workspace_id
-        JOIN sources s ON s.source_id = sn.source_id AND s.workspace_id = sn.workspace_id
-       WHERE eb.workspace_id=? AND eb.claim_id=? AND eb.claim_revision=?
-       ORDER BY eb.binding_id
-    `).all(workspaceId, claimId, entry.revision)
+    const bindings = claimEvidence(db, workspaceId, claimId, entry.revision, 'export', entry.since_release).rows
 
     for (const b of bindings) {
       if (!evidenceMap.has(b.evidence_id)) {
@@ -55,6 +49,9 @@ export function exportKnowledgePack({
           snapshotId: b.snapshot_id,
           uri: b.uri,
           contentHash: b.content_hash,
+          rawHash: b.raw_hash,
+          parsedHash: b.content_hash,
+          quoteHash: b.quote_hash,
           retrievedAt: b.retrieved_at,
           origin: b.origin,
           locatorKind: b.locator_kind,

@@ -1,0 +1,66 @@
+[
+  {
+    "document": "JX",
+    "page": 67,
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202412111641258264_1.pdf#page=67",
+    "rawHash": "sha256:47fd87d717d36b81e065fef35a8657411e28f73a248ba8dfd2f8e10a2d097205",
+    "matched": true,
+    "quoteHash": "sha256:192710d2f33aaa7e8a491f515eb458f0d92eb620957b1d3f893ce1c6eb2871a3"
+  },
+  {
+    "document": "Q25",
+    "page": 36,
+    "url": "https://static.cninfo.com.cn/finalpage/2025-11-20/1224814606.PDF#page=36",
+    "rawHash": "sha256:a773b675a631e7141055679a225345cdcd902ecdc4b85da30e56ead14e06b0db",
+    "matched": true,
+    "quoteHash": "sha256:6f41a5d81f9e3eb38057f281e4287c756abc2032cad339986c10193a0dbce81f"
+  },
+  {
+    "document": "Q26",
+    "page": 42,
+    "url": "https://static.cninfo.com.cn/finalpage/2026-09-09/1225553405.PDF#page=42",
+    "rawHash": "sha256:91f229d6eeba9eb3eae5f845861326197f1b8c0ad5c21bf4e15678384c180af9",
+    "matched": true,
+    "quoteHash": "sha256:138abdc3bb2a965ecac3e1eec8687f7ba9807ad008d31266a2d887e440125234"
+  },
+  {
+    "document": "Q26",
+    "page": 45,
+    "url": "https://static.cninfo.com.cn/finalpage/2026-09-09/1225553405.PDF#page=45",
+    "rawHash": "sha256:91f229d6eeba9eb3eae5f845861326197f1b8c0ad5c21bf4e15678384c180af9",
+    "matched": true,
+    "quoteHash": "sha256:0504fbe324b920e26f9bb5a417ebfdfaf1d71158325e1661efb0a324dfbf9313"
+  },
+  {
+    "document": "TF",
+    "page": 35,
+    "url": "https://disc.static.szse.cn/disc/disk03/finalpage/2026-06-05/b55ed89a-fa89-45b3-a299-4bb39651354a.PDF#page=35",
+    "rawHash": "sha256:027af499b7c925cfa4b37561dcc15510d43b2760569632c3ed01dd3a1e48034d",
+    "matched": true,
+    "quoteHash": "sha256:a3a68b824e89a60fdc434a073cb02c22b3eeafb1a527301fe461d4cd4a6aa4a8"
+  },
+  {
+    "document": "CR",
+    "page": 14,
+    "url": "https://static.cninfo.com.cn/finalpage/2025-04-30/1223417959.PDF#page=14",
+    "rawHash": "sha256:f7df135c6600a8300f591a64ef8792a85d6e57ef56aac4324d1208d91286b013",
+    "matched": true,
+    "quoteHash": "sha256:5598a755eb613f9626f9db19a646401912e09e3385d888b376fd9d5884aff956"
+  },
+  {
+    "document": "CR",
+    "page": 16,
+    "url": "https://static.cninfo.com.cn/finalpage/2025-04-30/1223417959.PDF#page=16",
+    "rawHash": "sha256:f7df135c6600a8300f591a64ef8792a85d6e57ef56aac4324d1208d91286b013",
+    "matched": true,
+    "quoteHash": "sha256:10a29d45c000bc77b9dabb3a3187a09d891a4bae3189568018982db77da2b570"
+  },
+  {
+    "document": "QC",
+    "page": 133,
+    "url": "https://static.sse.com.cn/stock/disclosure/announcement/c/202506/688352_20250626_G164.pdf#page=133",
+    "rawHash": "sha256:b2699352136a95311609d17f02242db77c70dd2bf923707338e45521b4fc554c",
+    "matched": true,
+    "quoteHash": "sha256:14670cc601e7b574a80d5899b90fca370c44be597224639560a8f1d7841d38c2"
+  }
+]

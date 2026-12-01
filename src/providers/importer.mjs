@@ -2,13 +2,14 @@
 //
 // 纪律：
 //   * 路径必须在 workspaceDir 内，拒绝空路径、绝对路径、..、以及逃逸符号链接（realpathSync）；
-//   * rights 必填且含 usage_scope；
-//   * 同 source_id + content_hash 幂等返回已有 snapshot_id。
+//   * rights 必须允许本地保存原件；
+//   * 同来源、原件、解析版本及授权的导入幂等返回已有 snapshot_id。
 
 import { readFileSync, realpathSync } from 'node:fs'
 import { resolve, sep, extname } from 'node:path'
 import { createHash, randomUUID } from 'node:crypto'
-import { parsePdfBuffer, parseHtml } from './parser.mjs'
+import { parsePdfBuffer, parseHtml, verifyQuote } from './parser.mjs'
+import { permitsLocalCopy, permitsEvidence } from '../core/evidence-access.mjs'
 import { appendEvent } from '../core/store.mjs'
 
 const err = (code, message, extra = {}) => Object.assign(new Error(message), { code, ...extra })
@@ -64,13 +65,20 @@ export function createImporter({
     origin = 'project_internal',
     role = 'primary',
     rights,
+    canonicalUri = relativePath,
+    publishedAt = null,
   } = {}) {
     if (!sourceId || !sourceFamilyId) throw err('INVALID_ARGUMENT', 'sourceId 与 sourceFamilyId 必填')
-    if (!rights || typeof rights !== 'object' || !rights.usage_scope) {
-      throw err('INVALID_ARGUMENT', 'rights 必填且必须包含 usage_scope')
+    const abs = safeResolve(relativePath)
+    if (!permitsLocalCopy(rights)) {
+      throw err('INVALID_ARGUMENT', '导入需要允许保存原件的 rights')
+    }
+    const source = db.prepare('SELECT rights_json FROM sources WHERE source_id=? AND workspace_id=?')
+      .get(sourceId, workspaceId)
+    if (source && !permitsLocalCopy(JSON.parse(source.rights_json))) {
+      throw err('UNAUTHORIZED', '既有来源权限不允许保存原件')
     }
 
-    const abs = safeResolve(relativePath)
     const rawBuf = readFileSync(abs)
     const mime = inferMime(abs)
 
@@ -85,22 +93,30 @@ export function createImporter({
     }
     if (!parsed.ok) throw err(parsed.errorCode ?? 'PARSE_FAILED', `导入解析失败: ${parsed.errorCode}`)
 
+    const rawHash = sha256(rawBuf)
     const textHash = sha256(Buffer.from(parsed.fullText ?? '', 'utf8'))
     const now = clock()
 
     db.prepare(`INSERT OR IGNORE INTO sources(source_id,workspace_id,source_family_id,origin,role,canonical_uri,rights_json,created_at)
                 VALUES(?,?,?,?,?,?,?,?)`)
-      .run(sourceId, workspaceId, sourceFamilyId, origin, role, relativePath, JSON.stringify(rights), now)
+      .run(sourceId, workspaceId, sourceFamilyId, origin, role, canonicalUri, JSON.stringify(rights), now)
 
-    const existing = db.prepare(`SELECT snapshot_id, blob_id, content_hash FROM snapshots
-                                  WHERE workspace_id=? AND source_id=? AND content_hash=? LIMIT 1`)
-      .get(workspaceId, sourceId, textHash)
+    const existing = db.prepare(`SELECT sn.snapshot_id, sn.blob_id, sn.content_hash FROM snapshots sn
+                                  JOIN artifact_blobs b ON b.blob_id=sn.blob_id
+                                 WHERE sn.workspace_id=? AND sn.source_id=? AND sn.content_hash=?
+                                   AND b.content_hash=? AND sn.parser_name=? AND sn.parser_version=?
+                                   AND sn.rights_snapshot_json=? AND sn.uri=? AND sn.published_at IS ? LIMIT 1`)
+      .get(workspaceId, sourceId, textHash, rawHash, parsed.parserName ?? 'unknown',
+        parsed.parserVersion ?? '1.0.0', JSON.stringify(rights), canonicalUri, publishedAt)
     if (existing) {
       return {
         sourceId,
         snapshotId: existing.snapshot_id,
         blobId: existing.blob_id,
         contentHash: existing.content_hash,
+        rawHash,
+        parsedHash: textHash,
+        parsed,
         replayed: true,
         textAvailable: Boolean(parsed.textAvailable),
         requiresVisualReview: Boolean(parsed.requiresVisualReview),
@@ -117,10 +133,10 @@ export function createImporter({
     })
 
     const snapshotId = `snap:${randomUUID()}`
-    db.prepare(`INSERT INTO snapshots(snapshot_id,workspace_id,source_id,uri,retrieved_at,content_hash,mime,parser_name,parser_version,storage_ref,blob_id,rights_snapshot_json,text_available)
-                VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)`)
+    db.prepare(`INSERT INTO snapshots(snapshot_id,workspace_id,source_id,uri,published_at,retrieved_at,content_hash,mime,parser_name,parser_version,storage_ref,blob_id,rights_snapshot_json,text_available)
+                VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)`)
       .run(
-        snapshotId, workspaceId, sourceId, relativePath, now, textHash, mime,
+        snapshotId, workspaceId, sourceId, canonicalUri, publishedAt, now, textHash, mime,
         parsed.parserName ?? 'local-text', parsed.parserVersion ?? '1.0.0',
         stored.payloadRef, stored.blobId, JSON.stringify(rights),
         parsed.textAvailable ? 1 : 0,
@@ -131,11 +147,42 @@ export function createImporter({
       snapshotId,
       blobId: stored.blobId,
       contentHash: textHash,
+      rawHash,
+      parsedHash: textHash,
+      parsed,
       replayed: false,
       textAvailable: Boolean(parsed.textAvailable),
       requiresVisualReview: Boolean(parsed.requiresVisualReview),
     }
   }
 
-  return { importFile }
+  function importEvidence({ locator, quote, ...source }) {
+    if (source.origin !== 'public' || !permitsEvidence(source.rights)) {
+      throw err('UNAUTHORIZED', '试点证据导入需要允许引用的公开来源')
+    }
+    const snapshot = importFile(source)
+    const expectedKind = snapshot.parsed.mime === 'application/pdf' ? 'pdf'
+      : snapshot.parsed.mime === 'text/html' ? 'html' : 'text'
+    const verified = verifyQuote(snapshot.parsed, locator, quote)
+    if (locator?.kind !== expectedKind || !verified.matched || snapshot.requiresVisualReview) {
+      throw err('QUOTE_UNVERIFIED', '引文与原件定位未验证')
+    }
+    const { snapshotId, rawHash, parsedHash } = snapshot
+    const locatorJson = JSON.stringify(locator)
+    const quoteHash = verified.normalizedQuoteHash
+    const existing = db.prepare(`SELECT evidence_id,status FROM evidence WHERE workspace_id=? AND research_run_id=?
+      AND snapshot_id=? AND locator_json=? AND quote_hash=? ORDER BY evidence_id LIMIT 1`)
+      .get(workspaceId, runId, snapshotId, locatorJson, quoteHash)
+    const evidenceId = existing?.evidence_id ?? 'ev:draft:' +
+      sha256(JSON.stringify([workspaceId, runId, snapshotId, locatorJson, quoteHash])).slice(7)
+    if (!existing) {
+      db.prepare(`INSERT OR IGNORE INTO evidence(evidence_id,workspace_id,snapshot_id,locator_kind,locator_json,quote_hash,
+        original_text,extraction_method,research_run_id,status,created_at) VALUES(?,?,?,?,?,?,?,?,?,?,?)`)
+        .run(evidenceId, workspaceId, snapshotId, expectedKind, locatorJson, quoteHash,
+          quote, 'text_extraction', runId, 'candidate', clock())
+    }
+    return { snapshotId, evidenceId, locator, rawHash, parsedHash, quoteHash, status: existing?.status ?? 'candidate' }
+  }
+
+  return { importFile, importEvidence }
 }

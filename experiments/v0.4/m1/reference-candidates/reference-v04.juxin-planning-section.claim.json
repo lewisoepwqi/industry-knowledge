@@ -1,0 +1,34 @@
+{
+  "claim_id": "claim:reference-v04.juxin-planning-section",
+  "revision": 1,
+  "schema_version": "1.0.0",
+  "claim_type": "descriptive",
+  "expression": {
+    "kind": "triple",
+    "subject": {
+      "entity_id": "unit:juxin.planning",
+      "entity_type": "OrganizationUnit"
+    },
+    "predicate": "part_of",
+    "object": {
+      "entity_id": "unit:juxin.materials",
+      "entity_type": "OrganizationUnit"
+    }
+  },
+  "polarity": "positive",
+  "modality": "actual",
+  "causal_claim": false,
+  "scope_id": "scope:reference-v04.juxin-planning-section",
+  "scope_hash": "sha256:c9491be59ce5f879c6e906bc2dee785e879b2f56ef28d5eb23a82b324c8b0373",
+  "derivation": {
+    "method": "direct_extraction",
+    "premises": [],
+    "research_run_id": "run:reference-v04"
+  },
+  "lifecycle": {
+    "status": "candidate",
+    "maturity": "K0",
+    "recorded_at": "2026-12-01T04:54:08.036Z"
+  },
+  "release_kind": "reference"
+}

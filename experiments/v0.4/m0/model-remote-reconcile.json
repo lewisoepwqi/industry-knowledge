@@ -1,0 +1,16 @@
+[
+  {
+    "ledgerId": "ledger:reference-v04.llm_call.run.2",
+    "providerResponseId": "resp_7fd9440d-1dda-985a-a50e-4beabbe9bf3b",
+    "localTotalTokens": 3213,
+    "httpStatus": 400,
+    "outcome": "response_unavailable"
+  },
+  {
+    "ledgerId": "ledger:reference-v04.llm_call.run.4",
+    "providerResponseId": "resp_81dd2ba9-9236-942a-aa74-dbeedb2c39ef",
+    "localTotalTokens": 3571,
+    "httpStatus": 400,
+    "outcome": "response_unavailable"
+  }
+]

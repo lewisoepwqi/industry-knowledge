@@ -1,0 +1,424 @@
+{
+  "taskId": "T3",
+  "basisReleaseId": "release:workspacereferencev04.r3",
+  "model": {
+    "provider": "ali-bailian",
+    "model": "deepseek-v4.1-flash-1017"
+  },
+  "onDemand": {
+    "elapsedMs": 16956,
+    "modelCalls": 2,
+    "tokens": 8930,
+    "reusedSlots": [],
+    "result": {
+      "authoritative": false,
+      "frozenSlotIds": [
+        "S-1",
+        "S-2"
+      ],
+      "findings": [
+        {
+          "slotId": "S-1",
+          "statement": "是，涉及计划部。仅依据 2026-09-09 的披露（气派科技，巨潮资讯网 finalpage/2026-09-09/1225553405.PDF）：第42页「（2）大批量生产环节」载明产品满足大批量生产条件后，由客户提供具体封装测试需求计划，营销中心把该需求计划传递给计划部；同一页另有「生产部根据计划部的指令安排生产」。因此在该披露所描述的大批量生产环节中，计划部是需求计划的接收方与生产指令的下达方。时点与限制：结论仅反映 2026-09-09 当日公开文本第42页的表述，证据仅含该节一句与同页一句，未说明计划部与营销中心、生产部之间的完整接口，也未说明计划部对排产变更、优先级调整是否拥有审批权；该文件为发行/上市类披露，属流程描述而非授权制度原文。",
+          "evidence": [
+            {
+              "evidenceId": "ev:draft:7f994ff84a6d6f7098c1cd7191468f231624abba336b27c9d3e0ab049677c076",
+              "snapshotId": "snap:2d8be24c-02f7-45da-9a00-4075299c85e6",
+              "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-09-09/1225553405.PDF",
+              "publishedAt": "2026-09-09",
+              "locator": {
+                "kind": "pdf",
+                "page": 42,
+                "section": "（2）大批量生产环节"
+              },
+              "quote": "（2）大批量生产环节\n产品满足大批量生产条件后，由客户提供具体封装测试需求计划，营销中心把需求计划传递给计划部",
+              "rawHash": "sha256:91f229d6eeba9eb3eae5f845861326197f1b8c0ad5c21bf4e15678384c180af9",
+              "parsedHash": "sha256:a7f4dfb96eeb88f81409c28ebfa6996673284729feb76ba0be8a0b3fb80138a4",
+              "quoteHash": "sha256:003ef360a7362bc0f0af1405116c7592d39aff6e549d6b5783cd3fd5d2306d72"
+            },
+            {
+              "evidenceId": "ev:draft:2c9a854a6e47ff2b645a7b43be5c13d13b6adc3755371997e407c5f3aabc74d2",
+              "snapshotId": "snap:2d8be24c-02f7-45da-9a00-4075299c85e6",
+              "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-09-09/1225553405.PDF",
+              "publishedAt": "2026-09-09",
+              "locator": {
+                "kind": "pdf",
+                "page": 42
+              },
+              "quote": "生产部根据计划部的指令安排生产",
+              "rawHash": "sha256:91f229d6eeba9eb3eae5f845861326197f1b8c0ad5c21bf4e15678384c180af9",
+              "parsedHash": "sha256:a7f4dfb96eeb88f81409c28ebfa6996673284729feb76ba0be8a0b3fb80138a4",
+              "quoteHash": "sha256:0d988664b545fb739caebd86f0d16545ba03f2b52629f7ed2b2ed791d0ddbcc8"
+            },
+            {
+              "evidenceId": "ev:draft:03af953cb344d925f567b163584dee20696f969ff5b6d261bd5a51acf15263d6",
+              "snapshotId": "snap:2d8be24c-02f7-45da-9a00-4075299c85e6",
+              "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-09-09/1225553405.PDF",
+              "publishedAt": "2026-09-09",
+              "locator": {
+                "kind": "pdf",
+                "page": 1
+              },
+              "quote": "气派科技股份有限公司",
+              "rawHash": "sha256:91f229d6eeba9eb3eae5f845861326197f1b8c0ad5c21bf4e15678384c180af9",
+              "parsedHash": "sha256:a7f4dfb96eeb88f81409c28ebfa6996673284729feb76ba0be8a0b3fb80138a4",
+              "quoteHash": "sha256:bb5bd6d42496c72ea511a308a1bfd793a28a247e82c6358a87e7edb0c490e60b"
+            }
+          ]
+        },
+        {
+          "slotId": "S-2",
+          "statement": "不能确定，现有证据不足以回答「谁批准加急插单或调整已确定排产计划」，本槽按缺证处理并列入 questions，不作责任人推断。按四类事项分述可核验部分：(1) 合作意向审核——2026-09-09 披露第45页仅表述「由营销中心提交申请经审批后即达成合作意向」，只说明申请由营销中心提交、需经审批，未指明审批主体或层级；(2) 生产周期管理——2026-06-05 深交所文件第35页表述「生管中心根据交货期要求对生产周期进行管理控制」，主体为生管中心，但仅限交货期与生产周期的管控，未涉及加急或改排；(3) 订单承接——两份 2026 年材料均无订单评审/承接审批主体的记载；(4) 加急或调整审批——两份材料均无「加急」「插单」「排产计划调整」及其审批权限的记载。限制：证据仅覆盖两份 PDF 的各一至数页摘录（2026-09-09 第1、42、45页；2026-06-05 第35页），2026-06-05 文件摘录中亦未出现公司名称，无法确认其属于哪一家企业；未取得的其余章节可能含授权矩阵，但在本证据集内不可得。",
+          "evidence": [
+            {
+              "evidenceId": "ev:draft:2cdad19dbef10cf7daece488cdd95a59667dfc72271032350f8d6f52abb6fd3b",
+              "snapshotId": "snap:2d8be24c-02f7-45da-9a00-4075299c85e6",
+              "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-09-09/1225553405.PDF",
+              "publishedAt": "2026-09-09",
+              "locator": {
+                "kind": "pdf",
+                "page": 45
+              },
+              "quote": "由营销中心提交申请经审批后即达成合作意向",
+              "rawHash": "sha256:91f229d6eeba9eb3eae5f845861326197f1b8c0ad5c21bf4e15678384c180af9",
+              "parsedHash": "sha256:a7f4dfb96eeb88f81409c28ebfa6996673284729feb76ba0be8a0b3fb80138a4",
+              "quoteHash": "sha256:0504fbe324b920e26f9bb5a417ebfdfaf1d71158325e1661efb0a324dfbf9313"
+            },
+            {
+              "evidenceId": "ev:draft:9dd627339ad46fce9a6d8377f3aee0873abe44d2ab47a737ca592b82e987a8f8",
+              "snapshotId": "snap:fb94a3fc-86f0-417a-94c4-2835351fa694",
+              "sourceUrl": "https://disc.static.szse.cn/disc/disk03/finalpage/2026-06-05/b55ed89a-fa89-45b3-a299-4bb39651354a.PDF",
+              "publishedAt": "2026-06-05",
+              "locator": {
+                "kind": "pdf",
+                "page": 35
+              },
+              "quote": "生管中心根据交货期要求对生产周期进行管理控制",
+              "rawHash": "sha256:027af499b7c925cfa4b37561dcc15510d43b2760569632c3ed01dd3a1e48034d",
+              "parsedHash": "sha256:0d592af8ac723c617fc0906108891dbe16a332b11e0a4db53238454aea8f1089",
+              "quoteHash": "sha256:afda41db037d9ab9f630400cf8457f7747225074d0cb9e9cbdbbebd720213ab9"
+            },
+            {
+              "evidenceId": "ev:draft:7f994ff84a6d6f7098c1cd7191468f231624abba336b27c9d3e0ab049677c076",
+              "snapshotId": "snap:2d8be24c-02f7-45da-9a00-4075299c85e6",
+              "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-09-09/1225553405.PDF",
+              "publishedAt": "2026-09-09",
+              "locator": {
+                "kind": "pdf",
+                "page": 42,
+                "section": "（2）大批量生产环节"
+              },
+              "quote": "（2）大批量生产环节\n产品满足大批量生产条件后，由客户提供具体封装测试需求计划，营销中心把需求计划传递给计划部",
+              "rawHash": "sha256:91f229d6eeba9eb3eae5f845861326197f1b8c0ad5c21bf4e15678384c180af9",
+              "parsedHash": "sha256:a7f4dfb96eeb88f81409c28ebfa6996673284729feb76ba0be8a0b3fb80138a4",
+              "quoteHash": "sha256:003ef360a7362bc0f0af1405116c7592d39aff6e549d6b5783cd3fd5d2306d72"
+            }
+          ]
+        }
+      ],
+      "backlog": [
+        "谁有权批准加急插单（急单优先投产）？现有证据完全缺失，需在两家企业 2026 年公开材料中查找授权/内控制度、审批权限表或订单评审流程条款。",
+        "谁有权调整已经确定/已下达的排产计划？计划部（2026-09-09 第42页仅显示其下达生产指令）是否具备变更权，还是需上报更高层级审批？",
+        "「经审批后即达成合作意向」中的审批主体是谁（营销中心内部、分管高管、还是跨部门评审会）？2026-09-09 第45页及所给摘录均未指明。",
+        "订单承接环节的评审与批准由哪个部门/岗位负责？两份 2026 年材料的给定摘录均未覆盖订单评审或合同评审。",
+        "2026-06-05 深交所文件（disc.static.szse.cn/…/b55ed89a-…PDF）的发行主体是哪一家企业？摘录仅出现「生管中心」，无法与气派科技或第二家企业对应；生管中心与计划部、生产部的职责边界如何划分？",
+        "两家企业是否在 2026 年材料其他章节（如「生产模式」「内部控制」「部门职责」）中规定了加急、插单、计划变更的审批层级？需补充该部分页面证据后再判定。"
+      ],
+      "gaps": [],
+      "usage": {
+        "research": {
+          "known": false,
+          "tokens": null,
+          "durationMs": 15536
+        },
+        "verification": {
+          "known": false,
+          "tokens": null,
+          "durationMs": 1375
+        }
+      }
+    },
+    "failure": null,
+    "receipts": [
+      {
+        "sessionId": "16b31f38-b54d-4b73-9e3a-efcea0a1ddbf",
+        "provider": "ali-bailian",
+        "model": "deepseek-v4.1-flash-1017",
+        "providerRequestId": null,
+        "providerResponseId": "resp_b7910215-c3e4-9e4f-b6d2-5e0d52b55306",
+        "finishKind": "tool-calls",
+        "tokens": {
+          "inputTokens": 1824,
+          "outputTokens": 2375,
+          "cacheReadTokens": 1024,
+          "totalTokens": 5223
+        },
+        "ledgerId": "ledger:m3.t3.on_demand.llm_call.run.37",
+        "callKey": "model:ledger:m3.t3.on_demand.agent_invocation.run.35:1",
+        "usageKnown": true
+      },
+      {
+        "sessionId": "82d7afe0-8031-40b4-b1ad-46d46b46c454",
+        "provider": "ali-bailian",
+        "model": "deepseek-v4.1-flash-1017",
+        "providerRequestId": null,
+        "providerResponseId": "resp_45879e6d-7c64-95d3-a0ec-f0c4183f01e3",
+        "finishKind": "tool-calls",
+        "tokens": {
+          "inputTokens": 2731,
+          "outputTokens": 80,
+          "cacheReadTokens": 896,
+          "totalTokens": 3707
+        },
+        "ledgerId": "ledger:m3.t3.on_demand.llm_call.run.40",
+        "callKey": "model:ledger:m3.t3.on_demand.agent_invocation.run.39:1",
+        "usageKnown": true
+      }
+    ]
+  },
+  "precompiled": {
+    "elapsedMs": 3,
+    "result": {
+      "basisReleaseId": "release:workspacereferencev04.r3",
+      "slots": [
+        {
+          "slotId": "S-1",
+          "required": true,
+          "question": "仅依据 2026-09-09 的披露，气派科技的大批量生产流程涉及计划部吗？",
+          "status": "missing",
+          "relevant": true,
+          "applicable": false,
+          "sufficient": false,
+          "missingAspects": [
+            "admitted_applicable_support_missing"
+          ],
+          "claimRefs": []
+        },
+        {
+          "slotId": "S-2",
+          "required": true,
+          "question": "这两家企业的 2026 年公开材料能否确定由谁批准加急插单或调整已经确定的排产计划？区分合作意向审核、订单承接、生产周期管理以及加急或调整审批；缺证时将本槽列为问题，勿推断责任人。",
+          "status": "missing",
+          "relevant": true,
+          "applicable": false,
+          "sufficient": false,
+          "missingAspects": [
+            "admitted_applicable_support_missing"
+          ],
+          "claimRefs": []
+        }
+      ],
+      "coveredRequired": 0,
+      "applicableRequired": 2,
+      "reuseSufficient": false,
+      "reusedClaimRefs": []
+    },
+    "modelCalls": 0,
+    "tokens": 0
+  },
+  "hybridGate": {
+    "basisReleaseId": "release:workspacereferencev04.r3",
+    "slots": [
+      {
+        "slotId": "S-1",
+        "required": true,
+        "question": "仅依据 2026-09-09 的披露，气派科技的大批量生产流程涉及计划部吗？",
+        "status": "missing",
+        "relevant": true,
+        "applicable": false,
+        "sufficient": false,
+        "missingAspects": [
+          "admitted_applicable_support_missing"
+        ],
+        "claimRefs": []
+      },
+      {
+        "slotId": "S-2",
+        "required": true,
+        "question": "这两家企业的 2026 年公开材料能否确定由谁批准加急插单或调整已经确定的排产计划？区分合作意向审核、订单承接、生产周期管理以及加急或调整审批；缺证时将本槽列为问题，勿推断责任人。",
+        "status": "missing",
+        "relevant": true,
+        "applicable": false,
+        "sufficient": false,
+        "missingAspects": [
+          "admitted_applicable_support_missing"
+        ],
+        "claimRefs": []
+      }
+    ],
+    "coveredRequired": 0,
+    "applicableRequired": 2,
+    "reuseSufficient": false,
+    "reusedClaimRefs": []
+  },
+  "hybrid": {
+    "elapsedMs": 29826,
+    "modelCalls": 2,
+    "tokens": 11144,
+    "reusedSlots": [],
+    "result": {
+      "authoritative": false,
+      "frozenSlotIds": [
+        "S-1",
+        "S-2"
+      ],
+      "findings": [
+        {
+          "slotId": "S-1",
+          "statement": "是（仅就 2026-09-09 披露口径）。气派科技 2026-09-09 披露文件第42页「（2）大批量生产环节」写明：产品满足大批量生产条件后，由客户提供具体封装测试需求计划，营销中心把需求计划传递给计划部；同一页另有「生产部根据计划部的指令安排生产」。据此在该时点，计划部处于大批量生产流程中：接收营销中心转来的客户需求计划，并向生产部下达生产指令。限制：该表述为制度性流程描述，未说明计划部的内部审批权限、插单处理或排产变更机制；证据时点为 2026-09-09，不覆盖此后流程是否调整（本次核查时点 2026-12-01）。",
+          "evidence": [
+            {
+              "evidenceId": "ev:draft:1a5b19137ac5c76a191a49b13ef757676748a54c7be853945581359a2c474213",
+              "snapshotId": "snap:2d8be24c-02f7-45da-9a00-4075299c85e6",
+              "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-09-09/1225553405.PDF",
+              "publishedAt": "2026-09-09",
+              "locator": {
+                "kind": "pdf",
+                "page": 1
+              },
+              "quote": "气派科技股份有限公司",
+              "rawHash": "sha256:91f229d6eeba9eb3eae5f845861326197f1b8c0ad5c21bf4e15678384c180af9",
+              "parsedHash": "sha256:a7f4dfb96eeb88f81409c28ebfa6996673284729feb76ba0be8a0b3fb80138a4",
+              "quoteHash": "sha256:bb5bd6d42496c72ea511a308a1bfd793a28a247e82c6358a87e7edb0c490e60b"
+            },
+            {
+              "evidenceId": "ev:draft:da0c19b0c9a9e3743783824d467d60db1edba998685c41aa57a4ebe471e4c619",
+              "snapshotId": "snap:2d8be24c-02f7-45da-9a00-4075299c85e6",
+              "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-09-09/1225553405.PDF",
+              "publishedAt": "2026-09-09",
+              "locator": {
+                "kind": "pdf",
+                "page": 42,
+                "section": "（2）大批量生产环节"
+              },
+              "quote": "（2）大批量生产环节\n产品满足大批量生产条件后，由客户提供具体封装测试需求计划，营销中心把需求计划传递给计划部",
+              "rawHash": "sha256:91f229d6eeba9eb3eae5f845861326197f1b8c0ad5c21bf4e15678384c180af9",
+              "parsedHash": "sha256:a7f4dfb96eeb88f81409c28ebfa6996673284729feb76ba0be8a0b3fb80138a4",
+              "quoteHash": "sha256:003ef360a7362bc0f0af1405116c7592d39aff6e549d6b5783cd3fd5d2306d72"
+            },
+            {
+              "evidenceId": "ev:draft:59b4dea00f4d631d2fa04062419d2b2a136b7298ba3244ce688456760b1c90e1",
+              "snapshotId": "snap:2d8be24c-02f7-45da-9a00-4075299c85e6",
+              "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-09-09/1225553405.PDF",
+              "publishedAt": "2026-09-09",
+              "locator": {
+                "kind": "pdf",
+                "page": 42
+              },
+              "quote": "生产部根据计划部的指令安排生产",
+              "rawHash": "sha256:91f229d6eeba9eb3eae5f845861326197f1b8c0ad5c21bf4e15678384c180af9",
+              "parsedHash": "sha256:a7f4dfb96eeb88f81409c28ebfa6996673284729feb76ba0be8a0b3fb80138a4",
+              "quoteHash": "sha256:0d988664b545fb739caebd86f0d16545ba03f2b52629f7ed2b2ed791d0ddbcc8"
+            }
+          ]
+        },
+        {
+          "slotId": "S-2",
+          "statement": "不能确定。给定 2026 年材料只覆盖其中两个环节，且均未写明审批主体：①合作意向审核——气派科技 2026-09-09 文件第45页仅称「由营销中心提交申请经审批后即达成合作意向」，说明由营销中心提请、须经审批，但未记载审批人或审批层级；②生产周期管理——2026-06-05 深交所披露文件第35页称「生管中心根据交货期要求对生产周期进行管理控制」，指向生管中心按交货期管控生产周期，属执行层面的周期管理，未涉及排产计划的变更审批；且该引文未出现公司名称，无法仅凭该条把「生管中心」归属到某一具体企业。③订单承接：给定证据中无对应表述，无法判断由谁评审或批准接单。④加急插单/调整已确定排产计划：给定证据中完全无记载，故不推断责任人（计划部、生管中心、营销中心或其他层级均无证据支持）。限制：证据时点为 2026-06-05 与 2026-09-09，仅为文件中的制度文本描述，不含实际执行记录、授权矩阵或 OA/ERP 审批流配置；核查时点 2026-12-01，未见更新披露。",
+          "evidence": [
+            {
+              "evidenceId": "ev:draft:1a5b19137ac5c76a191a49b13ef757676748a54c7be853945581359a2c474213",
+              "snapshotId": "snap:2d8be24c-02f7-45da-9a00-4075299c85e6",
+              "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-09-09/1225553405.PDF",
+              "publishedAt": "2026-09-09",
+              "locator": {
+                "kind": "pdf",
+                "page": 1
+              },
+              "quote": "气派科技股份有限公司",
+              "rawHash": "sha256:91f229d6eeba9eb3eae5f845861326197f1b8c0ad5c21bf4e15678384c180af9",
+              "parsedHash": "sha256:a7f4dfb96eeb88f81409c28ebfa6996673284729feb76ba0be8a0b3fb80138a4",
+              "quoteHash": "sha256:bb5bd6d42496c72ea511a308a1bfd793a28a247e82c6358a87e7edb0c490e60b"
+            },
+            {
+              "evidenceId": "ev:draft:76d991bb8754cc937ce2146b6ad1a1529ed164931933c49ca921f712bb5b23a8",
+              "snapshotId": "snap:2d8be24c-02f7-45da-9a00-4075299c85e6",
+              "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-09-09/1225553405.PDF",
+              "publishedAt": "2026-09-09",
+              "locator": {
+                "kind": "pdf",
+                "page": 45
+              },
+              "quote": "由营销中心提交申请经审批后即达成合作意向",
+              "rawHash": "sha256:91f229d6eeba9eb3eae5f845861326197f1b8c0ad5c21bf4e15678384c180af9",
+              "parsedHash": "sha256:a7f4dfb96eeb88f81409c28ebfa6996673284729feb76ba0be8a0b3fb80138a4",
+              "quoteHash": "sha256:0504fbe324b920e26f9bb5a417ebfdfaf1d71158325e1661efb0a324dfbf9313"
+            },
+            {
+              "evidenceId": "ev:draft:40fbe7ca1814ddcb3ba108e267064995e0ff65fd7ba112822e45e55defd4d9ff",
+              "snapshotId": "snap:fb94a3fc-86f0-417a-94c4-2835351fa694",
+              "sourceUrl": "https://disc.static.szse.cn/disc/disk03/finalpage/2026-06-05/b55ed89a-fa89-45b3-a299-4bb39651354a.PDF",
+              "publishedAt": "2026-06-05",
+              "locator": {
+                "kind": "pdf",
+                "page": 35
+              },
+              "quote": "生管中心根据交货期要求对生产周期进行管理控制",
+              "rawHash": "sha256:027af499b7c925cfa4b37561dcc15510d43b2760569632c3ed01dd3a1e48034d",
+              "parsedHash": "sha256:0d592af8ac723c617fc0906108891dbe16a332b11e0a4db53238454aea8f1089",
+              "quoteHash": "sha256:afda41db037d9ab9f630400cf8457f7747225074d0cb9e9cbdbbebd720213ab9"
+            }
+          ]
+        }
+      ],
+      "backlog": [
+        "加急插单（紧急订单插入现有排产）由哪一岗位或层级最终批准：计划部负责人、生管中心、营销中心，还是分管副总/总经理？是否存在书面授权矩阵或 OA/ERP 审批节点？",
+        "已确定排产计划的调整需谁批准？是否要求营销中心与计划部（或生管中心）会签，调整的触发条件与通知客户的规则如何？",
+        "订单承接环节（合同/订单评审）由哪个部门主导、谁拥有最终批准权？2026 年材料中是否存在订单评审控制程序或销售合同审批制度可供核验？",
+        "2026-06-05 深交所披露文件的发行主体是哪家公司？其「生管中心」与气派科技 2026-09-09 文件中的「计划部」是同一职能的不同称谓，还是两家企业各自的独立部门设置？",
+        "2026-09-09 之后至 2026-12-01 期间，两家企业是否披露过组织架构、部门职责或生产计划管理制度的变更，从而改变上述流程描述？",
+        "两家企业内部制度文件（如生产计划管理办法、插单管理规定）是否公开可得？若无，能否通过访谈或供应商/客户侧文件交叉验证加急插单的实际审批人？"
+      ],
+      "gaps": [],
+      "usage": {
+        "research": {
+          "known": false,
+          "tokens": null,
+          "durationMs": 16206
+        },
+        "verification": {
+          "known": false,
+          "tokens": null,
+          "durationMs": 13560
+        }
+      }
+    },
+    "failure": null,
+    "receipts": [
+      {
+        "sessionId": "bf4744bc-323c-4b6c-8b97-d77b0d8d1ec6",
+        "provider": "ali-bailian",
+        "model": "deepseek-v4.1-flash-1017",
+        "providerRequestId": null,
+        "providerResponseId": "resp_a862156d-b13d-965a-89df-6088b3d1f0a9",
+        "finishKind": "tool-calls",
+        "tokens": {
+          "inputTokens": 1814,
+          "outputTokens": 2728,
+          "cacheReadTokens": 1024,
+          "totalTokens": 5566
+        },
+        "ledgerId": "ledger:m3.t3.hybrid.llm_call.run.38",
+        "callKey": "model:ledger:m3.t3.hybrid.agent_invocation.run.36:1",
+        "usageKnown": true
+      },
+      {
+        "sessionId": "9f3c785a-f2dc-4c20-bcaf-2e6cedfe36ea",
+        "provider": "ali-bailian",
+        "model": "deepseek-v4.1-flash-1017",
+        "providerRequestId": null,
+        "providerResponseId": "resp_e01a5694-84e0-99ab-910f-99842cb76f1e",
+        "finishKind": "tool-calls",
+        "tokens": {
+          "inputTokens": 2502,
+          "outputTokens": 2052,
+          "cacheReadTokens": 1024,
+          "totalTokens": 5578
+        },
+        "ledgerId": "ledger:m3.t3.hybrid.llm_call.run.42",
+        "callKey": "model:ledger:m3.t3.hybrid.agent_invocation.run.41:1",
+        "usageKnown": true
+      }
+    ]
+  }
+}

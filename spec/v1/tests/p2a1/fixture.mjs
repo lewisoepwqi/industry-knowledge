@@ -52,10 +52,11 @@ export function addEvidenceBundle(db, {
   workspaceId = WS, suffix = '1', origin = 'public', status = 'admitted',
 } = {}) {
   const sourceId = `src:${suffix}`, snapshotId = `snap:${suffix}`, evidenceId = `ev:${suffix}`
+  const rights = JSON.stringify({ access_level: origin === 'public' ? 'public' : 'restricted', use_scope: 'redistributable', retention: 'full_text' })
   db.prepare(`INSERT INTO sources(source_id,workspace_id,source_family_id,origin,role,rights_json,created_at) VALUES(?,?,?,?,?,?,?)`)
-    .run(sourceId, workspaceId, `fam:${suffix}`, origin, 'primary', '{}', T0)
-  db.prepare(`INSERT INTO snapshots(snapshot_id,workspace_id,source_id,retrieved_at,content_hash,mime,parser_name,parser_version,storage_ref) VALUES(?,?,?,?,?,?,?,?,?)`)
-    .run(snapshotId, workspaceId, sourceId, T0, sha(`body:${suffix}`), 'text/plain', 'fixture', '1.0.0', `snapshots/${suffix}`)
+    .run(sourceId, workspaceId, `fam:${suffix}`, origin, 'primary', rights, T0)
+  db.prepare(`INSERT INTO snapshots(snapshot_id,workspace_id,source_id,retrieved_at,content_hash,mime,parser_name,parser_version,storage_ref,rights_snapshot_json) VALUES(?,?,?,?,?,?,?,?,?,?)`)
+    .run(snapshotId, workspaceId, sourceId, T0, sha(`body:${suffix}`), 'text/plain', 'fixture', '1.0.0', `snapshots/${suffix}`, rights)
   db.prepare(`INSERT INTO evidence(evidence_id,workspace_id,snapshot_id,locator_kind,locator_json,quote_hash,original_text,extraction_method,research_run_id,status,created_at) VALUES(?,?,?,?,?,?,?,?,?,?,?)`)
     .run(evidenceId, workspaceId, snapshotId, 'text', '{}', sha(`quote:${suffix}`), 'quote', 'manual', RUN, status, T0)
   return { sourceId, snapshotId, evidenceId }

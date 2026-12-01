@@ -1,0 +1,28 @@
+{
+  "workspaceId": "workspace:reference-v04",
+  "runId": "run:reference-v04",
+  "model": {
+    "provider": "ali-bailian",
+    "model": "deepseek-v4.1-flash-1017"
+  },
+  "inputDigest": "sha256:79e679d2632f362358a4fd4c300864d9a1e5d9ff252a20b2748a4884612615f1",
+  "decisions": [
+    {
+      "claimId": "claim:reference-v04.juxin-planning-section",
+      "semantic": "pass",
+      "scope": "pass",
+      "rationale": "引文“资材部下设计划科、采购科和仓管科”逐字给出主体（资材部）、方向（下设，即被包含的下级单位）、宾语（计划科），与三元组 unit:juxin.planning --part_of--> unit:juxin.materials 完全对应；肯极性、actual 情态均由陈述句式直接支持，无因果主张。时点与证据一致：publishedAt 与 valid_from/valid_to/knowledge_cutoff 同为 2024-12-11，定位页 67“部门职责表 序号 4 资材部”与引文语义吻合。范围排除项已把结论限定在该次披露的组织安排内，不越界推断现行组织或职能权限；证据包内无反证，也无“下设”被解释为业务协作、汇报虚线等替代解读的文本线索。"
+    },
+    {
+      "claimId": "claim:reference-v04.qipai-planning-department",
+      "semantic": "pass",
+      "scope": "pass",
+      "rationale": "引文“公司设置采购部、计划部等部门”逐字出现宾语“计划部”，谓词“设置”对应 has_organization_unit（设立/拥有该组织单元），肯极性、actual 情态成立；“等部门”只作开放列举，不削弱计划部被设立的断言。主体依赖“公司”指代发行人这一常规指代消解：证据为气派科技在巨潮披露的自身文件（page 36“采购模式”），该消解有据，但须记录其非引文字面，实体名“气派科技计划部”中的企业前缀属命名规范而非新增事实。时点自洽：publishedAt 与 valid_from/valid_to/knowledge_cutoff 同为 2025-11-20，属该披露时点的组织安排。范围排除项已阻断向现行组织、职能权限与同业适用性的外推；证据包内无反证，不存在把“设置某部门”误读为独立法人或职能从属的额外区分需要保留。"
+    }
+  ],
+  "usage": {
+    "known": false,
+    "tokens": null,
+    "durationMs": 13733
+  }
+}

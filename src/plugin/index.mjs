@@ -2,12 +2,18 @@
 //
 // 权威：docs/adr/0001-plugin-form-and-layering.md + docs/adr/0003-role-isolation-via-spawn-and-preset.md
 // 纪律：
-//   * host 模式不注册业务写工具（PR-01 第 1 层）；
+//   * host 默认只读，显式配置的试点会话可运行按需草案；发布不通过工具开放。
 //   * 角色模式（researcher/compiler/verifier/consulting）强制 restrict + allowlist guard（fail-closed）；
 //   * 所有 SQLite 连接通过 ctx.on('dispose') 自动关闭。
 
 import { existsSync } from 'node:fs'
-import { openStore } from '../core/store.mjs'
+import { openQueryStore, openStore } from '../core/store.mjs'
+import { createArtifactStore } from '../core/artifact-store.mjs'
+import { createImporter } from '../providers/importer.mjs'
+import { createBudgetLedger } from '../core/budget.mjs'
+import { createResearchEntry } from '../core/research-entry.mjs'
+import { createModelBudget } from '../providers/model-budget.mjs'
+import { createAgentExecutor } from '../providers/agent-executor.mjs'
 import { createRetrieval } from '../core/retrieval.mjs'
 import { createConsultingAgent } from '../agents/consulting-agent.mjs'
 import {
@@ -18,7 +24,7 @@ import {
 } from './role-guard.mjs'
 
 export const name = 'dsh-industry-knowledge'
-export const inject = ['tools', 'subagents']
+export const inject = ['tools', 'subagents', 'agents']
 
 const err = (code, message) => Object.assign(new Error(message), { code })
 
@@ -35,12 +41,14 @@ export function apply(ctx, config = {}) {
   const workspaceId = config.workspaceId ?? 'workspace:default'
   const configuredReleaseId = config.releaseId ?? null
 
+  const modelBudget = mode === 'host' && config.research ? createModelBudget() : null
+  if (modelBudget) ctx.on('llm/stream', modelBudget.stream)
   let openedStore = null
   const getDb = () => {
     if (!dbPath) throw err('WORKSPACE_NOT_CONFIGURED', '插件未配置 dbPath（只读查询需指向已初始化的 SQLite 库）')
     if (!existsSync(dbPath)) throw err('NOT_FOUND', `SQLite 库不存在: ${dbPath}`)
     if (!openedStore) {
-      openedStore = openStore(dbPath)
+      openedStore = openQueryStore(dbPath)
       ctx.on?.('dispose', () => {
         try { openedStore?.close() } catch { /* ignore */ }
         openedStore = null
@@ -126,9 +134,72 @@ export function apply(ctx, config = {}) {
     },
   }))
 
+  const registerIndustryKnowledge = () => registerDisposer(ctx.tools.register({
+    name: 'industry_knowledge',
+    description: 'Search published industry knowledge, trace a claim, inspect gaps, import an approved source, or execute an approved research draft.',
+    parameters: {
+      type: 'object',
+      required: ['action'],
+      properties: {
+        action: { type: 'string', enum: ['search', 'trace', 'gaps', 'import', 'research'] },
+        query: { type: 'string' },
+        claimId: { type: 'string' },
+        sourceId: { type: 'string' },
+        spec: { type: 'object' },
+      },
+      additionalProperties: false,
+    },
+    output: {
+      schema: { type: 'object' },
+      render: (_args, value) => [{ type: 'text', text: JSON.stringify(value) }],
+    },
+    async execute(args, exec) {
+      if (args.action === 'research' || args.action === 'import') {
+        const pilot = config.research
+        const parent = exec?.agent
+        if (!pilot?.runId || !pilot.workspaceDir || !pilot.sessionId ||
+            !parent || parent.id !== pilot.sessionId || ctx.agents?.get(parent.id) !== parent) {
+          throw err('UNAUTHORIZED', '试点写入只开放给配置中授权的活动会话')
+        }
+        getDb() // Verify the existing database before acquiring a writing connection.
+        const store = openStore(dbPath)
+        try {
+          const { db } = store
+          const workspace = { db, workspaceId, workspaceDir: pilot.workspaceDir, runId: pilot.runId }
+          if (args.action === 'import') {
+            const source = pilot.sources?.find(row => row.sourceId === args.sourceId)
+            if (!source) throw err('UNAUTHORIZED', '资料不在试点导入清单中')
+            const artifactStore = createArtifactStore(workspace)
+            const importer = createImporter({ ...workspace, artifactStore })
+            return importer.importEvidence(source)
+          }
+          const budget = createBudgetLedger({ db, workspaceId })
+          const executor = createAgentExecutor({ subagents: ctx.subagents, db, workspaceId, runId: pilot.runId, budget, modelBudget })
+          const research = createResearchEntry({ ...workspace, executor, referenceWorkflow: pilot.workflow === 'reference' })
+          return await research.execute({ parent, signal: exec.signal })
+        } finally {
+          store.close()
+        }
+      }
+      const db = getDb()
+      const agent = createConsultingAgent({ db, workspaceId, releaseId: resolveActiveReleaseId(db) })
+      switch (args.action) {
+        case 'search': return agent.knowledge_search({ query: args.query })
+        case 'trace': return agent.knowledge_get({ claimId: args.claimId })
+        case 'gaps':
+          if (!args.spec || (!Array.isArray(args.spec.questions) && !Array.isArray(args.spec.slots))) {
+            throw err('INVALID_ARGUMENT', 'gaps 需要包含 questions 或 slots 的 spec')
+          }
+          return agent.knowledge_reuse({ spec: args.spec })
+        default: throw err('INVALID_ARGUMENT', '未知 industry_knowledge action')
+      }
+    },
+  }))
+
   if (mode === 'host') {
     registerIsoStatus()
     registerKnowledgeSearch(false)
+    registerIndustryKnowledge()
     return
   }
 
@@ -140,7 +211,8 @@ export function apply(ctx, config = {}) {
   const allowed = ALLOWED_BY_MODE[mode]
   const derivedDeny = DANGEROUS_TOOLS.filter(n => !allowed.includes(n))
   try {
-    registerDisposer(ctx.tools.restrict?.({ deny: derivedDeny }))
+    const evidenceOnly = mode === 'researcher' || mode === 'verifier'
+    registerDisposer(ctx.tools.restrict?.(evidenceOnly ? { allow: [] } : { deny: derivedDeny }))
   } catch (e) {
     const m = /known global tools: ([\s\S]+)$/.exec(String(e?.message ?? ''))
     if (m) {
@@ -154,7 +226,13 @@ export function apply(ctx, config = {}) {
 
   const { guardFn } = createRoleGuard({ mode, allowed })
   try {
-    registerDisposer(ctx.tools.guard(guardFn))
+    registerDisposer(ctx.tools.guard(execution => {
+      if (execution?.name === 'structured_output' && execution.agent &&
+          (mode === 'researcher' || mode === 'verifier') &&
+          !ctx.tools.get('structured_output') &&
+          ctx.tools.get('structured_output', execution.agent)) return undefined
+      return guardFn(execution)
+    }))
   } catch (e) {
     throw Object.assign(new Error(`角色隔离不可用：guard 注册失败（${String(e?.message ?? e)}）`), {
       code: 'ISOLATION_UNAVAILABLE',
@@ -176,7 +254,9 @@ export function apply(ctx, config = {}) {
         additionalProperties: false,
       },
       output: {
-        schema: { type: 'object', required: ['claimId', 'releaseId', 'revision'] },
+        schema: { type: 'object', required: ['claimId', 'releaseId', 'revision'], properties: {
+          claimId: { type: 'string' }, releaseId: { type: 'string' }, revision: { type: 'integer' },
+        } },
         render: (_a, v) => [{ type: 'text', text: JSON.stringify(v) }],
       },
       async execute(args) {
@@ -198,7 +278,9 @@ export function apply(ctx, config = {}) {
         additionalProperties: false,
       },
       output: {
-        schema: { type: 'object', required: ['publishedCoverage'] },
+        schema: { type: 'object', required: ['publishedCoverage'], properties: {
+          publishedCoverage: { type: 'object' },
+        } },
         render: (_a, v) => [{ type: 'text', text: JSON.stringify(v) }],
       },
       async execute(args) {
@@ -218,7 +300,9 @@ export function apply(ctx, config = {}) {
         additionalProperties: false,
       },
       output: {
-        schema: { type: 'object', required: ['basisReleaseId', 'slots'] },
+        schema: { type: 'object', required: ['basisReleaseId', 'slots'], properties: {
+          basisReleaseId: { type: 'string' }, slots: { type: 'array' },
+        } },
         render: (_a, v) => [{ type: 'text', text: JSON.stringify(v) }],
       },
       async execute(args) {
@@ -243,7 +327,9 @@ export function apply(ctx, config = {}) {
         additionalProperties: false,
       },
       output: {
-        schema: { type: 'object', required: ['draft', 'persisted', 'questions'] },
+        schema: { type: 'object', required: ['draft', 'persisted', 'questions'], properties: {
+          draft: { type: 'boolean' }, persisted: { type: 'boolean' }, questions: { type: 'array', items: { type: 'string' } },
+        } },
         render: (_a, v) => [{ type: 'text', text: JSON.stringify(v) }],
       },
       async execute(args) {

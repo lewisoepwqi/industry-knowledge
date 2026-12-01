@@ -1,0 +1,242 @@
+{
+  "entries": [
+    {
+      "label": "T1",
+      "basisReleaseId": "release:workspacereferencev04.r2",
+      "initialStageMs": 1380,
+      "onDemand": {
+        "elapsedMs": 31413,
+        "modelCalls": 2,
+        "totalTokens": 8892,
+        "observedTokens": 8892,
+        "researchMs": 16599,
+        "draftVerificationMs": 14739,
+        "failed": null,
+        "gaps": []
+      },
+      "precompiled": {
+        "elapsedMs": 3,
+        "modelCalls": 0,
+        "totalTokens": 0,
+        "observedTokens": 0,
+        "researchMs": null,
+        "draftVerificationMs": null,
+        "failed": null,
+        "gaps": null,
+        "reused": 0
+      },
+      "hybrid": {
+        "elapsedMs": 25112,
+        "modelCalls": 2,
+        "totalTokens": 7193,
+        "observedTokens": 7193,
+        "researchMs": 19371,
+        "draftVerificationMs": 5686,
+        "failed": null,
+        "gaps": [],
+        "reused": 0
+      }
+    },
+    {
+      "label": "T2",
+      "basisReleaseId": "release:workspacereferencev04.r2",
+      "initialStageMs": 939,
+      "onDemand": {
+        "elapsedMs": 27396,
+        "modelCalls": 2,
+        "totalTokens": 7659,
+        "observedTokens": 7659,
+        "researchMs": 11202,
+        "draftVerificationMs": 16134,
+        "failed": null,
+        "gaps": []
+      },
+      "precompiled": {
+        "elapsedMs": 4,
+        "modelCalls": 0,
+        "totalTokens": 0,
+        "observedTokens": 0,
+        "researchMs": null,
+        "draftVerificationMs": null,
+        "failed": null,
+        "gaps": null,
+        "reused": 0
+      },
+      "hybrid": {
+        "elapsedMs": 12100,
+        "modelCalls": 2,
+        "totalTokens": 5677,
+        "observedTokens": 5677,
+        "researchMs": 10507,
+        "draftVerificationMs": 1478,
+        "failed": null,
+        "gaps": [
+          "S-1"
+        ],
+        "reused": 0
+      }
+    },
+    {
+      "label": "T2-context",
+      "basisReleaseId": "release:workspacereferencev04.r2",
+      "initialStageMs": 1411,
+      "onDemand": {
+        "elapsedMs": 39608,
+        "modelCalls": "unknown",
+        "totalTokens": null,
+        "observedTokens": 3890,
+        "researchMs": null,
+        "draftVerificationMs": null,
+        "failed": "DEADLINE_EXCEEDED",
+        "gaps": null
+      },
+      "precompiled": {
+        "elapsedMs": 3,
+        "modelCalls": 0,
+        "totalTokens": 0,
+        "observedTokens": 0,
+        "researchMs": null,
+        "draftVerificationMs": null,
+        "failed": null,
+        "gaps": null,
+        "reused": 0
+      },
+      "hybrid": {
+        "elapsedMs": 15009,
+        "modelCalls": 2,
+        "totalTokens": 7089,
+        "observedTokens": 7089,
+        "researchMs": 12523,
+        "draftVerificationMs": 2391,
+        "failed": null,
+        "gaps": [],
+        "reused": 0
+      }
+    },
+    {
+      "label": "T3",
+      "basisReleaseId": "release:workspacereferencev04.r3",
+      "initialStageMs": 1918,
+      "onDemand": {
+        "elapsedMs": 16956,
+        "modelCalls": 2,
+        "totalTokens": 8930,
+        "observedTokens": 8930,
+        "researchMs": 15536,
+        "draftVerificationMs": 1375,
+        "failed": null,
+        "gaps": []
+      },
+      "precompiled": {
+        "elapsedMs": 3,
+        "modelCalls": 0,
+        "totalTokens": 0,
+        "observedTokens": 0,
+        "researchMs": null,
+        "draftVerificationMs": null,
+        "failed": null,
+        "gaps": null,
+        "reused": 0
+      },
+      "hybrid": {
+        "elapsedMs": 29826,
+        "modelCalls": 2,
+        "totalTokens": 11144,
+        "observedTokens": 11144,
+        "researchMs": 16206,
+        "draftVerificationMs": 13560,
+        "failed": null,
+        "gaps": [],
+        "reused": 0
+      }
+    },
+    {
+      "label": "T3-context",
+      "basisReleaseId": "release:workspacereferencev04.r3",
+      "initialStageMs": 2709,
+      "onDemand": {
+        "elapsedMs": 32468,
+        "modelCalls": 2,
+        "totalTokens": 14919,
+        "observedTokens": 14919,
+        "researchMs": 18138,
+        "draftVerificationMs": 14258,
+        "failed": null,
+        "gaps": []
+      },
+      "precompiled": {
+        "elapsedMs": 7,
+        "modelCalls": 0,
+        "totalTokens": 0,
+        "observedTokens": 0,
+        "researchMs": null,
+        "draftVerificationMs": null,
+        "failed": null,
+        "gaps": null,
+        "reused": 0
+      },
+      "hybrid": {
+        "elapsedMs": 18104,
+        "modelCalls": 2,
+        "totalTokens": 10823,
+        "observedTokens": 10823,
+        "researchMs": 16704,
+        "draftVerificationMs": 1309,
+        "failed": null,
+        "gaps": [],
+        "reused": 0
+      }
+    }
+  ],
+  "totals": {
+    "onDemand": {
+      "elapsedMs": 147841,
+      "totalTokens": null,
+      "observedTokens": 44290,
+      "effectiveReuseSlots": null
+    },
+    "precompiled": {
+      "elapsedMs": 20,
+      "totalTokens": 0,
+      "observedTokens": 0,
+      "effectiveReuseSlots": 0
+    },
+    "hybrid": {
+      "elapsedMs": 100151,
+      "totalTokens": 41926,
+      "observedTokens": 41926,
+      "effectiveReuseSlots": 0
+    }
+  },
+  "promotion": [
+    {
+      "callKey": "reference-verification:run:m3.t2.context.hybrid:sha256:2d9c4270cc8fd244a5bdf4ca568eaf6b4646680623df985e64171c0c143baa1c#1",
+      "tokens": 2416,
+      "usageKnown": true
+    },
+    {
+      "callKey": "reference-verification:run:m3.t2.context.hybrid:sha256:85d2d5223bad7e0b2c87a87929585668ce1e98cb19b4ae6fb43314fbbbcfae3d#1",
+      "tokens": 4234,
+      "usageKnown": true
+    }
+  ],
+  "verifiedAttempts": [
+    {
+      "label": "T2-context",
+      "elapsedMs": 2740,
+      "accepted": false
+    },
+    {
+      "label": "T2-repair",
+      "elapsedMs": 11169,
+      "accepted": true
+    }
+  ],
+  "time": {
+    "compilationMs": 390,
+    "verificationWallMs": 14226,
+    "publicationMs": 432
+  },
+  "humanReviewMinutes": null,
+  "monetaryCost": null
+}

@@ -1,0 +1,244 @@
+{
+  "search": {
+    "isError": false,
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"releaseId\":\"release:genesis\",\"items\":[]}"
+      }
+    ],
+    "value": {
+      "releaseId": "release:genesis",
+      "items": []
+    }
+  },
+  "gaps": {
+    "isError": false,
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"basisReleaseId\":\"release:genesis\",\"slots\":[{\"slotId\":\"slot:q1\",\"required\":true,\"question\":\"气派是否披露计划部？\",\"status\":\"missing\",\"relevant\":false,\"applicable\":false,\"sufficient\":false,\"missingAspects\":[\"admitted_applicable_support_missing\"],\"claimRefs\":[]}],\"coveredRequired\":0,\"applicableRequired\":1,\"reuseSufficient\":false,\"reusedClaimRefs\":[]}"
+      }
+    ],
+    "value": {
+      "basisReleaseId": "release:genesis",
+      "slots": [
+        {
+          "slotId": "slot:q1",
+          "required": true,
+          "question": "气派是否披露计划部？",
+          "status": "missing",
+          "relevant": false,
+          "applicable": false,
+          "sufficient": false,
+          "missingAspects": [
+            "admitted_applicable_support_missing"
+          ],
+          "claimRefs": []
+        }
+      ],
+      "coveredRequired": 0,
+      "applicableRequired": 1,
+      "reuseSufficient": false,
+      "reusedClaimRefs": []
+    }
+  },
+  "unowned": {
+    "isError": true,
+    "error": {
+      "message": "试点写入只开放给配置中授权的活动会话"
+    },
+    "content": [
+      {
+        "type": "text",
+        "text": "Error: 试点写入只开放给配置中授权的活动会话"
+      }
+    ]
+  },
+  "model": {
+    "provider": "ali-bailian",
+    "model": "deepseek-v4.1-flash-1017"
+  },
+  "source": {
+    "isError": false,
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"snapshotId\":\"snap:f210330d-f446-4457-aaad-bd96ab7c15e6\",\"evidenceId\":\"ev:reference-v04.juxin\",\"locator\":{\"kind\":\"pdf\",\"page\":67,\"section\":\"部门职责表，序号 4，资材部\"},\"rawHash\":\"sha256:47fd87d717d36b81e065fef35a8657411e28f73a248ba8dfd2f8e10a2d097205\",\"parsedHash\":\"sha256:e4c4ecd6eecd50774baa71732ddb9faec4fd56a53203c7248e6509b4be4d6f8d\",\"quoteHash\":\"sha256:192710d2f33aaa7e8a491f515eb458f0d92eb620957b1d3f893ce1c6eb2871a3\",\"status\":\"candidate\"}"
+      }
+    ],
+    "value": {
+      "snapshotId": "snap:f210330d-f446-4457-aaad-bd96ab7c15e6",
+      "evidenceId": "ev:reference-v04.juxin",
+      "locator": {
+        "kind": "pdf",
+        "page": 67,
+        "section": "部门职责表，序号 4，资材部"
+      },
+      "rawHash": "sha256:47fd87d717d36b81e065fef35a8657411e28f73a248ba8dfd2f8e10a2d097205",
+      "parsedHash": "sha256:e4c4ecd6eecd50774baa71732ddb9faec4fd56a53203c7248e6509b4be4d6f8d",
+      "quoteHash": "sha256:192710d2f33aaa7e8a491f515eb458f0d92eb620957b1d3f893ce1c6eb2871a3",
+      "status": "candidate"
+    }
+  },
+  "research": {
+    "isError": false,
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"authoritative\":false,\"frozenSlotIds\":[\"S-1\",\"S-2\"],\"findings\":[{\"slotId\":\"S-1\",\"statement\":\"按证据 ev:reference-v04.juxin（2024-12-11 披露文件 PDF 第 67 页「部门职责表」序号 4「资材部」），“计划科”隶属【资材部】：原文为“资材部下设计划科、采购科和仓管科”。时点：该表述对应 2024-12-11 版本披露，仅代表该时点的组织设置。限制：证据为单页单句摘录，未给出资材部在公司的上级汇报线、计划科编制人数与具体职责边界，也未说明该架构在此前/此后是否调整；不能据此推断计划科与其他部门（如生产、销售）的横向关系。\",\"evidence\":[{\"evidenceId\":\"ev:reference-v04.juxin\",\"snapshotId\":\"snap:f210330d-f446-4457-aaad-bd96ab7c15e6\",\"sourceUrl\":\"https://pdf.dfcfw.com/pdf/H2_AN202412111641258264_1.pdf\",\"publishedAt\":\"2024-12-11\",\"locator\":{\"kind\":\"pdf\",\"page\":67,\"section\":\"部门职责表，序号 4，资材部\"},\"quote\":\"资材部下设计划科、采购科和仓管科\",\"rawHash\":\"sha256:47fd87d717d36b81e065fef35a8657411e28f73a248ba8dfd2f8e10a2d097205\",\"parsedHash\":\"sha256:e4c4ecd6eecd50774baa71732ddb9faec4fd56a53203c7248e6509b4be4d6f8d\",\"quoteHash\":\"sha256:192710d2f33aaa7e8a491f515eb458f0d92eb620957b1d3f893ce1c6eb2871a3\"}]},{\"slotId\":\"S-2\",\"statement\":\"是。证据 ev:reference-v04.qipai（2025-11-20 披露文件 PDF 第 36 页「采购模式」）明确写到“公司设置采购部、计划部等部门”，即气派科技在该披露中确实列出了“计划部”。时点：该表述对应 2025-11-20 版本披露。限制：原文以“等部门”概述，只证明“计划部”作为独立部门被列出，未披露其隶属关系、职责范围与内设科室；且该处属于“采购模式”章节的顺带表述，非专门的部门职责表，因此不能与 S-1 的“资材部下设计划科”作层级等同或逐条对比（两者为不同公司、不同披露口径与不同时点）。\",\"evidence\":[{\"evidenceId\":\"ev:reference-v04.qipai\",\"snapshotId\":\"snap:a9e8196e-9e7b-4197-bac0-6bf8ec12619d\",\"sourceUrl\":\"https://static.cninfo.com.cn/finalpage/2025-11-20/1224814606.PDF\",\"publishedAt\":\"2025-11-20\",\"locator\":{\"kind\":\"pdf\",\"page\":36,\"section\":\"采购模式\"},\"quote\":\"公司设置采购部、计划部等部门\",\"rawHash\":\"sha256:a773b675a631e7141055679a225345cdcd902ecdc4b85da30e56ead14e06b0db\",\"parsedHash\":\"sha256:0faa499a7fd3fc0477be45ef34a781b926e2df03114cc9c81863ee4129ebe7c8\",\"quoteHash\":\"sha256:3bcac45be16e15bb634c034f8ff57df218b1781157f49784c48c3e9c6cd2e7cc\"}]}],\"backlog\":[\"气派科技“计划部”的上级汇报关系与内设科室为何？证据仅见“采购部、计划部等部门”的并列表述，是否有专门的部门职责表可核？\",\"钜芯科技资材部之上的汇报线（是否由副总/总经理直辖）及计划科的具体职责（生产计划、物料计划或二者兼有）如何界定？\",\"两家公司“计划科/计划部”名称差异是否对应职能范围差异，还是仅为编制层级差异？需要各自的岗位说明书或内控文件佐证。\",\"两份证据时点相差近一年（2024-12-11 与 2025-11-20），是否存在同一主体后续版本披露变更组织架构、从而使上述结论失效的可能？需比对最新版披露。\",\"证据文本来自 PDF 解析结果（quote/quoteHash），是否存在版式错位或跨页截断风险？是否应回到原始 PDF 页面图像复核页码 67 与 36 的上下文？\"],\"gaps\":[],\"usage\":{\"research\":{\"known\":false,\"tokens\":null,\"durationMs\":8023},\"verification\":{\"known\":false,\"tokens\":null,\"durationMs\":9875}}}"
+      }
+    ],
+    "value": {
+      "authoritative": false,
+      "frozenSlotIds": [
+        "S-1",
+        "S-2"
+      ],
+      "findings": [
+        {
+          "slotId": "S-1",
+          "statement": "按证据 ev:reference-v04.juxin（2024-12-11 披露文件 PDF 第 67 页「部门职责表」序号 4「资材部」），“计划科”隶属【资材部】：原文为“资材部下设计划科、采购科和仓管科”。时点：该表述对应 2024-12-11 版本披露，仅代表该时点的组织设置。限制：证据为单页单句摘录，未给出资材部在公司的上级汇报线、计划科编制人数与具体职责边界，也未说明该架构在此前/此后是否调整；不能据此推断计划科与其他部门（如生产、销售）的横向关系。",
+          "evidence": [
+            {
+              "evidenceId": "ev:reference-v04.juxin",
+              "snapshotId": "snap:f210330d-f446-4457-aaad-bd96ab7c15e6",
+              "sourceUrl": "https://pdf.dfcfw.com/pdf/H2_AN202412111641258264_1.pdf",
+              "publishedAt": "2024-12-11",
+              "locator": {
+                "kind": "pdf",
+                "page": 67,
+                "section": "部门职责表，序号 4，资材部"
+              },
+              "quote": "资材部下设计划科、采购科和仓管科",
+              "rawHash": "sha256:47fd87d717d36b81e065fef35a8657411e28f73a248ba8dfd2f8e10a2d097205",
+              "parsedHash": "sha256:e4c4ecd6eecd50774baa71732ddb9faec4fd56a53203c7248e6509b4be4d6f8d",
+              "quoteHash": "sha256:192710d2f33aaa7e8a491f515eb458f0d92eb620957b1d3f893ce1c6eb2871a3"
+            }
+          ]
+        },
+        {
+          "slotId": "S-2",
+          "statement": "是。证据 ev:reference-v04.qipai（2025-11-20 披露文件 PDF 第 36 页「采购模式」）明确写到“公司设置采购部、计划部等部门”，即气派科技在该披露中确实列出了“计划部”。时点：该表述对应 2025-11-20 版本披露。限制：原文以“等部门”概述，只证明“计划部”作为独立部门被列出，未披露其隶属关系、职责范围与内设科室；且该处属于“采购模式”章节的顺带表述，非专门的部门职责表，因此不能与 S-1 的“资材部下设计划科”作层级等同或逐条对比（两者为不同公司、不同披露口径与不同时点）。",
+          "evidence": [
+            {
+              "evidenceId": "ev:reference-v04.qipai",
+              "snapshotId": "snap:a9e8196e-9e7b-4197-bac0-6bf8ec12619d",
+              "sourceUrl": "https://static.cninfo.com.cn/finalpage/2025-11-20/1224814606.PDF",
+              "publishedAt": "2025-11-20",
+              "locator": {
+                "kind": "pdf",
+                "page": 36,
+                "section": "采购模式"
+              },
+              "quote": "公司设置采购部、计划部等部门",
+              "rawHash": "sha256:a773b675a631e7141055679a225345cdcd902ecdc4b85da30e56ead14e06b0db",
+              "parsedHash": "sha256:0faa499a7fd3fc0477be45ef34a781b926e2df03114cc9c81863ee4129ebe7c8",
+              "quoteHash": "sha256:3bcac45be16e15bb634c034f8ff57df218b1781157f49784c48c3e9c6cd2e7cc"
+            }
+          ]
+        }
+      ],
+      "backlog": [
+        "气派科技“计划部”的上级汇报关系与内设科室为何？证据仅见“采购部、计划部等部门”的并列表述，是否有专门的部门职责表可核？",
+        "钜芯科技资材部之上的汇报线（是否由副总/总经理直辖）及计划科的具体职责（生产计划、物料计划或二者兼有）如何界定？",
+        "两家公司“计划科/计划部”名称差异是否对应职能范围差异，还是仅为编制层级差异？需要各自的岗位说明书或内控文件佐证。",
+        "两份证据时点相差近一年（2024-12-11 与 2025-11-20），是否存在同一主体后续版本披露变更组织架构、从而使上述结论失效的可能？需比对最新版披露。",
+        "证据文本来自 PDF 解析结果（quote/quoteHash），是否存在版式错位或跨页截断风险？是否应回到原始 PDF 页面图像复核页码 67 与 36 的上下文？"
+      ],
+      "gaps": [],
+      "usage": {
+        "research": {
+          "known": false,
+          "tokens": null,
+          "durationMs": 8023
+        },
+        "verification": {
+          "known": false,
+          "tokens": null,
+          "durationMs": 9875
+        }
+      }
+    }
+  },
+  "replay": {
+    "isError": false,
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"authoritative\":false,\"frozenSlotIds\":[\"S-1\",\"S-2\"],\"findings\":[{\"slotId\":\"S-1\",\"statement\":\"按证据 ev:reference-v04.juxin（2024-12-11 披露文件 PDF 第 67 页「部门职责表」序号 4「资材部」），“计划科”隶属【资材部】：原文为“资材部下设计划科、采购科和仓管科”。时点：该表述对应 2024-12-11 版本披露，仅代表该时点的组织设置。限制：证据为单页单句摘录，未给出资材部在公司的上级汇报线、计划科编制人数与具体职责边界，也未说明该架构在此前/此后是否调整；不能据此推断计划科与其他部门（如生产、销售）的横向关系。\",\"evidence\":[{\"evidenceId\":\"ev:reference-v04.juxin\",\"snapshotId\":\"snap:f210330d-f446-4457-aaad-bd96ab7c15e6\",\"sourceUrl\":\"https://pdf.dfcfw.com/pdf/H2_AN202412111641258264_1.pdf\",\"publishedAt\":\"2024-12-11\",\"locator\":{\"kind\":\"pdf\",\"page\":67,\"section\":\"部门职责表，序号 4，资材部\"},\"quote\":\"资材部下设计划科、采购科和仓管科\",\"rawHash\":\"sha256:47fd87d717d36b81e065fef35a8657411e28f73a248ba8dfd2f8e10a2d097205\",\"parsedHash\":\"sha256:e4c4ecd6eecd50774baa71732ddb9faec4fd56a53203c7248e6509b4be4d6f8d\",\"quoteHash\":\"sha256:192710d2f33aaa7e8a491f515eb458f0d92eb620957b1d3f893ce1c6eb2871a3\"}]},{\"slotId\":\"S-2\",\"statement\":\"是。证据 ev:reference-v04.qipai（2025-11-20 披露文件 PDF 第 36 页「采购模式」）明确写到“公司设置采购部、计划部等部门”，即气派科技在该披露中确实列出了“计划部”。时点：该表述对应 2025-11-20 版本披露。限制：原文以“等部门”概述，只证明“计划部”作为独立部门被列出，未披露其隶属关系、职责范围与内设科室；且该处属于“采购模式”章节的顺带表述，非专门的部门职责表，因此不能与 S-1 的“资材部下设计划科”作层级等同或逐条对比（两者为不同公司、不同披露口径与不同时点）。\",\"evidence\":[{\"evidenceId\":\"ev:reference-v04.qipai\",\"snapshotId\":\"snap:a9e8196e-9e7b-4197-bac0-6bf8ec12619d\",\"sourceUrl\":\"https://static.cninfo.com.cn/finalpage/2025-11-20/1224814606.PDF\",\"publishedAt\":\"2025-11-20\",\"locator\":{\"kind\":\"pdf\",\"page\":36,\"section\":\"采购模式\"},\"quote\":\"公司设置采购部、计划部等部门\",\"rawHash\":\"sha256:a773b675a631e7141055679a225345cdcd902ecdc4b85da30e56ead14e06b0db\",\"parsedHash\":\"sha256:0faa499a7fd3fc0477be45ef34a781b926e2df03114cc9c81863ee4129ebe7c8\",\"quoteHash\":\"sha256:3bcac45be16e15bb634c034f8ff57df218b1781157f49784c48c3e9c6cd2e7cc\"}]}],\"backlog\":[\"气派科技“计划部”的上级汇报关系与内设科室为何？证据仅见“采购部、计划部等部门”的并列表述，是否有专门的部门职责表可核？\",\"钜芯科技资材部之上的汇报线（是否由副总/总经理直辖）及计划科的具体职责（生产计划、物料计划或二者兼有）如何界定？\",\"两家公司“计划科/计划部”名称差异是否对应职能范围差异，还是仅为编制层级差异？需要各自的岗位说明书或内控文件佐证。\",\"两份证据时点相差近一年（2024-12-11 与 2025-11-20），是否存在同一主体后续版本披露变更组织架构、从而使上述结论失效的可能？需比对最新版披露。\",\"证据文本来自 PDF 解析结果（quote/quoteHash），是否存在版式错位或跨页截断风险？是否应回到原始 PDF 页面图像复核页码 67 与 36 的上下文？\"],\"gaps\":[],\"usage\":{\"research\":{\"known\":false,\"tokens\":null,\"durationMs\":8023},\"verification\":{\"known\":false,\"tokens\":null,\"durationMs\":9875}}}"
+      }
+    ],
+    "value": {
+      "authoritative": false,
+      "frozenSlotIds": [
+        "S-1",
+        "S-2"
+      ],
+      "findings": [
+        {
+          "slotId": "S-1",
+          "statement": "按证据 ev:reference-v04.juxin（2024-12-11 披露文件 PDF 第 67 页「部门职责表」序号 4「资材部」），“计划科”隶属【资材部】：原文为“资材部下设计划科、采购科和仓管科”。时点：该表述对应 2024-12-11 版本披露，仅代表该时点的组织设置。限制：证据为单页单句摘录，未给出资材部在公司的上级汇报线、计划科编制人数与具体职责边界，也未说明该架构在此前/此后是否调整；不能据此推断计划科与其他部门（如生产、销售）的横向关系。",
+          "evidence": [
+            {
+              "evidenceId": "ev:reference-v04.juxin",
+              "snapshotId": "snap:f210330d-f446-4457-aaad-bd96ab7c15e6",
+              "sourceUrl": "https://pdf.dfcfw.com/pdf/H2_AN202412111641258264_1.pdf",
+              "publishedAt": "2024-12-11",
+              "locator": {
+                "kind": "pdf",
+                "page": 67,
+                "section": "部门职责表，序号 4，资材部"
+              },
+              "quote": "资材部下设计划科、采购科和仓管科",
+              "rawHash": "sha256:47fd87d717d36b81e065fef35a8657411e28f73a248ba8dfd2f8e10a2d097205",
+              "parsedHash": "sha256:e4c4ecd6eecd50774baa71732ddb9faec4fd56a53203c7248e6509b4be4d6f8d",
+              "quoteHash": "sha256:192710d2f33aaa7e8a491f515eb458f0d92eb620957b1d3f893ce1c6eb2871a3"
+            }
+          ]
+        },
+        {
+          "slotId": "S-2",
+          "statement": "是。证据 ev:reference-v04.qipai（2025-11-20 披露文件 PDF 第 36 页「采购模式」）明确写到“公司设置采购部、计划部等部门”，即气派科技在该披露中确实列出了“计划部”。时点：该表述对应 2025-11-20 版本披露。限制：原文以“等部门”概述，只证明“计划部”作为独立部门被列出，未披露其隶属关系、职责范围与内设科室；且该处属于“采购模式”章节的顺带表述，非专门的部门职责表，因此不能与 S-1 的“资材部下设计划科”作层级等同或逐条对比（两者为不同公司、不同披露口径与不同时点）。",
+          "evidence": [
+            {
+              "evidenceId": "ev:reference-v04.qipai",
+              "snapshotId": "snap:a9e8196e-9e7b-4197-bac0-6bf8ec12619d",
+              "sourceUrl": "https://static.cninfo.com.cn/finalpage/2025-11-20/1224814606.PDF",
+              "publishedAt": "2025-11-20",
+              "locator": {
+                "kind": "pdf",
+                "page": 36,
+                "section": "采购模式"
+              },
+              "quote": "公司设置采购部、计划部等部门",
+              "rawHash": "sha256:a773b675a631e7141055679a225345cdcd902ecdc4b85da30e56ead14e06b0db",
+              "parsedHash": "sha256:0faa499a7fd3fc0477be45ef34a781b926e2df03114cc9c81863ee4129ebe7c8",
+              "quoteHash": "sha256:3bcac45be16e15bb634c034f8ff57df218b1781157f49784c48c3e9c6cd2e7cc"
+            }
+          ]
+        }
+      ],
+      "backlog": [
+        "气派科技“计划部”的上级汇报关系与内设科室为何？证据仅见“采购部、计划部等部门”的并列表述，是否有专门的部门职责表可核？",
+        "钜芯科技资材部之上的汇报线（是否由副总/总经理直辖）及计划科的具体职责（生产计划、物料计划或二者兼有）如何界定？",
+        "两家公司“计划科/计划部”名称差异是否对应职能范围差异，还是仅为编制层级差异？需要各自的岗位说明书或内控文件佐证。",
+        "两份证据时点相差近一年（2024-12-11 与 2025-11-20），是否存在同一主体后续版本披露变更组织架构、从而使上述结论失效的可能？需比对最新版披露。",
+        "证据文本来自 PDF 解析结果（quote/quoteHash），是否存在版式错位或跨页截断风险？是否应回到原始 PDF 页面图像复核页码 67 与 36 的上下文？"
+      ],
+      "gaps": [],
+      "usage": {
+        "research": {
+          "known": false,
+          "tokens": null,
+          "durationMs": 8023
+        },
+        "verification": {
+          "known": false,
+          "tokens": null,
+          "durationMs": 9875
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "releaseId": "release:workspacereferencev04.r2",
+  "receiptId": "receipt:patch_reference_v04_79e679d2632f3623.2",
+  "replayed": true,
+  "idempotencyKey": "workspace:reference-v04:sha256:811dd16180ba757d6b2f57cef4c5e1476a6d3eb2eb6a7367cc2cf7f53c7cc762:sha256:76643d9ec2fb08bad1bc38648cab4599b9a1b72fad091adb2e5e6e6d28b58f57",
+  "patchId": "patch:reference-v04.79e679d2632f3623",
+  "patchHash": "sha256:811dd16180ba757d6b2f57cef4c5e1476a6d3eb2eb6a7367cc2cf7f53c7cc762",
+  "verifierInvocationEvent": "event:reference-v04.8",
+  "claimIds": [
+    "claim:reference-v04.juxin-planning-section",
+    "claim:reference-v04.qipai-planning-department"
+  ]
+}

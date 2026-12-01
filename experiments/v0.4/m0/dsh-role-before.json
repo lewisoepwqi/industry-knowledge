@@ -1,0 +1,136 @@
+{
+  "executions": 1,
+  "results": {
+    "hostQuery": {
+      "results": [
+        {
+          "callId": "0a8c9519-f77e-4d60-8f28-4b4238c437f4",
+          "result": {
+            "isError": false,
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"releaseId\":\"release:genesis\",\"items\":[]}"
+              }
+            ],
+            "value": {
+              "releaseId": "release:genesis",
+              "items": []
+            }
+          }
+        }
+      ],
+      "additionalContexts": [],
+      "concluded": false
+    },
+    "host": {
+      "results": [
+        {
+          "callId": "a0849156-488d-43ae-81c1-449076d1c7c0",
+          "result": {
+            "isError": false,
+            "content": [
+              {
+                "type": "text",
+                "text": "marker"
+              }
+            ],
+            "value": {
+              "marker": true
+            }
+          }
+        }
+      ],
+      "additionalContexts": [],
+      "concluded": false
+    },
+    "researcher": {
+      "visible": true,
+      "result": {
+        "results": [
+          {
+            "callId": "41394ad5-e370-4079-a8b3-db1d815f2fe5",
+            "result": {
+              "isError": true,
+              "error": {
+                "message": "role=researcher 不允许调用工具 \"ik_v04_probe_marker\"（PR-01 role isolation guard，allowlist）",
+                "info": {
+                  "code": "UNAUTHORIZED",
+                  "name": "RoleToolDenied"
+                }
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Error: role=researcher 不允许调用工具 \"ik_v04_probe_marker\"（PR-01 role isolation guard，allowlist）"
+                }
+              ]
+            }
+          }
+        ],
+        "additionalContexts": [],
+        "concluded": false
+      }
+    },
+    "verifier": {
+      "visible": true,
+      "result": {
+        "results": [
+          {
+            "callId": "d469922f-9777-4dfd-9d48-e8c460fb4271",
+            "result": {
+              "isError": true,
+              "error": {
+                "message": "role=verifier 不允许调用工具 \"ik_v04_probe_marker\"（PR-01 role isolation guard，allowlist）",
+                "info": {
+                  "code": "UNAUTHORIZED",
+                  "name": "RoleToolDenied"
+                }
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Error: role=verifier 不允许调用工具 \"ik_v04_probe_marker\"（PR-01 role isolation guard，allowlist）"
+                }
+              ]
+            }
+          }
+        ],
+        "additionalContexts": [],
+        "concluded": false
+      }
+    },
+    "compiler": {
+      "visible": true,
+      "result": {
+        "results": [
+          {
+            "callId": "ff811e46-cc72-4822-986a-a049c2120f6b",
+            "result": {
+              "isError": true,
+              "error": {
+                "message": "role=compiler 不允许调用工具 \"ik_v04_probe_marker\"（PR-01 role isolation guard，allowlist）",
+                "info": {
+                  "code": "UNAUTHORIZED",
+                  "name": "RoleToolDenied"
+                }
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Error: role=compiler 不允许调用工具 \"ik_v04_probe_marker\"（PR-01 role isolation guard，allowlist）"
+                }
+              ]
+            }
+          }
+        ],
+        "additionalContexts": [],
+        "concluded": false
+      }
+    },
+    "error": {
+      "code": "agent-preset/invalid",
+      "message": "dsh-ik-consulting (dsh-industry-knowledge): unsupported JSON schema: schema.required names \"claimId\" which is not in properties; schema.required names \"releaseId\" which is not in properties; schema.required names \"revision\" which is not in properties"
+    }
+  }
+}

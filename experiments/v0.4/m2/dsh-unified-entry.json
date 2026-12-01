@@ -1,0 +1,108 @@
+{
+  "search": {
+    "isError": false,
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"releaseId\":\"release:genesis\",\"items\":[]}"
+      }
+    ],
+    "value": {
+      "releaseId": "release:genesis",
+      "items": []
+    }
+  },
+  "gaps": {
+    "isError": false,
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"basisReleaseId\":\"release:genesis\",\"slots\":[{\"slotId\":\"slot:q1\",\"required\":true,\"question\":\"气派是否披露计划部？\",\"status\":\"missing\",\"relevant\":false,\"applicable\":false,\"sufficient\":false,\"missingAspects\":[\"admitted_applicable_support_missing\"],\"claimRefs\":[]}],\"coveredRequired\":0,\"applicableRequired\":1,\"reuseSufficient\":false,\"reusedClaimRefs\":[]}"
+      }
+    ],
+    "value": {
+      "basisReleaseId": "release:genesis",
+      "slots": [
+        {
+          "slotId": "slot:q1",
+          "required": true,
+          "question": "气派是否披露计划部？",
+          "status": "missing",
+          "relevant": false,
+          "applicable": false,
+          "sufficient": false,
+          "missingAspects": [
+            "admitted_applicable_support_missing"
+          ],
+          "claimRefs": []
+        }
+      ],
+      "coveredRequired": 0,
+      "applicableRequired": 1,
+      "reuseSufficient": false,
+      "reusedClaimRefs": []
+    }
+  },
+  "unowned": {
+    "isError": true,
+    "error": {
+      "message": "试点写入只开放给配置中授权的活动会话"
+    },
+    "content": [
+      {
+        "type": "text",
+        "text": "Error: 试点写入只开放给配置中授权的活动会话"
+      }
+    ]
+  },
+  "model": {
+    "provider": "ali-bailian",
+    "model": "deepseek-v4.1-flash-1017"
+  },
+  "source": {
+    "isError": false,
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"snapshotId\":\"snap:1c6100f9-bf6f-41f8-baf9-45653a0d4a3d\",\"evidenceId\":\"ev:reference-v04.juxin\",\"locator\":{\"kind\":\"pdf\",\"page\":67,\"section\":\"部门职责表，序号 4，资材部\"},\"rawHash\":\"sha256:47fd87d717d36b81e065fef35a8657411e28f73a248ba8dfd2f8e10a2d097205\",\"parsedHash\":\"sha256:e4c4ecd6eecd50774baa71732ddb9faec4fd56a53203c7248e6509b4be4d6f8d\",\"quoteHash\":\"sha256:192710d2f33aaa7e8a491f515eb458f0d92eb620957b1d3f893ce1c6eb2871a3\",\"status\":\"candidate\"}"
+      }
+    ],
+    "value": {
+      "snapshotId": "snap:1c6100f9-bf6f-41f8-baf9-45653a0d4a3d",
+      "evidenceId": "ev:reference-v04.juxin",
+      "locator": {
+        "kind": "pdf",
+        "page": 67,
+        "section": "部门职责表，序号 4，资材部"
+      },
+      "rawHash": "sha256:47fd87d717d36b81e065fef35a8657411e28f73a248ba8dfd2f8e10a2d097205",
+      "parsedHash": "sha256:e4c4ecd6eecd50774baa71732ddb9faec4fd56a53203c7248e6509b4be4d6f8d",
+      "quoteHash": "sha256:192710d2f33aaa7e8a491f515eb458f0d92eb620957b1d3f893ce1c6eb2871a3",
+      "status": "candidate"
+    }
+  },
+  "research": {
+    "isError": true,
+    "error": {
+      "message": "DSH stop reason: error"
+    },
+    "content": [
+      {
+        "type": "text",
+        "text": "Error: DSH stop reason: error"
+      }
+    ]
+  },
+  "replay": {
+    "isError": true,
+    "error": {
+      "message": "已有同键调用，须核对既有结果与用量"
+    },
+    "content": [
+      {
+        "type": "text",
+        "text": "Error: 已有同键调用，须核对既有结果与用量"
+      }
+    ]
+  }
+}

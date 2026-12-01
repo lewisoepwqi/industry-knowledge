@@ -1,0 +1,30 @@
+{
+  "reports": [
+    {
+      "url": "https://static.cninfo.com.cn/finalpage/2025-11-20/1224814606.PDF",
+      "status": 200,
+      "mime": "application/pdf",
+      "received": 4136771
+    },
+    {
+      "url": "https://pdf.dfcfw.com/pdf/H2_AN202412111641258264_1.pdf",
+      "status": 200,
+      "mime": "application/pdf",
+      "received": 5484072
+    }
+  ],
+  "privateAddressChecks": [
+    {
+      "address": "127.0.0.1",
+      "permitted": false
+    },
+    {
+      "address": "169.254.169.254",
+      "permitted": false
+    },
+    {
+      "address": "::1",
+      "permitted": false
+    }
+  ]
+}

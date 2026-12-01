@@ -1,0 +1,73 @@
+{
+  "workspaceId": "workspace:reference-v04",
+  "releases": [
+    {
+      "release_id": "release:genesis",
+      "seq": 1,
+      "manifest_hash": "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "release_id": "release:workspacereferencev04.r2",
+      "seq": 2,
+      "manifest_hash": "sha256:ed3fbc5c4febdc4fa2edd5d178ac90f20dde3ae56984ba6bb934635c8712e719"
+    }
+  ],
+  "claims": [
+    {
+      "claimId": "claim:reference-v04.juxin-planning-section",
+      "revision": 1,
+      "page": 67,
+      "originalReopened": true,
+      "gates": [
+        {
+          "gate_id": "G0",
+          "gate_verdict": "pass"
+        },
+        {
+          "gate_id": "G1",
+          "gate_verdict": "pass"
+        },
+        {
+          "gate_id": "G2",
+          "gate_verdict": "pass"
+        },
+        {
+          "gate_id": "G3",
+          "gate_verdict": "pass"
+        },
+        {
+          "gate_id": "G4",
+          "gate_verdict": "pass"
+        }
+      ]
+    },
+    {
+      "claimId": "claim:reference-v04.qipai-planning-department",
+      "revision": 1,
+      "page": 36,
+      "originalReopened": true,
+      "gates": [
+        {
+          "gate_id": "G0",
+          "gate_verdict": "pass"
+        },
+        {
+          "gate_id": "G1",
+          "gate_verdict": "pass"
+        },
+        {
+          "gate_id": "G2",
+          "gate_verdict": "pass"
+        },
+        {
+          "gate_id": "G3",
+          "gate_verdict": "pass"
+        },
+        {
+          "gate_id": "G4",
+          "gate_verdict": "pass"
+        }
+      ]
+    }
+  ]
+}

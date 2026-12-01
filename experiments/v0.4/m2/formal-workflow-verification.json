@@ -1,0 +1,28 @@
+{
+  "workspaceId": "workspace:reference-v04",
+  "runId": "run:reference-v04",
+  "model": {
+    "provider": "ali-bailian",
+    "model": "deepseek-v4.1-flash-1017"
+  },
+  "inputDigest": "sha256:3cee77ddd839751a5bd17ae274cee50e970b8d4c7df7bace17a8ff7009030e0f",
+  "decisions": [
+    {
+      "claimId": "claim:reference-v04.juxin-planning-section",
+      "semantic": "pass",
+      "scope": "pass",
+      "rationale": "语义：引文“资材部下设计划科、采购科和仓管科”（第67页，部门职责表序号4资材部）逐字给出主体“计划科”、谓词“下设/隶属”、宾语“资材部”，方向与主张 triple（计划科 part_of 资材部）一致，正极性、actual 情态均成立；实体名称“钜芯科技计划科”“钜芯科技资材部”与引文中“计划科”“资材部”对应，主体/宾语无倒置。范围：valid_from=valid_to=2024-12-11 与 publishedAt 2024-12-11 披露日一致，knowledge_cutoff 相同，时点无越界；范围限 ent:juxin（安徽钜芯半导体科技股份有限公司），引文出自该企业同一份 PDF（H2_AN202412111641258264_1.pdf）第67页“部门职责表”内资材部条目，无跨企业混用；证据包内无可推翻“资材部下设计划科”的反证，未出现“计划科同时直属于公司/其他部门”等冲突表述；主张仅陈述该披露时点的组织归属，未外推职能权限、当前组织或同业适用性，与 scope exclusions 一致，未保留不可由披露推出的区分。"
+    },
+    {
+      "claimId": "claim:reference-v04.qipai-planning-department",
+      "semantic": "pass",
+      "scope": "pass",
+      "rationale": "语义：引文“公司设置采购部、计划部等部门”（第36页“采购模式”节）明确以“设置”表达企业拥有该部门，主体“公司”在该披露语境中指 ent:qipai（气派科技股份有限公司），宾语“计划部”与 unit:qipai.planning 名称对应，谓词 has_organization_unit、正极性、actual 情态均有逐字支持，未见否定或假设语气。范围：valid_from=valid_to=2025-11-20 与该 PDF（static.cninfo.com.cn/finalpage/2025-11-20/1224814606.PDF）披露日一致，knowledge_cutoff 同日，时点无越界；范围限 ent:qipai，引文属该企业自身披露文件，locator 页码/章节（第36页、采购模式）与引文所在叙述层级相符；证据包内无“计划部已被撤销/并入他部”等反证，亦无将计划部归于子公司或关联方的表述，未见歧义性替代解释；主张仅断言部门存在，未推断其职能权限、层级或同业适用性，符合 scope exclusions。"
+    }
+  ],
+  "usage": {
+    "known": false,
+    "tokens": null,
+    "durationMs": 8613
+  }
+}

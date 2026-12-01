@@ -1,0 +1,239 @@
+{
+  "taskId": "T2",
+  "basisReleaseId": "release:workspacereferencev04.r2",
+  "model": {
+    "provider": "ali-bailian",
+    "model": "deepseek-v4.1-flash-1017"
+  },
+  "onDemand": {
+    "elapsedMs": 27396,
+    "modelCalls": 2,
+    "tokens": 7659,
+    "reusedSlots": [],
+    "result": {
+      "authoritative": false,
+      "frozenSlotIds": [
+        "S-1"
+      ],
+      "findings": [
+        {
+          "slotId": "S-1",
+          "statement": "是（有条件）：以 2026-09-09 披露的该份 PDF 第 42 页为据，正文出现“生产部根据计划部的指令安排生产”，表明在该时点文件中，生产组织环节确实写入并引用了“计划部”这一部门，且计划部处于下达生产指令的上游位置。但需注意两点限制：(1) 给定定位信息只有页码（p.42），未给出章节标题，因此无法仅凭该证据确认这句话位于“大批量生产流程”这一小节之内，只能确认它出现在生产安排相关叙述中；(2) 该句描述的是“指令—执行”关系，并未展开计划部在批量生产流程中的具体职责边界（如排产、物料齐套、交期确认等）。故对“大批量生产流程是否披露计划部”只能作“文件中出现且处于生产指令环节”的肯定回答，不能升级为“该节明确以计划部为流程节点”的结论。时点：2026-09-09（该日披露文件版本）。",
+          "evidence": [
+            {
+              "evidenceId": "ev:draft:787e54a664cdccf7eb01d965a75ad932fd95033886346fadb637207b6511b642",
+              "snapshotId": "snap:2d8be24c-02f7-45da-9a00-4075299c85e6",
+              "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-09-09/1225553405.PDF",
+              "publishedAt": "2026-09-09",
+              "locator": {
+                "kind": "pdf",
+                "page": 42
+              },
+              "quote": "生产部根据计划部的指令安排生产",
+              "rawHash": "sha256:91f229d6eeba9eb3eae5f845861326197f1b8c0ad5c21bf4e15678384c180af9",
+              "parsedHash": "sha256:a7f4dfb96eeb88f81409c28ebfa6996673284729feb76ba0be8a0b3fb80138a4",
+              "quoteHash": "sha256:0d988664b545fb739caebd86f0d16545ba03f2b52629f7ed2b2ed791d0ddbcc8"
+            }
+          ]
+        },
+        {
+          "slotId": "S-1",
+          "statement": "旁证与限制：另一份 2025-11-20 披露文件第 36 页载有“公司设置采购部、计划部等部门”，可佐证“计划部”在该发行人组织架构中是一个常设部门，从而支持上述 2026-09-09 文件中的表述并非孤例。但该证据时点更早（2025-11-20）、且为部门设置语境而非大批量生产流程语境，不能直接用于回答“2026-09-09 募集说明书的大批量生产流程是否披露计划部”；此外，两条证据的文本均未出现发行人名称，发行人身份与文件类型（是否为“募集说明书”）系依据 sourceUrl 路径日期与 publishedAt 推定，属未在证据内闭合的环节。",
+          "evidence": [
+            {
+              "evidenceId": "ev:draft:d57b0347857cd5dfdb5a23282f9ceb0752006c57ffe5f301506b936176f21490",
+              "snapshotId": "snap:a9e8196e-9e7b-4197-bac0-6bf8ec12619d",
+              "sourceUrl": "https://static.cninfo.com.cn/finalpage/2025-11-20/1224814606.PDF",
+              "publishedAt": "2025-11-20",
+              "locator": {
+                "kind": "pdf",
+                "page": 36
+              },
+              "quote": "公司设置采购部、计划部等部门",
+              "rawHash": "sha256:a773b675a631e7141055679a225345cdcd902ecdc4b85da30e56ead14e06b0db",
+              "parsedHash": "sha256:0faa499a7fd3fc0477be45ef34a781b926e2df03114cc9c81863ee4129ebe7c8",
+              "quoteHash": "sha256:3bcac45be16e15bb634c034f8ff57df218b1781157f49784c48c3e9c6cd2e7cc"
+            }
+          ]
+        }
+      ],
+      "backlog": [
+        "2026-09-09 文件第 42 页所在章节标题是否为“大批量生产流程”（或同义小节），该句是否落在该小节范围内？",
+        "该文件中计划部的职责是否另有段落展开（排产计划、物料需求、生产指令下达、异常协调等），其与生产部、采购部的接口如何界定？",
+        "2026-09-09 版本相较 2025-11-20 版本，在生产流程与部门设置的表述上是否有实质变化（新增/删减“计划部”相关表述）？",
+        "两条证据文本均未出现发行人名称，如何从文件封面/首页确证其为气派科技的文件，以及文件类型确为募集说明书？",
+        "2026-09-09 之后是否有更新版本或问询回复对生产流程描述作出修订，应以哪一版本为准？"
+      ],
+      "gaps": [],
+      "usage": {
+        "research": {
+          "known": false,
+          "tokens": null,
+          "durationMs": 11202
+        },
+        "verification": {
+          "known": false,
+          "tokens": null,
+          "durationMs": 16134
+        }
+      }
+    },
+    "failure": null,
+    "receipts": [
+      {
+        "sessionId": "9def776a-1d5f-4eb1-8828-d74bf034b758",
+        "provider": "ali-bailian",
+        "model": "deepseek-v4.1-flash-1017",
+        "providerRequestId": null,
+        "providerResponseId": "resp_46ba853e-772e-9e95-b1b5-e0ad5f334749",
+        "finishKind": "tool-calls",
+        "tokens": {
+          "inputTokens": 866,
+          "outputTokens": 1596,
+          "cacheReadTokens": 1024,
+          "totalTokens": 3486
+        },
+        "ledgerId": "ledger:m3.t2.on_demand.llm_call.run.17",
+        "callKey": "model:ledger:m3.t2.on_demand.agent_invocation.run.15:1",
+        "usageKnown": true
+      },
+      {
+        "sessionId": "e70af3ab-33aa-4dfb-af11-7d31a9e097c1",
+        "provider": "ali-bailian",
+        "model": "deepseek-v4.1-flash-1017",
+        "providerRequestId": null,
+        "providerResponseId": "resp_cd23167f-d208-9255-b36b-9ae761524a4c",
+        "finishKind": "tool-calls",
+        "tokens": {
+          "inputTokens": 1220,
+          "outputTokens": 1929,
+          "cacheReadTokens": 1024,
+          "totalTokens": 4173
+        },
+        "ledgerId": "ledger:m3.t2.on_demand.llm_call.run.22",
+        "callKey": "model:ledger:m3.t2.on_demand.agent_invocation.run.21:1",
+        "usageKnown": true
+      }
+    ]
+  },
+  "precompiled": {
+    "elapsedMs": 4,
+    "result": {
+      "basisReleaseId": "release:workspacereferencev04.r2",
+      "slots": [
+        {
+          "slotId": "S-1",
+          "required": true,
+          "question": "气派科技在 2026-09-09 的募集说明书中，大批量生产流程是否披露计划部？请以该日文件为据。",
+          "status": "missing",
+          "relevant": false,
+          "applicable": false,
+          "sufficient": false,
+          "missingAspects": [
+            "admitted_applicable_support_missing"
+          ],
+          "claimRefs": []
+        }
+      ],
+      "coveredRequired": 0,
+      "applicableRequired": 1,
+      "reuseSufficient": false,
+      "reusedClaimRefs": []
+    },
+    "modelCalls": 0,
+    "tokens": 0
+  },
+  "hybridGate": {
+    "basisReleaseId": "release:workspacereferencev04.r2",
+    "slots": [
+      {
+        "slotId": "S-1",
+        "required": true,
+        "question": "气派科技在 2026-09-09 的募集说明书中，大批量生产流程是否披露计划部？请以该日文件为据。",
+        "status": "missing",
+        "relevant": false,
+        "applicable": false,
+        "sufficient": false,
+        "missingAspects": [
+          "admitted_applicable_support_missing"
+        ],
+        "claimRefs": []
+      }
+    ],
+    "coveredRequired": 0,
+    "applicableRequired": 1,
+    "reuseSufficient": false,
+    "reusedClaimRefs": []
+  },
+  "hybrid": {
+    "elapsedMs": 12100,
+    "modelCalls": 2,
+    "tokens": 5677,
+    "reusedSlots": [],
+    "result": {
+      "authoritative": false,
+      "frozenSlotIds": [
+        "S-1"
+      ],
+      "findings": [],
+      "backlog": [
+        "2026-09-09 文件第 42 页“生产部根据计划部的指令安排生产”所在小节的标题与层级是什么，是否即为“大批量生产流程”？需补充该页上下文或目录定位以确认。",
+        "该文件是否同时给出大批量/小批量（或中批量）生产流程的对照说明或流程图，其中计划部是否作为独立节点被标注，而非仅在正文一句中提及？",
+        "2025-11-20 版与 2026-09-09 版在部门与生产流程表述上是否存在实质修订（例如由“部门设置”改为“流程指令”表述），修订是否影响对计划部职能的认定？",
+        "证据未包含发行人名称字段，可否补充该 PDF 首页/封面以确认文本主体确为气派科技，避免主体错配？"
+      ],
+      "gaps": [
+        "S-1"
+      ],
+      "usage": {
+        "research": {
+          "known": false,
+          "tokens": null,
+          "durationMs": 10507
+        },
+        "verification": {
+          "known": false,
+          "tokens": null,
+          "durationMs": 1478
+        }
+      }
+    },
+    "failure": null,
+    "receipts": [
+      {
+        "sessionId": "3c594273-7d2a-4827-8d4c-00f92f717d40",
+        "provider": "ali-bailian",
+        "model": "deepseek-v4.1-flash-1017",
+        "providerRequestId": null,
+        "providerResponseId": "resp_60d5ca30-704b-9c5f-81b7-1fdc245d0808",
+        "finishKind": "tool-calls",
+        "tokens": {
+          "inputTokens": 880,
+          "outputTokens": 1536,
+          "cacheReadTokens": 1024,
+          "totalTokens": 3440
+        },
+        "ledgerId": "ledger:m3.t2.hybrid.llm_call.run.18",
+        "callKey": "model:ledger:m3.t2.hybrid.agent_invocation.run.16:1",
+        "usageKnown": true
+      },
+      {
+        "sessionId": "f72f42c2-fb0b-4998-9f16-aa9c4cbba839",
+        "provider": "ali-bailian",
+        "model": "deepseek-v4.1-flash-1017",
+        "providerRequestId": null,
+        "providerResponseId": "resp_3cd9d1c4-a6f4-9275-b084-b35963f16c0a",
+        "finishKind": "tool-calls",
+        "tokens": {
+          "inputTokens": 1255,
+          "outputTokens": 86,
+          "cacheReadTokens": 896,
+          "totalTokens": 2237
+        },
+        "ledgerId": "ledger:m3.t2.hybrid.llm_call.run.20",
+        "callKey": "model:ledger:m3.t2.hybrid.agent_invocation.run.19:1",
+        "usageKnown": true
+      }
+    ]
+  }
+}

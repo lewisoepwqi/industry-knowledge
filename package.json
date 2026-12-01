@@ -28,6 +28,7 @@
     "test:p3a": "node --test spec/v1/tests/p3a/*.test.mjs",
     "verify": "node tools/verify-spec.mjs",
     "probes": "node tools/p2a1-probes.mjs && node tools/p2a1-guard-probes.mjs",
-    "check": "npm run verify && npm test && npm run probes"
+    "exp2:sample": "node tools/exp2-sample-check.mjs",
+    "check": "npm run verify && npm test && npm run probes && npm run exp2:sample -- --if-present"
   }
 }

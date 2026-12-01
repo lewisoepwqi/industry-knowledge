@@ -41,8 +41,9 @@ await record('G1-unknown-delegation-tool', '未列入 allowlist 的委派/能力
   const cases = ['mcp__agent-hub__spawn', 'mcp__dsh__subagent', 'tools.subagent', 'subagent.run', 'agent_spawn', 'delegate_task', 'job_spawn', 'bash_exec', 'workflow.run']
   const allowed = cases.filter(n => state.guard({ name: n }) === undefined)
   const denied = cases.filter(n => state.guard({ name: n }) !== undefined)
-  const readAllowed = state.guard({ name: 'read' }) === undefined
-  return { vulnerable: allowed.length > 0 || !readAllowed, allowed, denied, readAllowed }
+  const readDenied = state.guard({ name: 'read' })?.info.code === 'UNAUTHORIZED'
+  const assetReadAllowed = state.guard({ name: 'ik_read_asset' }) === undefined
+  return { vulnerable: allowed.length > 0 || !readDenied || !assetReadAllowed, allowed, denied, readDenied, assetReadAllowed }
 })
 
 await record('G2-guard-init-failure', 'guard 注册失败 → 角色启动失败（fail-closed）', () => {

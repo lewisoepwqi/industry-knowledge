@@ -1,0 +1,18 @@
+✔ CC-11a 覆盖足够的新 ResearchSpec → reuse_only，refs 由 gap report 派生 (38.028351ms)
+✔ CC-11b 有未覆盖问题 → research，不产生 no_change receipt (24.143169ms)
+✔ CC-11c 只读 published：candidate 主张不能支撑复用 (27.336452ms)
+✔ CC-11d 复用 receipt 可作为 R04 的 noChangeReceiptId，驱动 checking_existing → assessing (21.510337ms)
+✔ CC-11e E2E 全链：R1 状态机研究→发布→R2 复用完成 / R3 缺口进入规划 (21.925174ms)
+✔ M0 lexical relevance alone leaves an answer slot open (20.108991ms)
+✔ EXP3-A1..A6: ConsultingAgent 只读拒写、标签与引用校验、缺口转草案不发布 (42.692028ms)
+✔ EXP3/B3: 两段式 reuse.mjs 防止 CJK 二元组词面重合误判 reuse_only (50.03799ms)
+✔ EXP3-A4/A5: computeReuseMetrics 未知成本不按 0 计，提速降质判 not_supported (1.620115ms)
+✔ M0 false reuse uses adoptions as denominator and is undefined without adoptions (0.504254ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 216.311693

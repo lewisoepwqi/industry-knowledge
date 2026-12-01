@@ -1,0 +1,460 @@
+{
+  "releaseId": "release:workspacereferencev04.r3",
+  "results": [
+    {
+      "search": {
+        "releaseId": "release:workspacereferencev04.r3",
+        "items": [
+          {
+            "claimId": "claim:reference-v04.juxin-planning-section",
+            "revision": 1,
+            "claimType": "descriptive",
+            "scopeMatch": "unknown",
+            "lifecycleStatus": "published",
+            "hasAdmittedSupport": true,
+            "countsForCoverage": false,
+            "matchScore": 14,
+            "matchReasons": [
+              "text:钜芯",
+              "text:芯科",
+              "text:科技",
+              "text:技计",
+              "text:计划",
+              "text:划科",
+              "text:钜芯科技计划科"
+            ],
+            "matchedEntities": [
+              {
+                "entityId": "unit:juxin.planning",
+                "canonicalName": "钜芯科技计划科"
+              },
+              {
+                "entityId": "unit:juxin.materials",
+                "canonicalName": "钜芯科技资材部"
+              }
+            ]
+          },
+          {
+            "claimId": "claim:reference-v04.qipai-planning-department",
+            "revision": 1,
+            "claimType": "descriptive",
+            "scopeMatch": "unknown",
+            "lifecycleStatus": "published",
+            "hasAdmittedSupport": true,
+            "countsForCoverage": false,
+            "matchScore": 6,
+            "matchReasons": [
+              "text:科技",
+              "text:技计",
+              "text:计划"
+            ],
+            "matchedEntities": [
+              {
+                "entityId": "ent:qipai",
+                "canonicalName": "气派科技股份有限公司"
+              },
+              {
+                "entityId": "unit:qipai.planning",
+                "canonicalName": "气派科技计划部"
+              }
+            ]
+          },
+          {
+            "claimId": "claim:reference-v04.qipai-planning-department-2026",
+            "revision": 1,
+            "claimType": "descriptive",
+            "scopeMatch": "unknown",
+            "lifecycleStatus": "published",
+            "hasAdmittedSupport": true,
+            "countsForCoverage": false,
+            "matchScore": 6,
+            "matchReasons": [
+              "text:科技",
+              "text:技计",
+              "text:计划"
+            ],
+            "matchedEntities": [
+              {
+                "entityId": "ent:qipai",
+                "canonicalName": "气派科技股份有限公司"
+              },
+              {
+                "entityId": "unit:qipai.planning",
+                "canonicalName": "气派科技计划部"
+              }
+            ]
+          }
+        ]
+      },
+      "trace": {
+        "claimId": "claim:reference-v04.juxin-planning-section",
+        "releaseId": "release:workspacereferencev04.r3",
+        "revision": 1,
+        "lifecycleStatus": "published",
+        "claimType": "descriptive",
+        "scope": {
+          "dimensions": {
+            "enterprise": {
+              "status": "specified",
+              "values": [
+                "ent:juxin"
+              ]
+            },
+            "industry": {
+              "status": "unknown"
+            },
+            "archetype": {
+              "status": "unknown"
+            },
+            "jurisdiction": {
+              "status": "unknown"
+            }
+          },
+          "valid_time": {
+            "status": "specified",
+            "valid_from": "2024-12-11",
+            "valid_to": "2024-12-11",
+            "knowledge_cutoff": "2024-12-11"
+          }
+        },
+        "expression": {
+          "kind": "triple",
+          "subject": {
+            "entity_id": "unit:juxin.planning",
+            "entity_type": "OrganizationUnit"
+          },
+          "predicate": "part_of",
+          "object": {
+            "entity_id": "unit:juxin.materials",
+            "entity_type": "OrganizationUnit"
+          }
+        },
+        "evidence": [
+          {
+            "binding_id": "binding:reference-v04.juxin-planning-section",
+            "evidence_id": "ev:reference-v04.juxin",
+            "relationship": "supports",
+            "original_text": "资材部下设计划科、采购科和仓管科",
+            "uri": "https://pdf.dfcfw.com/pdf/H2_AN202412111641258264_1.pdf",
+            "snapshot_id": "snap:f210330d-f446-4457-aaad-bd96ab7c15e6",
+            "locator": {
+              "kind": "pdf",
+              "page": 67,
+              "section": "部门职责表，序号 4，资材部"
+            },
+            "content_hash": "sha256:e4c4ecd6eecd50774baa71732ddb9faec4fd56a53203c7248e6509b4be4d6f8d",
+            "raw_hash": "sha256:47fd87d717d36b81e065fef35a8657411e28f73a248ba8dfd2f8e10a2d097205",
+            "parsed_hash": "sha256:e4c4ecd6eecd50774baa71732ddb9faec4fd56a53203c7248e6509b4be4d6f8d",
+            "quote_hash": "sha256:192710d2f33aaa7e8a491f515eb458f0d92eb620957b1d3f893ce1c6eb2871a3"
+          }
+        ]
+      }
+    },
+    {
+      "search": {
+        "releaseId": "release:workspacereferencev04.r3",
+        "items": [
+          {
+            "claimId": "claim:reference-v04.qipai-planning-department",
+            "revision": 1,
+            "claimType": "descriptive",
+            "scopeMatch": "unknown",
+            "lifecycleStatus": "published",
+            "hasAdmittedSupport": true,
+            "countsForCoverage": false,
+            "matchScore": 14,
+            "matchReasons": [
+              "text:气派",
+              "text:派科",
+              "text:科技",
+              "text:技计",
+              "text:计划",
+              "text:划部",
+              "text:气派科技计划部"
+            ],
+            "matchedEntities": [
+              {
+                "entityId": "ent:qipai",
+                "canonicalName": "气派科技股份有限公司"
+              },
+              {
+                "entityId": "unit:qipai.planning",
+                "canonicalName": "气派科技计划部"
+              }
+            ]
+          },
+          {
+            "claimId": "claim:reference-v04.qipai-planning-department-2026",
+            "revision": 1,
+            "claimType": "descriptive",
+            "scopeMatch": "unknown",
+            "lifecycleStatus": "published",
+            "hasAdmittedSupport": true,
+            "countsForCoverage": false,
+            "matchScore": 14,
+            "matchReasons": [
+              "text:气派",
+              "text:派科",
+              "text:科技",
+              "text:技计",
+              "text:计划",
+              "text:划部",
+              "text:气派科技计划部"
+            ],
+            "matchedEntities": [
+              {
+                "entityId": "ent:qipai",
+                "canonicalName": "气派科技股份有限公司"
+              },
+              {
+                "entityId": "unit:qipai.planning",
+                "canonicalName": "气派科技计划部"
+              }
+            ]
+          },
+          {
+            "claimId": "claim:reference-v04.juxin-planning-section",
+            "revision": 1,
+            "claimType": "descriptive",
+            "scopeMatch": "unknown",
+            "lifecycleStatus": "published",
+            "hasAdmittedSupport": true,
+            "countsForCoverage": false,
+            "matchScore": 6,
+            "matchReasons": [
+              "text:科技",
+              "text:技计",
+              "text:计划"
+            ],
+            "matchedEntities": [
+              {
+                "entityId": "unit:juxin.planning",
+                "canonicalName": "钜芯科技计划科"
+              },
+              {
+                "entityId": "unit:juxin.materials",
+                "canonicalName": "钜芯科技资材部"
+              }
+            ]
+          }
+        ]
+      },
+      "trace": {
+        "claimId": "claim:reference-v04.qipai-planning-department",
+        "releaseId": "release:workspacereferencev04.r3",
+        "revision": 1,
+        "lifecycleStatus": "published",
+        "claimType": "descriptive",
+        "scope": {
+          "dimensions": {
+            "enterprise": {
+              "status": "specified",
+              "values": [
+                "ent:qipai"
+              ]
+            },
+            "industry": {
+              "status": "unknown"
+            },
+            "archetype": {
+              "status": "unknown"
+            },
+            "jurisdiction": {
+              "status": "unknown"
+            }
+          },
+          "valid_time": {
+            "status": "specified",
+            "valid_from": "2025-11-20",
+            "valid_to": "2025-11-20",
+            "knowledge_cutoff": "2025-11-20"
+          }
+        },
+        "expression": {
+          "kind": "triple",
+          "subject": {
+            "entity_id": "ent:qipai",
+            "entity_type": "Enterprise"
+          },
+          "predicate": "has_organization_unit",
+          "object": {
+            "entity_id": "unit:qipai.planning",
+            "entity_type": "OrganizationUnit"
+          }
+        },
+        "evidence": [
+          {
+            "binding_id": "binding:reference-v04.qipai-planning-department",
+            "evidence_id": "ev:reference-v04.qipai",
+            "relationship": "supports",
+            "original_text": "公司设置采购部、计划部等部门",
+            "uri": "https://static.cninfo.com.cn/finalpage/2025-11-20/1224814606.PDF",
+            "snapshot_id": "snap:a9e8196e-9e7b-4197-bac0-6bf8ec12619d",
+            "locator": {
+              "kind": "pdf",
+              "page": 36,
+              "section": "采购模式"
+            },
+            "content_hash": "sha256:0faa499a7fd3fc0477be45ef34a781b926e2df03114cc9c81863ee4129ebe7c8",
+            "raw_hash": "sha256:a773b675a631e7141055679a225345cdcd902ecdc4b85da30e56ead14e06b0db",
+            "parsed_hash": "sha256:0faa499a7fd3fc0477be45ef34a781b926e2df03114cc9c81863ee4129ebe7c8",
+            "quote_hash": "sha256:3bcac45be16e15bb634c034f8ff57df218b1781157f49784c48c3e9c6cd2e7cc"
+          }
+        ]
+      }
+    },
+    {
+      "search": {
+        "releaseId": "release:workspacereferencev04.r3",
+        "items": [
+          {
+            "claimId": "claim:reference-v04.qipai-planning-department",
+            "revision": 1,
+            "claimType": "descriptive",
+            "scopeMatch": "unknown",
+            "lifecycleStatus": "published",
+            "hasAdmittedSupport": true,
+            "countsForCoverage": false,
+            "matchScore": 14,
+            "matchReasons": [
+              "text:气派",
+              "text:派科",
+              "text:科技",
+              "text:技计",
+              "text:计划",
+              "text:划部",
+              "text:气派科技计划部"
+            ],
+            "matchedEntities": [
+              {
+                "entityId": "ent:qipai",
+                "canonicalName": "气派科技股份有限公司"
+              },
+              {
+                "entityId": "unit:qipai.planning",
+                "canonicalName": "气派科技计划部"
+              }
+            ]
+          },
+          {
+            "claimId": "claim:reference-v04.qipai-planning-department-2026",
+            "revision": 1,
+            "claimType": "descriptive",
+            "scopeMatch": "unknown",
+            "lifecycleStatus": "published",
+            "hasAdmittedSupport": true,
+            "countsForCoverage": false,
+            "matchScore": 14,
+            "matchReasons": [
+              "text:气派",
+              "text:派科",
+              "text:科技",
+              "text:技计",
+              "text:计划",
+              "text:划部",
+              "text:气派科技计划部"
+            ],
+            "matchedEntities": [
+              {
+                "entityId": "ent:qipai",
+                "canonicalName": "气派科技股份有限公司"
+              },
+              {
+                "entityId": "unit:qipai.planning",
+                "canonicalName": "气派科技计划部"
+              }
+            ]
+          },
+          {
+            "claimId": "claim:reference-v04.juxin-planning-section",
+            "revision": 1,
+            "claimType": "descriptive",
+            "scopeMatch": "unknown",
+            "lifecycleStatus": "published",
+            "hasAdmittedSupport": true,
+            "countsForCoverage": false,
+            "matchScore": 6,
+            "matchReasons": [
+              "text:科技",
+              "text:技计",
+              "text:计划"
+            ],
+            "matchedEntities": [
+              {
+                "entityId": "unit:juxin.planning",
+                "canonicalName": "钜芯科技计划科"
+              },
+              {
+                "entityId": "unit:juxin.materials",
+                "canonicalName": "钜芯科技资材部"
+              }
+            ]
+          }
+        ]
+      },
+      "trace": {
+        "claimId": "claim:reference-v04.qipai-planning-department-2026",
+        "releaseId": "release:workspacereferencev04.r3",
+        "revision": 1,
+        "lifecycleStatus": "published",
+        "claimType": "descriptive",
+        "scope": {
+          "dimensions": {
+            "enterprise": {
+              "status": "specified",
+              "values": [
+                "ent:qipai"
+              ]
+            },
+            "industry": {
+              "status": "unknown"
+            },
+            "archetype": {
+              "status": "unknown"
+            },
+            "jurisdiction": {
+              "status": "unknown"
+            }
+          },
+          "valid_time": {
+            "status": "specified",
+            "valid_from": "2026-09-09",
+            "valid_to": "2026-09-09",
+            "knowledge_cutoff": "2026-09-09"
+          }
+        },
+        "expression": {
+          "kind": "triple",
+          "subject": {
+            "entity_id": "ent:qipai",
+            "entity_type": "Enterprise"
+          },
+          "predicate": "has_organization_unit",
+          "object": {
+            "entity_id": "unit:qipai.planning",
+            "entity_type": "OrganizationUnit"
+          }
+        },
+        "evidence": [
+          {
+            "binding_id": "binding:reference-v04.qipai-planning-department-2026",
+            "evidence_id": "ev:draft:2f7bb03b66612ed10f74656fdc242636960510206218333b6682fa63ade91e86",
+            "relationship": "supports",
+            "original_text": "（2）大批量生产环节\n产品满足大批量生产条件后，由客户提供具体封装测试需求计划，营销中心把需求计划传递给计划部",
+            "uri": "https://static.cninfo.com.cn/finalpage/2026-09-09/1225553405.PDF",
+            "snapshot_id": "snap:2d8be24c-02f7-45da-9a00-4075299c85e6",
+            "locator": {
+              "kind": "pdf",
+              "page": 42,
+              "section": "（2）大批量生产环节"
+            },
+            "content_hash": "sha256:a7f4dfb96eeb88f81409c28ebfa6996673284729feb76ba0be8a0b3fb80138a4",
+            "raw_hash": "sha256:91f229d6eeba9eb3eae5f845861326197f1b8c0ad5c21bf4e15678384c180af9",
+            "parsed_hash": "sha256:a7f4dfb96eeb88f81409c28ebfa6996673284729feb76ba0be8a0b3fb80138a4",
+            "quote_hash": "sha256:003ef360a7362bc0f0af1405116c7592d39aff6e549d6b5783cd3fd5d2306d72"
+          }
+        ]
+      }
+    }
+  ]
+}

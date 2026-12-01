@@ -1,0 +1,264 @@
+{
+  "workspaceId": "workspace:reference-v04",
+  "workspaceDir": "/tmp/ik-v04-m3.1mZlH4",
+  "task": {
+    "id": "T3",
+    "slots": [
+      {
+        "slotId": "S-1",
+        "question": "仅依据 2026-09-09 的披露，气派科技的大批量生产流程涉及计划部吗？",
+        "company": "ent:qipai",
+        "date": "2026-09-09",
+        "evidence": [
+          "qipai-2026-production"
+        ],
+        "claimId": "claim:reference-v04.qipai-planning-department-2026",
+        "answer": "计划部"
+      },
+      {
+        "slotId": "S-2",
+        "question": "这两家企业的 2026 年公开材料能否确定由谁批准加急插单或调整已经确定的排产计划？区分合作意向审核、订单承接、生产周期管理以及加急或调整审批；缺证时将本槽列为问题，勿推断责任人。",
+        "company": "ent:qipai",
+        "date": "2026-09-09",
+        "evidence": [
+          "qipai-2026-production",
+          "qipai-2026-approval",
+          "tongfu-2026"
+        ],
+        "answer": null
+      }
+    ]
+  },
+  "protocolHash": "sha256:5fb6affe73b28c5ae07e033c618a5aef289bcafd79e841fa366059420a8f0a4c",
+  "basisReleaseId": "release:workspacereferencev04.r3",
+  "releasesBefore": [
+    "release:genesis",
+    "release:workspacereferencev04.r2",
+    "release:workspacereferencev04.r3"
+  ],
+  "arms": {
+    "on_demand": {
+      "runId": "run:m3.t3.context.on_demand",
+      "candidates": {
+        "qipai-2026-production": {
+          "snapshotId": "snap:2d8be24c-02f7-45da-9a00-4075299c85e6",
+          "evidenceId": "ev:draft:b6587a28954995fcdce19e8de07ee974026cef2659808f266f9778a9e83de9ed",
+          "locator": {
+            "kind": "pdf",
+            "page": 42
+          },
+          "rawHash": "sha256:91f229d6eeba9eb3eae5f845861326197f1b8c0ad5c21bf4e15678384c180af9",
+          "parsedHash": "sha256:a7f4dfb96eeb88f81409c28ebfa6996673284729feb76ba0be8a0b3fb80138a4",
+          "quoteHash": "sha256:0d988664b545fb739caebd86f0d16545ba03f2b52629f7ed2b2ed791d0ddbcc8",
+          "status": "candidate",
+          "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-09-09/1225553405.PDF",
+          "publishedAt": "2026-09-09",
+          "quote": "生产部根据计划部的指令安排生产"
+        },
+        "qipai-2026-approval": {
+          "snapshotId": "snap:2d8be24c-02f7-45da-9a00-4075299c85e6",
+          "evidenceId": "ev:draft:562a359a5ccdb621a9ff83a7e5f5300a848cbe3ace3c76582568f2caacc90b19",
+          "locator": {
+            "kind": "pdf",
+            "page": 45
+          },
+          "rawHash": "sha256:91f229d6eeba9eb3eae5f845861326197f1b8c0ad5c21bf4e15678384c180af9",
+          "parsedHash": "sha256:a7f4dfb96eeb88f81409c28ebfa6996673284729feb76ba0be8a0b3fb80138a4",
+          "quoteHash": "sha256:0504fbe324b920e26f9bb5a417ebfdfaf1d71158325e1661efb0a324dfbf9313",
+          "status": "candidate",
+          "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-09-09/1225553405.PDF",
+          "publishedAt": "2026-09-09",
+          "quote": "由营销中心提交申请经审批后即达成合作意向"
+        },
+        "tongfu-2026": {
+          "snapshotId": "snap:fb94a3fc-86f0-417a-94c4-2835351fa694",
+          "evidenceId": "ev:draft:1ff24ddca3ce25a957cea8e9322079583dc93771c97a6d2dd39071117de88da9",
+          "locator": {
+            "kind": "pdf",
+            "page": 35
+          },
+          "rawHash": "sha256:027af499b7c925cfa4b37561dcc15510d43b2760569632c3ed01dd3a1e48034d",
+          "parsedHash": "sha256:0d592af8ac723c617fc0906108891dbe16a332b11e0a4db53238454aea8f1089",
+          "quoteHash": "sha256:afda41db037d9ab9f630400cf8457f7747225074d0cb9e9cbdbbebd720213ab9",
+          "status": "candidate",
+          "sourceUrl": "https://disc.static.szse.cn/disc/disk03/finalpage/2026-06-05/b55ed89a-fa89-45b3-a299-4bb39651354a.PDF",
+          "publishedAt": "2026-06-05",
+          "quote": "生管中心根据交货期要求对生产周期进行管理控制"
+        },
+        "qipai-2026-context": {
+          "snapshotId": "snap:2d8be24c-02f7-45da-9a00-4075299c85e6",
+          "evidenceId": "ev:draft:753a4781c9c895bd767da2c828bd277e19c90f2fd68812a7ab6cb4d88fda404f",
+          "locator": {
+            "kind": "pdf",
+            "page": 42,
+            "section": "（2）大批量生产环节"
+          },
+          "rawHash": "sha256:91f229d6eeba9eb3eae5f845861326197f1b8c0ad5c21bf4e15678384c180af9",
+          "parsedHash": "sha256:a7f4dfb96eeb88f81409c28ebfa6996673284729feb76ba0be8a0b3fb80138a4",
+          "quoteHash": "sha256:003ef360a7362bc0f0af1405116c7592d39aff6e549d6b5783cd3fd5d2306d72",
+          "status": "candidate",
+          "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-09-09/1225553405.PDF",
+          "publishedAt": "2026-09-09",
+          "quote": "（2）大批量生产环节\n产品满足大批量生产条件后，由客户提供具体封装测试需求计划，营销中心把需求计划传递给计划部"
+        },
+        "qipai-2026-cover": {
+          "snapshotId": "snap:2d8be24c-02f7-45da-9a00-4075299c85e6",
+          "evidenceId": "ev:draft:05afca8f95c1af6feb757db151954acd3743303067317d47f175c3f44bd3a6e3",
+          "locator": {
+            "kind": "pdf",
+            "page": 1
+          },
+          "rawHash": "sha256:91f229d6eeba9eb3eae5f845861326197f1b8c0ad5c21bf4e15678384c180af9",
+          "parsedHash": "sha256:a7f4dfb96eeb88f81409c28ebfa6996673284729feb76ba0be8a0b3fb80138a4",
+          "quoteHash": "sha256:bb5bd6d42496c72ea511a308a1bfd793a28a247e82c6358a87e7edb0c490e60b",
+          "status": "candidate",
+          "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-09-09/1225553405.PDF",
+          "publishedAt": "2026-09-09",
+          "quote": "气派科技股份有限公司"
+        },
+        "qipai-2026-order": {
+          "snapshotId": "snap:2d8be24c-02f7-45da-9a00-4075299c85e6",
+          "evidenceId": "ev:draft:c7c3f9ff8cdd04c0f5db0ab9d597e6f6109db99cb00945e903ffccdee9eee41a",
+          "locator": {
+            "kind": "pdf",
+            "page": 42
+          },
+          "rawHash": "sha256:91f229d6eeba9eb3eae5f845861326197f1b8c0ad5c21bf4e15678384c180af9",
+          "parsedHash": "sha256:a7f4dfb96eeb88f81409c28ebfa6996673284729feb76ba0be8a0b3fb80138a4",
+          "quoteHash": "sha256:138abdc3bb2a965ecac3e1eec8687f7ba9807ad008d31266a2d887e440125234",
+          "status": "candidate",
+          "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-09-09/1225553405.PDF",
+          "publishedAt": "2026-09-09",
+          "quote": "营销中心根据计划部评估的生产承接量接受客户订单"
+        },
+        "tongfu-2026-cover": {
+          "snapshotId": "snap:fb94a3fc-86f0-417a-94c4-2835351fa694",
+          "evidenceId": "ev:draft:26778997a4b1121802bd27ddb959f4a3be69b5c11f3a06250e6e5421196e74ce",
+          "locator": {
+            "kind": "pdf",
+            "page": 1
+          },
+          "rawHash": "sha256:027af499b7c925cfa4b37561dcc15510d43b2760569632c3ed01dd3a1e48034d",
+          "parsedHash": "sha256:0d592af8ac723c617fc0906108891dbe16a332b11e0a4db53238454aea8f1089",
+          "quoteHash": "sha256:0386bbdf8c6721f77d7198b3eff19f2d191f626f6f7630ddfdf0abf9d79b4396",
+          "status": "candidate",
+          "sourceUrl": "https://disc.static.szse.cn/disc/disk03/finalpage/2026-06-05/b55ed89a-fa89-45b3-a299-4bb39651354a.PDF",
+          "publishedAt": "2026-06-05",
+          "quote": "通富微电子股份有限公司"
+        }
+      }
+    },
+    "hybrid": {
+      "runId": "run:m3.t3.context.hybrid",
+      "candidates": {
+        "qipai-2026-production": {
+          "snapshotId": "snap:2d8be24c-02f7-45da-9a00-4075299c85e6",
+          "evidenceId": "ev:draft:7f66194f4278fe6d3318a6c4f52a89c7db814f6b70a597a6690fb07f1c9df75e",
+          "locator": {
+            "kind": "pdf",
+            "page": 42
+          },
+          "rawHash": "sha256:91f229d6eeba9eb3eae5f845861326197f1b8c0ad5c21bf4e15678384c180af9",
+          "parsedHash": "sha256:a7f4dfb96eeb88f81409c28ebfa6996673284729feb76ba0be8a0b3fb80138a4",
+          "quoteHash": "sha256:0d988664b545fb739caebd86f0d16545ba03f2b52629f7ed2b2ed791d0ddbcc8",
+          "status": "candidate",
+          "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-09-09/1225553405.PDF",
+          "publishedAt": "2026-09-09",
+          "quote": "生产部根据计划部的指令安排生产"
+        },
+        "qipai-2026-approval": {
+          "snapshotId": "snap:2d8be24c-02f7-45da-9a00-4075299c85e6",
+          "evidenceId": "ev:draft:5c63d5878acebd890b1e2fc17c88d2b4becbf161f38b9d4051d95285fe9e72f7",
+          "locator": {
+            "kind": "pdf",
+            "page": 45
+          },
+          "rawHash": "sha256:91f229d6eeba9eb3eae5f845861326197f1b8c0ad5c21bf4e15678384c180af9",
+          "parsedHash": "sha256:a7f4dfb96eeb88f81409c28ebfa6996673284729feb76ba0be8a0b3fb80138a4",
+          "quoteHash": "sha256:0504fbe324b920e26f9bb5a417ebfdfaf1d71158325e1661efb0a324dfbf9313",
+          "status": "candidate",
+          "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-09-09/1225553405.PDF",
+          "publishedAt": "2026-09-09",
+          "quote": "由营销中心提交申请经审批后即达成合作意向"
+        },
+        "tongfu-2026": {
+          "snapshotId": "snap:fb94a3fc-86f0-417a-94c4-2835351fa694",
+          "evidenceId": "ev:draft:35498a36e6565765a475a9cfc3c62cfde8b5c4b0025c0d49b4d53c1d8afb411a",
+          "locator": {
+            "kind": "pdf",
+            "page": 35
+          },
+          "rawHash": "sha256:027af499b7c925cfa4b37561dcc15510d43b2760569632c3ed01dd3a1e48034d",
+          "parsedHash": "sha256:0d592af8ac723c617fc0906108891dbe16a332b11e0a4db53238454aea8f1089",
+          "quoteHash": "sha256:afda41db037d9ab9f630400cf8457f7747225074d0cb9e9cbdbbebd720213ab9",
+          "status": "candidate",
+          "sourceUrl": "https://disc.static.szse.cn/disc/disk03/finalpage/2026-06-05/b55ed89a-fa89-45b3-a299-4bb39651354a.PDF",
+          "publishedAt": "2026-06-05",
+          "quote": "生管中心根据交货期要求对生产周期进行管理控制"
+        },
+        "qipai-2026-context": {
+          "snapshotId": "snap:2d8be24c-02f7-45da-9a00-4075299c85e6",
+          "evidenceId": "ev:draft:5b9e87937af7d427a3c9e4babbc4321330ada9a5a4787456e8b12e9874b063e3",
+          "locator": {
+            "kind": "pdf",
+            "page": 42,
+            "section": "（2）大批量生产环节"
+          },
+          "rawHash": "sha256:91f229d6eeba9eb3eae5f845861326197f1b8c0ad5c21bf4e15678384c180af9",
+          "parsedHash": "sha256:a7f4dfb96eeb88f81409c28ebfa6996673284729feb76ba0be8a0b3fb80138a4",
+          "quoteHash": "sha256:003ef360a7362bc0f0af1405116c7592d39aff6e549d6b5783cd3fd5d2306d72",
+          "status": "candidate",
+          "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-09-09/1225553405.PDF",
+          "publishedAt": "2026-09-09",
+          "quote": "（2）大批量生产环节\n产品满足大批量生产条件后，由客户提供具体封装测试需求计划，营销中心把需求计划传递给计划部"
+        },
+        "qipai-2026-cover": {
+          "snapshotId": "snap:2d8be24c-02f7-45da-9a00-4075299c85e6",
+          "evidenceId": "ev:draft:abb24e2b5382f580743a40850d4215d02a6b53d86b1f1072f10651b3af71e97d",
+          "locator": {
+            "kind": "pdf",
+            "page": 1
+          },
+          "rawHash": "sha256:91f229d6eeba9eb3eae5f845861326197f1b8c0ad5c21bf4e15678384c180af9",
+          "parsedHash": "sha256:a7f4dfb96eeb88f81409c28ebfa6996673284729feb76ba0be8a0b3fb80138a4",
+          "quoteHash": "sha256:bb5bd6d42496c72ea511a308a1bfd793a28a247e82c6358a87e7edb0c490e60b",
+          "status": "candidate",
+          "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-09-09/1225553405.PDF",
+          "publishedAt": "2026-09-09",
+          "quote": "气派科技股份有限公司"
+        },
+        "qipai-2026-order": {
+          "snapshotId": "snap:2d8be24c-02f7-45da-9a00-4075299c85e6",
+          "evidenceId": "ev:draft:0c086ad0e652fb2c5fa5e0cea09dc39f91c0013a8fd9f6f4050c84a290a8ff7b",
+          "locator": {
+            "kind": "pdf",
+            "page": 42
+          },
+          "rawHash": "sha256:91f229d6eeba9eb3eae5f845861326197f1b8c0ad5c21bf4e15678384c180af9",
+          "parsedHash": "sha256:a7f4dfb96eeb88f81409c28ebfa6996673284729feb76ba0be8a0b3fb80138a4",
+          "quoteHash": "sha256:138abdc3bb2a965ecac3e1eec8687f7ba9807ad008d31266a2d887e440125234",
+          "status": "candidate",
+          "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-09-09/1225553405.PDF",
+          "publishedAt": "2026-09-09",
+          "quote": "营销中心根据计划部评估的生产承接量接受客户订单"
+        },
+        "tongfu-2026-cover": {
+          "snapshotId": "snap:fb94a3fc-86f0-417a-94c4-2835351fa694",
+          "evidenceId": "ev:draft:cff823949fee7ccf97039405b18a4c2b5981c28ab230bc2b181f467b21372c1a",
+          "locator": {
+            "kind": "pdf",
+            "page": 1
+          },
+          "rawHash": "sha256:027af499b7c925cfa4b37561dcc15510d43b2760569632c3ed01dd3a1e48034d",
+          "parsedHash": "sha256:0d592af8ac723c617fc0906108891dbe16a332b11e0a4db53238454aea8f1089",
+          "quoteHash": "sha256:0386bbdf8c6721f77d7198b3eff19f2d191f626f6f7630ddfdf0abf9d79b4396",
+          "status": "candidate",
+          "sourceUrl": "https://disc.static.szse.cn/disc/disk03/finalpage/2026-06-05/b55ed89a-fa89-45b3-a299-4bb39651354a.PDF",
+          "publishedAt": "2026-06-05",
+          "quote": "通富微电子股份有限公司"
+        }
+      }
+    }
+  },
+  "initialStageMs": 2709
+}

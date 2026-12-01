@@ -1,0 +1,253 @@
+{
+  "releaseId": "release:workspacereferencev04.r2",
+  "results": [
+    {
+      "search": {
+        "releaseId": "release:workspacereferencev04.r2",
+        "items": [
+          {
+            "claimId": "claim:reference-v04.juxin-planning-section",
+            "revision": 1,
+            "claimType": "descriptive",
+            "scopeMatch": "unknown",
+            "lifecycleStatus": "published",
+            "hasAdmittedSupport": true,
+            "countsForCoverage": false,
+            "matchScore": 14,
+            "matchReasons": [
+              "text:钜芯",
+              "text:芯科",
+              "text:科技",
+              "text:技计",
+              "text:计划",
+              "text:划科",
+              "text:钜芯科技计划科"
+            ],
+            "matchedEntities": [
+              {
+                "entityId": "unit:juxin.planning",
+                "canonicalName": "钜芯科技计划科"
+              },
+              {
+                "entityId": "unit:juxin.materials",
+                "canonicalName": "钜芯科技资材部"
+              }
+            ]
+          },
+          {
+            "claimId": "claim:reference-v04.qipai-planning-department",
+            "revision": 1,
+            "claimType": "descriptive",
+            "scopeMatch": "unknown",
+            "lifecycleStatus": "published",
+            "hasAdmittedSupport": true,
+            "countsForCoverage": false,
+            "matchScore": 6,
+            "matchReasons": [
+              "text:科技",
+              "text:技计",
+              "text:计划"
+            ],
+            "matchedEntities": [
+              {
+                "entityId": "ent:qipai",
+                "canonicalName": "气派科技股份有限公司"
+              },
+              {
+                "entityId": "unit:qipai.planning",
+                "canonicalName": "气派科技计划部"
+              }
+            ]
+          }
+        ]
+      },
+      "trace": {
+        "claimId": "claim:reference-v04.juxin-planning-section",
+        "releaseId": "release:workspacereferencev04.r2",
+        "revision": 1,
+        "lifecycleStatus": "published",
+        "claimType": "descriptive",
+        "scope": {
+          "dimensions": {
+            "enterprise": {
+              "status": "specified",
+              "values": [
+                "ent:juxin"
+              ]
+            },
+            "industry": {
+              "status": "unknown"
+            },
+            "archetype": {
+              "status": "unknown"
+            },
+            "jurisdiction": {
+              "status": "unknown"
+            }
+          },
+          "valid_time": {
+            "status": "specified",
+            "valid_from": "2024-12-11",
+            "valid_to": "2024-12-11",
+            "knowledge_cutoff": "2024-12-11"
+          }
+        },
+        "expression": {
+          "kind": "triple",
+          "subject": {
+            "entity_id": "unit:juxin.planning",
+            "entity_type": "OrganizationUnit"
+          },
+          "predicate": "part_of",
+          "object": {
+            "entity_id": "unit:juxin.materials",
+            "entity_type": "OrganizationUnit"
+          }
+        },
+        "evidence": [
+          {
+            "binding_id": "binding:reference-v04.juxin-planning-section",
+            "evidence_id": "ev:reference-v04.juxin",
+            "relationship": "supports",
+            "original_text": "资材部下设计划科、采购科和仓管科",
+            "uri": "https://pdf.dfcfw.com/pdf/H2_AN202412111641258264_1.pdf",
+            "snapshot_id": "snap:d08fe1fc-bb54-44cc-ba07-1ffee45ea3ff",
+            "locator": {
+              "kind": "pdf",
+              "page": 67,
+              "section": "部门职责表，序号 4，资材部"
+            },
+            "content_hash": "sha256:e4c4ecd6eecd50774baa71732ddb9faec4fd56a53203c7248e6509b4be4d6f8d",
+            "raw_hash": "sha256:47fd87d717d36b81e065fef35a8657411e28f73a248ba8dfd2f8e10a2d097205",
+            "parsed_hash": "sha256:e4c4ecd6eecd50774baa71732ddb9faec4fd56a53203c7248e6509b4be4d6f8d",
+            "quote_hash": "sha256:192710d2f33aaa7e8a491f515eb458f0d92eb620957b1d3f893ce1c6eb2871a3"
+          }
+        ]
+      }
+    },
+    {
+      "search": {
+        "releaseId": "release:workspacereferencev04.r2",
+        "items": [
+          {
+            "claimId": "claim:reference-v04.qipai-planning-department",
+            "revision": 1,
+            "claimType": "descriptive",
+            "scopeMatch": "unknown",
+            "lifecycleStatus": "published",
+            "hasAdmittedSupport": true,
+            "countsForCoverage": false,
+            "matchScore": 14,
+            "matchReasons": [
+              "text:气派",
+              "text:派科",
+              "text:科技",
+              "text:技计",
+              "text:计划",
+              "text:划部",
+              "text:气派科技计划部"
+            ],
+            "matchedEntities": [
+              {
+                "entityId": "ent:qipai",
+                "canonicalName": "气派科技股份有限公司"
+              },
+              {
+                "entityId": "unit:qipai.planning",
+                "canonicalName": "气派科技计划部"
+              }
+            ]
+          },
+          {
+            "claimId": "claim:reference-v04.juxin-planning-section",
+            "revision": 1,
+            "claimType": "descriptive",
+            "scopeMatch": "unknown",
+            "lifecycleStatus": "published",
+            "hasAdmittedSupport": true,
+            "countsForCoverage": false,
+            "matchScore": 6,
+            "matchReasons": [
+              "text:科技",
+              "text:技计",
+              "text:计划"
+            ],
+            "matchedEntities": [
+              {
+                "entityId": "unit:juxin.planning",
+                "canonicalName": "钜芯科技计划科"
+              },
+              {
+                "entityId": "unit:juxin.materials",
+                "canonicalName": "钜芯科技资材部"
+              }
+            ]
+          }
+        ]
+      },
+      "trace": {
+        "claimId": "claim:reference-v04.qipai-planning-department",
+        "releaseId": "release:workspacereferencev04.r2",
+        "revision": 1,
+        "lifecycleStatus": "published",
+        "claimType": "descriptive",
+        "scope": {
+          "dimensions": {
+            "enterprise": {
+              "status": "specified",
+              "values": [
+                "ent:qipai"
+              ]
+            },
+            "industry": {
+              "status": "unknown"
+            },
+            "archetype": {
+              "status": "unknown"
+            },
+            "jurisdiction": {
+              "status": "unknown"
+            }
+          },
+          "valid_time": {
+            "status": "specified",
+            "valid_from": "2025-11-20",
+            "valid_to": "2025-11-20",
+            "knowledge_cutoff": "2025-11-20"
+          }
+        },
+        "expression": {
+          "kind": "triple",
+          "subject": {
+            "entity_id": "ent:qipai",
+            "entity_type": "Enterprise"
+          },
+          "predicate": "has_organization_unit",
+          "object": {
+            "entity_id": "unit:qipai.planning",
+            "entity_type": "OrganizationUnit"
+          }
+        },
+        "evidence": [
+          {
+            "binding_id": "binding:reference-v04.qipai-planning-department",
+            "evidence_id": "ev:reference-v04.qipai",
+            "relationship": "supports",
+            "original_text": "公司设置采购部、计划部等部门",
+            "uri": "https://static.cninfo.com.cn/finalpage/2025-11-20/1224814606.PDF",
+            "snapshot_id": "snap:f31559fb-92e4-41be-8992-9886142388d9",
+            "locator": {
+              "kind": "pdf",
+              "page": 36,
+              "section": "采购模式"
+            },
+            "content_hash": "sha256:0faa499a7fd3fc0477be45ef34a781b926e2df03114cc9c81863ee4129ebe7c8",
+            "raw_hash": "sha256:a773b675a631e7141055679a225345cdcd902ecdc4b85da30e56ead14e06b0db",
+            "parsed_hash": "sha256:0faa499a7fd3fc0477be45ef34a781b926e2df03114cc9c81863ee4129ebe7c8",
+            "quote_hash": "sha256:3bcac45be16e15bb634c034f8ff57df218b1781157f49784c48c3e9c6cd2e7cc"
+          }
+        ]
+      }
+    }
+  ]
+}

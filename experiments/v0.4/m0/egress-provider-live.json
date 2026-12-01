@@ -1,0 +1,103 @@
+{
+  "workspaceDir": "/tmp/ik-egress-probe-nWfKpy",
+  "results": [
+    {
+      "name": "default-deny",
+      "success": false,
+      "code": "UNAUTHORIZED",
+      "message": "域名 static.cninfo.com.cn 不在 allowlist 内"
+    },
+    {
+      "name": "loopback-deny",
+      "success": false,
+      "code": "UNAUTHORIZED",
+      "message": "域名 127.0.0.1 不在 allowlist 内"
+    },
+    {
+      "name": "dns-local-deny",
+      "success": false,
+      "code": "UNAUTHORIZED",
+      "message": "fetch 失败: DNS returned a disallowed address"
+    },
+    {
+      "name": "byte-cap",
+      "success": false,
+      "code": "RESPONSE_TOO_LARGE",
+      "message": "fetch 失败: Response exceeds configured byte limit"
+    },
+    {
+      "name": "deadline",
+      "success": false,
+      "code": "DEADLINE_EXCEEDED",
+      "message": "fetch 失败: fetch deadline exceeded"
+    },
+    {
+      "name": "redirect",
+      "success": false,
+      "code": "UNAUTHORIZED",
+      "message": "fetch 失败: HTTP redirects denied"
+    },
+    {
+      "name": "qipai",
+      "success": true,
+      "snapshotId": "snap:ddab26f1-9a37-4f24-96ef-a9af85e0ebb3",
+      "rawHash": "sha256:a773b675a631e7141055679a225345cdcd902ecdc4b85da30e56ead14e06b0db",
+      "parsedHash": "sha256:0faa499a7fd3fc0477be45ef34a781b926e2df03114cc9c81863ee4129ebe7c8",
+      "physicalPages": 112,
+      "textAvailable": true
+    },
+    {
+      "name": "juxin",
+      "success": true,
+      "snapshotId": "snap:74ff8afe-06a7-4f0a-96e8-dc04325f83c3",
+      "rawHash": "sha256:47fd87d717d36b81e065fef35a8657411e28f73a248ba8dfd2f8e10a2d097205",
+      "parsedHash": "sha256:e4c4ecd6eecd50774baa71732ddb9faec4fd56a53203c7248e6509b4be4d6f8d",
+      "physicalPages": 263,
+      "textAvailable": true
+    }
+  ],
+  "ledger": [
+    {
+      "subject": "fetch",
+      "status": "settled",
+      "reserved_amount": 1,
+      "settled_amount": 1,
+      "usage_known": 0
+    },
+    {
+      "subject": "fetch",
+      "status": "settled",
+      "reserved_amount": 1,
+      "settled_amount": 1,
+      "usage_known": 0
+    },
+    {
+      "subject": "fetch",
+      "status": "settled",
+      "reserved_amount": 1,
+      "settled_amount": 1,
+      "usage_known": 0
+    },
+    {
+      "subject": "fetch",
+      "status": "settled",
+      "reserved_amount": 1,
+      "settled_amount": 1,
+      "usage_known": 0
+    },
+    {
+      "subject": "fetch",
+      "status": "settled",
+      "reserved_amount": 1,
+      "settled_amount": 1,
+      "usage_known": 1
+    },
+    {
+      "subject": "fetch",
+      "status": "settled",
+      "reserved_amount": 1,
+      "settled_amount": 1,
+      "usage_known": 1
+    }
+  ]
+}

@@ -23,6 +23,19 @@ function closureOf(values, closure) {
 
 export { isWithin, valuesSubset } from './scope-subset.mjs'
 
+function matchTime(claim, query) {
+  if (!claim && !query) return 'exact'
+  if (query?.status !== 'specified' || !query.valid_from) return 'unknown'
+  if (claim?.status === 'any') return 'compatible'
+  if (claim?.status !== 'specified' || !claim.valid_from) return 'unknown'
+  const claimEnd = claim.valid_to ?? '9999-12-31'
+  const queryEnd = query.valid_to ?? '9999-12-31'
+  if (queryEnd < claim.valid_from || claimEnd < query.valid_from) return 'incompatible'
+  if (claim.valid_from === query.valid_from && claimEnd === queryEnd) return 'exact'
+  if (claim.valid_from <= query.valid_from && queryEnd <= claimEnd) return 'compatible'
+  return 'partial'
+}
+
 function matchDimension(c, q, closure) {
   if (!q || q.status === 'unknown' || q.status === 'any') return 'unknown'
   if (!c || c.status === 'unknown') return 'unknown'
@@ -48,7 +61,7 @@ export function matchScope(C, Q, closure = () => []) {
   const cd = C?.dimensions ?? C ?? {}
   const qd = Q?.dimensions ?? Q ?? {}
   const keys = new Set([...Object.keys(cd), ...Object.keys(qd)])
-  let worst = 'exact'
+  let worst = matchTime(C?.valid_time, Q?.valid_time)
   for (const k of keys) {
     const m = matchDimension(cd[k], qd[k], closure)
     if (SCOPE_MATCH_RANK[m] > SCOPE_MATCH_RANK[worst]) worst = m

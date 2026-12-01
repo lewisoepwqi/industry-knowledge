@@ -1,11 +1,12 @@
 import test from 'node:test'
+import { DatabaseSync } from 'node:sqlite'
 import assert from 'node:assert/strict'
 import { mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 
 import * as plugin from '../../../../src/plugin/index.mjs'
-import { openStore, bootstrapGenesis } from '../../../../src/core/store.mjs'
+import { openStore, bootstrapGenesis, migrate } from '../../../../src/core/store.mjs'
 import { createGateRunner } from '../../../../src/core/gates.mjs'
 import { createPublisher } from '../../../../src/core/publish.mjs'
 import { addScope, addClaim, addEvidenceBundle, addBinding, addPatch, gateAll, T0, WS, TASK, RUN } from '../p2a1/fixture.mjs'
@@ -40,7 +41,7 @@ function makeCtx({ guardThrows = false, extraTools = [] } = {}) {
 
 test('DSH plugin: host 模式只注册只读工具，不注册写工具', async () => {
   assert.equal(plugin.name, 'dsh-industry-knowledge')
-  assert.deepEqual(plugin.inject, ['tools', 'subagents'])
+  assert.deepEqual(plugin.inject, ['tools', 'subagents', 'agents'])
 
   const { ctx, state } = makeCtx()
   plugin.apply(ctx, { mode: 'host' })
@@ -123,5 +124,58 @@ test('DSH plugin: 角色模式 guard 注册失败抛 ISOLATION_UNAVAILABLE', () 
       () => plugin.apply(ctx, { mode }),
       (e) => e.code === 'ISOLATION_UNAVAILABLE',
     )
+  }
+})
+
+test('M0 plugin rejects an old database without migrating it', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'ik-old-schema-'))
+  const dbPath = join(dir, 'knowledge.sqlite')
+  const { ctx, state, dispose } = makeCtx()
+  const db = new DatabaseSync(dbPath)
+  try {
+    migrate(db, 6)
+    plugin.apply(ctx, { dbPath, workspaceId: WS })
+    await assert.rejects(state.defs.get('knowledge_search').execute({ query: '计划部' }), { code: 'QUERY_SCHEMA_UNSUPPORTED' })
+    assert.equal(db.prepare('PRAGMA user_version').get().user_version, 6)
+  } finally {
+    dispose()
+    db.close()
+    rmSync(dir, { recursive: true, force: true })
+  }
+})
+
+test('the unified tool rejects self-reported and unregistered research identities', async () => {
+  const { ctx, state, dispose } = makeCtx()
+  const parent = { id: 'session:approved' }
+  ctx.agents = { get: id => id === parent.id ? parent : undefined }
+  try {
+    plugin.apply(ctx, { mode: 'host', research: { sessionId: parent.id, runId: RUN, workspaceDir: '/tmp' } })
+    const tool = state.defs.get('industry_knowledge')
+    await assert.rejects(tool.execute({ action: 'research', sessionId: parent.id }, {}), { code: 'UNAUTHORIZED' })
+    await assert.rejects(tool.execute({ action: 'research' }, { agent: { ...parent } }), { code: 'UNAUTHORIZED' })
+    await assert.rejects(tool.execute({ action: 'research' }, { agent: parent }), { code: 'WORKSPACE_NOT_CONFIGURED' })
+  } finally { dispose() }
+})
+
+test('only researcher and verifier can submit DSH structured output scoped to the calling agent', () => {
+  const currentAgent = {}
+  for (const mode of ['researcher', 'verifier', 'compiler', 'consulting']) {
+    const { ctx, state, dispose } = makeCtx()
+    const get = ctx.tools.get
+    let globalTool = false
+    ctx.tools.get = (name, agent) => name === 'structured_output'
+      ? (agent === currentAgent || globalTool ? { name } : undefined)
+      : get(name, agent)
+    try {
+      plugin.apply(ctx, { mode })
+      const execution = { name: 'structured_output', agent: currentAgent }
+      const permitted = mode === 'researcher' || mode === 'verifier'
+      assert.equal(state.guard(execution)?.info.code, permitted ? undefined : 'UNAUTHORIZED')
+      assert.equal(state.guard({ name: 'structured_output' })?.info.code, 'UNAUTHORIZED')
+      globalTool = true
+      assert.equal(state.guard(execution)?.info.code, 'UNAUTHORIZED')
+    } finally {
+      dispose()
+    }
   }
 })

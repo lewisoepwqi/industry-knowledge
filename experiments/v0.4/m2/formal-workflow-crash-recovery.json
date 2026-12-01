@@ -1,0 +1,17 @@
+{
+  "runs": [
+    {
+      "runId": "run:reference-v04",
+      "state": "committing",
+      "lastEvent": "release_committed",
+      "auditGap": false,
+      "committingVerdict": "committed",
+      "action": "none"
+    }
+  ],
+  "budgetReaped": 0,
+  "gcCandidates": [],
+  "agentDispatchesToReconcile": [],
+  "modelDispatchesToReconcile": [],
+  "outboundDispatchesToReconcile": []
+}

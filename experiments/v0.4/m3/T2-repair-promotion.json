@@ -1,0 +1,51 @@
+{
+  "workspaceDir": "/tmp/ik-v04-m3.1mZlH4",
+  "workspaceId": "workspace:reference-v04",
+  "runId": "run:m3.t2.context.hybrid",
+  "definitions": [
+    {
+      "id": "qipai-planning-department-2026",
+      "slotId": "S-1",
+      "enterprise": {
+        "entity_id": "ent:qipai",
+        "entity_type": "Enterprise",
+        "name": "气派科技股份有限公司"
+      },
+      "subject": {
+        "entity_id": "ent:qipai",
+        "entity_type": "Enterprise",
+        "name": "气派科技股份有限公司"
+      },
+      "object": {
+        "entity_id": "unit:qipai.planning",
+        "entity_type": "OrganizationUnit",
+        "name": "气派科技计划部"
+      },
+      "predicate": "has_organization_unit",
+      "evidenceId": "ev:draft:2f7bb03b66612ed10f74656fdc242636960510206218333b6682fa63ade91e86",
+      "sourceProof": [
+        {
+          "locator": {
+            "kind": "pdf",
+            "page": 1
+          },
+          "quote": "气派科技股份有限公司"
+        },
+        {
+          "locator": {
+            "kind": "pdf",
+            "page": 1
+          },
+          "quote": "募集说明书"
+        },
+        {
+          "locator": {
+            "kind": "pdf",
+            "page": 42
+          },
+          "quote": "（2）大批量生产环节"
+        }
+      ]
+    }
+  ]
+}

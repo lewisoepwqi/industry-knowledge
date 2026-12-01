@@ -69,7 +69,44 @@ export function createRecovery({ db, workspaceId, clock = () => new Date().toISO
       }
     }
 
-    return { runs: report, budgetReaped, gcCandidates }
+    const agentDispatchesToReconcile = db.prepare(`
+      SELECT l.ledger_id AS ledgerId, l.run_id AS runId, l.call_key AS callKey,
+             l.status, l.reserved_at AS reservedAt
+        FROM budget_ledger_v2 l
+       WHERE l.workspace_id=? AND l.subject='agent_invocation'
+         AND (l.status IN ('reserved', 'expired_unknown') OR EXISTS (
+           SELECT 1 FROM events e WHERE e.workspace_id=l.workspace_id AND e.run_id=l.run_id
+             AND e.event_type='agent_invocation_result_unknown'
+             AND json_extract(e.payload_json, '$.ledgerId')=l.ledger_id
+         ))
+       ORDER BY l.reserved_at, l.ledger_id
+    `).all(workspaceId)
+
+    const modelDispatchesToReconcile = db.prepare(`
+      SELECT l.ledger_id AS ledgerId, l.run_id AS runId, l.call_key AS callKey,
+             l.status, l.reserved_at AS reservedAt,
+             json_extract(e.payload_json,'$.sessionId') AS sessionId,
+             json_extract(e.payload_json,'$.provider') AS provider,
+             json_extract(e.payload_json,'$.providerRequestId') AS providerRequestId,
+             json_extract(e.payload_json,'$.providerResponseId') AS providerResponseId
+        FROM budget_ledger_v2 l
+        LEFT JOIN events e ON e.workspace_id=l.workspace_id AND e.run_id=l.run_id
+          AND e.event_type='model_dispatch_receipt' AND json_extract(e.payload_json,'$.ledgerId')=l.ledger_id
+       WHERE l.workspace_id=? AND l.subject='llm_call' AND l.usage_known=0
+       ORDER BY l.reserved_at, l.ledger_id
+    `).all(workspaceId)
+
+    const outboundDispatchesToReconcile = db.prepare(`
+      SELECT ledger_id AS ledgerId, run_id AS runId, subject, call_key AS callKey, status,
+             reserved_at AS reservedAt
+        FROM budget_ledger_v2
+       WHERE workspace_id=? AND subject IN ('search','fetch')
+         AND (status IN ('reserved','expired_unknown') OR usage_known=0)
+       ORDER BY reserved_at, ledger_id
+    `).all(workspaceId)
+
+    return { runs: report, budgetReaped, gcCandidates, agentDispatchesToReconcile,
+      modelDispatchesToReconcile, outboundDispatchesToReconcile }
   }
 
   return { scan }

@@ -1,0 +1,34 @@
+{
+  "claim_id": "claim:reference-v04.qipai-planning-department",
+  "revision": 1,
+  "schema_version": "1.0.0",
+  "claim_type": "descriptive",
+  "expression": {
+    "kind": "triple",
+    "subject": {
+      "entity_id": "ent:qipai",
+      "entity_type": "Enterprise"
+    },
+    "predicate": "has_organization_unit",
+    "object": {
+      "entity_id": "unit:qipai.planning",
+      "entity_type": "OrganizationUnit"
+    }
+  },
+  "polarity": "positive",
+  "modality": "actual",
+  "causal_claim": false,
+  "scope_id": "scope:reference-v04.qipai-planning-department",
+  "scope_hash": "sha256:d57e2b0402847db5f2ebdfd82e39f9df116a08113bb937f7a2a062210fd5f003",
+  "derivation": {
+    "method": "direct_extraction",
+    "premises": [],
+    "research_run_id": "run:reference-v04"
+  },
+  "lifecycle": {
+    "status": "candidate",
+    "maturity": "K0",
+    "recorded_at": "2026-12-01T04:54:08.036Z"
+  },
+  "release_kind": "reference"
+}

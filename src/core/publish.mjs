@@ -111,10 +111,10 @@ export function createPublisher({
   }
 
   function scopeOf(scopeId) {
-    const row = db.prepare('SELECT dimensions_json FROM scopes WHERE scope_id=? AND workspace_id=?').get(scopeId, workspaceId)
+    const row = db.prepare('SELECT dimensions_json, valid_time_json FROM scopes WHERE scope_id=? AND workspace_id=?').get(scopeId, workspaceId)
     if (!row) return null
     const d = json(row.dimensions_json, {})
-    return { dimensions: d.dimensions ?? d }
+    return { dimensions: d.dimensions ?? d, valid_time: json(row.valid_time_json) }
   }
 
   /** 节点可用性（closure.md §4）：缺失/未 admitted/ provisional 一律不可用。 */
@@ -305,10 +305,12 @@ export function createPublisher({
   function checkPublishable(prepared) {
     const blocked = []
     const usedReviews = []
+    let humanReviewNeeded = false
     for (const { op, claim, binding } of prepared.claimOps) {
       const verdicts = {}
       for (const g of CLAIM_GATES) verdicts[g] = boundGate(claim.claim_id, g, binding)
       const need = reviewRequirement(op, claim, prepared.patch)
+      if (need.required) humanReviewNeeded = true
       const review = need.required ? findValidReview(op, prepared.patch, binding) : null
       if (review) usedReviews.push(review.reviewId)
       const p = publishable({
@@ -324,7 +326,7 @@ export function createPublisher({
       })
       if (!p.ok) blocked.push({ opId: op.op_id, reasons: p.reasons })
     }
-    return { blocked, usedReviews }
+    return { blocked, usedReviews, humanReviewNeeded }
   }
 
   function computeClosure(prepared) {
@@ -419,7 +421,7 @@ export function createPublisher({
       const counterBindings = counterBindingsOf(prepared.claimOps.map(({ claim }) => ({ claimId: claim.claim_id, revision: claim.revision })))
 
       // ---- 步骤 6-7：写 release 系表 ----
-      const seq = cur.seq + 1
+      const seq = db.prepare('SELECT MAX(seq) AS last FROM releases WHERE workspace_id=?').get(workspaceId).last + 1
       const releaseId = `release:${String(workspaceId).replace(/[^a-z0-9]/g, '')}.r${seq}`
       const receiptId = `receipt:${String(patchId).replace(/[^a-z0-9]/gi, '_')}.${seq}`
       const idemId = `idem:${String(workspaceId).replace(/[^a-z0-9]/g, '')}.${seq}`
@@ -509,9 +511,25 @@ export function createPublisher({
    * stateAt(R)（release-model.md §3）：完整 release 视图，见 src/core/release-view.mjs。
    * 只读 chain(R) 的不可变行；不读 current_release / claims 当前状态。
    */
+  function preview({ patchId, approvedOpIds }) {
+    const { patch, ops: allOps } = getPatch(patchId)
+    const ops = validateSelectedOps(patch, allOps, approvedOpIds)
+    assertPatchUsable(patch, allOps)
+    const pointer = db.prepare('SELECT release_id FROM current_release WHERE workspace_id=?').get(workspaceId)
+    if (pointer?.release_id !== patch.base_release_id) throw err('STALE_BASE', '当前发布指针已经变化')
+    const prepared = prepareOps(patch, ops)
+    const checked = checkPublishable(prepared)
+    if (checked.blocked.length === 0) computeClosure(prepared)
+    return {
+      humanReviewNeeded: checked.humanReviewNeeded,
+      publishable: checked.blocked.length === 0 && prepared.claimOps.length > 0,
+      blocked: checked.blocked,
+    }
+  }
+
   function stateAt(releaseId) {
     return createReleaseView({ db, workspaceId }).stateAt(releaseId)
   }
 
-  return { commit, stateAt }
+  return { commit, preview, stateAt }
 }

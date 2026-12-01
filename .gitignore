@@ -19,3 +19,13 @@ experiments/exp1/run-*/cache/
 # 编辑器/系统
 .DS_Store
 *.swp
+
+# 仅本地保存的披露原件和盲评原始工件
+/experiments/exp2/run-001/sources/*.pdf
+/experiments/v0.4/m4/raw/
+/experiments/v0.4/m4/pilot/*-result.json
+/experiments/v0.4/m4/reviewer/scores.csv
+/experiments/v0.4/m4/reviewer/稿件-*.md
+/experiments/v0.4/m4/private-arm-map.json
+/experiments/v0.4/m4/blind-score-summary.json
+/experiments/v0.4/m4/reviewer-packet.zip

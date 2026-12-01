@@ -1,0 +1,70 @@
+{
+  "model": {
+    "provider": "ali-bailian",
+    "model": "deepseek-v4.1-flash-1017"
+  },
+  "researchError": {
+    "message": "BUDGET_EXHAUSTED: run 层 subject=llm_call 额度不足（已用 1 + 本次 1 > 1）"
+  },
+  "findings": 0,
+  "replayMatches": false,
+  "children": [
+    {
+      "childId": "d050ac96-391e-4286-964a-f849e3878567",
+      "role": "ik-researcher",
+      "sessionArtifact": "/tmp/ik-v04-dsh.DGAbT6/sessions/_no-cwd/d050ac96-391e-4286-964a-f849e3878567/session.v4.jsonl.zstd",
+      "terminal": [
+        "completed"
+      ],
+      "modelMessages": 1
+    },
+    {
+      "childId": "fa90f50d-aa06-4178-97d3-7057828a74fb",
+      "role": "ik-verifier",
+      "sessionArtifact": "/tmp/ik-v04-dsh.DGAbT6/sessions/_no-cwd/fa90f50d-aa06-4178-97d3-7057828a74fb/session.v4.jsonl.zstd",
+      "terminal": [
+        "error"
+      ],
+      "modelMessages": 0
+    }
+  ],
+  "ledger": [
+    {
+      "subject": "agent_invocation",
+      "status": "settled",
+      "call_key": "research-draft:run:reference-v04:researcher#1",
+      "reserved_amount": 1,
+      "settled_amount": 1,
+      "usage_known": 0
+    },
+    {
+      "subject": "llm_call",
+      "status": "settled",
+      "call_key": "model:ledger:reference-v04.agent_invocation.run.1:1",
+      "reserved_amount": 1,
+      "settled_amount": 1,
+      "usage_known": 1
+    },
+    {
+      "subject": "agent_invocation",
+      "status": "settled",
+      "call_key": "research-draft:run:reference-v04:verifier#1",
+      "reserved_amount": 1,
+      "settled_amount": 1,
+      "usage_known": 0
+    }
+  ],
+  "events": [
+    {
+      "event": "agent_model_budget_blocked",
+      "payload": {
+        "role": "verifier",
+        "presetId": "ik-verifier",
+        "callKey": "research-draft:run:reference-v04:verifier",
+        "attempt": 1,
+        "ledgerId": "ledger:reference-v04.agent_invocation.run.3",
+        "errorCode": "BUDGET_EXHAUSTED"
+      }
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+TAP version 13
+# Subtest: M0 a terminal DSH provider failure is reported without a schema retry
+not ok 1 - M0 a terminal DSH provider failure is reported without a schema retry
+  ---
+  duration_ms: 1.787921
+  type: 'test'
+  location: '/home/lewis/coding/dsh-industry-knowledge/spec/v1/tests/p3a/p3a-providers.test.mjs:374:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+
+      Comparison {
+    +   code: 'INVALID_SCHEMA',
+    +   message: '角色 researcher 结构化输出校验失败（已重试 1 次）：schema mismatch'
+    -   code: 'AGENT_PROVIDER_FAILED',
+    -   message: 'No model configured'
+      }
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    code: 'AGENT_PROVIDER_FAILED'
+    message: 'No model configured'
+  actual:
+  error: '角色 researcher 结构化输出校验失败（已重试 1 次）：schema mismatch'
+  stack: |-
+    err (file:///home/lewis/coding/dsh-industry-knowledge/src/providers/agent-executor.mjs:12:58)
+    Object.invoke (file:///home/lewis/coding/dsh-industry-knowledge/src/providers/agent-executor.mjs:168:15)
+    async waitForActual (node:assert:646:5)
+    async strict.rejects (node:assert:769:25)
+    async TestContext.<anonymous> (file:///home/lewis/coding/dsh-industry-knowledge/spec/v1/tests/p3a/p3a-providers.test.mjs:382:3)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+  operator: 'rejects'
+  stack: |-
+    async TestContext.<anonymous> (file:///home/lewis/coding/dsh-industry-knowledge/spec/v1/tests/p3a/p3a-providers.test.mjs:382:3)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 57.392712

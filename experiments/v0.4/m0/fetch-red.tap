@@ -1,0 +1,66 @@
+✖ M0 fetch denies an empty allowlist and private addresses before transport (29.518411ms)
+✖ M0 fetch rejects redirects, oversized payloads and expired requests (25.764428ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 99.71805
+
+✖ failing tests:
+
+test at spec/v1/tests/p3a/p3a-providers.test.mjs:317:1
+✖ M0 fetch denies an empty allowlist and private addresses before transport (29.518411ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+
+  + Comparison {}
+  - Comparison {
+  -   code: 'UNAUTHORIZED'
+  - }
+
+      at async TestContext.<anonymous> (file:///home/lewis/coding/dsh-industry-knowledge/spec/v1/tests/p3a/p3a-providers.test.mjs:323:5)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: TypeError: Cannot read properties of undefined (reading 'putArtifact')
+        at Object.fetch (file:///home/lewis/coding/dsh-industry-knowledge/src/providers/fetch.mjs:152:34)
+        at async waitForActual (node:assert:646:5)
+        at async strict.rejects (node:assert:769:25)
+        at async TestContext.<anonymous> (file:///home/lewis/coding/dsh-industry-knowledge/spec/v1/tests/p3a/p3a-providers.test.mjs:323:5)
+        at async Test.run (node:internal/test_runner/test:1389:7)
+        at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3),
+    expected: { code: 'UNAUTHORIZED' },
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at spec/v1/tests/p3a/p3a-providers.test.mjs:333:1
+✖ M0 fetch rejects redirects, oversized payloads and expired requests (25.764428ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+
+  + Comparison {}
+  - Comparison {
+  -   code: 'UNAUTHORIZED'
+  - }
+
+      at async TestContext.<anonymous> (file:///home/lewis/coding/dsh-industry-knowledge/spec/v1/tests/p3a/p3a-providers.test.mjs:342:7)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: TypeError: Cannot read properties of undefined (reading 'putArtifact')
+        at Object.fetch (file:///home/lewis/coding/dsh-industry-knowledge/src/providers/fetch.mjs:152:34)
+        at async waitForActual (node:assert:646:5)
+        at async strict.rejects (node:assert:769:25)
+        at async TestContext.<anonymous> (file:///home/lewis/coding/dsh-industry-knowledge/spec/v1/tests/p3a/p3a-providers.test.mjs:342:7)
+        at async Test.run (node:internal/test_runner/test:1389:7)
+        at async Test.processPendingSubtests (node:internal/test_runner/test:960:7),
+    expected: { code: 'UNAUTHORIZED' },
+    operator: 'rejects',
+    diff: 'simple'
+  }

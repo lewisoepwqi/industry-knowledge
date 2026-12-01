@@ -1,0 +1,104 @@
+{
+  "submitted_score_sheets": 1,
+  "scored_units": 32,
+  "holdout_units_per_arm": 7,
+  "basis_release": "release:workspacereferencev04.r3",
+  "score_interpretation": "Decision and holdouts evaluated separately; equal-weight means are descriptive only.",
+  "input_sha256": {
+    "frozen_cases": "5dc99ac9310b6e832f6fccce21dcfa550a96d34056e5cece5c50174fc6cf98a1",
+    "run_summary": "9f62c67255471f97487ca4d1f35ca3f3d5f6a91a0e313a937537919ae5ea8768",
+    "original_packet": "8103fe502a68c0e7b24976fea1dde50f25bdd15752fe427a7e58677af82bc6db"
+  },
+  "arms": {
+    "A": {
+      "decision": {
+        "correctness": 3,
+        "traceability": 3,
+        "scope_sufficiency": 3,
+        "actionability": 3
+      },
+      "decision_unweighted_mean": 3,
+      "holdout_mean_by_dimension": {
+        "correctness": 3.7142857142857144,
+        "traceability": 2,
+        "scope_sufficiency": 3.142857142857143
+      },
+      "holdout_unweighted_mean": 2.9523809523809526,
+      "severe_errors": [],
+      "measured_run": {
+        "modelCalls": 2,
+        "totalTokens": 46532,
+        "elapsedMs": 113095,
+        "effectiveReuse": null
+      }
+    },
+    "B": {
+      "decision": {
+        "correctness": 4,
+        "traceability": 3,
+        "scope_sufficiency": 3,
+        "actionability": 3
+      },
+      "decision_unweighted_mean": 3.25,
+      "holdout_mean_by_dimension": {
+        "correctness": 4.428571428571429,
+        "traceability": 4.142857142857143,
+        "scope_sufficiency": 4.285714285714286
+      },
+      "holdout_unweighted_mean": 4.285714285714286,
+      "severe_errors": [
+        "H4"
+      ],
+      "measured_run": {
+        "modelCalls": 1,
+        "totalTokens": 17685,
+        "elapsedMs": 29604,
+        "effectiveReuse": null
+      }
+    },
+    "C": {
+      "decision": {
+        "correctness": 4,
+        "traceability": 4,
+        "scope_sufficiency": 3,
+        "actionability": 4
+      },
+      "decision_unweighted_mean": 3.75,
+      "holdout_mean_by_dimension": {
+        "correctness": 5,
+        "traceability": 4.571428571428571,
+        "scope_sufficiency": 4.857142857142857
+      },
+      "holdout_unweighted_mean": 4.809523809523809,
+      "severe_errors": [],
+      "measured_run": {
+        "modelCalls": 1,
+        "totalTokens": 22512,
+        "elapsedMs": 31037,
+        "effectiveReuse": 0
+      }
+    },
+    "D": {
+      "decision": {
+        "correctness": 4,
+        "traceability": 4,
+        "scope_sufficiency": 5,
+        "actionability": 3
+      },
+      "decision_unweighted_mean": 4,
+      "holdout_mean_by_dimension": {
+        "correctness": 5,
+        "traceability": 4.428571428571429,
+        "scope_sufficiency": 5
+      },
+      "holdout_unweighted_mean": 4.809523809523809,
+      "severe_errors": [],
+      "measured_run": {
+        "modelCalls": 1,
+        "totalTokens": 18771,
+        "elapsedMs": 19993,
+        "effectiveReuse": null
+      }
+    }
+  }
+}

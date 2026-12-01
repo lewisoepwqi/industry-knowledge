@@ -1,0 +1,22 @@
+{
+  "workspaceId": "workspace:reference-v04",
+  "runId": "run:m3.t2.context.hybrid",
+  "model": {
+    "provider": "ali-bailian",
+    "model": "deepseek-v4.1-flash-1017"
+  },
+  "inputDigest": "sha256:85d2d5223bad7e0b2c87a87929585668ce1e98cb19b4ae6fb43314fbbbcfae3d",
+  "decisions": [
+    {
+      "claimId": "claim:reference-v04.qipai-planning-department-2026",
+      "semantic": "pass",
+      "scope": "pass",
+      "rationale": "语义：证据引文逐字为“（2）大批量生产环节／产品满足大批量生产条件后，由客户提供具体封装测试需求计划，营销中心把需求计划传递给计划部”。主体：sourceProof 第1页校验“气派科技股份有限公司”“募集说明书”，确认发行人身份与文档类型为该公司募集说明书，故第42页流程叙述中的内部机构归属于 ent:qipai，主体成立。谓词与宾语：“营销中心把需求计划传递给计划部”在发行人自身大批量生产流程语境中把“计划部”作为承接需求计划的内部组织单元列出，直接支持 has_organization_unit（存在性），正负性为肯定，与 positive/actual 一致。方向：发行人→计划部，与 triple 方向一致；即便把“营销中心”读作客户侧，接收方“计划部”仍落在发行人内部，两种读法均不推翻该主张。宾语实体名“气派科技计划部”系对原文“计划部”加发行人限定的实体消歧标签，未新增任何属性断言。范围：valid_from=valid_to=2026-09-09 与 publishedAt、knowledge_cutoff 一致，属披露时点快照；exclusions 已显式排除对当前组织、职能权限及同业适用性的推断，claim 亦未断言部门职能、层级或存续期，未越出该披露可推出者。证据包中无相反记载；locator 页码/小节与引文吻合，rawHash 与 sourceProof.originalFileHash 一致，quoteHash/parsedHash 齐备，未见歧义或替代解释足以降级。仅需注意该主张的证据强度为“流程叙述中出现的部门名称”，不含组织架构图或职责文件的独立确证，但此限制已在 scope 排除项中保留，不影响判定。"
+    }
+  ],
+  "usage": {
+    "known": false,
+    "tokens": null,
+    "durationMs": 11169
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "workspaceDir": "/tmp/ik-v04-reference.nNfumQ",
+  "workspaceId": "workspace:reference-v04",
+  "runId": "run:reference-v04",
+  "now": "2026-12-01T04:31:31.826Z",
+  "candidates": [
+    {
+      "evidenceId": "ev:reference-v04.juxin",
+      "snapshotId": "snap:64867d9e-2c39-4ed4-89b5-a8eb3c625d61",
+      "sourceUrl": "https://pdf.dfcfw.com/pdf/H2_AN202412111641258264_1.pdf",
+      "publishedAt": "2024-12-11",
+      "locator": {
+        "kind": "pdf",
+        "page": 67,
+        "section": "部门职责表，序号 4，资材部"
+      },
+      "quote": "资材部下设计划科、采购科和仓管科",
+      "rawHash": "sha256:47fd87d717d36b81e065fef35a8657411e28f73a248ba8dfd2f8e10a2d097205",
+      "parsedHash": "sha256:e4c4ecd6eecd50774baa71732ddb9faec4fd56a53203c7248e6509b4be4d6f8d",
+      "quoteHash": "sha256:192710d2f33aaa7e8a491f515eb458f0d92eb620957b1d3f893ce1c6eb2871a3",
+      "rawArtifact": "blobs/47/fd/47fd87d717d36b81e065fef35a8657411e28f73a248ba8dfd2f8e10a2d097205",
+      "parser": "pdftotext",
+      "parserVersion": "local",
+      "candidateFact": "钜芯科技在该公开转让说明书的资材部条目中披露资材部下设计划科。",
+      "gap": "该行列的是资材部职责，未逐项分派三科的职责，也未披露计划科独立汇报权限。",
+      "status": "candidate",
+      "rights": {
+        "access_level": "public",
+        "use_scope": "local_copy",
+        "retention": "full_text"
+      }
+    },
+    {
+      "evidenceId": "ev:reference-v04.qipai",
+      "snapshotId": "snap:6e9ee89d-962e-41a4-9bf9-53cf85692a5e",
+      "sourceUrl": "https://static.cninfo.com.cn/finalpage/2025-11-20/1224814606.PDF",
+      "publishedAt": "2025-11-20",
+      "locator": {
+        "kind": "pdf",
+        "page": 36,
+        "section": "采购模式"
+      },
+      "quote": "公司设置采购部、计划部等部门",
+      "rawHash": "sha256:a773b675a631e7141055679a225345cdcd902ecdc4b85da30e56ead14e06b0db",
+      "parsedHash": "sha256:0faa499a7fd3fc0477be45ef34a781b926e2df03114cc9c81863ee4129ebe7c8",
+      "quoteHash": "sha256:3bcac45be16e15bb634c034f8ff57df218b1781157f49784c48c3e9c6cd2e7cc",
+      "rawArtifact": "blobs/a7/73/a773b675a631e7141055679a225345cdcd902ecdc4b85da30e56ead14e06b0db",
+      "parser": "pdftotext",
+      "parserVersion": "local",
+      "candidateFact": "气派科技在该募集说明书的采购模式章节中列有计划部。",
+      "gap": "该处列举部门，未披露计划部的独立性、编制或汇报层级。",
+      "status": "candidate",
+      "rights": {
+        "access_level": "public",
+        "use_scope": "local_copy",
+        "retention": "full_text"
+      }
+    }
+  ]
+}

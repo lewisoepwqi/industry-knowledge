@@ -1,0 +1,1 @@
+before-fix command exit=124 (124 means the unacknowledged activation never settled)

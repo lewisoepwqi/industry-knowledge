@@ -1,13 +1,14 @@
 // src/core/reuse.mjs — 新 ResearchSpec 的复用决策（P2a.1 / CC-11）
 //
-// 职责：在 checking_existing 阶段，用**已发布 release 视图**回答 spec 的 slot；
-// 只有全部 required slot 被 exact/compatible 覆盖时，才允许产生 no_change receipt。
+// 职责：在 checking_existing 阶段，用已发布 release 视图评估 spec 的 slot。
+// 每个 required slot 必须有适用的已准入证据及明确的充分性判断，才允许 no_change receipt。
 //
 // 纪律：
 //   * 只读 retrieval.search（published 视图），不读 candidate/verified；
 //   * reused_claim_refs 由 gap report 派生，不接受调用方写死；
 //   * gap report 是研究计划的输入，不直接发布任何知识。
 
+import { slotStatus } from './coverage.mjs'
 import { createHash } from 'node:crypto'
 
 const sha256 = (s) => 'sha256:' + createHash('sha256').update(s).digest('hex')
@@ -25,13 +26,14 @@ export function createReuse({ retrieval, semanticVerifier = null }) {
   /**
    * @returns {{basisReleaseId, slots, coveredRequired, applicableRequired, reuseSufficient, reusedClaimRefs}}
    */
-  function gapReport({ spec, basisReleaseId }) {
+  function gapReport({ spec, basisReleaseId, operation = 'query' }) {
     const slots = slotsOf(spec)
     const out = []
     const refs = new Map()
     for (const slot of slots) {
       const items = retrieval.search({
         query: slot.question,
+        operation,
         scope: slot.scope ?? null,
         claimTypes: slot.allowedClaimTypes ?? null,
         limit: 50,
@@ -51,18 +53,18 @@ export function createReuse({ retrieval, semanticVerifier = null }) {
         })
       }
 
-      const covering = relevant.filter(i => i.scopeMatch === 'exact' || i.scopeMatch === 'compatible')
-      const partial = relevant.filter(i => i.scopeMatch === 'partial')
-
-      let status = covering.length > 0 ? 'covered' : partial.length > 0 ? 'partial' : 'missing'
-      let missingAspects = []
-      if (status === 'covered' && typeof semanticVerifier === 'function') {
-        const ver = semanticVerifier({ slot, candidates: covering })
-        if (!ver || ver.covered !== true) {
-          status = 'partial'
-          missingAspects = Array.isArray(ver?.missingAspects) ? ver.missingAspects : ['semantic_coverage_unconfirmed']
-        }
-      }
+      const applicable = relevant.filter(i => i.scopeMatch === 'exact' || i.scopeMatch === 'compatible')
+      const eligible = applicable.filter(i => i.lifecycleStatus === 'published' && i.hasAdmittedSupport === true)
+      const verdict = eligible.length > 0 ? semanticVerifier?.({ slot, candidates: eligible }) : null
+      const status = slotStatus({
+        slot: { ...slot, status: undefined },
+        claims: eligible,
+        acceptanceSatisfied: verdict?.covered === true,
+        counterevidenceChecked: verdict?.counterevidenceChecked === true,
+      })
+      const covering = status === 'covered' ? eligible : []
+      const missingAspects = status === 'covered' ? [] : verdict?.missingAspects ??
+        (eligible.length > 0 ? ['sufficiency_unconfirmed'] : ['admitted_applicable_support_missing'])
 
       if (status === 'covered') {
         for (const i of covering) refs.set(`${i.claimId}@${i.revision}`, { claimId: i.claimId, revision: i.revision })
@@ -70,6 +72,9 @@ export function createReuse({ retrieval, semanticVerifier = null }) {
       out.push({
         slotId: slot.slotId, required: slot.required !== false, question: slot.question,
         status,
+        relevant: relevant.length > 0,
+        applicable: applicable.length > 0,
+        sufficient: status === 'covered',
         missingAspects,
         claimRefs: status === 'covered' ? covering.map(i => ({ claimId: i.claimId, revision: i.revision })) : [],
       })

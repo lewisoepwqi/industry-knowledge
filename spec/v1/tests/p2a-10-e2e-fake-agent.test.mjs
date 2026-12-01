@@ -63,8 +63,8 @@ function seed(db) {
   for (const s of fixture.sources.sources) {
     db.prepare(`INSERT INTO sources(source_id,workspace_id,source_family_id,origin,role,rights_json,created_at) VALUES(?,?,?,?,?,?,?)`)
       .run(s.source_id, WS, s.source_family_id, s.origin, s.role, JSON.stringify(s.rights), T0)
-    db.prepare(`INSERT INTO snapshots(snapshot_id,workspace_id,source_id,retrieved_at,content_hash,mime,parser_name,parser_version,storage_ref) VALUES(?,?,?,?,?,?,?,?,?)`)
-      .run(s.snapshot.snapshot_id, WS, s.source_id, T0, s.snapshot.content_hash, 'text/plain', 'fixture', '1.0.0', `snapshots/${s.snapshot.snapshot_id}`)
+    db.prepare(`INSERT INTO snapshots(snapshot_id,workspace_id,source_id,retrieved_at,content_hash,mime,parser_name,parser_version,storage_ref,rights_snapshot_json) VALUES(?,?,?,?,?,?,?,?,?,?)`)
+      .run(s.snapshot.snapshot_id, WS, s.source_id, T0, s.snapshot.content_hash, 'text/plain', 'fixture', '1.0.0', `snapshots/${s.snapshot.snapshot_id}`, JSON.stringify(s.snapshot.rights_snapshot ?? s.rights))
   }
   for (const e of fixture.sources.evidence) {
     db.prepare(`INSERT INTO evidence(evidence_id,workspace_id,snapshot_id,locator_kind,locator_json,quote_hash,original_text,extraction_method,research_run_id,status,created_at) VALUES(?,?,?,?,?,?,?,?,?,?,?)`)

@@ -1,0 +1,175 @@
+{
+  "runId": "run:m3.t2.context.hybrid",
+  "workspaceId": "workspace:reference-v04",
+  "basis": "sha256:a1ea424378bf2aa34f50f67e13b3297de0bb1263a8ef312f2736b576e8846014",
+  "verificationInputStatus": "candidate",
+  "candidates": [
+    {
+      "claim": {
+        "claim_id": "claim:reference-v04.qipai-planning-department-2026",
+        "revision": 1,
+        "schema_version": "1.0.0",
+        "claim_type": "descriptive",
+        "expression": {
+          "kind": "triple",
+          "subject": {
+            "entity_id": "ent:qipai",
+            "entity_type": "Enterprise"
+          },
+          "predicate": "has_organization_unit",
+          "object": {
+            "entity_id": "unit:qipai.planning",
+            "entity_type": "OrganizationUnit"
+          }
+        },
+        "polarity": "positive",
+        "modality": "actual",
+        "causal_claim": false,
+        "scope_id": "scope:reference-v04.qipai-planning-department-2026",
+        "scope_hash": "sha256:e1941d931154a8594821085893bfd87d2eded74f41b141f2f81be175e3223dd2",
+        "derivation": {
+          "method": "direct_extraction",
+          "premises": [],
+          "research_run_id": "run:m3.t2.context.hybrid"
+        },
+        "lifecycle": {
+          "status": "candidate",
+          "maturity": "K0",
+          "recorded_at": "2026-12-01T05:46:01.419Z"
+        },
+        "release_kind": "reference"
+      },
+      "scope": {
+        "scope_id": "scope:reference-v04.qipai-planning-department-2026",
+        "schema_version": "1.0.0",
+        "scope_kind": "enterprise",
+        "dimensions": {
+          "enterprise": {
+            "status": "specified",
+            "values": [
+              "ent:qipai"
+            ]
+          },
+          "industry": {
+            "status": "unknown"
+          },
+          "archetype": {
+            "status": "unknown"
+          },
+          "jurisdiction": {
+            "status": "unknown"
+          }
+        },
+        "conditions": {
+          "all_of": [],
+          "any_of": [],
+          "exclusions": []
+        },
+        "valid_time": {
+          "status": "specified",
+          "valid_from": "2026-09-09",
+          "valid_to": "2026-09-09",
+          "knowledge_cutoff": "2026-09-09"
+        },
+        "exclusions": [
+          "范围限该企业在该披露中的组织安排，不推断当前组织、职能权限或同业适用性。"
+        ]
+      },
+      "entities": [
+        {
+          "entity_id": "ent:qipai",
+          "entity_type": "Enterprise",
+          "name": "气派科技股份有限公司"
+        },
+        {
+          "entity_id": "unit:qipai.planning",
+          "entity_type": "OrganizationUnit",
+          "name": "气派科技计划部"
+        }
+      ],
+      "evidence": {
+        "evidenceId": "ev:draft:2f7bb03b66612ed10f74656fdc242636960510206218333b6682fa63ade91e86",
+        "snapshotId": "snap:2d8be24c-02f7-45da-9a00-4075299c85e6",
+        "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-09-09/1225553405.PDF",
+        "publishedAt": "2026-09-09",
+        "locator": {
+          "kind": "pdf",
+          "page": 42,
+          "section": "（2）大批量生产环节"
+        },
+        "quote": "（2）大批量生产环节\n产品满足大批量生产条件后，由客户提供具体封装测试需求计划，营销中心把需求计划传递给计划部",
+        "rawHash": "sha256:91f229d6eeba9eb3eae5f845861326197f1b8c0ad5c21bf4e15678384c180af9",
+        "parsedHash": "sha256:a7f4dfb96eeb88f81409c28ebfa6996673284729feb76ba0be8a0b3fb80138a4",
+        "quoteHash": "sha256:003ef360a7362bc0f0af1405116c7592d39aff6e549d6b5783cd3fd5d2306d72",
+        "sourceProof": {
+          "snapshotId": "snap:2d8be24c-02f7-45da-9a00-4075299c85e6",
+          "originalFileHash": "sha256:91f229d6eeba9eb3eae5f845861326197f1b8c0ad5c21bf4e15678384c180af9",
+          "checks": [
+            {
+              "physicalPage": 1,
+              "quote": "气派科技股份有限公司",
+              "quoteHash": "sha256:bb5bd6d42496c72ea511a308a1bfd793a28a247e82c6358a87e7edb0c490e60b"
+            },
+            {
+              "physicalPage": 1,
+              "quote": "募集说明书",
+              "quoteHash": "sha256:37cb15b78bc1f653680cdd8419be31e455e4f1a55cce98b11c5f8635258a3335"
+            },
+            {
+              "physicalPage": 42,
+              "quote": "（2）大批量生产环节",
+              "quoteHash": "sha256:119b49e33ed47d0949cf80c12d126b5d4f6e60a306d908d01f814e96ad83ae7f"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "slotBindings": [
+    {
+      "slotId": "S-1",
+      "claimId": "claim:reference-v04.qipai-planning-department-2026",
+      "scope": {
+        "scope_id": "scope:reference-v04.qipai-planning-department-2026",
+        "schema_version": "1.0.0",
+        "scope_kind": "enterprise",
+        "dimensions": {
+          "enterprise": {
+            "status": "specified",
+            "values": [
+              "ent:qipai"
+            ]
+          },
+          "industry": {
+            "status": "unknown"
+          },
+          "archetype": {
+            "status": "unknown"
+          },
+          "jurisdiction": {
+            "status": "unknown"
+          }
+        },
+        "conditions": {
+          "all_of": [],
+          "any_of": [],
+          "exclusions": []
+        },
+        "valid_time": {
+          "status": "specified",
+          "valid_from": "2026-09-09",
+          "valid_to": "2026-09-09",
+          "knowledge_cutoff": "2026-09-09"
+        },
+        "exclusions": [
+          "范围限该企业在该披露中的组织安排，不推断当前组织、职能权限或同业适用性。"
+        ]
+      }
+    }
+  ],
+  "missingSlotIds": [],
+  "validations": [
+    "VALID   /tmp/ik-v04-m3-promotion.Td9wlv/compiled/reference-v04.qipai-planning-department-2026.claim.json",
+    "VALID   /tmp/ik-v04-m3-promotion.Td9wlv/compiled/reference-v04.qipai-planning-department-2026.scope.json"
+  ]
+}

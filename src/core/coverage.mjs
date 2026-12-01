@@ -26,13 +26,13 @@ export function denominatorHash({ applicableSlotIds, specRevision }) {
  * @returns {'covered'|'partial'|'missing'|'not_applicable'|'stale'|'disputed'}
  */
 export function slotStatus({ slot, claims = [], acceptanceSatisfied = false, counterevidenceChecked = false, notApplicableAuthorized = false }) {
-  if (notApplicableAuthorized || slot?.status === 'not_applicable') return 'not_applicable'
+  if (notApplicableAuthorized) return 'not_applicable'
 
   const eligible = claims.filter(c => {
     const types = slot?.allowedClaimTypes ?? []
     if (types.length > 0 && !types.includes(c.claimType)) return false
     if (c.lifecycleStatus !== 'published') return false
-    if (c.hasAdmittedSupport === false) return false
+    if (c.hasAdmittedSupport !== true) return false
     if (c.relationship && !['supports', 'qualifies'].includes(c.relationship)) return false
     if (!COVERING_MATCHES.has(c.scopeMatch)) return false // unknown / partial 不计覆盖（RP03）
     return true
@@ -50,7 +50,7 @@ export function slotStatus({ slot, claims = [], acceptanceSatisfied = false, cou
  */
 export function buildCoverageReport(db, {
   workspaceId, runId, specRevision, basisReleaseId, producedReleaseId = null, now,
-  slots = [], stopReason, outcome, metrics = {}, naAuthorizedBy = null, unresolvedQuestions = [], reuseEvidence = [],
+  slots = [], stopReason, outcome, metrics = {}, naAuthorizedBy = null, unresolvedQuestions = [], reuseEvidence = [], reuseExisting = false,
 }) {
   const required = slots.filter(s => s.required)
   const naSlots = required.filter(s => s.status === 'not_applicable')
@@ -67,11 +67,24 @@ export function buildCoverageReport(db, {
   const ratio = applicable.length === 0 ? null : covered.length / applicable.length
   const denom = denominatorHash({ applicableSlotIds: applicable.map(s => s.slotId), specRevision })
 
-  const seq = db.prepare('SELECT COALESCE(MAX(rowid),0)+1 s FROM coverage_reports').get().s
-  const reportId = `coverage_report:${String(runId).replace(/[^a-z0-9]/gi, '_')}.${seq}`
-
+  let reportId
   db.exec('BEGIN IMMEDIATE')
   try {
+    if (reuseExisting) {
+      const prior = db.prepare(`SELECT coverage_report_id, denominator_hash, covered_required, outcome FROM coverage_reports
+        WHERE workspace_id=? AND run_id=? AND produced_release_id IS ? ORDER BY rowid LIMIT 1`)
+        .get(workspaceId, runId, producedReleaseId)
+      if (prior) {
+        if (prior.denominator_hash !== denom || prior.covered_required !== covered.length || prior.outcome !== outcome) {
+          throw Object.assign(new Error('Coverage replay differs from the persisted assessment'), { code: 'COVERAGE_REPLAY_CONFLICT' })
+        }
+        db.exec('COMMIT')
+        return { coverageReportId: prior.coverage_report_id, coveredRequired: covered.length, applicableRequired: applicable.length,
+          notApplicable: naSlots.length, coverageRatio: ratio, denominatorHash: denom }
+      }
+    }
+    const seq = db.prepare('SELECT COALESCE(MAX(rowid),0)+1 s FROM coverage_reports').get().s
+    reportId = `coverage_report:${String(runId).replace(/[^a-z0-9]/gi, '_')}.${seq}`
     db.prepare(`INSERT INTO coverage_reports(coverage_report_id,workspace_id,run_id,spec_revision,basis_release_id,produced_release_id,slots_json,covered_required,applicable_required,not_applicable,coverage_ratio,denominator_hash,stop_reason,outcome,unresolved_questions_json,reuse_evidence_json,metrics_json,produced_at)
                 VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`).run(
       reportId, workspaceId, runId, specRevision, basisReleaseId, producedReleaseId,

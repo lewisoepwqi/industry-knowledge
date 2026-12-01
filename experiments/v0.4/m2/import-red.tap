@@ -1,0 +1,46 @@
+TAP version 13
+# Subtest: approved file import records only quote-verified candidate evidence and replays the same citation
+not ok 1 - approved file import records only quote-verified candidate evidence and replays the same citation
+  ---
+  duration_ms: 36.160844
+  type: 'test'
+  location: '/home/lewis/coding/dsh-industry-knowledge/spec/v1/tests/p3a/research-runner.test.mjs:94:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+
+    + Comparison {}
+    - Comparison {
+    -   code: 'QUOTE_UNVERIFIED'
+    - }
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    code: 'QUOTE_UNVERIFIED'
+  actual:
+  error: 'importer.importEvidence is not a function'
+  name: 'TypeError'
+  stack: |-
+    assert.throws.code (file:///home/lewis/coding/dsh-industry-knowledge/spec/v1/tests/p3a/research-runner.test.mjs:110:34)
+    getActual (node:assert:611:5)
+    strict.throws (node:assert:759:24)
+    TestContext.<anonymous> (file:///home/lewis/coding/dsh-industry-knowledge/spec/v1/tests/p3a/research-runner.test.mjs:110:12)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+  operator: 'throws'
+  stack: |-
+    TestContext.<anonymous> (file:///home/lewis/coding/dsh-industry-knowledge/spec/v1/tests/p3a/research-runner.test.mjs:110:12)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 90.726499

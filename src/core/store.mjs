@@ -89,6 +89,18 @@ export function openStore(path = ':memory:') {
   return { db, close: () => db.close() }
 }
 
+/** Open an already initialized store without granting filesystem writes or running migrations. */
+export function openQueryStore(path) {
+  const db = new DatabaseSync(path, { readOnly: true })
+  const version = pragmaVersion(db)
+  if (version !== LATEST_VERSION) {
+    db.close()
+    throw Object.assign(new Error(`查询库版本 ${version}，需要 ${LATEST_VERSION}`), { code: 'QUERY_SCHEMA_UNSUPPORTED' })
+  }
+  db.exec('PRAGMA busy_timeout=5000')
+  return { db, close: () => db.close() }
+}
+
 const HASH0 = 'sha256:' + '0'.repeat(64)
 
 /**

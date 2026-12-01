@@ -1,0 +1,11 @@
+file:///home/lewis/coding/dsh-industry-knowledge/tools/v04-publish-reference.mjs:25
+    !review.model?.provider || !review.model?.model) throw new Error('核验报告未绑定本次候选')
+                                                           ^
+
+Error: 核验报告未绑定本次候选
+    at file:///home/lewis/coding/dsh-industry-knowledge/tools/v04-publish-reference.mjs:25:60
+    at ModuleJob.run (node:internal/modules/esm/module_job:439:25)
+    at async node:internal/modules/esm/loader:643:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+
+Node.js v24.19.0

@@ -1,0 +1,16 @@
+TAP version 13
+# Subtest: EXP2: 四套覆盖率独立递增、互不混用，高风险 pending_review 不计入 publishedCoverage
+ok 1 - EXP2: 四套覆盖率独立递增、互不混用，高风险 pending_review 不计入 publishedCoverage
+  ---
+  duration_ms: 26.376137
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 67.92039

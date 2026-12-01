@@ -1,0 +1,98 @@
+{
+  "run": {
+    "run_id": "run:reference-v04",
+    "state": "completed",
+    "outcome": "partial",
+    "base_release_id": "release:genesis",
+    "produced_release_id": "release:workspacereferencev04.r2",
+    "stop_reason": "dependency_blocked"
+  },
+  "transitions": [
+    {
+      "transition": "R01",
+      "previous": "created",
+      "next": "scoping"
+    },
+    {
+      "transition": "R02",
+      "previous": "scoping",
+      "next": "checking_existing"
+    },
+    {
+      "transition": "R03",
+      "previous": "checking_existing",
+      "next": "planning"
+    },
+    {
+      "transition": "U01",
+      "previous": "pending",
+      "next": "ready"
+    },
+    {
+      "transition": "R05",
+      "previous": "planning",
+      "next": "researching"
+    },
+    {
+      "transition": "U05",
+      "previous": "ready",
+      "next": "running"
+    },
+    {
+      "transition": "U06",
+      "previous": "running",
+      "next": "completed"
+    },
+    {
+      "transition": "R06",
+      "previous": "researching",
+      "next": "compiling"
+    },
+    {
+      "transition": "R07",
+      "previous": "compiling",
+      "next": "verifying"
+    },
+    {
+      "transition": "R11",
+      "previous": "verifying",
+      "next": "committing"
+    },
+    {
+      "transition": "R19",
+      "previous": "committing",
+      "next": "assessing"
+    },
+    {
+      "transition": "R22",
+      "previous": "assessing",
+      "next": "completed"
+    }
+  ],
+  "coverage": [
+    {
+      "coverage_report_id": "coverage_report:run_reference_v04.1",
+      "covered_required": 0,
+      "applicable_required": 2,
+      "outcome": "partial",
+      "stop_reason": "dependency_blocked",
+      "slots_json": "[{\"slot_id\":\"S-1\",\"status\":\"partial\",\"required\":true},{\"slot_id\":\"S-2\",\"status\":\"partial\",\"required\":true}]"
+    }
+  ],
+  "counts": {
+    "releases": 1,
+    "receipts": 1,
+    "claims": 2
+  },
+  "budget": [
+    {
+      "subject": "agent_invocation",
+      "attempts": 3
+    },
+    {
+      "subject": "llm_call",
+      "attempts": 3
+    }
+  ],
+  "foreignKeys": []
+}

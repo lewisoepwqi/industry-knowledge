@@ -1,0 +1,31 @@
+{
+  "workspaceDir": "/tmp/ik-v04-role-mask.GaTwXH/staged",
+  "checks": [
+    {
+      "slotId": "S-1",
+      "evidenceId": "ev:reference-v04.juxin",
+      "snapshotId": "snap:d08fe1fc-bb54-44cc-ba07-1ffee45ea3ff",
+      "locator": {
+        "kind": "pdf",
+        "page": 67,
+        "section": "部门职责表，序号 4，资材部"
+      },
+      "rawHashMatches": true,
+      "parsedHashMatches": true,
+      "quoteHashMatches": true
+    },
+    {
+      "slotId": "S-2",
+      "evidenceId": "ev:reference-v04.qipai",
+      "snapshotId": "snap:f31559fb-92e4-41be-8992-9886142388d9",
+      "locator": {
+        "kind": "pdf",
+        "page": 36,
+        "section": "采购模式"
+      },
+      "rawHashMatches": true,
+      "parsedHashMatches": true,
+      "quoteHashMatches": true
+    }
+  ]
+}

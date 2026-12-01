@@ -1,0 +1,22 @@
+TAP version 13
+# Subtest: both document paths return ordered physical locators inside the permitted corpus
+ok 1 - both document paths return ordered physical locators inside the permitted corpus
+  ---
+  duration_ms: 0.785686
+  type: 'test'
+  ...
+# Subtest: submitted citations must resolve to material shown to that question
+ok 2 - submitted citations must resolve to material shown to that question
+  ---
+  duration_ms: 0.201862
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 45.348729

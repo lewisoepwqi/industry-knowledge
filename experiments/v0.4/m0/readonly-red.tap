@@ -1,0 +1,41 @@
+✖ M0 plugin rejects an old database without migrating it (62.126607ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 111.430522
+
+✖ failing tests:
+
+test at spec/v1/tests/p3a/plugin-entry.test.mjs:130:1
+✖ M0 plugin rejects an old database without migrating it (62.126607ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+
+    Comparison {
+  +   code: 'NO_CURRENT_RELEASE'
+  -   code: 'QUERY_SCHEMA_UNSUPPORTED'
+    }
+
+      at async TestContext.<anonymous> (file:///home/lewis/coding/dsh-industry-knowledge/spec/v1/tests/p3a/plugin-entry.test.mjs:138:5)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Error: current_release 缺失
+        at err (file:///home/lewis/coding/dsh-industry-knowledge/src/core/retrieval.mjs:18:46)
+        at resolveRelease (file:///home/lewis/coding/dsh-industry-knowledge/src/core/retrieval.mjs:36:21)
+        at Object.search (file:///home/lewis/coding/dsh-industry-knowledge/src/core/retrieval.mjs:135:23)
+        at Object.execute (file:///home/lewis/coding/dsh-industry-knowledge/src/plugin/index.mjs:121:24)
+        at TestContext.<anonymous> (file:///home/lewis/coding/dsh-industry-knowledge/spec/v1/tests/p3a/plugin-entry.test.mjs:138:61)
+        at Test.runInAsyncScope (node:async_hooks:227:14)
+        at Test.run (node:internal/test_runner/test:1382:25)
+        at Test.start (node:internal/test_runner/test:1242:17)
+        at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17),
+    expected: { code: 'QUERY_SCHEMA_UNSUPPORTED' },
+    operator: 'rejects',
+    diff: 'simple'
+  }

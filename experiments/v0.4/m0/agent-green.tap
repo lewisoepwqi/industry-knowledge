@@ -1,0 +1,22 @@
+TAP version 13
+# Subtest: P3a-01 & P3a-06: AgentExecutor spawn 冷会话、结构修复重试、abort 丢弃、未知用量不按 0 计
+ok 1 - P3a-01 & P3a-06: AgentExecutor spawn 冷会话、结构修复重试、abort 丢弃、未知用量不按 0 计
+  ---
+  duration_ms: 41.025658
+  type: 'test'
+  ...
+# Subtest: M0 an unacknowledged agent start blocks replay of the same operation
+ok 2 - M0 an unacknowledged agent start blocks replay of the same operation
+  ---
+  duration_ms: 34.086227
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 317.86819

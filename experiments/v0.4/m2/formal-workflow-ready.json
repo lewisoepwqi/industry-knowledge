@@ -1,0 +1,13 @@
+{
+  "patchId": "patch:reference-v04.3cee77ddd839751a",
+  "approvedOpIds": [
+    "op:reference-v04.3cee77ddd839751a.0",
+    "op:reference-v04.3cee77ddd839751a.1",
+    "op:reference-v04.3cee77ddd839751a.2",
+    "op:reference-v04.3cee77ddd839751a.3",
+    "op:reference-v04.3cee77ddd839751a.4",
+    "op:reference-v04.3cee77ddd839751a.5",
+    "op:reference-v04.3cee77ddd839751a.6"
+  ],
+  "state": "committing"
+}

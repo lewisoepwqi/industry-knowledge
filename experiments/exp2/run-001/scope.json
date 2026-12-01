@@ -1,0 +1,57 @@
+{
+  "scope_id": "scope:exp2_tongfu",
+  "schema_version": "1.0.0",
+  "scope_kind": "enterprise",
+  "dimensions": {
+    "industry": {
+      "status": "specified",
+      "values": ["industry:gb4754-2017.C3973"],
+      "rationale": "发行人自述所属行业为集成电路封装测试；采用 GB/T 4754-2017 C3973 作为行业标识"
+    },
+    "industry_segment": {
+      "status": "specified",
+      "values": ["集成电路封装测试"],
+      "rationale": "募集说明书按封测业务描述生产模式"
+    },
+    "archetype": {
+      "status": "specified",
+      "values": ["archetype:osat_service_candidate"],
+      "rationale": "按客户产品定制生产的封测服务商；候选原型，待 EXP2 样本对照后确认"
+    },
+    "enterprise": {
+      "status": "specified",
+      "values": ["ent:tongfu"],
+      "rationale": "本样本只绑定通富微电子股份有限公司，不跨企业放大"
+    },
+    "business_model": {
+      "status": "specified",
+      "values": ["代工服务"],
+      "rationale": "发行人自述采用「以销定产」、按客户不同产品安排定制化生产"
+    },
+    "jurisdiction": {
+      "status": "specified",
+      "values": ["CN"],
+      "rationale": "深交所披露的境内发行人文件"
+    }
+  },
+  "conditions": {
+    "all_of": [],
+    "any_of": [],
+    "exclusions": []
+  },
+  "valid_time": {
+    "status": "specified",
+    "valid_from": "2026-06-05",
+    "valid_to": null,
+    "knowledge_cutoff": "2026-12-01"
+  },
+  "assumptions": [
+    "募集说明书中的企业自述按「企业级事实」登记，不视为行业规律",
+    "business_model=代工服务 是 EXP2 的候选归类；本页只支持按客户产品定制化生产/以销定产，未直接出现「代工」一词",
+    "本 scope 只覆盖生产模式段落所述的分工，不覆盖汇报关系、编制、KPI 与审批权限"
+  ],
+  "exclusions": [
+    "不适用于其他封测企业或其他业务板块",
+    "不覆盖「插单或延期时谁有权批准改计划」——原文未披露，列为访谈问题"
+  ]
+}

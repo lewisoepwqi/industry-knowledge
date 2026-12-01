@@ -1,0 +1,110 @@
+{
+  "workspaceId": "workspace:reference-v04",
+  "workspaceDir": "/tmp/ik-v04-m3.1mZlH4",
+  "task": {
+    "id": "T1",
+    "slots": [
+      {
+        "slotId": "S-1",
+        "question": "钜芯科技在 2024-12-11 的公开转让说明书中，计划科隶属哪个部门？",
+        "company": "ent:juxin",
+        "date": "2024-12-11",
+        "evidence": [
+          "juxin-2024"
+        ],
+        "claimId": "claim:reference-v04.juxin-planning-section",
+        "answer": "资材部"
+      },
+      {
+        "slotId": "S-2",
+        "question": "气派科技在 2025-11-20 的募集说明书中是否列有计划部？",
+        "company": "ent:qipai",
+        "date": "2025-11-20",
+        "evidence": [
+          "qipai-2025"
+        ],
+        "claimId": "claim:reference-v04.qipai-planning-department",
+        "answer": "计划部"
+      }
+    ]
+  },
+  "protocolHash": "sha256:5fb6affe73b28c5ae07e033c618a5aef289bcafd79e841fa366059420a8f0a4c",
+  "basisReleaseId": "release:workspacereferencev04.r2",
+  "releasesBefore": [
+    "release:genesis",
+    "release:workspacereferencev04.r2"
+  ],
+  "arms": {
+    "on_demand": {
+      "runId": "run:m3.t1.on_demand",
+      "candidates": {
+        "juxin-2024": {
+          "snapshotId": "snap:f210330d-f446-4457-aaad-bd96ab7c15e6",
+          "evidenceId": "ev:draft:8a3625ea854ec0e85f3c0e7e65993b91581b2b60a2af968e354dbf69ab7625fa",
+          "locator": {
+            "kind": "pdf",
+            "page": 67
+          },
+          "rawHash": "sha256:47fd87d717d36b81e065fef35a8657411e28f73a248ba8dfd2f8e10a2d097205",
+          "parsedHash": "sha256:e4c4ecd6eecd50774baa71732ddb9faec4fd56a53203c7248e6509b4be4d6f8d",
+          "quoteHash": "sha256:192710d2f33aaa7e8a491f515eb458f0d92eb620957b1d3f893ce1c6eb2871a3",
+          "status": "candidate",
+          "sourceUrl": "https://pdf.dfcfw.com/pdf/H2_AN202412111641258264_1.pdf",
+          "publishedAt": "2024-12-11",
+          "quote": "资材部下设计划科、采购科和仓管科"
+        },
+        "qipai-2025": {
+          "snapshotId": "snap:a9e8196e-9e7b-4197-bac0-6bf8ec12619d",
+          "evidenceId": "ev:draft:f862ddcf3de65a044dba1cdfcb35fd04123f0f4bc4528369674831fb7d54ff7c",
+          "locator": {
+            "kind": "pdf",
+            "page": 36
+          },
+          "rawHash": "sha256:a773b675a631e7141055679a225345cdcd902ecdc4b85da30e56ead14e06b0db",
+          "parsedHash": "sha256:0faa499a7fd3fc0477be45ef34a781b926e2df03114cc9c81863ee4129ebe7c8",
+          "quoteHash": "sha256:3bcac45be16e15bb634c034f8ff57df218b1781157f49784c48c3e9c6cd2e7cc",
+          "status": "candidate",
+          "sourceUrl": "https://static.cninfo.com.cn/finalpage/2025-11-20/1224814606.PDF",
+          "publishedAt": "2025-11-20",
+          "quote": "公司设置采购部、计划部等部门"
+        }
+      }
+    },
+    "hybrid": {
+      "runId": "run:m3.t1.hybrid",
+      "candidates": {
+        "juxin-2024": {
+          "snapshotId": "snap:f210330d-f446-4457-aaad-bd96ab7c15e6",
+          "evidenceId": "ev:draft:c8e41431172e9a0d9b46083a5a04edae7fb239846423c621298532c8208d149b",
+          "locator": {
+            "kind": "pdf",
+            "page": 67
+          },
+          "rawHash": "sha256:47fd87d717d36b81e065fef35a8657411e28f73a248ba8dfd2f8e10a2d097205",
+          "parsedHash": "sha256:e4c4ecd6eecd50774baa71732ddb9faec4fd56a53203c7248e6509b4be4d6f8d",
+          "quoteHash": "sha256:192710d2f33aaa7e8a491f515eb458f0d92eb620957b1d3f893ce1c6eb2871a3",
+          "status": "candidate",
+          "sourceUrl": "https://pdf.dfcfw.com/pdf/H2_AN202412111641258264_1.pdf",
+          "publishedAt": "2024-12-11",
+          "quote": "资材部下设计划科、采购科和仓管科"
+        },
+        "qipai-2025": {
+          "snapshotId": "snap:a9e8196e-9e7b-4197-bac0-6bf8ec12619d",
+          "evidenceId": "ev:draft:89c1de0e609765424194923a9cee84683a2426f864dfb464b212c3d1421bc574",
+          "locator": {
+            "kind": "pdf",
+            "page": 36
+          },
+          "rawHash": "sha256:a773b675a631e7141055679a225345cdcd902ecdc4b85da30e56ead14e06b0db",
+          "parsedHash": "sha256:0faa499a7fd3fc0477be45ef34a781b926e2df03114cc9c81863ee4129ebe7c8",
+          "quoteHash": "sha256:3bcac45be16e15bb634c034f8ff57df218b1781157f49784c48c3e9c6cd2e7cc",
+          "status": "candidate",
+          "sourceUrl": "https://static.cninfo.com.cn/finalpage/2025-11-20/1224814606.PDF",
+          "publishedAt": "2025-11-20",
+          "quote": "公司设置采购部、计划部等部门"
+        }
+      }
+    }
+  },
+  "initialStageMs": 1380
+}

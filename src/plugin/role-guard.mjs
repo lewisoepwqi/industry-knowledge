@@ -4,15 +4,15 @@
 // 安全边界：未列入 ALLOWED_BY_MODE[mode] 的一切工具（含新增宿主工具/MCP/别名/匿名）一律拒绝。
 
 export const DANGEROUS_TOOLS = Object.freeze([
-  'bash', 'edit', 'write', 'web_search', 'web_fetch',
+  'bash', 'edit', 'write', 'read', 'read_image', 'glob', 'grep', 'web_search', 'web_fetch',
   'job_run', 'job_output', 'job_kill', 'job_list',
   'tool-subagent', 'subagent', 'subagent_fork', 'workflow', 'ik_iso_spawn',
 ])
 
 export const ALLOWED_BY_MODE = Object.freeze({
-  verifier: Object.freeze(['read', 'read_image', 'glob', 'grep', 'ik_read_asset', 'ik_iso_status', 'ik_iso_attempt']),
-  compiler: Object.freeze(['read', 'read_image', 'glob', 'grep', 'ik_write_asset', 'ik_iso_status', 'ik_iso_attempt']),
-  researcher: Object.freeze(['read', 'read_image', 'glob', 'grep', 'ik_search', 'ik_fetch', 'ik_iso_status']),
+  verifier: Object.freeze(['ik_read_asset', 'ik_iso_status', 'ik_iso_attempt']),
+  compiler: Object.freeze(['ik_write_asset', 'ik_iso_status', 'ik_iso_attempt']),
+  researcher: Object.freeze(['ik_search', 'ik_fetch', 'ik_iso_status']),
   consulting: Object.freeze(['knowledge_search', 'knowledge_get', 'knowledge_coverage', 'knowledge_reuse', 'research_request_create', 'ik_iso_status']),
 })
 

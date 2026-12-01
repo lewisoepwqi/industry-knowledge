@@ -132,3 +132,12 @@ test('EXP3-A4/A5: computeReuseMetrics 未知成本不按 0 计，提速降质判
   })
   assert.equal(speedWithoutQuality.h04Verdict, 'not_supported')
 })
+
+test('M0 false reuse uses adoptions as denominator and is undefined without adoptions', () => {
+  const baseline = { searchCalls: 2, factualAccuracy: 1 }
+  const treatment = { searchCalls: 1, factualAccuracy: 1, attemptedKClaims: 100, adoptedKClaims: 1, falseReusedKClaims: 1 }
+  const result = computeReuseMetrics({ baseline, treatment })
+  assert.equal(result.adoptionRate, 0.01)
+  assert.equal(result.falseReuseRate, 1)
+  assert.equal(computeReuseMetrics({ baseline, treatment: { ...treatment, adoptedKClaims: 0, falseReusedKClaims: 0 } }).falseReuseRate, null)
+})

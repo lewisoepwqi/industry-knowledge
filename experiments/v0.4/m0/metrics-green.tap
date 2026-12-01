@@ -1,0 +1,12 @@
+✔ EXP3-A1..A6: ConsultingAgent 只读拒写、标签与引用校验、缺口转草案不发布 (28.965262ms)
+✔ EXP3/B3: 两段式 reuse.mjs 防止 CJK 二元组词面重合误判 reuse_only (19.754958ms)
+✔ EXP3-A4/A5: computeReuseMetrics 未知成本不按 0 计，提速降质判 not_supported (0.500898ms)
+✔ M0 false reuse uses adoptions as denominator and is undefined without adoptions (0.835224ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 107.896218

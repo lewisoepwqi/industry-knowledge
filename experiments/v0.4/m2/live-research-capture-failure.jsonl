@@ -1,0 +1,4 @@
+{"type":"request/context","data":{"provider":"ali-bailian","model":"deepseek-v4.1-flash-1017"}}
+{"type":"tool/call","data":{"name":"structured_output","callId":"call_2c1c91096b474b5b9ebf11f0|fc_ccbf5ee4-a115-42bc-82bf-ea0084496981"}}
+{"type":"tool/result","data":{"callId":"call_2c1c91096b474b5b9ebf11f0|fc_ccbf5ee4-a115-42bc-82bf-ea0084496981","error":{"code":"UNAUTHORIZED","name":"RoleToolDenied"},"message":"Error: role=researcher 不允许调用工具 \"structured_output\"（PR-01 role isolation guard，allowlist）"}}
+{"type":"turn/end","data":{"reason":{"kind":"completed"}}}

@@ -1,0 +1,10 @@
+{
+  "count": 2,
+  "missingSlotIds": [],
+  "validations": [
+    "VALID   experiments/v0.4/m1/reference-candidates/reference-v04.juxin-planning-section.claim.json",
+    "VALID   experiments/v0.4/m1/reference-candidates/reference-v04.juxin-planning-section.scope.json",
+    "VALID   experiments/v0.4/m1/reference-candidates/reference-v04.qipai-planning-department.claim.json",
+    "VALID   experiments/v0.4/m1/reference-candidates/reference-v04.qipai-planning-department.scope.json"
+  ]
+}

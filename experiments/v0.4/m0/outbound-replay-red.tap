@@ -1,0 +1,46 @@
+TAP version 13
+# Subtest: M0 failed outbound calls cannot dispatch twice against the same reserved budget key
+not ok 1 - M0 failed outbound calls cannot dispatch twice against the same reserved budget key
+  ---
+  duration_ms: 38.787038
+  type: 'test'
+  location: '/home/lewis/coding/dsh-industry-knowledge/spec/v1/tests/p3a/p3a-providers.test.mjs:405:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+
+      Comparison {
+    +   code: 'TRANSIENT_PROVIDER_ERROR'
+    -   code: 'PROVIDER_RECONCILIATION_REQUIRED'
+      }
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    code: 'PROVIDER_RECONCILIATION_REQUIRED'
+  actual:
+  error: 'fetch 失败: response unknown'
+  stack: |-
+    err (file:///home/lewis/coding/dsh-industry-knowledge/src/providers/fetch.mjs:15:58)
+    Object.fetch (file:///home/lewis/coding/dsh-industry-knowledge/src/providers/fetch.mjs:129:13)
+    async waitForActual (node:assert:646:5)
+    async strict.rejects (node:assert:769:25)
+    async TestContext.<anonymous> (file:///home/lewis/coding/dsh-industry-knowledge/spec/v1/tests/p3a/p3a-providers.test.mjs:422:7)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+  operator: 'rejects'
+  stack: |-
+    async TestContext.<anonymous> (file:///home/lewis/coding/dsh-industry-knowledge/spec/v1/tests/p3a/p3a-providers.test.mjs:422:7)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 132.042215

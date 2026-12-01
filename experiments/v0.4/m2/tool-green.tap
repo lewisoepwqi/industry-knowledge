@@ -1,0 +1,58 @@
+TAP version 13
+# Subtest: DSH plugin: host 模式只注册只读工具，不注册写工具
+ok 1 - DSH plugin: host 模式只注册只读工具，不注册写工具
+  ---
+  duration_ms: 1.699374
+  type: 'test'
+  ...
+# Subtest: DSH plugin: consulting 模式 allowlist 隔离 + 真实 SQLite 查询与 dispose 关闭
+ok 2 - DSH plugin: consulting 模式 allowlist 隔离 + 真实 SQLite 查询与 dispose 关闭
+  ---
+  duration_ms: 144.771647
+  type: 'test'
+  ...
+# Subtest: DSH plugin: 角色模式 guard 注册失败抛 ISOLATION_UNAVAILABLE
+ok 3 - DSH plugin: 角色模式 guard 注册失败抛 ISOLATION_UNAVAILABLE
+  ---
+  duration_ms: 0.541922
+  type: 'test'
+  ...
+# Subtest: M0 plugin rejects an old database without migrating it
+ok 4 - M0 plugin rejects an old database without migrating it
+  ---
+  duration_ms: 52.440405
+  type: 'test'
+  ...
+# Subtest: the unified tool rejects self-reported and unregistered research identities
+ok 5 - the unified tool rejects self-reported and unregistered research identities
+  ---
+  duration_ms: 0.534839
+  type: 'test'
+  ...
+# Subtest: on-demand runner checks references, preserves frozen slots and keeps drafts out of publication
+ok 6 - on-demand runner checks references, preserves frozen slots and keeps drafts out of publication
+  ---
+  duration_ms: 1.626457
+  type: 'test'
+  ...
+# Subtest: a persisted research step survives verifier failure and the completed draft replays after reopening
+ok 7 - a persisted research step survives verifier failure and the completed draft replays after reopening
+  ---
+  duration_ms: 163.23907
+  type: 'test'
+  ...
+# Subtest: approved file import records only quote-verified candidate evidence and replays the same citation
+ok 8 - approved file import records only quote-verified candidate evidence and replays the same citation
+  ---
+  duration_ms: 33.085906
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 264.245896

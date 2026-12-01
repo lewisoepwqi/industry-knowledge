@@ -1,0 +1,25 @@
+✖ P3a-11 & P3a-12: Orchestrator 诚实披露报告与指针回滚（不删历史 release） (25.92621ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 93.199929
+
+✖ failing tests:
+
+test at spec/v1/tests/p3a/p3a-providers.test.mjs:273:1
+✖ P3a-11 & P3a-12: Orchestrator 诚实披露报告与指针回滚（不删历史 release） (25.92621ms)
+  Error: UNIQUE constraint failed: releases.workspace_id, releases.seq
+      at Object.commit (file:///home/lewis/coding/dsh-industry-knowledge/src/core/publish.mjs:432:67)
+      at TestContext.<anonymous> (file:///home/lewis/coding/dsh-industry-knowledge/spec/v1/tests/p3a/p3a-providers.test.mjs:304:20)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.start (node:internal/test_runner/test:1242:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    code: 'ERR_SQLITE_ERROR',
+    errcode: 2067,
+    errstr: 'constraint failed'
+  }

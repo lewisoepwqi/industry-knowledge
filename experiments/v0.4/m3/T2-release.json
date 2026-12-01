@@ -1,0 +1,16 @@
+{
+  "releaseId": "release:workspacereferencev04.r3",
+  "receiptId": "receipt:patch_reference_v04_85d2d5223bad7e0b.3",
+  "seq": 3,
+  "replayed": false,
+  "idempotencyKey": "workspace:reference-v04:sha256:441eca0fc603e669fa25c0aea5c20ad757960e0b2b7a387da93856c8a41cbb54:sha256:b05f7e59bb738cf3a9ca4edb46c218e01df2f475829cb8e3f963bf7ba4aada8d",
+  "patchId": "patch:reference-v04.85d2d5223bad7e0b",
+  "patchHash": "sha256:441eca0fc603e669fa25c0aea5c20ad757960e0b2b7a387da93856c8a41cbb54",
+  "verifierInvocationEvent": "event:reference-v04.91",
+  "claimIds": [
+    "claim:reference-v04.qipai-planning-department-2026"
+  ],
+  "state": "completed",
+  "coverageReportId": "coverage_report:run_m3_t2_context_hybrid.2",
+  "outcome": "partial"
+}

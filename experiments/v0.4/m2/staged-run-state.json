@@ -1,0 +1,34 @@
+{
+  "releases": [
+    {
+      "release_id": "release:genesis",
+      "seq": 1
+    }
+  ],
+  "evidence": [
+    {
+      "evidence_id": "ev:reference-v04.juxin",
+      "status": "candidate",
+      "snapshot_id": "snap:64867d9e-2c39-4ed4-89b5-a8eb3c625d61"
+    },
+    {
+      "evidence_id": "ev:reference-v04.qipai",
+      "status": "candidate",
+      "snapshot_id": "snap:6e9ee89d-962e-41a4-9bf9-53cf85692a5e"
+    }
+  ],
+  "ledger": [
+    {
+      "ledger_id": "ledger:reference-v04.agent_invocation.run.1",
+      "call_key": "run:reference-v04:researcher#1",
+      "status": "settled",
+      "usage_known": 0
+    }
+  ],
+  "agentEvents": [
+    {
+      "event_type": "agent_invocation_failed",
+      "payload_json": "{\"role\":\"researcher\",\"presetId\":\"ik-researcher\",\"callKey\":\"run:reference-v04:researcher\",\"attempt\":1,\"ledgerId\":\"ledger:reference-v04.agent_invocation.run.1\",\"stopReason\":\"error\"}"
+    }
+  ]
+}

@@ -12,6 +12,7 @@
 import { createHash } from 'node:crypto'
 import { matchScope, countsForCoverage } from './scope-match.mjs'
 import { tokenize, scoreText } from './search-match.mjs'
+import { claimEvidence } from './evidence-access.mjs'
 import { createReleaseView } from './release-view.mjs'
 
 const err = (code, message) => Object.assign(new Error(message), { code })
@@ -38,7 +39,7 @@ export function createRetrieval({ db, workspaceId, closure = () => [] }) {
 
   /** 该 claim revision 的 expression_json（用于判定是否引用 provisional 实体）。 */
   function expressionOf(claimId, revision) {
-    const row = db.prepare('SELECT expression_json FROM claim_revisions WHERE claim_id=? AND revision=?').get(claimId, revision)
+    const row = db.prepare('SELECT expression_json FROM claim_revisions WHERE claim_id=? AND revision=? AND workspace_id=?').get(claimId, revision, workspaceId)
     return row ? JSON.parse(row.expression_json) : {}
   }
 
@@ -55,8 +56,11 @@ export function createRetrieval({ db, workspaceId, closure = () => [] }) {
   }
 
   function scopeOf(scopeId) {
-    const row = db.prepare('SELECT dimensions_json FROM scopes WHERE scope_id=? AND workspace_id=?').get(scopeId, workspaceId)
-    return row ? { dimensions: JSON.parse(row.dimensions_json).dimensions ?? JSON.parse(row.dimensions_json) } : null
+    const row = db.prepare('SELECT dimensions_json, valid_time_json FROM scopes WHERE scope_id=? AND workspace_id=?').get(scopeId, workspaceId)
+    if (!row) return null
+    const dimensions = JSON.parse(row.dimensions_json)
+    const validTime = JSON.parse(row.valid_time_json)
+    return { dimensions: dimensions.dimensions ?? dimensions, valid_time: validTime.status ? validTime : undefined }
   }
 
   function entityInfo(entityId, cache) {
@@ -102,23 +106,34 @@ export function createRetrieval({ db, workspaceId, closure = () => [] }) {
       if (info.aliases.length > 0) parts.push(...info.aliases)
       parts.push(id)
     }
-    const ev = db.prepare(`SELECT e.original_text FROM evidence_bindings b JOIN evidence e ON e.evidence_id=b.evidence_id
-                            WHERE b.workspace_id=? AND b.claim_id=? AND b.claim_revision=?`).all(workspaceId, claimId, revision)
-    for (const e of ev) if (e.original_text) parts.push(e.original_text)
+    const ev = claimEvidence(db, workspaceId, claimId, revision, 'query', stateClaims[claimId]?.since_release)
+    for (const e of ev.rows) if (e.original_text) parts.push(e.original_text)
     for (const p of der.premises ?? []) {
       const st = stateClaims[p.claim_id]
-      if (st?.lifecycle_status === 'published') {
-        parts.push(searchableText(p.claim_id, p.revision ?? st.revision ?? 1, stateClaims, revCache, entCache, seen))
+      if (st?.lifecycle_status === 'published' && (p.revision == null || p.revision === st.revision)) {
+        parts.push(searchableText(p.claim_id, st.revision, stateClaims, revCache, entCache, seen))
       }
     }
     return parts.filter(Boolean).join(' ')
+  }
+
+  function accessible(claimId, stateClaims, operation = 'query', seen = new Set()) {
+    const entry = Object.hasOwn(stateClaims, claimId) ? stateClaims[claimId] : null
+    if (entry?.lifecycle_status !== 'published') return false
+    if (seen.has(claimId)) return true
+    seen.add(claimId)
+    const rev = loadRevision(claimId, entry.revision, new Map())
+    if (!rev || claimEvidence(db, workspaceId, claimId, entry.revision, operation, entry.since_release).restricted) return false
+    return (rev.der.premises ?? []).every(p =>
+      (p.revision == null || p.revision === stateClaims[p.claim_id]?.revision) &&
+      accessible(p.claim_id, stateClaims, operation, seen))
   }
 
   /**
    * knowledge_search（默认 visibility=published）。
    * returns { releaseId, items: [{claimId, revision, claimType, scopeMatch, countsForCoverage, matchedEntities}] }
    */
-  function search({ query, scope = null, claimTypes = null, limit = 20, releaseSelector = { kind: 'latest' } } = {}) {
+  function search({ query, scope = null, claimTypes = null, limit = 20, operation = 'query', releaseSelector = { kind: 'latest' } } = {}) {
     if (typeof query !== 'string' || query.length === 0) throw err('INVALID_ARGUMENT', 'query 必填')
     const releaseId = resolveRelease(releaseSelector)
     const tokens = tokenize(query)
@@ -133,7 +148,7 @@ export function createRetrieval({ db, workspaceId, closure = () => [] }) {
     const items = []
     for (const claimId of Object.keys(state.claims)) {
       const entry = state.claims[claimId]
-      if (entry.lifecycle_status !== 'published') continue // 默认只返回发布视图中的 published
+      if (!accessible(claimId, state.claims, operation)) continue
       const rev = loadRevision(claimId, entry.revision, revCache)
       if (!rev) continue
       if (claimTypes && !claimTypes.includes(rev.claimType)) continue
@@ -160,9 +175,12 @@ export function createRetrieval({ db, workspaceId, closure = () => [] }) {
         const info = entityInfo(id, entCache)
         if (info.canonicalName) matchedEntities.push({ entityId: id, canonicalName: info.canonicalName })
       }
+      const { hasAdmittedSupport } = claimEvidence(db, workspaceId, claimId, entry.revision, operation, entry.since_release)
       items.push({
         claimId, revision: entry.revision, claimType: rev.claimType,
-        scopeMatch, countsForCoverage: countsForCoverage(scopeMatch),
+        scopeMatch, lifecycleStatus: 'published',
+        hasAdmittedSupport,
+        countsForCoverage: hasAdmittedSupport && countsForCoverage(scopeMatch),
         matchScore: m.score, matchReasons: m.matched.slice(0, 8).map(t => `text:${t}`),
         matchedEntities,
       })
@@ -213,5 +231,5 @@ export function createRetrieval({ db, workspaceId, closure = () => [] }) {
     return searches === 0 ? 'reuse_only' : null
   }
 
-  return { search, noChangeReceipt, outcomeForRun, resolveRelease }
+  return { search, noChangeReceipt, outcomeForRun, resolveRelease, accessible }
 }

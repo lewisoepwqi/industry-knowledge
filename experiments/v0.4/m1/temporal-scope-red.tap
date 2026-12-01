@@ -1,0 +1,40 @@
+TAP version 13
+# Subtest: compile a descriptive candidate only for the accepted evidence revision and historical disclosure
+ok 1 - compile a descriptive candidate only for the accepted evidence revision and historical disclosure
+  ---
+  duration_ms: 2.333847
+  type: 'test'
+  ...
+# Subtest: a disclosure-day claim is incompatible with a later as-of date
+not ok 2 - a disclosure-day claim is incompatible with a later as-of date
+  ---
+  duration_ms: 2.021328
+  type: 'test'
+  location: '/home/lewis/coding/dsh-industry-knowledge/spec/v1/tests/p3a/reference-compiler.test.mjs:25:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+
+    + 'exact'
+    - 'incompatible'
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'incompatible'
+  actual: 'exact'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/lewis/coding/dsh-industry-knowledge/spec/v1/tests/p3a/reference-compiler.test.mjs:29:10)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 1
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 62.156882

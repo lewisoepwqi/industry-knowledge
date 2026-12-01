@@ -20,7 +20,7 @@ test('EXP2: 四套覆盖率独立递增、互不混用，高风险 pending_revie
 
     const slots = [
       { slotId: 'S-01', required: true },
-      { slotId: 'S-05', required: true },
+      { slotId: 'S-05', question: '气派科技设有计划部', required: true },
       { slotId: 'S-06', required: true },
       { slotId: 'S-07', required: false }, // optional 不计入分母
     ]
@@ -76,7 +76,11 @@ test('EXP2: 四套覆盖率独立递增、互不混用，高风险 pending_revie
     )
     const r1 = pub.commit({ patchId: p.patchId, approvedOpIds: ['op:5'] })
 
-    const cov2 = computeFourCoverages({ db, workspaceId: WS, releaseId: r1.releaseId, slots })
+    const semanticVerifier = ({ candidates }) => ({ covered: candidates.some(c => c.claimId === 'claim:s05') })
+    const scope = { dimensions: { industry: { status: 'specified', values: ['半导体封装测试'] }, business_model: { status: 'specified', values: ['自营产品'] } } }
+    const uncovered = computeFourCoverages({ db, workspaceId: WS, releaseId: r1.releaseId, slots, scope })
+    assert.equal(uncovered.publishedCoverage.covered, 0)
+    const cov2 = computeFourCoverages({ db, workspaceId: WS, releaseId: r1.releaseId, slots, scope, semanticVerifier })
     assert.equal(cov2.evidenceCoverage.covered, 3)
     assert.equal(cov2.candidateCoverage.covered, 3)
     assert.equal(cov2.verifiedCoverage.covered, 2) // S-05, S-06
@@ -84,18 +88,30 @@ test('EXP2: 四套覆盖率独立递增、互不混用，高风险 pending_revie
 
     // 板块边界检查：按代工服务 scope 查询时，S-05（自营产品）不计入代工服务 publishedCoverage
     const covFoundry = computeFourCoverages({
-      db, workspaceId: WS, releaseId: r1.releaseId, slots,
+      db, workspaceId: WS, releaseId: r1.releaseId, slots, semanticVerifier,
       scope: { dimensions: { industry: { status: 'specified', values: ['半导体封装测试'] }, business_model: { status: 'specified', values: ['代工服务'] } } },
     })
     assert.equal(covFoundry.publishedCoverage.covered, 0)
 
+    // A binding created after the release must not become evidence in its historical view.
+    const later = addEvidenceBundle(db, { suffix: 'later' })
+    addBinding(db, { bindingId: 'bind:later', claimId: 'claim:s05', evidenceId: later.evidenceId })
+
     // Knowledge Pack 确定性导出（两次 byte-equal）
-    const packA = exportKnowledgePack({ db, workspaceId: WS, releaseId: r1.releaseId, slots })
-    const packB = exportKnowledgePack({ db, workspaceId: WS, releaseId: r1.releaseId, slots })
+    const packA = exportKnowledgePack({ db, workspaceId: WS, releaseId: r1.releaseId, slots, scope, semanticVerifier })
+    const packB = exportKnowledgePack({ db, workspaceId: WS, releaseId: r1.releaseId, slots, scope, semanticVerifier })
     assert.equal(JSON.stringify(packA), JSON.stringify(packB))
     assert.equal(packA.markdown, packB.markdown)
     assert.equal(packA.claims.length, 1)
     assert.equal(packA.evidenceIndex.length, 1)
     assert.equal(packA.gaps.length, 2) // S-01, S-06
+
+    // Revoking a source also withdraws its derived query and export content.
+    db.prepare('UPDATE sources SET rights_json=? WHERE source_id=?')
+      .run(JSON.stringify({ access_level: 'restricted', use_scope: 'local_copy', retention: 'full_text' }), ev5.sourceId)
+    const afterRevocation = exportKnowledgePack({ db, workspaceId: WS, releaseId: r1.releaseId, slots, scope, semanticVerifier })
+    assert.equal(afterRevocation.claims.length, 0)
+    assert.equal(afterRevocation.evidenceIndex.length, 0)
+    assert.equal(afterRevocation.coverages.publishedCoverage.covered, 0)
   } finally { close() }
 })

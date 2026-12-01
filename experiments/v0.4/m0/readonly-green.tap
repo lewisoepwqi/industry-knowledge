@@ -1,0 +1,12 @@
+✔ DSH plugin: host 模式只注册只读工具，不注册写工具 (1.386384ms)
+✔ DSH plugin: consulting 模式 allowlist 隔离 + 真实 SQLite 查询与 dispose 关闭 (118.802058ms)
+✔ DSH plugin: 角色模式 guard 注册失败抛 ISOLATION_UNAVAILABLE (0.399463ms)
+✔ M0 plugin rejects an old database without migrating it (55.777012ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 233.904419

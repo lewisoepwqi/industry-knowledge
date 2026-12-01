@@ -1,0 +1,218 @@
+{
+  "runId": "run:reference-v04",
+  "workspaceId": "workspace:reference-v04",
+  "basis": "sha256:03fd0d824d6d8198bbb65e18c83ca5f03575ec752b7c4e2ae207b6537fe6477e",
+  "verificationInputStatus": "candidate",
+  "candidates": [
+    {
+      "claim": {
+        "claim_id": "claim:reference-v04.juxin-planning-section",
+        "revision": 1,
+        "schema_version": "1.0.0",
+        "claim_type": "descriptive",
+        "expression": {
+          "kind": "triple",
+          "subject": {
+            "entity_id": "unit:juxin.planning",
+            "entity_type": "OrganizationUnit"
+          },
+          "predicate": "part_of",
+          "object": {
+            "entity_id": "unit:juxin.materials",
+            "entity_type": "OrganizationUnit"
+          }
+        },
+        "polarity": "positive",
+        "modality": "actual",
+        "causal_claim": false,
+        "scope_id": "scope:reference-v04.juxin-planning-section",
+        "scope_hash": "sha256:c9491be59ce5f879c6e906bc2dee785e879b2f56ef28d5eb23a82b324c8b0373",
+        "derivation": {
+          "method": "direct_extraction",
+          "premises": [],
+          "research_run_id": "run:reference-v04"
+        },
+        "lifecycle": {
+          "status": "candidate",
+          "maturity": "K0",
+          "recorded_at": "2026-12-01T04:54:08.036Z"
+        },
+        "release_kind": "reference"
+      },
+      "scope": {
+        "scope_id": "scope:reference-v04.juxin-planning-section",
+        "schema_version": "1.0.0",
+        "scope_kind": "enterprise",
+        "dimensions": {
+          "enterprise": {
+            "status": "specified",
+            "values": [
+              "ent:juxin"
+            ]
+          },
+          "industry": {
+            "status": "unknown"
+          },
+          "archetype": {
+            "status": "unknown"
+          },
+          "jurisdiction": {
+            "status": "unknown"
+          }
+        },
+        "conditions": {
+          "all_of": [],
+          "any_of": [],
+          "exclusions": []
+        },
+        "valid_time": {
+          "status": "specified",
+          "valid_from": "2024-12-11",
+          "valid_to": "2024-12-11",
+          "knowledge_cutoff": "2024-12-11"
+        },
+        "exclusions": [
+          "范围限该企业在该披露中的组织安排，不推断当前组织、职能权限或同业适用性。"
+        ]
+      },
+      "entities": [
+        {
+          "entity_id": "ent:juxin",
+          "entity_type": "Enterprise",
+          "name": "安徽钜芯半导体科技股份有限公司"
+        },
+        {
+          "entity_id": "unit:juxin.planning",
+          "entity_type": "OrganizationUnit",
+          "name": "钜芯科技计划科"
+        },
+        {
+          "entity_id": "unit:juxin.materials",
+          "entity_type": "OrganizationUnit",
+          "name": "钜芯科技资材部"
+        }
+      ],
+      "evidence": {
+        "evidenceId": "ev:reference-v04.juxin",
+        "snapshotId": "snap:d08fe1fc-bb54-44cc-ba07-1ffee45ea3ff",
+        "sourceUrl": "https://pdf.dfcfw.com/pdf/H2_AN202412111641258264_1.pdf",
+        "publishedAt": "2024-12-11",
+        "locator": {
+          "kind": "pdf",
+          "page": 67,
+          "section": "部门职责表，序号 4，资材部"
+        },
+        "quote": "资材部下设计划科、采购科和仓管科",
+        "rawHash": "sha256:47fd87d717d36b81e065fef35a8657411e28f73a248ba8dfd2f8e10a2d097205",
+        "parsedHash": "sha256:e4c4ecd6eecd50774baa71732ddb9faec4fd56a53203c7248e6509b4be4d6f8d",
+        "quoteHash": "sha256:192710d2f33aaa7e8a491f515eb458f0d92eb620957b1d3f893ce1c6eb2871a3"
+      }
+    },
+    {
+      "claim": {
+        "claim_id": "claim:reference-v04.qipai-planning-department",
+        "revision": 1,
+        "schema_version": "1.0.0",
+        "claim_type": "descriptive",
+        "expression": {
+          "kind": "triple",
+          "subject": {
+            "entity_id": "ent:qipai",
+            "entity_type": "Enterprise"
+          },
+          "predicate": "has_organization_unit",
+          "object": {
+            "entity_id": "unit:qipai.planning",
+            "entity_type": "OrganizationUnit"
+          }
+        },
+        "polarity": "positive",
+        "modality": "actual",
+        "causal_claim": false,
+        "scope_id": "scope:reference-v04.qipai-planning-department",
+        "scope_hash": "sha256:d57e2b0402847db5f2ebdfd82e39f9df116a08113bb937f7a2a062210fd5f003",
+        "derivation": {
+          "method": "direct_extraction",
+          "premises": [],
+          "research_run_id": "run:reference-v04"
+        },
+        "lifecycle": {
+          "status": "candidate",
+          "maturity": "K0",
+          "recorded_at": "2026-12-01T04:54:08.036Z"
+        },
+        "release_kind": "reference"
+      },
+      "scope": {
+        "scope_id": "scope:reference-v04.qipai-planning-department",
+        "schema_version": "1.0.0",
+        "scope_kind": "enterprise",
+        "dimensions": {
+          "enterprise": {
+            "status": "specified",
+            "values": [
+              "ent:qipai"
+            ]
+          },
+          "industry": {
+            "status": "unknown"
+          },
+          "archetype": {
+            "status": "unknown"
+          },
+          "jurisdiction": {
+            "status": "unknown"
+          }
+        },
+        "conditions": {
+          "all_of": [],
+          "any_of": [],
+          "exclusions": []
+        },
+        "valid_time": {
+          "status": "specified",
+          "valid_from": "2025-11-20",
+          "valid_to": "2025-11-20",
+          "knowledge_cutoff": "2025-11-20"
+        },
+        "exclusions": [
+          "范围限该企业在该披露中的组织安排，不推断当前组织、职能权限或同业适用性。"
+        ]
+      },
+      "entities": [
+        {
+          "entity_id": "ent:qipai",
+          "entity_type": "Enterprise",
+          "name": "气派科技股份有限公司"
+        },
+        {
+          "entity_id": "unit:qipai.planning",
+          "entity_type": "OrganizationUnit",
+          "name": "气派科技计划部"
+        }
+      ],
+      "evidence": {
+        "evidenceId": "ev:reference-v04.qipai",
+        "snapshotId": "snap:f31559fb-92e4-41be-8992-9886142388d9",
+        "sourceUrl": "https://static.cninfo.com.cn/finalpage/2025-11-20/1224814606.PDF",
+        "publishedAt": "2025-11-20",
+        "locator": {
+          "kind": "pdf",
+          "page": 36,
+          "section": "采购模式"
+        },
+        "quote": "公司设置采购部、计划部等部门",
+        "rawHash": "sha256:a773b675a631e7141055679a225345cdcd902ecdc4b85da30e56ead14e06b0db",
+        "parsedHash": "sha256:0faa499a7fd3fc0477be45ef34a781b926e2df03114cc9c81863ee4129ebe7c8",
+        "quoteHash": "sha256:3bcac45be16e15bb634c034f8ff57df218b1781157f49784c48c3e9c6cd2e7cc"
+      }
+    }
+  ],
+  "missingSlotIds": [],
+  "validations": [
+    "VALID   experiments/v0.4/m1/reference-candidates/reference-v04.juxin-planning-section.claim.json",
+    "VALID   experiments/v0.4/m1/reference-candidates/reference-v04.juxin-planning-section.scope.json",
+    "VALID   experiments/v0.4/m1/reference-candidates/reference-v04.qipai-planning-department.claim.json",
+    "VALID   experiments/v0.4/m1/reference-candidates/reference-v04.qipai-planning-department.scope.json"
+  ]
+}

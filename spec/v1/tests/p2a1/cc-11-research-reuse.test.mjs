@@ -6,13 +6,15 @@ import { createGateRunner } from '../../../../src/core/gates.mjs'
 import { createRetrieval } from '../../../../src/core/retrieval.mjs'
 import { createReuse } from '../../../../src/core/reuse.mjs'
 import { createRunExecutor } from '../../../../src/core/state-machine.mjs'
-import { setup, addScope, addClaim, addPatch, recordBoundGates, sha, T0, WS, RUN } from './fixture.mjs'
+import { setup, addScope, addClaim, addEvidenceBundle, addBinding, addPatch, recordBoundGates, sha, T0, WS, RUN } from './fixture.mjs'
 
 function ctx() {
   const { db, close } = setup()
   addScope(db)
   addClaim(db, 'claim:planning', { expression: { text: '计划职能放在生产部下设计划科，负责周计划与排产' } })
   addClaim(db, 'claim:quality', { expression: { text: '质量部门负责来料检验与出货放行' } })
+  const { evidenceId } = addEvidenceBundle(db)
+  addBinding(db, { bindingId: 'bind:planning', claimId: 'claim:planning', evidenceId })
   const ops = ['claim:planning', 'claim:quality'].map(id => ({ opId: `op:${id}`, targetId: id, expectedRevision: 1, payloadHash: sha(id) }))
   const p = addPatch(db, { patchId: 'patch:r1', ops })
   const gates = createGateRunner({ db, workspaceId: WS, clock: () => T0 })
@@ -22,7 +24,7 @@ function ctx() {
   }
   const r1 = createPublisher({ db, workspaceId: WS, clock: () => T0 }).commit({ patchId: 'patch:r1', approvedOpIds: ops.map(o => o.opId) })
   const retrieval = createRetrieval({ db, workspaceId: WS })
-  return { db, close, r1, retrieval, reuse: createReuse({ retrieval }) }
+  return { db, close, r1, retrieval, reuse: createReuse({ retrieval, semanticVerifier: () => ({ covered: true }) }) }
 }
 
 test('CC-11a 覆盖足够的新 ResearchSpec → reuse_only，refs 由 gap report 派生', () => {
@@ -81,6 +83,8 @@ test('CC-11e E2E 全链：R1 状态机研究→发布→R2 复用完成 / R3 缺
       scopeId: 'scope:e2e',
       expression: { text: '半导体封装测试企业的计划科负责周排产与物料协调' },
     })
+    const { evidenceId } = addEvidenceBundle(db)
+    addBinding(db, { bindingId: 'bind:e2e1', claimId: 'claim:e2e1', evidenceId })
     const p1 = addPatch(db, {
       patchId: 'patch:e2e1',
       ops: [{ opId: 'op:e2e1', targetId: 'claim:e2e1', expectedRevision: 1, payloadHash: sha('e2e1') }],
@@ -102,7 +106,7 @@ test('CC-11e E2E 全链：R1 状态机研究→发布→R2 复用完成 / R3 缺
     assert.equal(db.prepare('SELECT state FROM runs WHERE run_id=?').get(RUN).state, 'completed')
 
     const retrieval = createRetrieval({ db, workspaceId: WS })
-    const reuse = createReuse({ retrieval })
+    const reuse = createReuse({ retrieval, semanticVerifier: () => ({ covered: true }) })
 
     // R2: 新 ResearchSpec 命中 R1 已发布知识 -> reuse_only -> R04 -> assessing
     db.prepare(`INSERT INTO runs(run_id,workspace_id,task_id,spec_revision,base_release_id,started_at) VALUES(?,?,?,?,?,?)`)
@@ -131,5 +135,19 @@ test('CC-11e E2E 全链：R1 状态机研究→发布→R2 复用完成 / R3 缺
     exec.apply('run:e2e3', 'R03', { gapReportProduced: true, hasOpenSlots: true })
     assert.equal(db.prepare('SELECT state FROM runs WHERE run_id=?').get('run:e2e3').state, 'planning')
     assert.equal(retrieval.outcomeForRun('run:e2e3'), null)
+  } finally { close() }
+})
+
+test('M0 lexical relevance alone leaves an answer slot open', () => {
+  const { close, r1, retrieval } = ctx()
+  try {
+    const decision = createReuse({ retrieval }).decideReuse({
+      spec: { questions: ['计划职能放在哪个部门'], target_scope: { dimensions: {} } },
+      basisReleaseId: r1.releaseId, runId: RUN,
+    })
+    assert.equal(decision.outcome, 'research')
+    assert.equal(decision.gapReport.slots[0].relevant, true)
+    assert.equal(decision.gapReport.slots[0].sufficient, false)
+    assert.equal(retrieval.outcomeForRun(RUN), null)
   } finally { close() }
 })

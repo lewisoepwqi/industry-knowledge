@@ -1,0 +1,11 @@
+[ik-probe] activated; label=probe
+dsh web: http://127.0.0.1:33275/?token=[redacted]
+dsh: warning: 1 entry did not activate
+ik-v04-runtime-probe (@local/ik-v04-runtime-probe): TypeError: tool "ik_v04_probe_marker" must declare output { schema, render, presentationMeta? }
+    at Proxy.register (file:///home/lewis/.nvm/versions/node/v24.19.0/lib/node_modules/@deepseek-ai/dsh/node_modules/@deepseek-ai/dsh-tools/lib/index.js:436:188)
+    at Object.apply (file:///home/lewis/.nvm/versions/node/v24.19.0/lib/node_modules/@deepseek-ai/dsh/node_modules/@deepseek-ai/cordis/lib/index.js:122:36)
+    at new apply (file:///tmp/ik-v04-dsh.V8Yl25/profiles/ik-poc/node_modules/@local/ik-v04-runtime-probe/index.mjs:10:13)
+    at Fiber.execute (file:///home/lewis/.nvm/versions/node/v24.19.0/lib/node_modules/@deepseek-ai/dsh/node_modules/@deepseek-ai/cordis/lib/index.js:362:24)
+    at file:///home/lewis/.nvm/versions/node/v24.19.0/lib/node_modules/@deepseek-ai/dsh/node_modules/@deepseek-ai/cordis/lib/index.js:436:34
+    at file:///tmp/ik-v04-dsh.V8Yl25/profiles/ik-poc/#ik-v04-runtime-probe
+    at file:///tmp/ik-v04-dsh.V8Yl25/profiles/ik-poc/#include

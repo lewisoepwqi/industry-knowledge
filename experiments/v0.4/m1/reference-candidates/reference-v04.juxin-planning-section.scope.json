@@ -1,0 +1,36 @@
+{
+  "scope_id": "scope:reference-v04.juxin-planning-section",
+  "schema_version": "1.0.0",
+  "scope_kind": "enterprise",
+  "dimensions": {
+    "enterprise": {
+      "status": "specified",
+      "values": [
+        "ent:juxin"
+      ]
+    },
+    "industry": {
+      "status": "unknown"
+    },
+    "archetype": {
+      "status": "unknown"
+    },
+    "jurisdiction": {
+      "status": "unknown"
+    }
+  },
+  "conditions": {
+    "all_of": [],
+    "any_of": [],
+    "exclusions": []
+  },
+  "valid_time": {
+    "status": "specified",
+    "valid_from": "2024-12-11",
+    "valid_to": "2024-12-11",
+    "knowledge_cutoff": "2024-12-11"
+  },
+  "exclusions": [
+    "范围限该企业在该披露中的组织安排，不推断当前组织、职能权限或同业适用性。"
+  ]
+}

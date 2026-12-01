@@ -1,0 +1,48 @@
+[
+  {
+    "role": "ik-verifier",
+    "session": "/tmp/ik-v04-dsh.FOWBRD/sessions/_no-cwd/49914aaa-6829-4f39-aaeb-1b009cb60584/session.v4.jsonl.zstd",
+    "sessionSha256": "bb5e0eaecbe2e93dc27b3afa9bdd5b65a0dd87e304da5aa986ee77f91bed2f46",
+    "terminal": [
+      {
+        "kind": "completed"
+      }
+    ],
+    "tools": [
+      "structured_output"
+    ],
+    "usage": [
+      {
+        "inputTokens": 1313,
+        "outputTokens": 1007,
+        "totalTokens": 3088,
+        "cacheReadTokens": 768
+      }
+    ],
+    "stepsWithUsage": 1,
+    "totalTokens": 3088
+  },
+  {
+    "role": "ik-researcher",
+    "session": "/tmp/ik-v04-dsh.FOWBRD/sessions/_no-cwd/fae0f8d6-afa0-462d-a60d-ff72907ceff2/session.v4.jsonl.zstd",
+    "sessionSha256": "d5aa83ac3c15ec491b1d890af089770671c5d09e5fb688a3d7c029bcd3d9535d",
+    "terminal": [
+      {
+        "kind": "completed"
+      }
+    ],
+    "tools": [
+      "structured_output"
+    ],
+    "usage": [
+      {
+        "inputTokens": 1083,
+        "outputTokens": 1158,
+        "totalTokens": 3009,
+        "cacheReadTokens": 768
+      }
+    ],
+    "stepsWithUsage": 1,
+    "totalTokens": 3009
+  }
+]

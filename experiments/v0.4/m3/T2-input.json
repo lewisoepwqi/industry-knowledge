@@ -1,0 +1,123 @@
+{
+  "workspaceId": "workspace:reference-v04",
+  "workspaceDir": "/tmp/ik-v04-m3.1mZlH4",
+  "task": {
+    "id": "T2",
+    "slots": [
+      {
+        "slotId": "S-1",
+        "question": "气派科技在 2026-09-09 的募集说明书中，大批量生产流程是否披露计划部？请以该日文件为据。",
+        "company": "ent:qipai",
+        "date": "2026-09-09",
+        "evidence": [
+          "qipai-2025",
+          "qipai-2026-production"
+        ],
+        "claimId": "claim:reference-v04.qipai-planning-department-2026",
+        "answer": "计划部"
+      }
+    ]
+  },
+  "protocolHash": "sha256:5fb6affe73b28c5ae07e033c618a5aef289bcafd79e841fa366059420a8f0a4c",
+  "basisReleaseId": "release:workspacereferencev04.r2",
+  "releasesBefore": [
+    "release:genesis",
+    "release:workspacereferencev04.r2"
+  ],
+  "arms": {
+    "on_demand": {
+      "runId": "run:m3.t2.on_demand",
+      "candidates": {
+        "qipai-2025": {
+          "snapshotId": "snap:a9e8196e-9e7b-4197-bac0-6bf8ec12619d",
+          "evidenceId": "ev:draft:d57b0347857cd5dfdb5a23282f9ceb0752006c57ffe5f301506b936176f21490",
+          "locator": {
+            "kind": "pdf",
+            "page": 36
+          },
+          "rawHash": "sha256:a773b675a631e7141055679a225345cdcd902ecdc4b85da30e56ead14e06b0db",
+          "parsedHash": "sha256:0faa499a7fd3fc0477be45ef34a781b926e2df03114cc9c81863ee4129ebe7c8",
+          "quoteHash": "sha256:3bcac45be16e15bb634c034f8ff57df218b1781157f49784c48c3e9c6cd2e7cc",
+          "status": "candidate",
+          "sourceUrl": "https://static.cninfo.com.cn/finalpage/2025-11-20/1224814606.PDF",
+          "publishedAt": "2025-11-20",
+          "quote": "公司设置采购部、计划部等部门"
+        },
+        "qipai-2026-production": {
+          "snapshotId": "snap:2d8be24c-02f7-45da-9a00-4075299c85e6",
+          "evidenceId": "ev:draft:787e54a664cdccf7eb01d965a75ad932fd95033886346fadb637207b6511b642",
+          "locator": {
+            "kind": "pdf",
+            "page": 42
+          },
+          "rawHash": "sha256:91f229d6eeba9eb3eae5f845861326197f1b8c0ad5c21bf4e15678384c180af9",
+          "parsedHash": "sha256:a7f4dfb96eeb88f81409c28ebfa6996673284729feb76ba0be8a0b3fb80138a4",
+          "quoteHash": "sha256:0d988664b545fb739caebd86f0d16545ba03f2b52629f7ed2b2ed791d0ddbcc8",
+          "status": "candidate",
+          "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-09-09/1225553405.PDF",
+          "publishedAt": "2026-09-09",
+          "quote": "生产部根据计划部的指令安排生产"
+        }
+      }
+    },
+    "hybrid": {
+      "runId": "run:m3.t2.hybrid",
+      "candidates": {
+        "qipai-2025": {
+          "snapshotId": "snap:a9e8196e-9e7b-4197-bac0-6bf8ec12619d",
+          "evidenceId": "ev:draft:8a24f6172e0c0db51ebd546000edab444681d5a1e5aaaa6f8c65d712620dfbd5",
+          "locator": {
+            "kind": "pdf",
+            "page": 36
+          },
+          "rawHash": "sha256:a773b675a631e7141055679a225345cdcd902ecdc4b85da30e56ead14e06b0db",
+          "parsedHash": "sha256:0faa499a7fd3fc0477be45ef34a781b926e2df03114cc9c81863ee4129ebe7c8",
+          "quoteHash": "sha256:3bcac45be16e15bb634c034f8ff57df218b1781157f49784c48c3e9c6cd2e7cc",
+          "status": "candidate",
+          "sourceUrl": "https://static.cninfo.com.cn/finalpage/2025-11-20/1224814606.PDF",
+          "publishedAt": "2025-11-20",
+          "quote": "公司设置采购部、计划部等部门"
+        },
+        "qipai-2026-production": {
+          "snapshotId": "snap:2d8be24c-02f7-45da-9a00-4075299c85e6",
+          "evidenceId": "ev:draft:3c82677ecd2180d7a0418a000d8dcded14aa4a9ead483c04b37a5e01e6fdcbea",
+          "locator": {
+            "kind": "pdf",
+            "page": 42
+          },
+          "rawHash": "sha256:91f229d6eeba9eb3eae5f845861326197f1b8c0ad5c21bf4e15678384c180af9",
+          "parsedHash": "sha256:a7f4dfb96eeb88f81409c28ebfa6996673284729feb76ba0be8a0b3fb80138a4",
+          "quoteHash": "sha256:0d988664b545fb739caebd86f0d16545ba03f2b52629f7ed2b2ed791d0ddbcc8",
+          "status": "candidate",
+          "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-09-09/1225553405.PDF",
+          "publishedAt": "2026-09-09",
+          "quote": "生产部根据计划部的指令安排生产"
+        }
+      }
+    }
+  },
+  "initialStageMs": 939,
+  "definitions": [
+    {
+      "id": "qipai-planning-department-2026",
+      "slotId": "S-1",
+      "enterprise": {
+        "entity_id": "ent:qipai",
+        "entity_type": "Enterprise",
+        "name": "气派科技股份有限公司"
+      },
+      "subject": {
+        "entity_id": "ent:qipai",
+        "entity_type": "Enterprise",
+        "name": "气派科技股份有限公司"
+      },
+      "object": {
+        "entity_id": "unit:qipai.planning",
+        "entity_type": "OrganizationUnit",
+        "name": "气派科技计划部"
+      },
+      "predicate": "has_organization_unit",
+      "evidenceId": "ev:draft:3c82677ecd2180d7a0418a000d8dcded14aa4a9ead483c04b37a5e01e6fdcbea"
+    }
+  ]
+}

@@ -1,0 +1,264 @@
+{
+  "taskId": "T2",
+  "basisReleaseId": "release:workspacereferencev04.r2",
+  "model": {
+    "provider": "ali-bailian",
+    "model": "deepseek-v4.1-flash-1017"
+  },
+  "onDemand": {
+    "elapsedMs": 39608,
+    "modelCalls": "unknown",
+    "tokens": null,
+    "reusedSlots": [],
+    "result": null,
+    "failure": {
+      "code": "DEADLINE_EXCEEDED",
+      "message": "调用超时"
+    },
+    "receipts": [
+      {
+        "sessionId": "fd7f91b7-f95e-46d3-8f8e-f9d5f12a7f5d",
+        "provider": "ali-bailian",
+        "model": "deepseek-v4.1-flash-1017",
+        "providerRequestId": null,
+        "providerResponseId": "resp_f1df95df-f9a0-98c3-bbee-208451055ea7",
+        "finishKind": "tool-calls",
+        "tokens": {
+          "inputTokens": 1460,
+          "outputTokens": 1406,
+          "cacheReadTokens": 1024,
+          "totalTokens": 3890
+        },
+        "ledgerId": "ledger:m3.t2.context.on_demand.llm_call.run.26",
+        "callKey": "model:ledger:m3.t2.context.on_demand.agent_invocation.run.23:1",
+        "usageKnown": true
+      },
+      {
+        "sessionId": "b058e4c5-9eca-4a7f-b374-b2d34a52c2af",
+        "provider": "ali-bailian",
+        "model": "deepseek-v4.1-flash-1017",
+        "providerRequestId": null,
+        "providerResponseId": null,
+        "finishKind": null,
+        "tokens": {
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "totalTokens": 0
+        },
+        "ledgerId": "ledger:m3.t2.context.on_demand.llm_call.run.28",
+        "callKey": "model:ledger:m3.t2.context.on_demand.agent_invocation.run.27:1",
+        "usageKnown": false
+      }
+    ]
+  },
+  "precompiled": {
+    "elapsedMs": 3,
+    "result": {
+      "basisReleaseId": "release:workspacereferencev04.r2",
+      "slots": [
+        {
+          "slotId": "S-1",
+          "required": true,
+          "question": "气派科技在 2026-09-09 的募集说明书中，大批量生产流程是否披露计划部？请以该日文件为据。",
+          "status": "missing",
+          "relevant": false,
+          "applicable": false,
+          "sufficient": false,
+          "missingAspects": [
+            "admitted_applicable_support_missing"
+          ],
+          "claimRefs": []
+        }
+      ],
+      "coveredRequired": 0,
+      "applicableRequired": 1,
+      "reuseSufficient": false,
+      "reusedClaimRefs": []
+    },
+    "modelCalls": 0,
+    "tokens": 0
+  },
+  "hybridGate": {
+    "basisReleaseId": "release:workspacereferencev04.r2",
+    "slots": [
+      {
+        "slotId": "S-1",
+        "required": true,
+        "question": "气派科技在 2026-09-09 的募集说明书中，大批量生产流程是否披露计划部？请以该日文件为据。",
+        "status": "missing",
+        "relevant": false,
+        "applicable": false,
+        "sufficient": false,
+        "missingAspects": [
+          "admitted_applicable_support_missing"
+        ],
+        "claimRefs": []
+      }
+    ],
+    "coveredRequired": 0,
+    "applicableRequired": 1,
+    "reuseSufficient": false,
+    "reusedClaimRefs": []
+  },
+  "hybrid": {
+    "elapsedMs": 15009,
+    "modelCalls": 2,
+    "tokens": 7089,
+    "reusedSlots": [],
+    "result": {
+      "authoritative": false,
+      "frozenSlotIds": [
+        "S-1"
+      ],
+      "findings": [
+        {
+          "slotId": "S-1",
+          "statement": "结论：是。以 2026-09-09 发布的文件为准，第 42 页“（2）大批量生产环节”明确披露计划部，且计划部处于流程承接位置：客户提供封装测试需求计划，营销中心将需求计划传递给计划部；同页并载“生产部根据计划部的指令安排生产”，即计划部向下游生产部下达指令。",
+          "evidence": [
+            {
+              "evidenceId": "ev:draft:2f7bb03b66612ed10f74656fdc242636960510206218333b6682fa63ade91e86",
+              "snapshotId": "snap:2d8be24c-02f7-45da-9a00-4075299c85e6",
+              "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-09-09/1225553405.PDF",
+              "publishedAt": "2026-09-09",
+              "locator": {
+                "kind": "pdf",
+                "page": 42,
+                "section": "（2）大批量生产环节"
+              },
+              "quote": "（2）大批量生产环节\n产品满足大批量生产条件后，由客户提供具体封装测试需求计划，营销中心把需求计划传递给计划部",
+              "rawHash": "sha256:91f229d6eeba9eb3eae5f845861326197f1b8c0ad5c21bf4e15678384c180af9",
+              "parsedHash": "sha256:a7f4dfb96eeb88f81409c28ebfa6996673284729feb76ba0be8a0b3fb80138a4",
+              "quoteHash": "sha256:003ef360a7362bc0f0af1405116c7592d39aff6e549d6b5783cd3fd5d2306d72"
+            },
+            {
+              "evidenceId": "ev:draft:00d59b90ecacf4deb3cd99ea296b36de9005b9259a2d0277710d25f0f2e302e7",
+              "snapshotId": "snap:2d8be24c-02f7-45da-9a00-4075299c85e6",
+              "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-09-09/1225553405.PDF",
+              "publishedAt": "2026-09-09",
+              "locator": {
+                "kind": "pdf",
+                "page": 42
+              },
+              "quote": "生产部根据计划部的指令安排生产",
+              "rawHash": "sha256:91f229d6eeba9eb3eae5f845861326197f1b8c0ad5c21bf4e15678384c180af9",
+              "parsedHash": "sha256:a7f4dfb96eeb88f81409c28ebfa6996673284729feb76ba0be8a0b3fb80138a4",
+              "quoteHash": "sha256:0d988664b545fb739caebd86f0d16545ba03f2b52629f7ed2b2ed791d0ddbcc8"
+            }
+          ]
+        },
+        {
+          "slotId": "S-1",
+          "statement": "旁证（不同时点）：2025-11-20 的文件第 36 页已载“公司设置采购部、计划部等部门”，说明计划部作为建制部门在更早文件中即被提及；但该引文属部门设置语境，并非大批量生产流程描述，不能替代 2026-09-09 文件对流程的披露，两时点应分开表述。",
+          "evidence": [
+            {
+              "evidenceId": "ev:draft:17b3d9529757bc1cf660b83b3d81379cfc455f5a326d64711dc5d514a1ce0ae1",
+              "snapshotId": "snap:a9e8196e-9e7b-4197-bac0-6bf8ec12619d",
+              "sourceUrl": "https://static.cninfo.com.cn/finalpage/2025-11-20/1224814606.PDF",
+              "publishedAt": "2025-11-20",
+              "locator": {
+                "kind": "pdf",
+                "page": 36
+              },
+              "quote": "公司设置采购部、计划部等部门",
+              "rawHash": "sha256:a773b675a631e7141055679a225345cdcd902ecdc4b85da30e56ead14e06b0db",
+              "parsedHash": "sha256:0faa499a7fd3fc0477be45ef34a781b926e2df03114cc9c81863ee4129ebe7c8",
+              "quoteHash": "sha256:3bcac45be16e15bb634c034f8ff57df218b1781157f49784c48c3e9c6cd2e7cc"
+            }
+          ]
+        },
+        {
+          "slotId": "S-1",
+          "statement": "时点与限制：文件时点由证据的 publishedAt=2026-09-09 及同一 PDF（第 1 页“气派科技股份有限公司”）确定；但给定证据未包含文件标题页文字，“募集说明书”这一文件类型属任务方表述，证据本身仅能证明其为该公司 2026-09-09 发布的 PDF。披露范围亦有限——引文仅覆盖第 42 页相关段落，不能据此推断全文其他章节、其他版本或未披露内容；本结论仅回答“是否披露计划部”，不评价流程完整性或实际执行情况。",
+          "evidence": [
+            {
+              "evidenceId": "ev:draft:27018dabd74d503ee0f24aa7f4a10b91c989c2c248632d5e255c520552025716",
+              "snapshotId": "snap:2d8be24c-02f7-45da-9a00-4075299c85e6",
+              "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-09-09/1225553405.PDF",
+              "publishedAt": "2026-09-09",
+              "locator": {
+                "kind": "pdf",
+                "page": 1
+              },
+              "quote": "气派科技股份有限公司",
+              "rawHash": "sha256:91f229d6eeba9eb3eae5f845861326197f1b8c0ad5c21bf4e15678384c180af9",
+              "parsedHash": "sha256:a7f4dfb96eeb88f81409c28ebfa6996673284729feb76ba0be8a0b3fb80138a4",
+              "quoteHash": "sha256:bb5bd6d42496c72ea511a308a1bfd793a28a247e82c6358a87e7edb0c490e60b"
+            },
+            {
+              "evidenceId": "ev:draft:2f7bb03b66612ed10f74656fdc242636960510206218333b6682fa63ade91e86",
+              "snapshotId": "snap:2d8be24c-02f7-45da-9a00-4075299c85e6",
+              "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-09-09/1225553405.PDF",
+              "publishedAt": "2026-09-09",
+              "locator": {
+                "kind": "pdf",
+                "page": 42,
+                "section": "（2）大批量生产环节"
+              },
+              "quote": "（2）大批量生产环节\n产品满足大批量生产条件后，由客户提供具体封装测试需求计划，营销中心把需求计划传递给计划部",
+              "rawHash": "sha256:91f229d6eeba9eb3eae5f845861326197f1b8c0ad5c21bf4e15678384c180af9",
+              "parsedHash": "sha256:a7f4dfb96eeb88f81409c28ebfa6996673284729feb76ba0be8a0b3fb80138a4",
+              "quoteHash": "sha256:003ef360a7362bc0f0af1405116c7592d39aff6e549d6b5783cd3fd5d2306d72"
+            }
+          ]
+        }
+      ],
+      "backlog": [
+        "2026-09-09 的该 PDF 标题页是否明确标注为“募集说明书”（或向特定对象发行/可转债等具体类别）？需标题页或封面证据补足文件类型认定。",
+        "第 42 页前后段落是否进一步界定计划部在大批量生产中的具体职责（如排产、物料齐套、交期回复、工单下达），以及计划部与营销中心、生产部、采购部的接口关系？",
+        "2025-11-20 文件是否也包含“大批量生产环节”流程描述，其计划部角色与 2026-09-09 版本是否一致，是否存在表述修订？",
+        "文件中“计划部”与行业常见的 PMC/生管/生产计划部门是否为同一建制，公司内部是否另有“计划物控部”等称谓？",
+        "该披露为流程性描述还是组织架构性描述；是否附有流程图或部门职责表可作为交叉印证？"
+      ],
+      "gaps": [],
+      "usage": {
+        "research": {
+          "known": false,
+          "tokens": null,
+          "durationMs": 12523
+        },
+        "verification": {
+          "known": false,
+          "tokens": null,
+          "durationMs": 2391
+        }
+      }
+    },
+    "failure": null,
+    "receipts": [
+      {
+        "sessionId": "af7446d1-4780-491e-bd6c-c1d41efccacf",
+        "provider": "ali-bailian",
+        "model": "deepseek-v4.1-flash-1017",
+        "providerRequestId": null,
+        "providerResponseId": "resp_b20c90d8-beb7-9366-ae00-22af6105a396",
+        "finishKind": "tool-calls",
+        "tokens": {
+          "inputTokens": 1452,
+          "outputTokens": 1450,
+          "cacheReadTokens": 1024,
+          "totalTokens": 3926
+        },
+        "ledgerId": "ledger:m3.t2.context.hybrid.llm_call.run.25",
+        "callKey": "model:ledger:m3.t2.context.hybrid.agent_invocation.run.24:1",
+        "usageKnown": true
+      },
+      {
+        "sessionId": "a9cee2ec-0423-46f5-81ec-a349a30a3fb9",
+        "provider": "ali-bailian",
+        "model": "deepseek-v4.1-flash-1017",
+        "providerRequestId": null,
+        "providerResponseId": "resp_4f79d7f9-e5ec-990d-b3ac-55d7530049d3",
+        "finishKind": "tool-calls",
+        "tokens": {
+          "inputTokens": 2031,
+          "outputTokens": 108,
+          "cacheReadTokens": 1024,
+          "totalTokens": 3163
+        },
+        "ledgerId": "ledger:m3.t2.context.hybrid.llm_call.run.30",
+        "callKey": "model:ledger:m3.t2.context.hybrid.agent_invocation.run.29:1",
+        "usageKnown": true
+      }
+    ]
+  }
+}

@@ -5,12 +5,16 @@
 //   * 幂等去重（同 run/unit/query/filters 复用缓存结果，不重复计费）；
 //   * 预算预留与结算；每次调用写 search_logs。
 
-import { randomUUID } from 'node:crypto'
+import { createHash, randomUUID } from 'node:crypto'
 
 const err = (code, message, extra = {}) => Object.assign(new Error(message), { code, ...extra })
 
 function hostOf(url) {
-  try { return new URL(url).hostname.toLowerCase() } catch { return null }
+  try {
+    const u = new URL(url)
+    return ['http:', 'https:'].includes(u.protocol) && !u.username && !u.password && !u.port
+      ? u.hostname.toLowerCase() : null
+  } catch { return null }
 }
 
 function domainAllowed(host, allowlist) {
@@ -31,7 +35,7 @@ export function createSearchProvider({
   providerName = 'controlled',
   clock = () => new Date().toISOString(),
 }) {
-  const networkIsolated = allowlist.length > 0
+  const networkIsolated = false
 
   async function search({ query, filters = {}, round = 1, unitId = null, idempotencyKey = null } = {}) {
     if (typeof query !== 'string' || query.trim().length === 0) {
@@ -40,13 +44,15 @@ export function createSearchProvider({
     const filtersJson = JSON.stringify(filters ?? {})
     const now = clock()
 
-    if (allowlist.length > 0 && filters?.domain && !domainAllowed(String(filters.domain).toLowerCase(), allowlist)) {
+    if (allowlist.length === 0 || (filters?.domain && !domainAllowed(String(filters.domain).toLowerCase(), allowlist))) {
       const searchId = `search:${randomUUID()}`
       db.prepare(`INSERT INTO search_logs(search_id,workspace_id,run_id,unit_id,round,provider,channel,query,filters_json,retrieved_at,result_count,result_ids_json,status,usage_json,error_code)
                   VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`)
         .run(searchId, workspaceId, runId, unitId, round, providerName, 'allowlist', query, filtersJson, now, 0, '[]', 'blocked_by_rights', '{}', 'UNAUTHORIZED')
-      throw err('UNAUTHORIZED', `域名 ${filters.domain} 不在 allowlist 内`)
+      throw err('UNAUTHORIZED', `域名 ${filters?.domain ?? '(未指定)'} 不在允许的搜索范围内`)
     }
+
+    const allowedCandidate = c => domainAllowed(hostOf(c?.url), allowlist)
 
     // 幂等去重：同 run + unit + query + filters 已有 ok 记录则直接返回缓存，不重复计费
     if (!idempotencyKey) {
@@ -58,7 +64,7 @@ export function createSearchProvider({
       if (cached) {
         let candidates = []
         try { candidates = JSON.parse(cached.result_ids_json) } catch { candidates = [] }
-        return { searchId: cached.search_id, candidates, cached: true, networkIsolated }
+        return { searchId: cached.search_id, candidates: candidates.filter(allowedCandidate), cached: true, networkIsolated }
       }
     }
 
@@ -68,13 +74,18 @@ export function createSearchProvider({
 
     let ledgerId = null
     if (budget) {
-      ledgerId = budget.reserve({
+      const reserved = budget.reserve({
         runId,
         unitId,
         subject: 'search',
         amount: 1,
-        callKey: idempotencyKey ?? `search:${runId}:${unitId ?? 'run'}:${round}:${query}`,
-      }).ledgerId
+        callKey: `search:${runId}:${unitId ?? 'run'}:${idempotencyKey ??
+          createHash('sha256').update(JSON.stringify([round, query, filtersJson])).digest('hex')}`,
+      })
+      if (reserved.replayed) throw err('PROVIDER_RECONCILIATION_REQUIRED', '同键搜索已有账本记录，需先核对结果和用量', {
+        ledgerId: reserved.ledgerId,
+      })
+      ledgerId = reserved.ledgerId
     }
 
     const searchId = `search:${randomUUID()}`
@@ -93,9 +104,7 @@ export function createSearchProvider({
     }
 
     const list = Array.isArray(rawResults?.candidates ?? rawResults) ? (rawResults?.candidates ?? rawResults) : []
-    const candidates = allowlist.length > 0
-      ? list.filter(c => domainAllowed(hostOf(c.url), allowlist))
-      : list
+    const candidates = list.filter(allowedCandidate)
 
     const usageJson = JSON.stringify(rawResults?.usage ?? { known: false })
     db.prepare(`INSERT INTO search_logs(search_id,workspace_id,run_id,unit_id,round,provider,channel,query,filters_json,retrieved_at,result_count,result_ids_json,status,usage_json,error_code)

@@ -1,0 +1,59 @@
+[
+  {
+    "role": "ik-verifier",
+    "session": "e07f3ec1-ba23-44c9-8d38-d26e789c20dc",
+    "sessionSha256": "4ae0869e55fa4a95001425ec42585f5626ab1435c08d5c0ae95bcae42e0ffcae",
+    "terminal": [
+      {
+        "kind": "completed"
+      }
+    ],
+    "usage": [
+      {
+        "inputTokens": 2380,
+        "outputTokens": 225,
+        "totalTokens": 2605
+      },
+      {
+        "inputTokens": 447,
+        "outputTokens": 164,
+        "totalTokens": 2915,
+        "cacheReadTokens": 2304
+      },
+      {
+        "inputTokens": 301,
+        "outputTokens": 179,
+        "totalTokens": 3168,
+        "cacheReadTokens": 2688
+      },
+      {
+        "inputTokens": 293,
+        "outputTokens": 1488,
+        "totalTokens": 4725,
+        "cacheReadTokens": 2944
+      }
+    ],
+    "stepsWithUsage": 4,
+    "totalTokens": 13413
+  },
+  {
+    "role": "ik-researcher",
+    "session": "eb0f1f39-b959-4f8d-bcbd-f57db3915717",
+    "sessionSha256": "e648e8031339c7fd1ba60aa3bb334cac3366656800415d61ac586eb2d1567980",
+    "terminal": [
+      {
+        "kind": "completed"
+      }
+    ],
+    "usage": [
+      {
+        "inputTokens": 828,
+        "outputTokens": 1292,
+        "totalTokens": 3528,
+        "cacheReadTokens": 1408
+      }
+    ],
+    "stepsWithUsage": 1,
+    "totalTokens": 3528
+  }
+]

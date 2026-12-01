@@ -5,8 +5,11 @@
 //   * 失败分类记录（TRANSIENT_PROVIDER_ERROR / UNAUTHORIZED / DEADLINE_EXCEEDED / UNSUPPORTED_MIME），不静默；
 //   * 内容寻址写入 artifactStore（先落盘再写 snapshots）；计算正文 UTF-8 sha256。
 
+import { isIP } from 'node:net'
+import { requestPublicDocument, publicAddress } from './http-transport.mjs'
 import { createHash, randomUUID } from 'node:crypto'
 import { parsePdfBuffer, parseHtml } from './parser.mjs'
+import { permitsLocalCopy } from '../core/evidence-access.mjs'
 import { appendEvent } from '../core/store.mjs'
 
 const err = (code, message, extra = {}) => Object.assign(new Error(message), { code, ...extra })
@@ -32,11 +35,13 @@ export function createFetchProvider({
   artifactStore,
   budget = null,
   allowlist = [],
-  transport = null,
+  transport = requestPublicDocument,
+  timeoutMs = 15000,
+  maxBytes = 16 * 1024 * 1024,
   parser = { parsePdfBuffer, parseHtml },
   clock = () => new Date().toISOString(),
 }) {
-  async function fetch({ sourceId, url, unitId = null, rightsSnapshot = {}, sourceMeta = null } = {}) {
+  async function fetch({ sourceId, url, unitId = null, rightsSnapshot = {}, sourceMeta = null, idempotencyKey = null } = {}) {
     if (!sourceId || !url) throw err('INVALID_ARGUMENT', 'sourceId 与 url 必填')
     const u = parseUrl(url)
     if (!u || !['http:', 'https:'].includes(u.protocol)) {
@@ -46,7 +51,8 @@ export function createFetchProvider({
       })
       throw err('UNAUTHORIZED', `不支持的协议: ${url}`)
     }
-    if (allowlist.length > 0 && !domainAllowed(u.hostname, allowlist)) {
+    if (!domainAllowed(u.hostname, allowlist) || u.username || u.password || u.port ||
+        u.hostname.includes(':') || (isIP(u.hostname) && !publicAddress(u.hostname))) {
       appendEvent(db, {
         workspaceId, runId, unitId, eventType: 'fetch_rejected', actor: 'core', actorType: 'system',
         payload: { sourceId, url, host: u.hostname, reason: 'DOMAIN_NOT_ALLOWED' }, now: clock(),
@@ -57,6 +63,9 @@ export function createFetchProvider({
       throw err('PROVIDER_UNAVAILABLE', 'fetch transport 未配置')
     }
 
+    if (!permitsLocalCopy(rightsSnapshot) || (sourceMeta && !permitsLocalCopy(sourceMeta.rights ?? rightsSnapshot))) {
+      throw err('UNAUTHORIZED', '抓取需有明确的来源及快照原件保存权限')
+    }
     const now = clock()
     if (sourceMeta) {
       db.prepare(`INSERT OR IGNORE INTO sources(source_id,workspace_id,source_family_id,publisher,origin,role,canonical_uri,rights_json,independence_note,created_at)
@@ -75,20 +84,43 @@ export function createFetchProvider({
         )
     }
 
+    const source = db.prepare('SELECT rights_json FROM sources WHERE source_id=? AND workspace_id=?')
+      .get(sourceId, workspaceId)
+    if (!source || !permitsLocalCopy(JSON.parse(source.rights_json))) {
+      throw err('UNAUTHORIZED', '抓取需有明确的来源及快照原件保存权限')
+    }
+
     let ledgerId = null
     if (budget) {
-      ledgerId = budget.reserve({
+      const reserved = budget.reserve({
         runId,
         unitId,
         subject: 'fetch',
         amount: 1,
-        callKey: `fetch:${runId}:${sourceId}:${url}`,
-      }).ledgerId
+        callKey: `fetch:${runId}:${sourceId}:${idempotencyKey ?? sha256(u.href)}`,
+      })
+      if (reserved.replayed) throw err('PROVIDER_RECONCILIATION_REQUIRED', '同键抓取已有账本记录，需先核对快照和用量', {
+        ledgerId: reserved.ledgerId,
+      })
+      ledgerId = reserved.ledgerId
     }
 
     let resp
+    let timer
+    const controller = new AbortController()
     try {
-      resp = await transport(url)
+      resp = await Promise.race([
+        Promise.resolve().then(() => transport(u.href, { signal: controller.signal, maxBytes })),
+        new Promise((_resolve, reject) => {
+          timer = setTimeout(() => {
+            const failure = err('DEADLINE_EXCEEDED', 'fetch deadline exceeded')
+            reject(failure)
+            controller.abort(failure)
+          }, timeoutMs)
+        }),
+      ])
+      if (resp?.status >= 300 && resp.status < 400) throw err('UNAUTHORIZED', 'HTTP redirects denied')
+      if (Buffer.byteLength(resp?.body ?? '') > maxBytes) throw err('RESPONSE_TOO_LARGE', 'Response exceeds configured byte limit')
     } catch (e) {
       const code = e?.code ?? 'TRANSIENT_PROVIDER_ERROR'
       appendEvent(db, {
@@ -99,6 +131,8 @@ export function createFetchProvider({
         try { budget.settle({ ledgerId, actualAmount: 1, usageKnown: false }) } catch { /* ignore */ }
       }
       throw err(code, `fetch 失败: ${e?.message ?? e}`)
+    } finally {
+      clearTimeout(timer)
     }
 
     if (resp?.status && resp.status >= 400) {
@@ -188,6 +222,8 @@ export function createFetchProvider({
       snapshotId,
       blobId: stored.blobId,
       contentHash: textHash,
+      rawHash: sha256(rawBuf),
+      parsedHash: textHash,
       mime,
       storageRef: stored.payloadRef,
       textAvailable: Boolean(parsed.textAvailable),

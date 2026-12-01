@@ -1,0 +1,83 @@
+{
+  "sample_id": "sample:exp2.tongfu.p35",
+  "run_id": "run:exp2_001",
+  "title": "通富微电募集说明书「生产模式」分工（真实 PDF 解析样本）",
+  "status": "ready",
+  "created_at": "2026-12-01T03:54:18Z",
+  "purpose": "给 EXP2 提供首个可直接跑的真实 PDF 样本：用本地 pdftotext 解析深交所披露原文，复算文件哈希与页码，逐字核验引文，并把分工登记为仅适用于通富微电的候选事实。",
+  "scope_id": "scope:exp2_tongfu",
+  "source": {
+    "publisher": "通富微电子股份有限公司",
+    "document_title": "2026 年度向特定对象发行 A 股股票募集说明书（注册稿）",
+    "disclosure_platform": "深圳证券交易所",
+    "published_at": "2026-06-05",
+    "retrieved_at": "2026-12-01T03:49:00Z",
+    "canonical_url": "https://disc.static.szse.cn/disc/disk03/finalpage/2026-06-05/b55ed89a-fa89-45b3-a299-4bb39651354a.PDF",
+    "file": "sources/tongfu-microelectronics-prospectus-2026-06-05.pdf",
+    "file_size_bytes": 4491913,
+    "file_sha256": "sha256:027af499b7c925cfa4b37561dcc15510d43b2760569632c3ed01dd3a1e48034d",
+    "mime": "application/pdf",
+    "pdf_page_count": 164,
+    "pdf_page": 35,
+    "printed_page": "1-1-34",
+    "section_path": [
+      "四、主要业务模式、产品或服务的主要内容",
+      "（一）公司主要业务模式",
+      "3、生产模式"
+    ],
+    "target_page_text_sha256": "sha256:0442ee2b85c1ef448064d62adbcc8e450167fff513cb33d28f1b9862eba8edb5",
+    "rights": {
+      "access_level": "public",
+      "use_scope": "local_copy",
+      "retention": "full_text"
+    }
+  },
+  "files": {
+    "snapshot": "snapshots/snap-exp2_001.tongfu.p35.json",
+    "scope": "scope.json",
+    "evidence": "evidence.jsonl",
+    "candidate_claims": "candidate-claims.jsonl",
+    "gap_register": "gap-register.json",
+    "interview_questions": "interview-questions.md"
+  },
+  "acceptance": {
+    "command": "npm run exp2:sample",
+    "equivalent": "node tools/exp2-sample-check.mjs",
+    "offline": true,
+    "requires": ["node>=24.19.0", "pdftotext"],
+    "checks": [
+      "PDF 文件存在且 sha256 等于登记值",
+      "pdftotext 可解析文本层，页数等于 164，PDF 第 35 页非空",
+      "第 35 页包含「3、生产模式」且印刷页码为 1-1-34",
+      "5 条证据的 locator.page=35，quote_hash 可复算，verifyQuote 逐字匹配",
+      "6 条候选事实均绑定 scope:exp2_tongfu（enterprise=ent:tongfu）且不冒充行业规律",
+      "候选事实不含插单/延期/审批权的推断",
+      "访谈问题 Q-EXP2-TF-01 存在且状态为 open",
+      "缺口登记含 G-EXP2-TF-01（insufficient_disclosure）"
+    ]
+  },
+  "expected": {
+    "evidence_ids": [
+      "ev:exp2_001.tongfu.e1",
+      "ev:exp2_001.tongfu.e2",
+      "ev:exp2_001.tongfu.e3",
+      "ev:exp2_001.tongfu.e4",
+      "ev:exp2_001.tongfu.e5"
+    ],
+    "candidate_claim_ids": [
+      "claim:exp2_001.tongfu.c1",
+      "claim:exp2_001.tongfu.c2",
+      "claim:exp2_001.tongfu.c3",
+      "claim:exp2_001.tongfu.c4",
+      "claim:exp2_001.tongfu.c5",
+      "claim:exp2_001.tongfu.c6"
+    ],
+    "interview_question_id": "Q-EXP2-TF-01",
+    "open_gap_id": "G-EXP2-TF-01"
+  },
+  "guards": {
+    "forbidden_in_claims": ["插单", "延期", "审批", "批准", "决定权", "变更权"],
+    "forbidden_generalization_terms": ["所有封测企业", "行业普遍", "全行业", "普遍规律"],
+    "interview_only_question": "插单或延期时，谁有权批准改计划？"
+  }
+}

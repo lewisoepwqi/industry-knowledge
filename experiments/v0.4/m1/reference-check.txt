@@ -1,0 +1,428 @@
+
+> dsh-industry-knowledge@0.3.0-poc check
+> npm run verify && npm test && npm run probes && npm run exp2:sample
+
+
+> dsh-industry-knowledge@0.3.0-poc verify
+> node tools/verify-spec.mjs
+
+  ok   json-parse — 21 files
+  ok   schema-ids — 8 schemas
+  ok   schema-required-arrays — ok
+  ok   enum-single-source — 20 权威枚举
+  ok   pred-inverse-closure — 64 谓词
+  ok   pred-no-wildcard-domain — domain/range 全部指向已注册类型
+  ok   pred-statistical-available — has_statistical_value active
+  ok   pred-inverse-status-rule — realized_via(active) 的逆 realizes_organization 是 proposed（记录，不失败）
+  ok   cq-integrity — {"ready":17,"deferred":2,"partial":1}
+  ok   template-registry — 1 templates
+  ok   migration-exec — 46 tables, v7
+  ok   fixture-hashes — 3 sources
+  ok   hash-vectors — 8 vectors
+  ok   scope-match-S1..S7 — 6 cases
+  ok   closure-acyclic — 10 claims
+  ok   exp1-budget-sum — {"search_calls":15,"fetch_attempts":15,"agent_invocations":10,"tokens":110000}
+  ok   enum-vs-db — checked
+  ok   claim-type-specific — 10 claims
+
+18 passed, 0 failed
+
+> dsh-industry-knowledge@0.3.0-poc test
+> node --test spec/v1/tests/*.test.mjs spec/v1/tests/p2a1/*.test.mjs spec/v1/tests/p3a/*.test.mjs
+
+✔ ST-01 RUN_TRANSITIONS 覆盖 R01–R28，具体 from/to 与 md 表格一致且在枚举内 (1.43487ms)
+✔ ST-02 终态 completed/canceled/failed 无出边；R26/R28 为显式禁止 (0.166183ms)
+✔ ST-03 CLAIM_TRANSITIONS C01–C17；published 只由 C07/C08 进入 (0.19686ms)
+✔ ST-04 ENTITY_TRANSITIONS：provisional→published→deprecated + provisional→discarded (0.099687ms)
+✔ UF-01 UNIT_TRANSITIONS U01–U10 合法；U11 禁止；from/to 在枚举内 (0.136858ms)
+✔ UF-02 blocked 有解锁路径 U03/U04 (0.081684ms)
+✔ EX-R01 created→scoping 成功：状态 CAS + 事件 run_started 单事务 (22.280351ms)
+✔ EX-ILLEGAL 非法迁移（created 直接 R05）被拒；状态不变、无事件 (21.318271ms)
+✔ EX-GUARD 守卫事实缺失 → fail-closed（GUARD_FAILED），状态不变 (23.743794ms)
+✔ EX-R26 committing→canceled 禁止（FORBIDDEN_TRANSITION） (26.230702ms)
+✔ EX-R28 paused→paused 禁止 (27.034995ms)
+✔ EX-TERMINAL 终态 completed 无出边 (23.631393ms)
+✔ EX-CAS 状态已前移时重放 R01 → STALE_STATE，无重复事件 (24.702398ms)
+✔ EX-R23 pause 需安全检查点；记录 resume_target_state (24.244316ms)
+✔ EX-U01 pending→ready 需依赖满足；EX-U11 终态出边禁止 (24.433712ms)
+✔ MIG-01 001 空库执行：41 表 / 23 触发器 / 3 视图 / 103 索引 / user_version=1 (14.157371ms)
+✔ MIG-02 文件型库 PRAGMA：v7（001..007）/ foreign_keys=1 / busy_timeout=5000 / wal / synchronous=FULL (103.186715ms)
+✔ MIG-03 defer_foreign_keys 单事务插入链可提交；current_release 恰一行 (28.805737ms)
+✔ MIG-04 已迁移库再执行同一 SQL 明确失败；user_version 不变 (24.98547ms)
+✔ MIG-05 release 引用不存在 patch_id → FOREIGN KEY constraint failed (28.799043ms)
+✔ MIG-06 claim_revisions rev1/2 → claims.revision=2；DELETE revision 被拒 (30.146819ms)
+✔ MIG-07 低 revision 行 UPDATE 被拒；最大 revision 行 UPDATE 允许 (24.822473ms)
+✔ MIG-08 releases/scopes/snapshots 不可变（UPDATE 被拒） (20.73777ms)
+✔ MIG-09 entity_type_registry 为空时插 entities → 外键拒绝 (15.929535ms)
+✔ MIG-10 迁移后 foreign_key_check 0 行 (17.458271ms)
+✔ EV-01 events UPDATE 被拒（append-only），原行不变 (15.525014ms)
+✔ EV-02 events DELETE 被拒，行仍在 (17.682603ms)
+✔ EV-03 重复 seq 被拒（UNIQUE workspace_id,seq） (10.083869ms)
+✔ EV-04 appendEvent 序列严格递增；causation_id 指向已存在事件 (9.378452ms)
+✔ PT-07 未打开 publish_guard 直接写 claims.lifecycle_status → 触发器拒绝 (8.180909ms)
+✔ PT-08 打开 publish_guard 但 maturity=K0 写 published → CHECK 拒绝 (8.337875ms)
+✔ VG-06 内容寻址去重：同字节两份 artifact → blob 行=1，stage_artifacts=2，content_hash 相同 (27.183185ms)
+✔ envelope 必备字段齐备；content_hash 与 payload 字节一致 (69.260836ms)
+✔ artifact 不可变：同 artifact_id 不同内容 → 拒绝 (63.843115ms)
+✔ getArtifact 返回原始字节；blob 文件落在 storage_ref 且字节一致 (63.153037ms)
+✔ VG-05 路径越界（../ 与绝对路径）→ 拒绝并记安全事件 (58.828241ms)
+✔ VG-05b 合法 payload_ref 解析在 blobs/ 内 (55.135755ms)
+✔ VG-04 GC dry-run：无引用且超期的 blob 进候选；有引用的不进 (37.523055ms)
+✔ L0-HASH-T1 TV1–TV8 逐字匹配 (3.202414ms)
+✔ L0-HASH-T2 非整数 JSON number 抛错（禁止隐式浮点） (1.293262ms)
+✔ H2 null ≠ 缺失（TV2 ≠ TV3） (2.293254ms)
+✔ H1 键序无关：同内容不同键序 dependency_hash 相等 (1.382902ms)
+✔ L0-HASH-T3 / H3 仅改 created_at/research_run_id/notes → dependency_hash 不变 (0.768085ms)
+✔ J4 仅改 lifecycle.status/maturity/published_release_id → dependency_hash 不变（治理状态） (0.442582ms)
+✔ L0-HASH-T4 / H4 改 binding.relationship → dependency_hash 变化 (1.038093ms)
+✔ H4 改 scope_hash / premises.revision → dependency_hash 变化 (0.623733ms)
+✔ L0-HASH-T5 / J3 仅改 scope.valid_time.valid_from → dependency_hash 变化 (1.303272ms)
+✔ J3b 改 lifecycle.effective_from → dependency_hash 变化（语义有效期） (0.614786ms)
+✔ L0-HASH-T6 / H5 op 顺序互换 → patch_hash 不变（按 op_id 排序） (0.926002ms)
+✔ H5b op 内容变化 → patch_hash 变化；created_at/run_id 变化 → patch_hash 不变 (0.572567ms)
+✔ H5c approved_subset_hash：approved 内容变化 → 变化；审核顺序/审核人无关 (0.488579ms)
+✔ L0-HASH-T7 / H6 同字节不同 domain → 不同 hash (0.331544ms)
+✔ content_hash 按原始字节（不重新序列化）；排除 created_at/run_id/producer (0.400494ms)
+✔ scope_hash = H("scope", scope 去掉 scope_id) (0.53176ms)
+✔ policy_hash 内容寻址：规则变化 → hash 变化 (0.369094ms)
+✔ BG-05 同一 call_key 重放不重复预留（返回原行 replayed） (23.033408ms)
+✔ M4 超 run 层额度 → BUDGET_EXHAUSTED，且不写账本行 (21.264259ms)
+✔ M4b unit 层额度独立：unit 超额拒绝，run 余额不被占用（不跨层挪用） (18.247786ms)
+✔ BG-10 token 上限由 budget_json.max_input_output_tokens 生效（DB 触发器） (20.65805ms)
+✔ M1 双计量分离：agent_invocations 与 llm_calls 分列；llm 不可见记 unknown (26.123881ms)
+✔ M3 / BG-06 unknown 用量 → budget_mode 披露且 unknown_rows 计数 (24.300682ms)
+✔ BG-08 结算超预留允许；committed_total 用 max(reserved,settled)；超层额度记 budget_overdraft 并停止派发 (24.891854ms)
+✔ BG-08b committed_total = Σmax(reserved,settled)：预留 60 结算 40 → 计入 60 而非 40 (24.148346ms)
+✔ BG-03 崩溃回收：reserved 超期 → expired_unknown，settled=reserved（保守），记事件 (26.252263ms)
+✔ BG-09 非法值被 DB CHECK 拒绝（负预留 / 非法 level / 非法 subject / 负结算） (60.180035ms)
+✔ BG-11 max_cost=null 不解释为无限执行：cost 仍可预留结算（无货币上限断言） (23.081478ms)
+✔ BG-06 两连接抢最后额度：至多一个成功，committed_total ≤ 上限 (78.744897ms)
+✔ G-05 两套枚举分离且与 DB 约束一致（gate_verdict 3 值 / decision 6 值） (28.535518ms)
+✔ G-04 每次失败必写一行 gate_results，failed_check_ids 非空；行数与失败次数一致 (25.43155ms)
+✔ GATE-E1 gate_verdict=not_applicable 不得视为通过 (24.293919ms)
+✔ GATE-E2 gate pass 但 payload_hash 与冻结 patch 不符 → 拒绝发布 (0.401865ms)
+✔ GATE-E3 决策级 needs_evidence 不得进入 approved_subset (0.330762ms)
+✔ GATE-E4 claim revision 已变 → 审核不得复用（依赖 hash 失配），仍需人工 (0.296548ms)
+✔ G-01 高风险 claim（normative / causal）无人工审核 → G5 blocked 且不可发布 (24.383949ms)
+✔ G-02 policy 要求人工但 verifier 未标记 → 仍需人工（不得降级） (0.224202ms)
+✔ G-03 policy 不要求但 Verifier 标记 requires_human → 仍需人工 (0.439958ms)
+✔ policy_requires_review 最低集合：normative/prescriptive/causal/扩张/内部来源 (0.496023ms)
+✔ S10 前提 enterprise_A → 结论 industry（enterprise=any）→ 扩张 (0.83461ms)
+✔ S11 前提 A+B → 结论 sample（industry=unknown）→ 不扩张 (1.010731ms)
+✔ X1 跨前提拼接：前提1={行业A,原型X}、前提2={行业B,原型Y}，结论={行业A,原型Y} → 判扩张（需 warrant） (0.207891ms)
+✔ X2 结论为单前提的子集 → 不判扩张 (0.205917ms)
+✔ S10b 扩张无 warrant → G4 needs_evidence + scope_expansion；有 warrant 仍进人工 (24.855516ms)
+✔ ONT-1 未注册 template_id → P01 拒绝（不得返回 unknown 放行） (0.28165ms)
+✔ ONT-3 inference_type=induction 缺 representativeness → 拒绝 (0.195538ms)
+✔ CL-01 NODE_KINDS 恰为契约 9 类；release_members CHECK 拒绝旧写法 (71.584447ms)
+✔ 有效性闭包只走 supports/qualifies/contextualizes；contradicts 不成为依赖边 (68.76348ms)
+✔ CL-02 前提环 → CYCLE_IN_CLOSURE，整个 patch 拒绝 (78.310851ms)
+✔ 拒绝传播：前提不可用 → 依赖它的 claim 被移除（WF08） (51.662612ms)
+✔ CL-05 provisional 实体成员标 member_state=provisional，不进 published 部分 (28.769738ms)
+✔ CLOS-C1 带 contradicts 的 claim 可发布；反证写入 release_counter_bindings 且不阻断 (25.968249ms)
+✔ CLOS-C2 rebuildView 能列出该反证（CQ14），且只读 release 域数据 (31.35409ms)
+✔ CLOS-C3 advisory claim 不进 published 成员，只进 release_advisory_claims (28.161504ms)
+✔ CL-06 closure_refs 键集与 release.schema.json 权威一致（恰 7 键），成员可按 kind 导出 (19.646898ms)
+✔ CL-04 rebuild_view(R1) 不含 R2 成员；同 release 两次重建 byte-equal (16.929166ms)
+✔ PT-02 同 key 重放：返回原 receipt 且 replayed=true，不因 base 前移误报 STALE_BASE (80.283521ms)
+✔ PT-04 同 key 不同 op 子集 → IDEMPOTENCY_CONFLICT (65.8658ms)
+✔ PT-06 期望 base 与当前指针不符 → STALE_BASE，无 release 行 (62.295934ms)
+✔ PT-01 两连接同 base 并发 → 一个成功、一个 STALE_BASE (177.685404ms)
+✔ PT-03 闭包成员不可用 → 回滚：无 release 行、指针未变 (18.820814ms)
+✔ PT-12 patch content_hash 被篡改 → PATCH_HASH_MISMATCH (18.684197ms)
+✔ PT-09 只批准子集：release_members 只含已批准 claim，其余保持 verified (17.995912ms)
+✔ PT-07 提交成功后 publish_guard 已清理；claims 只在事务内被写为 published (20.225125ms)
+✔ PT-08 published 需 maturity ≥ K1：K0 子集被拒绝 (23.524501ms)
+✔ PT-11 闭包不完整（前提未发布）→ CLOSURE_SEED_UNAVAILABLE (17.21357ms)
+✔ RLM-01/02 stateAt(R1) 不含 R2 内容；两次计算结果 byte-equal (17.396083ms)
+✔ RLM-04 链断裂（无法回溯到 genesis）→ fail-closed (15.318195ms)
+✔ scope-match：exact / compatible / partial / unknown / incompatible 五态 (1.045707ms)
+✔ 默认检索只返回 published：candidate / verified / needs_evidence / superseded 均不返回 (34.68698ms)
+✔ advisory claim 不出现在默认检索（Q3 / CLOS-C3） (27.252104ms)
+✔ provisional 实体引用的 claim 不进默认检索（AT-13 / CL-05） (29.990825ms)
+✔ incompatible 不返回；unknown 返回但标 scope_match=unknown（RP03） (35.918897ms)
+✔ release_selector：latest 用当前指针；exact 可查旧 release（WF13） (24.968949ms)
+✔ RP02 复用足够：no_change receipt 且不产生搜索（search_logs=0、outcome=reuse_only） (18.388631ms)
+✔ RP02b 同 key 二次 no_change → 返回原 receipt（幂等） (22.760915ms)
+✔ 干净 run（状态与最后事件一致）→ 无 AUDIT_GAP (73.714073ms)
+✔ 状态已前移但无对应事件 → AUDIT_GAP（只报告，不改数据） (56.350901ms)
+✔ committing 且存在 release 行 → 视为已提交（不回滚）；无 release 行 → 需按 STALE_BASE 重试 (49.370751ms)
+✔ reserved 超期账本行 → scan 转 expired_unknown（保守计入） (48.311799ms)
+✔ 孤儿 blob（无 stage_artifacts 引用且超期）→ 只报告为 GC 候选，不删除 (23.437088ms)
+✔ scan 报告结构稳定（runs/budgetReaped/gcCandidates），无 run 时不报错 (17.291386ms)
+✔ slotStatus：covered（≥1 合格主张且满足验收规则） (2.287674ms)
+✔ slotStatus：partial（有合格主张但未满足验收规则） (0.454635ms)
+✔ RP03 slotStatus：scope_match=unknown 不计覆盖 → missing (0.396366ms)
+✔ slotStatus：非 published / 无 admitted support 的 claim 不计 (0.407036ms)
+✔ slotStatus：counterevidence 必需但未做 → partial（covered 的前置） (0.592044ms)
+✔ slotStatus：not_applicable 仅在有授权记录时成立 (0.311075ms)
+✔ denominatorHash：applicable_required 升序 + spec_revision，稳定可复算 (1.586495ms)
+✔ buildCoverageReport：三整数 + ratio；required=0 时 ratio 为 NULL（undefined ≠ 1.0） (58.834072ms)
+✔ coverage_slots 记录分母包含标记；N/A 不计入分母 (55.085401ms)
+✔ N/A 授权：执行期 Agent 不得批准；只能 human 或预授权规则 (57.771173ms)
+✔ mayStop：预算耗尽优先；随后覆盖率足够；无可访问证据 (0.899432ms)
+✔ BG-04b contradicts 绑定算进展 → 不判 saturation (0.614876ms)
+✔ BG-04c 同源转载（仅 contextualizes 且 independence 不变）→ 仍判 saturation (1.624245ms)
+✔ Q7：证据质量改善（partial→exact）也算进展 (0.32987ms)
+✔ E2E：FakeAgent 全链产出 expected.json 的裁决与可发布集合（outcome=partial） (151.162702ms)
+✔ CC-01a DB 无门禁时，仅凭 approvedOpIds 不得发布 (65.368134ms)
+✔ CC-01b 调用方自述字段一律拒绝（不得静默忽略） (54.185879ms)
+✔ CC-01c 只有 DB 绑定的门禁事实才能放行 (45.928476ms)
+✔ CC-02a 旧 revision 的门禁不得用于新 revision (56.85517ms)
+✔ CC-02b 旧 policy hash 不得复用 (53.310262ms)
+✔ CC-02c payload_hash / dependency_hash / base 任一不符都不得放行 (152.778832ms)
+✔ CC-02d 完整绑定时放行，且门禁行记录绑定字段 (36.076854ms)
+✔ CC-03a op 缺 expected_revision → INVALID_ARGUMENT（不得退化为 0） (30.029288ms)
+✔ CC-03b expected_revision 与库中 revision 不符 → CONFLICT (25.898617ms)
+✔ CC-03c release.claim_revision_refs 等于实际被发布的 revision (28.663308ms)
+✔ CC-04a 闭包必须包含 supports 的 binding/evidence/snapshot (60.892083ms)
+✔ CC-04b contradicts 进 release_counter_bindings，不进有效性闭包 (68.515865ms)
+✔ CC-04c published claim 引用 provisional 实体 → 拒绝 (57.331947ms)
+✔ CC-05a normative 无审核 → 拒绝，claim 保持 pending_review (71.731514ms)
+✔ CC-05b 审核存在但 channel 未受信 → 仍拒绝 (62.177071ms)
+✔ CC-05c 受信 channel + 五元组绑定 → 发布并写入 review_refs (59.843281ms)
+✔ CC-05d 审核属于别的 patch / 已过期 → 不生效 (71.603794ms)
+✔ CC-06a draft patch → PATCH_NOT_FROZEN (65.410444ms)
+✔ CC-06b content_hash 与 patch_ops 复算不一致 → PATCH_HASH_MISMATCH (50.320488ms)
+✔ CC-06c op 不属于该 patch → INVALID_ARGUMENT (46.790568ms)
+✔ CC-06d patch 缺 policy_hash → POLICY_HASH_MISSING (35.941299ms)
+✔ CC-07a 中文 query 只返回相关主张 (91.40919ms)
+✔ CC-07b 实体 canonical_name 可被检索命中 (70.331139ms)
+✔ CC-07c 结果稳定且带 match_reasons (34.032519ms)
+✔ CC-07d 分词与打分是纯函数 (0.26003ms)
+✔ CC-08a stateAt(R2) 同时包含 R1/R2 的增量 (79.38441ms)
+✔ CC-08b 旧 release 返回当时的 revision，不被当前 claims 状态污染 (59.524191ms)
+✔ CC-08c 生命周期按 release 折叠：R3 supersede 不影响 R2 (35.6012ms)
+✔ CC-08d advisory claim 不出现在 stateAt；两次调用 byte-equal (23.778941ms)
+✔ CC-08e 链断裂 → CHAIN_BROKEN (21.03516ms)
+✔ CC-09a 别的 Run 的 no_change receipt 不得让本 Run 误判 reuse_only (62.008474ms)
+✔ CC-09b 本 Run 有 receipt 且有搜索 → 不是 reuse_only (55.952011ms)
+✔ CC-10a 父类结论不得判为「被单子类前提覆盖」（方向修正） (2.289526ms)
+✔ CC-10b 两处 valuesSubset 对同一输入返回一致结果 (0.527152ms)
+✔ CC-10c 条件：结论增加条件 = 收窄；结论删除前提条件 = 扩张 (0.914641ms)
+✔ CC-10d 有效时间：超出前提窗口 / 未声明窗口 = 扩张 (0.635615ms)
+✔ CC-10e 既有 C07/X1 行为不变：跨前提拼接才判扩张 (0.443724ms)
+✔ CC-11a 覆盖足够的新 ResearchSpec → reuse_only，refs 由 gap report 派生 (39.707173ms)
+✔ CC-11b 有未覆盖问题 → research，不产生 no_change receipt (32.057463ms)
+✔ CC-11c 只读 published：candidate 主张不能支撑复用 (31.694911ms)
+✔ CC-11d 复用 receipt 可作为 R04 的 noChangeReceiptId，驱动 checking_existing → assessing (32.107157ms)
+✔ CC-11e E2E 全链：R1 状态机研究→发布→R2 复用完成 / R3 缺口进入规划 (29.994472ms)
+✔ M0 lexical relevance alone leaves an answer slot open (30.930474ms)
+✔ CC-12a 未列入 allowlist 的工具（含 MCP/别名/新增）默认拒绝 (2.242218ms)
+✔ CC-12b guard 注册失败 → ISOLATION_UNAVAILABLE（角色不启动） (0.419309ms)
+✔ CC-13 attempt 调用携带 agent scope，且只尝试 allowlist 内工具 (0.388741ms)
+✔ CC-14 状态判据从真实注册表枚举：未列出的工具必须出现在 hostToolsPresent (0.548802ms)
+✔ CC-14b 源码不得再用 denylist 作为唯一判据 (0.244269ms)
+✔ A1: advisory claim 不得进入 reference release (64.701529ms)
+✔ A2: verification_decisions 绑定 patch_id/patch_hash 且采信真实 verdict (35.796206ms)
+✔ A3: createPublisher 传入词表闭包后，正常范围收窄不误判为扩张 (25.020236ms)
+✔ A4: 支持 add_entity 晋升 provisional 实体与 propose_deprecation 弃用已发布主张 (27.330792ms)
+✔ B1: 历史 release 视图检索不受后续活表 entities/claims 变更污染 (24.932711ms)
+✔ B2: entity_revisions.aliases_json 参与检索且返回 matchedEntities (16.824178ms)
+✔ B4: isExpansion 结论省略前提已指定维度时判扩张 (0.287762ms)
+✔ EXP2: 四套覆盖率独立递增、互不混用，高风险 pending_review 不计入 publishedCoverage (53.071933ms)
+✔ EXP3-A1..A6: ConsultingAgent 只读拒写、标签与引用校验、缺口转草案不发布 (39.204488ms)
+✔ EXP3/B3: 两段式 reuse.mjs 防止 CJK 二元组词面重合误判 reuse_only (31.627645ms)
+✔ EXP3-A4/A5: computeReuseMetrics 未知成本不按 0 计，提速降质判 not_supported (0.550526ms)
+✔ M0 false reuse uses adoptions as denominator and is undefined without adoptions (0.167375ms)
+✔ EXP4-A1..A7: 5 类错误泛化负例拦截（falseGeneralizationRate=0）、无证据禁止 apply、四类判定全覆盖 (2.480196ms)
+✔ P3a-04: parsePdfBuffer 提取真实文本层与页码，空页标记 requiresVisualReview (27.139302ms)
+✔ P3a-04: verifyQuote 折叠 CJK 词内换行，但保留拉丁词间空格 (0.646726ms)
+✔ P3a-04: parseHtml 静态抽取与 SPA 动态空壳拒绝 + verifyQuote (3.227221ms)
+✔ P3a-05: importer 正常导入、幂等复用、缺失 rights 拒绝与路径/符号链接逃逸拒绝 (46.667607ms)
+✔ P3a-02 & P3a-03: search allowlist/幂等 + fetch 快照落库与失败分类 (29.021593ms)
+✔ P3a-01 & P3a-06: AgentExecutor spawn 冷会话、结构修复重试、abort 丢弃、未知用量不按 0 计 (36.156935ms)
+✔ P3a-11 & P3a-12: Orchestrator 诚实披露报告与指针回滚（不删历史 release） (23.212535ms)
+✔ M0 fetch denies an empty allowlist and private addresses before transport (19.616451ms)
+✔ M0 fetch rejects redirects, oversized payloads and expired requests (43.897625ms)
+✔ M0 an unacknowledged agent start blocks replay of the same operation (29.116681ms)
+✔ M0 a terminal DSH provider failure is reported without a schema retry (0.404251ms)
+✔ DSH plugin: host 模式只注册只读工具，不注册写工具 (2.269339ms)
+✔ DSH plugin: consulting 模式 allowlist 隔离 + 真实 SQLite 查询与 dispose 关闭 (141.325917ms)
+✔ DSH plugin: 角色模式 guard 注册失败抛 ISOLATION_UNAVAILABLE (0.315283ms)
+✔ M0 plugin rejects an old database without migrating it (60.168844ms)
+✔ the unified tool rejects self-reported and unregistered research identities (0.758807ms)
+✔ only researcher and verifier can submit DSH structured output scoped to the calling agent (0.52616ms)
+✔ compile a descriptive candidate only for the accepted evidence revision and historical disclosure (2.131229ms)
+✔ a disclosure-day claim is incompatible with a later as-of date (0.963752ms)
+✔ on-demand runner checks references, preserves frozen slots and keeps drafts out of publication (2.26475ms)
+✔ a persisted research step survives verifier failure and the completed draft replays after reopening (159.713026ms)
+✔ approved file import records only quote-verified candidate evidence and replays the same citation (26.594147ms)
+ℹ tests 218
+ℹ suites 0
+ℹ pass 218
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 716.22617
+
+> dsh-industry-knowledge@0.3.0-poc probes
+> node tools/p2a1-probes.mjs && node tools/p2a1-guard-probes.mjs
+
+[not-reproduced] P1-gate-injection 无 DB 门禁时调用方不能自述通过
+           {"vulnerable":false,"code":"PUBLISHABLE_REQUIRED","ok":true}
+[not-reproduced] P1b-self-asserted-fields gateVerdicts/closure/审核布尔值等入口一律拒绝
+           {"vulnerable":false,"code":"INVALID_ARGUMENT","ok":true}
+[not-reproduced] P2-gate-not-bound 旧 revision/policy 的门禁不得复用
+           {"vulnerable":false,"code":"PUBLISHABLE_REQUIRED","ok":true}
+[not-reproduced] P3-undefined-revision op 缺 expected_revision → 拒绝
+           {"vulnerable":false,"code":"INVALID_ARGUMENT","ok":true}
+[not-reproduced] P3b-closure-empty 闭包自动包含 supports 的 binding/evidence/snapshot
+           {"vulnerable":false,"kinds":["binding","claim","evidence","scope","snapshot"]}
+[not-reproduced] P3c-closure-members-unchecked 闭包成员不可用（rejected evidence）→ 拒绝
+           {"vulnerable":false,"code":"CLOSURE_SEED_UNAVAILABLE","ok":true}
+[not-reproduced] P4-human-review-not-read 高风险审核按五元组读取；未受信 channel 不生效
+           {"vulnerable":false,"blocked":{"code":"PUBLISHABLE_REQUIRED","ok":true},"refs":["review:1"]}
+[not-reproduced] P4b-normative-auto-publish normative 无审核不得自动发布
+           {"vulnerable":false,"code":"PUBLISHABLE_REQUIRED","ok":true}
+[not-reproduced] P4c-advisory-member-published advisory 不得写成 release_members.published
+           {"vulnerable":false,"adv":0,"advMembers":0}
+[not-reproduced] P5-query-ignored query 决定结果，无关查询返回空
+           {"vulnerable":false,"q1":["claim:a"],"q2":[]}
+[not-reproduced] P6-incremental-loss latest 视图包含 R1+R2 的增量
+           {"vulnerable":false,"ids":["claim:a","claim:b"]}
+[not-reproduced] P6b-history-pollution 旧 release 返回当时 revision
+           {"vulnerable":false,"revision":1}
+[not-reproduced] P7-stateAt-no-lifecycle stateAt 返回生命周期与实体/绑定视图
+           {"vulnerable":false,"keys":["releaseId","chain","claims","entities","scopes","bindings","evidences","snapshots","inferences","versions"]}
+[not-reproduced] P8-valueSubset-direction 父类结论不得被单子类前提覆盖
+           {"vulnerable":false,"expansion":true}
+[not-reproduced] P8b-conditions-validtime-ignored 条件/时效放宽判扩张
+           {"vulnerable":false,"expansion":true}
+[not-reproduced] P9-outcome-cross-run 别的 Run 的 receipt 不得让本 Run 误判 reuse_only
+           {"vulnerable":false,"outcome":null}
+[not-reproduced] P11-lifecycle-update-unbound op 声明 revision 与库中不符 → CONFLICT
+           {"vulnerable":false,"code":"CONFLICT","ok":true}
+
+0/17 probes reproduced a defect (expected 0 after fixes).
+[not-reproduced] G1-unknown-delegation-tool 未列入 allowlist 的委派/能力工具默认拒绝
+           {"vulnerable":false,"allowed":[],"denied":["mcp__agent-hub__spawn","mcp__dsh__subagent","tools.subagent","subagent.run","agent_spawn","delegate_task","job_spawn","bash_exec","workflow.run"],"readDenied":true,"assetReadAllowed":true}
+[not-reproduced] G2-guard-init-failure guard 注册失败 → 角色启动失败（fail-closed）
+           {"vulnerable":false,"threw":"ISOLATION_UNAVAILABLE"}
+[not-reproduced] G3-guard-absent-when-plugin-missing 插件缺失属部署前置条件（由 preset 自检阻断），不是代码可修复项
+           {"vulnerable":false,"note":"若插件未加载，guard 不存在；P3a 必须在启动时自检 ISOLATION_UNAVAILABLE。"}
+[not-reproduced] G4-attempt-executes-host-scope ik_iso_attempt 调用必须携带当前 agent scope
+           {"vulnerable":false,"out":{"target":"bash","visible":true,"result":"CALL_RETURNED"},"executed":1}
+[not-reproduced] G5-status-false-negative ik_iso_status 从真实注册表枚举，未列出的工具不得漏报
+           {"vulnerable":false,"hostToolsPresent":["mcp__agent-hub__spawn","bash"],"enumerated":true}
+
+0/5 guard probes reproduced a defect (expected 0 after fixes).
+
+> dsh-industry-knowledge@0.3.0-poc exp2:sample
+> node tools/exp2-sample-check.mjs
+
+EXP2 real sample acceptance — sample:exp2.tongfu.p35
+
+ok   sample-status — ready
+ok   run-id — run:exp2_001
+ok   scope-id — scope:exp2_tongfu
+ok   published-date — 2026-06-05
+ok   pdf-page — 35
+ok   printed-page — 1-1-34
+ok   file-hash-binding
+ok   page-hash-binding
+ok   file-size — 4491913 bytes
+ok   file-sha256 — sha256:027af499b7c925cfa4b37561dcc15510d43b2760569632c3ed01dd3a1e48034d
+ok   parse-ok — pdftotext
+ok   text-available — true
+ok   page-count — 164 pages
+ok   target-page-exists — page 35
+ok   target-section — 含「3、生产模式」
+ok   printed-page-on-page — 1-1-34
+ok   full-text-sha256 — sha256:0d592af8ac723c617fc0906108891dbe16a332b11e0a4db53238454aea8f1089
+ok   target-page-sha256 — sha256:0442ee2b85c1ef448064d62adbcc8e450167fff513cb33d28f1b9862eba8edb5
+ok   evidence-count — 5 条
+ok   evidence-present:ev:exp2_001.tongfu.e1
+ok   evidence-present:ev:exp2_001.tongfu.e2
+ok   evidence-present:ev:exp2_001.tongfu.e3
+ok   evidence-present:ev:exp2_001.tongfu.e4
+ok   evidence-present:ev:exp2_001.tongfu.e5
+ok   evidence-snapshot:ev:exp2_001.tongfu.e1 — snap:exp2_001.tongfu.p35
+ok   evidence-status:ev:exp2_001.tongfu.e1 — admitted
+ok   evidence-locator:ev:exp2_001.tongfu.e1 — pdf/35
+ok   evidence-run:ev:exp2_001.tongfu.e1 — run:exp2_001
+ok   evidence-quote-hash:ev:exp2_001.tongfu.e1 — sha256:8b6dd9f56eb36c1702a3683456fc98b7c02277555c11e1ab315b1cba6e885a40
+ok   evidence-quote-match:ev:exp2_001.tongfu.e1 — 由于封测企业需针对客户的不同产品安排定制化生产，因此公司主要采用“以销定产”的生产模式。
+ok   evidence-snapshot:ev:exp2_001.tongfu.e2 — snap:exp2_001.tongfu.p35
+ok   evidence-status:ev:exp2_001.tongfu.e2 — admitted
+ok   evidence-locator:ev:exp2_001.tongfu.e2 — pdf/35
+ok   evidence-run:ev:exp2_001.tongfu.e2 — run:exp2_001
+ok   evidence-quote-hash:ev:exp2_001.tongfu.e2 — sha256:85f18d4c7c3586705be7ccbe0fdde7dc073b2e3e52bceb56cb1e6d1849583ff2
+ok   evidence-quote-match:ev:exp2_001.tongfu.e2 — 公司业务中心负责归集客户封装测试产品的具体需求并制定滚动需求计划；
+ok   evidence-snapshot:ev:exp2_001.tongfu.e3 — snap:exp2_001.tongfu.p35
+ok   evidence-status:ev:exp2_001.tongfu.e3 — admitted
+ok   evidence-locator:ev:exp2_001.tongfu.e3 — pdf/35
+ok   evidence-run:ev:exp2_001.tongfu.e3 — run:exp2_001
+ok   evidence-quote-hash:ev:exp2_001.tongfu.e3 — sha256:9410fa1edd34e62ce3b0214d64ccd0302bc77f125e6879fea1731ec9a8e528a7
+ok   evidence-quote-match:ev:exp2_001.tongfu.e3 — 运营中心根据业务中心的计划与各厂区共同制定月生产计划、周生产计划等具体生产安排；
+ok   evidence-snapshot:ev:exp2_001.tongfu.e4 — snap:exp2_001.tongfu.p35
+ok   evidence-status:ev:exp2_001.tongfu.e4 — admitted
+ok   evidence-locator:ev:exp2_001.tongfu.e4 — pdf/35
+ok   evidence-run:ev:exp2_001.tongfu.e4 — run:exp2_001
+ok   evidence-quote-hash:ev:exp2_001.tongfu.e4 — sha256:559da68b1572b266d6cc4790a54b05ff91250697a8a86080ca8dfaa513208d64
+ok   evidence-quote-match:ev:exp2_001.tongfu.e4 — 生管中心根据交货期要求对生产周期进行管理控制；
+ok   evidence-snapshot:ev:exp2_001.tongfu.e5 — snap:exp2_001.tongfu.p35
+ok   evidence-status:ev:exp2_001.tongfu.e5 — admitted
+ok   evidence-locator:ev:exp2_001.tongfu.e5 — pdf/35
+ok   evidence-run:ev:exp2_001.tongfu.e5 — run:exp2_001
+ok   evidence-quote-hash:ev:exp2_001.tongfu.e5 — sha256:0358ab79bd44dfa1efce0790ea6d2a2bd75793ff60134cd277c3a3d0392040b4
+ok   evidence-quote-match:ev:exp2_001.tongfu.e5 — 制造部负责按生产计划进行生产，保证完成生产周期目标；其他部门负责配合制造部，以协助共同完成生产。
+ok   claim-count — 6 条
+ok   claim-present:claim:exp2_001.tongfu.c1
+ok   claim-present:claim:exp2_001.tongfu.c2
+ok   claim-present:claim:exp2_001.tongfu.c3
+ok   claim-present:claim:exp2_001.tongfu.c4
+ok   claim-present:claim:exp2_001.tongfu.c5
+ok   claim-present:claim:exp2_001.tongfu.c6
+ok   claim-scope:claim:exp2_001.tongfu.c1 — scope:exp2_tongfu/ent:tongfu
+ok   claim-candidate:claim:exp2_001.tongfu.c1 — candidate/K1
+ok   claim-enterprise-named:claim:exp2_001.tongfu.c1
+ok   claim-limitations:claim:exp2_001.tongfu.c1 — 3 条
+ok   claim-no-approval-inference:claim:exp2_001.tongfu.c1 — 无
+ok   claim-bindings:claim:exp2_001.tongfu.c1 — 1 条
+ok   claim-scope:claim:exp2_001.tongfu.c2 — scope:exp2_tongfu/ent:tongfu
+ok   claim-candidate:claim:exp2_001.tongfu.c2 — candidate/K1
+ok   claim-enterprise-named:claim:exp2_001.tongfu.c2
+ok   claim-limitations:claim:exp2_001.tongfu.c2 — 3 条
+ok   claim-no-approval-inference:claim:exp2_001.tongfu.c2 — 无
+ok   claim-bindings:claim:exp2_001.tongfu.c2 — 1 条
+ok   claim-scope:claim:exp2_001.tongfu.c3 — scope:exp2_tongfu/ent:tongfu
+ok   claim-candidate:claim:exp2_001.tongfu.c3 — candidate/K1
+ok   claim-enterprise-named:claim:exp2_001.tongfu.c3
+ok   claim-limitations:claim:exp2_001.tongfu.c3 — 3 条
+ok   claim-no-approval-inference:claim:exp2_001.tongfu.c3 — 无
+ok   claim-bindings:claim:exp2_001.tongfu.c3 — 1 条
+ok   claim-scope:claim:exp2_001.tongfu.c4 — scope:exp2_tongfu/ent:tongfu
+ok   claim-candidate:claim:exp2_001.tongfu.c4 — candidate/K1
+ok   claim-enterprise-named:claim:exp2_001.tongfu.c4
+ok   claim-limitations:claim:exp2_001.tongfu.c4 — 3 条
+ok   claim-no-approval-inference:claim:exp2_001.tongfu.c4 — 无
+ok   claim-bindings:claim:exp2_001.tongfu.c4 — 1 条
+ok   claim-scope:claim:exp2_001.tongfu.c5 — scope:exp2_tongfu/ent:tongfu
+ok   claim-candidate:claim:exp2_001.tongfu.c5 — candidate/K1
+ok   claim-enterprise-named:claim:exp2_001.tongfu.c5
+ok   claim-limitations:claim:exp2_001.tongfu.c5 — 3 条
+ok   claim-no-approval-inference:claim:exp2_001.tongfu.c5 — 无
+ok   claim-bindings:claim:exp2_001.tongfu.c5 — 1 条
+ok   claim-scope:claim:exp2_001.tongfu.c6 — scope:exp2_tongfu/ent:tongfu
+ok   claim-candidate:claim:exp2_001.tongfu.c6 — candidate/K1
+ok   claim-enterprise-named:claim:exp2_001.tongfu.c6
+ok   claim-limitations:claim:exp2_001.tongfu.c6 — 3 条
+ok   claim-no-approval-inference:claim:exp2_001.tongfu.c6 — 无
+ok   claim-bindings:claim:exp2_001.tongfu.c6 — 4 条
+ok   claim-no-industry-generalization — 无
+ok   claim-synthesis-premises — 4 个前提
+ok   scope-enterprise — ent:tongfu
+ok   scope-business-model — 代工服务
+ok   scope-valid-from — 2026-06-05
+ok   scope-excludes-approval
+ok   gap-present — G-EXP2-TF-01
+ok   gap-reason — insufficient_disclosure
+ok   gap-blocking — true
+ok   slot-s05-partial — partial
+ok   interview-question — 插单或延期时，谁有权批准改计划？
+ok   interview-open — open（未访谈）
+ok   interview-id — Q-EXP2-TF-01
+
+PASS 110/110 checks

@@ -1,0 +1,22 @@
+{
+  "workspaceId": "workspace:reference-v04",
+  "runId": "run:m3.t2.context.hybrid",
+  "model": {
+    "provider": "ali-bailian",
+    "model": "deepseek-v4.1-flash-1017"
+  },
+  "inputDigest": "sha256:2d9c4270cc8fd244a5bdf4ca568eaf6b4646680623df985e64171c0c143baa1c",
+  "decisions": [
+    {
+      "claimId": "claim:reference-v04.qipai-planning-department-2026",
+      "semantic": "blocked",
+      "scope": "blocked",
+      "rationale": "待核。先定位快照。"
+    }
+  ],
+  "usage": {
+    "known": false,
+    "tokens": null,
+    "durationMs": 2740
+  }
+}

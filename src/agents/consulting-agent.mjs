@@ -6,6 +6,7 @@
 //   * 任何写库、发布、公网搜索尝试一律抛 UNAUTHORIZED；
 //   * validateConsultingOutput 强制 100% 来源标签 [K]/[I]/[G]/[P]/[H]，拦截假引用与过期引用。
 
+import { claimEvidence } from '../core/evidence-access.mjs'
 import { createRetrieval } from '../core/retrieval.mjs'
 import { createReleaseView } from '../core/release-view.mjs'
 import { createReuse } from '../core/reuse.mjs'
@@ -41,19 +42,26 @@ export function createConsultingAgent({
   function knowledge_get({ claimId } = {}) {
     if (!claimId) throw err('INVALID_ARGUMENT', 'claimId 必填')
     const entry = state.claims[claimId]
-    if (!entry || entry.lifecycle_status !== 'published') {
+    if (!retrieval.accessible(claimId, state.claims)) {
       throw err('NOT_FOUND', `claim ${claimId} 在 release ${releaseId} 中不存在或未发布`)
     }
     const rev = db.prepare(`SELECT claim_type, scope_id, expression_json, derivation_json
                               FROM claim_revisions WHERE claim_id=? AND revision=? AND workspace_id=?`)
       .get(claimId, entry.revision, workspaceId)
-    const evidence = db.prepare(`
-      SELECT eb.binding_id, eb.evidence_id, eb.relationship, e.original_text, sn.uri, sn.content_hash
-        FROM evidence_bindings eb
-        JOIN evidence e ON e.evidence_id = eb.evidence_id AND e.workspace_id = eb.workspace_id
-        JOIN snapshots sn ON sn.snapshot_id = e.snapshot_id AND sn.workspace_id = e.workspace_id
-       WHERE eb.workspace_id=? AND eb.claim_id=? AND eb.claim_revision=?
-    `).all(workspaceId, claimId, entry.revision)
+    const scope = db.prepare('SELECT dimensions_json, valid_time_json FROM scopes WHERE scope_id=? AND workspace_id=?').get(rev?.scope_id ?? null, workspaceId)
+    const evidence = claimEvidence(db, workspaceId, claimId, entry.revision, 'query', entry.since_release).rows.map(row => ({
+      binding_id: row.binding_id,
+      evidence_id: row.evidence_id,
+      relationship: row.relationship,
+      original_text: row.original_text,
+      uri: row.uri,
+      snapshot_id: row.snapshot_id,
+      locator: JSON.parse(row.locator_json),
+      content_hash: row.content_hash,
+      raw_hash: row.raw_hash,
+      parsed_hash: row.content_hash,
+      quote_hash: row.quote_hash,
+    }))
 
     return {
       claimId,
@@ -61,6 +69,7 @@ export function createConsultingAgent({
       revision: entry.revision,
       lifecycleStatus: entry.lifecycle_status,
       claimType: rev?.claim_type ?? null,
+      scope: scope ? { dimensions: JSON.parse(scope.dimensions_json), valid_time: JSON.parse(scope.valid_time_json) } : null,
       expression: rev ? JSON.parse(rev.expression_json || '{}') : {},
       evidence,
     }

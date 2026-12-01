@@ -30,7 +30,7 @@ test('CC-12a 未列入 allowlist 的工具（含 MCP/别名/新增）默认拒�
   for (const name of ['mcp__agent-hub__spawn', 'tools.subagent', 'agent_spawn', 'delegate_task', 'bash', 'edit', 'web_search', 'ik_iso_spawn']) {
     assert.notEqual(state.guard({ name }), undefined, `${name} 必须被拒绝`)
   }
-  assert.equal(state.guard({ name: 'read' }), undefined)
+  assert.equal(state.guard({ name: 'read' })?.info.code, 'UNAUTHORIZED')
   assert.equal(state.guard({ name: 'ik_read_asset' }), undefined)
 })
 

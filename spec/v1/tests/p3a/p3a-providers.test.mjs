@@ -57,6 +57,23 @@ test('P3a-04: parsePdfBuffer 提取真实文本层与页码，空页标记 requi
   assert.equal(blankPdf.requiresVisualReview, true)
 })
 
+test('P3a-04: verifyQuote 折叠 CJK 词内换行，但保留拉丁词间空格', () => {
+  const parsed = {
+    fullText: '',
+    pages: [{ page: 1, text: '公司业务中心\n负责归集需求；生管中\n心控制生产周期；生产，\n保证交付；主要采用\n“以销定产”模式。' }],
+  }
+  const locator = { kind: 'pdf', page: 1 }
+  assert.equal(verifyQuote(parsed, locator, '公司业务中心负责归集需求').matched, true)
+  assert.equal(verifyQuote(parsed, locator, '生管中心控制生产周期').matched, true)
+  assert.equal(verifyQuote(parsed, locator, '生产，保证交付').matched, true)
+  assert.equal(verifyQuote(parsed, locator, '主要采用“以销定产”模式').matched, true)
+  assert.equal(verifyQuote(parsed, locator, '公司业务 中心负责归集需求').matched, true)
+  assert.equal(
+    verifyQuote({ fullText: '', pages: [{ page: 1, text: 'ISO 9001 认证' }] }, locator, 'ISO9001 认证').matched,
+    false,
+  )
+})
+
 test('P3a-04: parseHtml 静态抽取与 SPA 动态空壳拒绝 + verifyQuote', () => {
   const html = '<html><head><title>年报</title></head><body><h1>组织架构</h1><p>公司设有独立的计划部，统筹生产排产与物料协调。</p></body></html>'
   const parsed = parseHtml(html)
@@ -114,6 +131,16 @@ test('P3a-05: importer 正常导入、幂等复用、缺失 rights 拒绝与路�
       relativePath: 'escape-link.txt', sourceId: 'src:x', sourceFamilyId: 'fam:x', rights: { usage_scope: 'ok' },
     }), (e) => e.code === 'PATH_UNSAFE')
 
+    writeFileSync(join(wsDir, 'notice.html'), '<p>Production planning</p>', 'utf8')
+    const rights = { access_level: 'public', use_scope: 'local_copy', retention: 'full_text' }
+    const args = { relativePath: 'notice.html', sourceId: 'src:notice', sourceFamilyId: 'fam:notice', origin: 'public', rights }
+    const notice1 = importer.importFile(args)
+    writeFileSync(join(wsDir, 'notice.html'), '<p>Production planning</p><!-- new edition -->', 'utf8')
+    const notice2 = importer.importFile(args)
+    assert.equal(notice1.parsedHash, notice2.parsedHash)
+    assert.notEqual(notice1.rawHash, notice2.rawHash)
+    assert.notEqual(notice1.snapshotId, notice2.snapshotId)
+
     const secEvents = db.prepare("SELECT count(*) n FROM events WHERE event_type='security_path_rejected'").get().n
     assert.equal(secEvents, 2)
   } finally {
@@ -151,10 +178,14 @@ test('P3a-02 & P3a-03: search allowlist/幂等 + fetch 快照落库与失败分�
       () => searchProv.search({ query: '气派科技', filters: { domain: 'evil.com' } }),
       (e) => e.code === 'UNAUTHORIZED',
     )
+    await assert.rejects(createSearchProvider({ db, workspaceId: WS, runId: RUN,
+      transport: async () => { throw new Error('unexpected search request') },
+    }).search({ query: '气派科技' }), { code: 'UNAUTHORIZED' })
+
     const s1 = await searchProv.search({ query: '气派科技 计划部' })
     assert.equal(s1.cached, false)
     assert.equal(s1.candidates.length, 1)
-    assert.equal(s1.networkIsolated, true)
+    assert.equal(s1.networkIsolated, false)
 
     const s2 = await searchProv.search({ query: '气派科技 计划部' })
     assert.equal(s2.cached, true)
@@ -179,7 +210,9 @@ test('P3a-02 & P3a-03: search allowlist/幂等 + fetch 快照落库与失败分�
       (e) => e.code === 'UNAUTHORIZED',
     )
 
+    const rightsSnapshot = { access_level: 'public', use_scope: 'local_copy', retention: 'full_text' }
     const f1 = await fetchProv.fetch({
+      rightsSnapshot,
       sourceId: 'src:qipai',
       url: 'https://www.cninfo.com.cn/qipai.html',
       sourceMeta: { sourceFamilyId: 'fam:qipai', publisher: '巨潮' },
@@ -281,12 +314,115 @@ test('P3a-11 & P3a-12: Orchestrator 诚实披露报告与指针回滚（不删�
     const rb = orch.rollbackPointer({ targetReleaseId: 'release:genesis', actor: 'human:admin', reason: 'test' })
     assert.equal(rb.toReleaseId, 'release:genesis')
     assert.equal(db.prepare('SELECT release_id FROM current_release WHERE workspace_id=?').get(WS).release_id, 'release:genesis')
+    const c2 = addClaim(db, 'claim:c2', { scopeId: 'scope:s1', expression: { text: '计划部' } })
+    const p2 = addPatch(db, { patchId: 'patch:2', ops: [{ opId: 'op:2', targetId: 'claim:c2', expectedRevision: 1 }] })
+    gateAll(gates, p2, { 'claim:c2': c2 })
+    const r2 = pub.commit({ patchId: p2.patchId, approvedOpIds: ['op:2'] })
+    assert.equal(r2.seq, r1.seq + 1)
+    assert.notEqual(r2.releaseId, r1.releaseId)
     // 历史 release 行依然不可变存在
     assert.ok(db.prepare('SELECT 1 FROM releases WHERE release_id=?').get(r1.releaseId))
   } finally { close() }
 })
 
+import { createRecovery } from '../../../../src/core/recovery.mjs'
 import { createGateRunner } from '../../../../src/core/gates.mjs'
 function createGateRunnerForTest(db) {
   return createGateRunner({ db, workspaceId: WS, clock: () => T0 })
 }
+
+test('M0 fetch denies an empty allowlist and private addresses before transport', async () => {
+  const { db, close } = setup()
+  try {
+    let calls = 0
+    const transport = async () => { calls++; return { status: 302 } }
+    const options = { db, workspaceId: WS, runId: RUN, transport }
+    await assert.rejects(createFetchProvider(options).fetch({
+      sourceId: 'src:default', url: 'https://example.com/',
+    }), { code: 'UNAUTHORIZED' })
+    await assert.rejects(createFetchProvider({ ...options, allowlist: ['127.0.0.1'] }).fetch({
+      sourceId: 'src:local', url: 'http://127.0.0.1/',
+    }), { code: 'UNAUTHORIZED' })
+    assert.equal(calls, 0)
+  } finally { close() }
+})
+
+test('M0 fetch rejects redirects, oversized payloads and expired requests', async () => {
+  const { db, close } = setup()
+  try {
+    const options = { db, workspaceId: WS, runId: RUN, allowlist: ['example.com'], maxBytes: 3, timeoutMs: 25 }
+    for (const [transport, code] of [
+      [async () => ({ status: 302 }), 'UNAUTHORIZED'],
+      [async () => ({ status: 200, body: 'large' }), 'RESPONSE_TOO_LARGE'],
+      [async () => new Promise(() => {}), 'DEADLINE_EXCEEDED'],
+    ]) {
+      await assert.rejects(createFetchProvider({ ...options, transport }).fetch({
+        sourceId: 'src:limit', url: 'https://example.com/', sourceMeta: {},
+        rightsSnapshot: { access_level: 'public', use_scope: 'local_copy', retention: 'full_text' },
+      }), { code })
+    }
+  } finally { close() }
+})
+
+test('M0 an unacknowledged agent start blocks replay of the same operation', async () => {
+  const { db, close } = setup()
+  try {
+    db.prepare("UPDATE research_specs SET budget_json=? WHERE task_id='task:p2a1'")
+      .run(JSON.stringify({ max_agent_invocations: 3 }))
+    let starts = 0
+    let disposeCount = 0
+    let resolveLate
+    const exec = createAgentExecutor({
+      db, workspaceId: WS, runId: RUN, budget: createBudgetLedger({ db, workspaceId: WS, clock: () => T0 }),
+      subagents: { startActivation() { starts++; return new Promise(resolve => { resolveLate = resolve }) } },
+    })
+    const args = { role: 'researcher', presetId: 'ik-researcher', callKey: 'm0:stable', timeoutMs: 10 }
+    await assert.rejects(exec.invoke(args), { code: 'DEADLINE_EXCEEDED' })
+    await assert.rejects(exec.invoke(args), { code: 'AGENT_RECONCILIATION_REQUIRED' })
+    const recovery = createRecovery({ db, workspaceId: WS }).scan()
+    assert.deepEqual(recovery.agentDispatchesToReconcile.map(row => row.callKey), ['m0:stable#1'])
+    resolveLate({ result: Promise.resolve({}), dispose() { disposeCount++ } })
+    await new Promise(resolve => setImmediate(resolve))
+    assert.equal(disposeCount, 1)
+    assert.equal(starts, 1)
+  } finally { close() }
+})
+
+test('M0 a terminal DSH provider failure is reported without a schema retry', async () => {
+  let starts = 0
+  const executor = createAgentExecutor({ subagents: {
+    startActivation() {
+      starts++
+      return { result: Promise.resolve({ stopReason: 'error', diagnostic: 'No model configured', output: [] }) }
+    },
+  } })
+  await assert.rejects(executor.invoke({
+    role: 'researcher', presetId: 'ik-researcher', schemaValidate: () => false,
+  }), { code: 'AGENT_PROVIDER_FAILED', message: 'No model configured' })
+  assert.equal(starts, 1)
+})
+
+test('M0 failed outbound calls cannot dispatch twice against the same reserved budget key', async () => {
+  const { db, close } = setup()
+  try {
+    db.prepare('UPDATE research_specs SET budget_json=? WHERE task_id=?')
+      .run('{"max_fetch_attempts":1,"max_search_calls":1}', 'task:p2a1')
+    const budget = createBudgetLedger({ db, workspaceId: WS })
+    let dispatches = 0
+    const options = { db, workspaceId: WS, runId: RUN, budget, allowlist: ['example.com'], transport: async () => {
+      dispatches++
+      throw Object.assign(new Error('response unknown'), { code: 'TRANSIENT_PROVIDER_ERROR' })
+    } }
+    const fetcher = createFetchProvider(options)
+    const searcher = createSearchProvider(options)
+    const source = { sourceId: 'src:outbound', url: 'https://example.com/', sourceMeta: {},
+      rightsSnapshot: { access_level: 'public', use_scope: 'local_copy', retention: 'full_text' } }
+    for (const call of [() => fetcher.fetch(source), () => searcher.search({ query: 'test' })]) {
+      await assert.rejects(call, { code: 'TRANSIENT_PROVIDER_ERROR' })
+      await assert.rejects(call, { code: 'PROVIDER_RECONCILIATION_REQUIRED' })
+    }
+    assert.equal(dispatches, 2)
+    const recovery = createRecovery({ db, workspaceId: WS }).scan()
+    assert.deepEqual(recovery.outboundDispatchesToReconcile.map(row => row.subject).sort(), ['fetch', 'search'])
+  } finally { close() }
+})

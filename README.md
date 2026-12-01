@@ -14,8 +14,9 @@
 npm run check
 # 依次执行：
 #   npm run verify  -> node tools/verify-spec.mjs (18 项契约/schema/migration v7 检查)
-#   npm test        -> node --test (203 项确定性核心、信任边界与插件测试)
+#   npm test        -> node --test (223 项确定性核心、信任边界与插件测试)
 #   npm run probes  -> node tools/p2a1-probes.mjs && node tools/p2a1-guard-probes.mjs (0/17 + 0/5 红队负例)
+#   npm run exp2:sample -- --if-present -> 有本地原件时执行 EXP2 的 110 项检查
 ```
 
 ## 作为 DSH 插件安装
@@ -93,7 +94,7 @@ dsh plugin --profile web add "$PWD"
 | `docs/adr/` | 架构决策记录 | ADR-0001 至 ADR-0010 |
 | `docs/planning/` | 计划与验收矩阵 | [`plan.md`](docs/planning/plan.md)、[`core-correctness-backlog.md`](docs/planning/core-correctness-backlog.md)、[`acceptance-matrix.md`](docs/planning/acceptance-matrix.md)、[`acceptance-matrix-v0.3.md`](docs/planning/acceptance-matrix-v0.3.md) |
 | `docs/reviews/` | 审查证据 | [`poc-review-v0.3.md`](docs/reviews/poc-review-v0.3.md)、[`design-review-p1.1.md`](docs/reviews/design-review-p1.1.md)、[`design-review.md`](docs/reviews/design-review.md) 与 `review/` |
-| `experiments/` | 实验与探针 | [`exp1/`](experiments/exp1/README.md)、[`exp2/`](experiments/exp2/research-spec.md)、[`exp3/`](experiments/exp3/evaluation-spec.md)、[`exp4/`](experiments/exp4/transfer-spec.md)、`dsh-probe*` |
+| `experiments/` | 实验与探针 | [`exp1/`](experiments/exp1/README.md)、[`exp2/`](experiments/exp2/README.md)（含[首个真实样本 run-001](experiments/exp2/run-001/README.md)）、[`exp3/`](experiments/exp3/evaluation-spec.md)、[`exp4/`](experiments/exp4/transfer-spec.md)、`dsh-probe*` |
 | `tools/` | 验收与红队脚本 | `verify-spec.mjs`、`p2a1-probes.mjs`、`p2a1-guard-probes.mjs`、`freeze-spec.mjs` |
 
 ---

@@ -1,0 +1,29 @@
+{
+  "dbPath": "/tmp/ik-restart-probe-WkbNQd/restart.sqlite",
+  "childSignal": "SIGKILL",
+  "recovery": {
+    "runs": [
+      {
+        "runId": "run:restart-probe",
+        "state": "created",
+        "lastEvent": null,
+        "auditGap": false,
+        "committingVerdict": null,
+        "action": "continue_from_state"
+      }
+    ],
+    "budgetReaped": 1,
+    "gcCandidates": [],
+    "agentDispatchesToReconcile": [
+      {
+        "ledgerId": "ledger:restart-probe.agent_invocation.run.1",
+        "runId": "run:restart-probe",
+        "callKey": "restart-probe:researcher#1",
+        "status": "expired_unknown",
+        "reservedAt": "2026-12-01T04:28:23.160Z"
+      }
+    ]
+  },
+  "redispatches": 0,
+  "replayError": "AGENT_RECONCILIATION_REQUIRED"
+}

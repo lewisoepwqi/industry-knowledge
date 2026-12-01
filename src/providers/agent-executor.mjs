@@ -7,6 +7,7 @@
 //   * 结构化校验失败最多修复重试 1 次，仍失败抛 INVALID_SCHEMA；
 //   * 未知 token 用量记 usageKnown=false + budgetMode='counted_with_unknown_usage'，绝不按 0 计。
 
+import { randomUUID } from 'node:crypto'
 import { appendEvent } from '../core/store.mjs'
 
 const err = (code, message, extra = {}) => Object.assign(new Error(message), { code, ...extra })
@@ -23,9 +24,10 @@ export function createAgentExecutor({
   workspaceId,
   runId,
   budget = null,
+  modelBudget = null,
   clock = () => new Date().toISOString(),
 }) {
-  async function runSingleActivation({ presetId, prompt, parent, timeoutMs, signal }) {
+  async function runSingleActivation({ presetId, prompt, parent, timeoutMs, signal, outputSchema, unitId, activationKey }) {
     if (!subagents || typeof subagents.startActivation !== 'function') {
       throw err('PROVIDER_UNAVAILABLE', 'subagents.startActivation 不可用')
     }
@@ -47,45 +49,51 @@ export function createAgentExecutor({
     }, timeoutMs) : null
 
     let activation = null
+    let tracked = null
     try {
       if (ac.signal.aborted) {
         throw err(timedOut ? 'DEADLINE_EXCEEDED' : 'ABORTED', timedOut ? '调用超时' : '调用已取消')
       }
-      activation = await subagents.startActivation({
-        provider: 'spawn',
-        label: presetId,
-        prompt: Array.isArray(prompt) ? prompt : [{ type: 'text', text: String(prompt ?? '') }],
-        parent,
-        delivery: 'caller',
-        agentPreset: presetId,
-        signal: ac.signal,
-      })
-
-      const result = await new Promise((resolve, reject) => {
-        const abortHandler = () => {
-          reject(err(timedOut ? 'DEADLINE_EXCEEDED' : 'ABORTED', timedOut ? '调用超时' : '调用已取消'))
-        }
-        if (ac.signal.aborted) return abortHandler()
+      const childId = modelBudget ? randomUUID() : undefined
+      if (childId) {
+        if (!budget) throw err('MODEL_BUDGET_UNAVAILABLE', '缺少模型调用账本')
+        tracked = modelBudget.track(childId, { budget, runId, unitId, activationKey: activationKey ?? childId })
+      }
+      let abortHandler
+      const aborted = new Promise((_resolve, reject) => {
+        abortHandler = () => reject(err(timedOut ? 'DEADLINE_EXCEEDED' : 'ABORTED',
+          timedOut ? '调用超时' : '调用已取消'))
         ac.signal.addEventListener('abort', abortHandler, { once: true })
-        Promise.resolve(activation.result).then(
-          (val) => {
-            ac.signal.removeEventListener('abort', abortHandler)
-            if (ac.signal.aborted || externalAborted || timedOut) {
-              return reject(err(timedOut ? 'DEADLINE_EXCEEDED' : 'ABORTED', '丢弃迟到结果'))
-            }
-            resolve(val)
-          },
-          (e) => {
-            ac.signal.removeEventListener('abort', abortHandler)
-            if (ac.signal.aborted || externalAborted || timedOut) {
-              return reject(err(timedOut ? 'DEADLINE_EXCEEDED' : 'ABORTED', '调用已中止'))
-            }
-            reject(e)
-          },
-        )
       })
-      return result
+      try {
+        const starting = Promise.resolve(subagents.startActivation({
+          provider: 'spawn',
+          ...(childId ? { childId } : {}),
+          label: presetId,
+          prompt: Array.isArray(prompt) ? prompt : [{ type: 'text', text: String(prompt ?? '') }],
+          parent,
+          delivery: 'caller',
+          agentPreset: presetId,
+          outputSchema,
+          signal: ac.signal,
+        })).then(async value => {
+          if (ac.signal.aborted) {
+            Promise.resolve(value?.result).catch(() => {})
+            await value?.dispose?.()
+            return null
+          }
+          return value
+        })
+        activation = await Promise.race([starting, aborted])
+        const result = await Promise.race([activation.result, aborted])
+        if (tracked?.failure()) throw tracked.failure()
+        if (ac.signal.aborted) throw err(timedOut ? 'DEADLINE_EXCEEDED' : 'ABORTED', '丢弃迟到结果')
+        return result
+      } finally {
+        ac.signal.removeEventListener('abort', abortHandler)
+      }
     } finally {
+      tracked?.close()
       if (timer) clearTimeout(timer)
       if (signal) signal.removeEventListener('abort', onExternalAbort)
       if (activation && typeof activation.dispose === 'function') {
@@ -101,9 +109,11 @@ export function createAgentExecutor({
     parent = null,
     unitId = null,
     schemaValidate = null,
+    outputSchema = undefined,
     timeoutMs = 30000,
     signal = null,
     callKey = null,
+    onAdmission = null,
   }) {
     const startMs = Date.now()
     let totalTokens = 0
@@ -123,15 +133,25 @@ export function createAgentExecutor({
           amount: 1,
           callKey: callKey ? `${callKey}#${attempts}` : null,
         })
+        if (r.replayed) throw err('AGENT_RECONCILIATION_REQUIRED', '已有同键调用，须核对既有结果与用量', {
+          callKey, ledgerId: r.ledgerId, ledgerStatus: r.status,
+        })
         resId = r.ledgerId
       }
 
       try {
+        if (onAdmission) {
+          if (!resId) throw err('MODEL_BUDGET_UNAVAILABLE', '缺少派发前预算预留')
+          onAdmission()
+        }
         lastResult = await runSingleActivation({
           presetId,
           prompt: currentPrompt,
           parent,
           timeoutMs,
+          outputSchema,
+          unitId,
+          activationKey: resId,
           signal,
         })
       } catch (e) {
@@ -140,7 +160,25 @@ export function createAgentExecutor({
             budget.settle({ ledgerId: resId, actualAmount: 1, usageKnown: false })
           } catch { /* ignore */ }
         }
+        if (db) appendEvent(db, {
+          workspaceId, runId, unitId, eventType: e.code === 'BUDGET_EXHAUSTED' ? 'agent_model_budget_blocked' : 'agent_invocation_result_unknown',
+          actor: 'core', actorType: 'system',
+          payload: { role, presetId, callKey, attempt: attempts, ledgerId: resId, errorCode: e.code ?? null },
+          now: clock(),
+        })
         throw e
+      }
+
+      if (lastResult?.stopReason && lastResult.stopReason !== 'completed') {
+        if (budget && resId) budget.settle({ ledgerId: resId, actualAmount: 1, usageKnown: false })
+        const failure = err('AGENT_PROVIDER_FAILED', lastResult.diagnostic || `DSH stop reason: ${lastResult.stopReason}`)
+        if (db) appendEvent(db, {
+          workspaceId, runId, unitId, eventType: 'agent_invocation_failed',
+          actor: 'core', actorType: 'system',
+          payload: { role, presetId, callKey, attempt: attempts, ledgerId: resId, stopReason: lastResult.stopReason },
+          now: clock(),
+        })
+        throw failure
       }
 
       const rawTokens = lastResult?.usage?.tokens
@@ -178,7 +216,7 @@ export function createAgentExecutor({
         eventType: 'agent_invocation_recorded',
         actor: 'core',
         actorType: 'system',
-        payload: { role, presetId, attempts, usage, budgetMode },
+        payload: { role, presetId, callKey, attempts, usage, budgetMode },
         now: clock(),
       })
     }

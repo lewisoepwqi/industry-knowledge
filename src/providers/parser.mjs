@@ -12,6 +12,13 @@ import { createHash } from 'node:crypto'
 const sha256 = (s) => 'sha256:' + createHash('sha256').update(s, 'utf8').digest('hex')
 const normWs = (s) => String(s ?? '').replace(/\s+/g, ' ').trim()
 
+// 中文公告 PDF 的文本层常在词中间硬换行（如「生管中\n心」「生产，\n保证」）。
+// 若只把换行折成一个空格，逐字核验会永远匹配不上。这里在空白两侧均为
+// CJK 字符/标点时把空白去掉；拉丁词之间的空格（如 ISO 9001）保持不变。
+const CJK_RANGES = '\\u2010-\\u2027\\u2E80-\\u2FFF\\u3000-\\u303F\\u3040-\\u30FF\\u3400-\\u4DBF\\u4E00-\\u9FFF\\uF900-\\uFAFF\\uFE30-\\uFE4F\\uFF00-\\uFFEF'
+const CJK_GAP = new RegExp(`(?<=[${CJK_RANGES}])\\s+(?=[${CJK_RANGES}])`, 'gu')
+const normForQuote = (s) => normWs(s).replace(CJK_GAP, '')
+
 const decodeEntities = (s) =>
   String(s ?? '')
     .replace(/&nbsp;/gi, ' ')
@@ -33,6 +40,7 @@ export function parsePdfBuffer(buffer, { minCharsPerPage = 20, pdftotextBin = 'p
     const raw = execFileSync(pdftotextBin, ['-layout', tmpFile, '-'], {
       encoding: 'utf8',
       maxBuffer: 32 * 1024 * 1024,
+      timeout: 20000,
       stdio: ['ignore', 'pipe', 'pipe'],
     })
     const rawPages = raw.split('\f')
@@ -141,21 +149,23 @@ export function parseHtml(htmlText) {
 }
 
 /**
- * 核验 quote 是否在 parsed 原文的指定 locator 范围内逐字匹配（规范化空白后）。
+ * 核验 quote 是否在 parsed 原文的指定 locator 范围内逐字匹配。
+ * 规范化：空白折叠为单空格，并去掉 CJK 字符/标点之间的换行空白。
  */
 export function verifyQuote(parsed, locator, quote) {
-  const nq = normWs(quote)
+  const nq = normForQuote(quote)
   const normalizedQuoteHash = sha256(nq)
   if (!parsed || !nq) return { matched: false, normalizedQuoteHash }
 
   let haystack = parsed.fullText ?? ''
-  if (locator?.kind === 'pdf' && locator.page != null && Array.isArray(parsed.pages)) {
-    const p = parsed.pages.find(x => x.page === locator.page)
+  if (locator?.kind === 'pdf') {
+    const p = parsed.pages?.find(x => x.page === locator.page)
     haystack = p ? p.text : ''
-  } else if (locator?.kind === 'html' && locator.paragraph_index != null && Array.isArray(parsed.sections)) {
-    const s = parsed.sections.find(x => x.index === locator.paragraph_index)
+  } else if (locator?.kind === 'html') {
+    const s = parsed.sections?.find(x => x.index === locator.paragraph_index &&
+      (locator.section == null || x.heading === locator.section))
     haystack = s ? s.text : ''
   }
-  const matched = normWs(haystack).includes(nq)
+  const matched = normForQuote(haystack).includes(nq)
   return { matched, normalizedQuoteHash }
 }
