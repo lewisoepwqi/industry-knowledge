@@ -9,6 +9,8 @@
 //   聚合优先级 incompatible > unknown > partial > compatible > exact（全 exact 才 exact）
 // 集合包含按 taxonomy 祖先闭包计算（closure 由调用方注入，不硬编码词表）。
 
+import { isWithin, valuesSubset } from './scope-subset.mjs'
+
 export const SCOPE_MATCH_RANK = Object.freeze({ incompatible: 4, unknown: 3, partial: 2, compatible: 1, exact: 0 })
 
 const valuesOf = (d) => (Array.isArray(d?.values) ? d.values : [])
@@ -19,17 +21,7 @@ function closureOf(values, closure) {
   return s
 }
 
-/**
- * isWithin(a, b)：a 落在 b 之内（a == b，或 b 是 a 的祖先）——契约 §2「祖先闭包」包含方向。
- */
-export function isWithin(a, b, closure = () => []) {
-  return a === b || (closure(a) ?? []).includes(b)
-}
-
-/** A ⊆ B：A 中每个取值都落在 B 的某个取值之内（contracts/scope-match.md §2）。 */
-export function valuesSubset(aValues, bValues, closure = () => []) {
-  return aValues.every(a => bValues.some(b => isWithin(a, b, closure)))
-}
+export { isWithin, valuesSubset } from './scope-subset.mjs'
 
 function matchDimension(c, q, closure) {
   if (!q || q.status === 'unknown' || q.status === 'any') return 'unknown'

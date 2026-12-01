@@ -13,12 +13,11 @@ import { createPublisher } from '../../../src/core/publish.mjs'
 import { createRetrieval } from '../../../src/core/retrieval.mjs'
 import { buildCoverageReport, slotStatus } from '../../../src/core/coverage.mjs'
 import { loadFixture, fakeResearcher, fakeCompiler, fakeVerifier } from '../../../src/agents/fake-agent.mjs'
+import { T0, RUN, sha, addPatch, recordBoundGates } from './p2a1/fixture.mjs'
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '../../..')
 const FIX = join(ROOT, 'spec/v1/fixtures/synthetic-manufacturing')
-const T0 = '2026-11-30T00:00:00Z'
-const WS = 'workspace:e2e', TASK = 'task:e2e', RUN = 'run:e2e'
-const sha = (s) => 'sha256:' + createHash('sha256').update(s).digest('hex')
+const WS = 'workspace:e2e', TASK = 'task:e2e'
 
 const ANCESTORS = {
   'industry:synthetic_discrete_manufacturing': [],
@@ -39,6 +38,19 @@ function seed(db) {
   for (const t of types) {
     db.prepare(`INSERT INTO entity_type_registry(type_id,registry_version,domain_group,label_zh,status,mvp_enabled,snapshot_at) VALUES(?,?,?,?,?,?,?)`)
       .run(t, '1.0.0', 'industry', t, 'active', 1, T0)
+  }
+
+  // entities（闭包要求被引用的实体真实存在）
+  for (const entry of fixture.claims.claims) {
+    const expr = entry.claim.expression ?? {}
+    for (const term of [expr.subject, expr.object, expr.triple?.subject, expr.triple?.object]) {
+      if (!term?.entity_id) continue
+      const type = term.entity_type ?? 'Enterprise'
+      db.prepare(`INSERT OR IGNORE INTO entity_type_registry(type_id,registry_version,domain_group,label_zh,status,mvp_enabled,snapshot_at) VALUES(?,?,?,?,?,?,?)`)
+        .run(type, '1.0.0', 'industry', type, 'active', 1, T0)
+      db.prepare(`INSERT OR IGNORE INTO entities(entity_id,workspace_id,entity_type,entity_type_registry_version,canonical_name,created_at,updated_at,status,current_revision,published_in_release_id) VALUES(?,?,?,?,?,?,?,?,?,?)`)
+        .run(term.entity_id, WS, type, '1.0.0', term.entity_id, T0, T0, 'published', 1, 'release:genesis')
+    }
   }
 
   // scopes
@@ -63,9 +75,9 @@ function seed(db) {
   for (const entry of fixture.claims.claims) {
     const c = entry.claim
     db.prepare(`INSERT INTO claims(claim_id,workspace_id,claim_type,polarity,modality,scope_id,derivation_method,created_at,updated_at,lifecycle_status,maturity,causal_claim) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)`)
-      .run(c.claim_id, WS, c.claim_type, c.polarity, c.modality, c.scope_id, c.derivation?.method ?? 'direct_extraction', T0, T0, 'candidate', 'K0', c.causal_claim === true ? 1 : 0)
-    db.prepare(`INSERT INTO claim_revisions(claim_id,revision,workspace_id,claim_type,expression_json,polarity,modality,scope_id,derivation_json,lifecycle_json,content_hash,ontology_version,predicate_registry_version,recorded_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)`)
-      .run(c.claim_id, c.revision ?? 1, WS, c.claim_type, JSON.stringify(c.expression ?? {}), c.polarity, c.modality, c.scope_id, JSON.stringify(c.derivation ?? {}), JSON.stringify(c.lifecycle ?? {}), sha(c.claim_id), '1.0.0', '1.2.0', T0)
+      .run(c.claim_id, WS, c.claim_type, c.polarity, c.modality, c.scope_id, c.derivation?.method ?? 'direct_extraction', T0, T0, 'verified', 'K2', c.causal_claim === true ? 1 : 0)
+    db.prepare(`INSERT INTO claim_revisions(claim_id,revision,workspace_id,claim_type,expression_json,polarity,modality,scope_id,derivation_json,lifecycle_json,content_hash,ontology_version,predicate_registry_version,dependency_hash,recorded_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`)
+      .run(c.claim_id, c.revision ?? 1, WS, c.claim_type, JSON.stringify(c.expression ?? {}), c.polarity, c.modality, c.scope_id, JSON.stringify(c.derivation ?? {}), JSON.stringify(c.lifecycle ?? {}), sha(c.claim_id), '1.0.0', '1.2.0', sha('dep:' + c.claim_id), T0)
     for (const b of entry.evidence_bindings ?? []) {
       db.prepare(`INSERT INTO evidence_bindings(binding_id,revision,workspace_id,claim_id,claim_revision,evidence_id,relationship,directness,scope_match,assessed_at,recorded_at,independent_support) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)`)
         .run(b.binding_id, b.revision ?? 1, WS, c.claim_id, b.claim_revision ?? 1, b.evidence_id, b.relationship, b.directness, b.scope_match, T0, T0, b.independent_support ? 1 : 0)
@@ -109,6 +121,13 @@ test('E2E：FakeAgent 全链产出 expected.json 的裁决与可发布集合（o
   }
 
   // 4) G0–G4：可见记录（每次求值落 gate_results）
+  const publishableIds = decisions.filter(d => d.verdict === 'pass').map(d => d.claimId)
+  assert.deepEqual([...publishableIds].sort(), [...fixture.expected.publishable_claim_ids].sort())
+
+  const patch = addPatch(db, {
+    workspaceId: WS, patchId: 'patch:e2e', policyHash: sha('policy'),
+    ops: publishableIds.map((id, i) => ({ opId: `op:${i}`, targetId: id, expectedRevision: 1, payloadHash: sha('payload' + id) })),
+  })
   for (const d of decisions) {
     for (const g of ['G0', 'G1', 'G2', 'G3', 'G4']) {
       const v = d.gates[g] ?? 'pass'
@@ -121,27 +140,17 @@ test('E2E：FakeAgent 全链产出 expected.json 的裁决与可发布集合（o
       })
     }
   }
+  // 可发布子集另记一组「绑定门禁」：publisher 只认这一组
+  for (const op of patch.ops) {
+    recordBoundGates(gates, {
+      claimId: op.targetId, revision: 1, payloadHash: op.payloadHash,
+      dependencyHash: sha('dep:' + op.targetId), policyHash: patch.policyHash, baseReleaseId: 'release:genesis',
+    })
+  }
   assert.ok(db.prepare('SELECT count(*) n FROM gate_results').get().n >= 50)
 
   // 5) 发布可发布子集（7 条）
-  const publishableIds = decisions.filter(d => d.verdict === 'pass').map(d => d.claimId)
-  assert.deepEqual([...publishableIds].sort(), [...fixture.expected.publishable_claim_ids].sort())
-
-  db.prepare(`INSERT INTO patches(patch_id,workspace_id,run_id,base_release_id,ontology_version,predicate_registry_version,policy_version,created_at,content_hash,status) VALUES(?,?,?,?,?,?,?,?,?,?)`)
-    .run('patch:e2e', WS, RUN, 'release:genesis', '1.0.0', '1.2.0', 'p1', T0, sha('patch:e2e'), 'verified')
-
-  const release = publisher.commit({
-    patchId: 'patch:e2e',
-    approvedOps: publishableIds.map((id, i) => ({ opId: `op:${i}`, kind: 'propose_claim_revision', claimId: id, claimRevision: 1, expectedRevision: 1, payloadHash: sha('payload' + id), maturity: 'K2' })),
-    closure: {
-      members: [
-        ...publishableIds.map(id => ({ kind: 'claim', id, revision: 1 })),
-        ...[...new Set(publishableIds.map(id => fixture.claims.claims.find(x => x.claim.claim_id === id).claim.scope_id))].map(sid => ({ kind: 'scope', id: sid, revision: 0 })),
-      ],
-      counterBindings: [], advisoryClaims: [], provisionalEntityIds: [],
-    },
-    policyVersion: 'p1', policyHash: sha('policy'), ontologyVersion: '1.0.0', predicateRegistryVersion: '1.2.0', publishedAt: T0,
-  })
+  const release = publisher.commit({ patchId: 'patch:e2e', approvedOpIds: patch.ops.map(o => o.opId) })
   assert.equal(db.prepare("SELECT count(*) n FROM claims WHERE lifecycle_status='published'").get().n, 7)
   assert.equal(db.prepare('SELECT release_id FROM current_release WHERE workspace_id=?').get(WS).release_id, release.releaseId)
 

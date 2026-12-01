@@ -5,6 +5,7 @@
 - 基线：`main @ ee6d4bf`；135/135 测试 + 18/18 verify-spec 只证明既有实现，不证明本轮新增结论。
 - 图例：`L0` 契约/确定性｜`L1` fixture 端到端｜`L2` 真实 DSH｜`L3` 真实行业证据｜`L4` 咨询对照。
 - 状态：`🟥红`（负例已复现）/ `🟡待实现` / `✅绿`（有命令与输出）/ `⛔阻塞`（外部条件）/ `❌不可测`（§8）。
+- **2026-12-01 实施更新**：V3-C01–C10 ✅；V3-C11 ✅ 核心决策 + R04（E2E 全链接线待）；V3-C12–C14 ✅ 假 ctx（真实 `ik-headless` 复跑待）。`spec/v1/tests/p2a1/` 46 项、旧套件 135 项、verify-spec 18 项全绿；红队探针 post-fix 0/17、guard 0/5（pre-fix 17/17、5/5）。证据见 `experiments/p2a1-probe-report-2026-12-01.json`。
 
 ---
 
@@ -12,22 +13,22 @@
 
 | ID | 断言 | 对应 | 层 | 证据/测试 | 状态 |
 |---|---|---|---|---|---|
-| V3-C01 | DB 无门禁时，调用方传 `gateVerdicts` 不得发布 | F1 | L0 | `cc-01-self-asserted-gates` | 🟥 |
-| V3-C02 | 门禁必须绑定 revision/payload/dependency/policy/base；旧门禁不得复用 | F2/F14 | L0 | `cc-02-gate-binding` | 🟥 |
-| V3-C03 | claim op 缺 revision 或版本不符 → 拒绝；release refs 与事实一致 | F3/F16 | L0 | `cc-03-revision-binding` | 🟥 |
-| V3-C04 | 闭包必须含 binding/evidence/snapshot；成员必须存在；advisory 不进 published | F4/F11/F17 | L0 | `cc-04-real-closure` | 🟥 |
-| V3-C05 | 高风险无有效审核 → 不发布；审核五元组绑定；`review_refs` 非空 | F1/F11/F15 | L0 | `cc-05-review-binding` | 🟥 |
-| V3-C06 | 仅冻结/已验证 patch 可提交；patch hash 复算一致 | F1 | L0 | `cc-06-patch-state` | 🟥 |
-| V3-C07 | query 决定结果；无关查询返回空；命中实体/关系可解释 | F5 | L0 | `cc-07-query-match` | 🟥 |
-| V3-C08 | `stateAt(R)` 跨增量 release 完整；旧 release 返回当时 revision；生命周期折叠 | F6/F7 | L0 | `cc-08-state-at` | 🟥 |
-| V3-C09 | 跨 Run 不得误判 reuse_only | F9 | L0 | `cc-09-outcome-binding` | 🟥 |
-| V3-C10 | `valueSubset` 两处一致；父⊂子判扩张；条件/时效负例 | F8 | L0 | `cc-10-scope-subset` | 🟥 |
-| V3-C11 | 新 ResearchSpec 的 R1/R2 自动复用；不预写 claim；不直接 receipt | F10 | L1 | `cc-11-research-reuse` | 🟥 |
-| V3-C12 | 未知工具默认拒绝；guard 失败阻断启动；插件缺失阻断 | F12 | L2 | `cc-12-guard` | 🟥 |
-| V3-C13 | 角色工具不得以宿主作用域执行其他工具 | F12 | L2 | `cc-13-attempt-scope` | 🟥 |
-| V3-C14 | 隔离判据从真实注册表枚举，未列出工具不得漏报 | F12 | L2 | `cc-14-isolation-criteria` | 🟥 |
+| V3-C01 | DB 无门禁时，调用方传 `gateVerdicts` 不得发布 | F1 | L0 | `cc-01-self-asserted-gates` | ✅ |
+| V3-C02 | 门禁必须绑定 revision/payload/dependency/policy/base；旧门禁不得复用 | F2/F14 | L0 | `cc-02-gate-binding` | ✅ |
+| V3-C03 | claim op 缺 revision 或版本不符 → 拒绝；release refs 与事实一致 | F3/F16 | L0 | `cc-03-revision-binding` | ✅ |
+| V3-C04 | 闭包必须含 binding/evidence/snapshot；成员必须存在；advisory 不进 published | F4/F11/F17 | L0 | `cc-04-real-closure` | ✅ |
+| V3-C05 | 高风险无有效审核 → 不发布；审核五元组绑定；`review_refs` 非空 | F1/F11/F15 | L0 | `cc-05-review-binding` | ✅ |
+| V3-C06 | 仅冻结/已验证 patch 可提交；patch hash 复算一致 | F1 | L0 | `cc-06-patch-state` | ✅ |
+| V3-C07 | query 决定结果；无关查询返回空；命中实体/关系可解释 | F5 | L0 | `cc-07-query-match` | ✅ |
+| V3-C08 | `stateAt(R)` 跨增量 release 完整；旧 release 返回当时 revision；生命周期折叠 | F6/F7 | L0 | `cc-08-state-at` | ✅ |
+| V3-C09 | 跨 Run 不得误判 reuse_only | F9 | L0 | `cc-09-outcome-binding` | ✅ |
+| V3-C10 | `valueSubset` 两处一致；父⊂子判扩张；条件/时效负例 | F8 | L0 | `cc-10-scope-subset` | ✅ |
+| V3-C11 | 新 ResearchSpec 的 R1/R2 自动复用；不预写 claim；不直接 receipt | F10 | L1 | `cc-11-research-reuse`（核心决策）；R04/E2E 接线待 | ✅ 核心 |
+| V3-C12 | 未知工具默认拒绝；guard 失败阻断启动；插件缺失阻断 | F12 | L2 | `cc-12-guard` | ✅ |
+| V3-C13 | 角色工具不得以宿主作用域执行其他工具 | F12 | L2 | `cc-13-attempt-scope` | ✅ |
+| V3-C14 | 隔离判据从真实注册表枚举，未列出工具不得漏报 | F12 | L2 | `cc-14-isolation-criteria` | ✅ |
 
-**P2a.1 退出**：V3-C01–C14 全部 ✅；22 个探针转成常规测试；`p2a-*` 原 135 项仍绿。
+**P2a.1 退出**：V3-C01–C10 ✅；C11–C14 代码/假 ctx ✅，但 C11 状态机/E2E 接线与 C12–C14 真实 DSH 复跑仍待；22 个探针已转成 `p2a1` 回归测试；`p2a-*` 135 项仍绿。
 
 ---
 

@@ -10,6 +10,8 @@
 // 只有显式 'pass' 等于通过；not_applicable 与 NULL 一律不放行。
 // 纪律：门禁失败必须落 gate_results 行（DR-O03）；不得以模型叙述代替门禁结果。
 
+import { valuesSubset, conditionsWithin, validTimeWithin } from './scope-subset.mjs'
+
 const err = (code, message) => Object.assign(new Error(message), { code })
 
 export const GATE_VERDICTS = Object.freeze(['pass', 'blocked', 'not_applicable'])
@@ -45,6 +47,7 @@ export function createGateRunner({ db, workspaceId, clock = () => new Date().toI
     const {
       runId = null, unitId = null, stage, gateId, subjectKind, subjectId, subjectRevision = null,
       policyVersion, policyHash = null, evaluatorRunId = null,
+      payloadHash = null, dependencyHash = null, baseReleaseId = null,
       applicable = true, checks = [], primaryReasonCode = null, issues = [],
     } = opts
     if (!STAGES.includes(stage)) throw err('INVALID_ENUM', `非法 stage ${stage}（合法：${STAGES.join('/')}）`)
@@ -70,12 +73,12 @@ export function createGateRunner({ db, workspaceId, clock = () => new Date().toI
     const now = clock()
     const seq = db.prepare('SELECT COALESCE(MAX(rowid),0)+1 s FROM gate_results').get().s
     const gateResultId = `gate_result:${String(gateId).toLowerCase()}.${String(subjectId).replace(/[:.]/g, '_')}.${seq}`
-    db.prepare(`INSERT INTO gate_results(gate_result_id,workspace_id,run_id,unit_id,stage,gate_id,subject_kind,subject_id,subject_revision,verdict,gate_verdict,failed_check_ids_json,checks_json,issues_json,reason_codes_json,primary_reason_code,policy_version,policy_hash,evaluator_run_id,decided_at)
-                VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`).run(
+    db.prepare(`INSERT INTO gate_results(gate_result_id,workspace_id,run_id,unit_id,stage,gate_id,subject_kind,subject_id,subject_revision,verdict,gate_verdict,failed_check_ids_json,checks_json,issues_json,reason_codes_json,primary_reason_code,policy_version,policy_hash,evaluator_run_id,payload_hash,dependency_hash,base_release_id,decided_at)
+                VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`).run(
       gateResultId, workspaceId, runId, unitId, stage, gateId, subjectKind, subjectId, subjectRevision,
       verdict, gateVerdict, JSON.stringify(failedCheckIds), JSON.stringify(checks), JSON.stringify(issues),
       JSON.stringify(primaryReasonCode ? [primaryReasonCode] : []), primaryReasonCode,
-      policyVersion, policyHash, evaluatorRunId, now,
+      policyVersion, policyHash, evaluatorRunId, payloadHash, dependencyHash, baseReleaseId, now,
     )
     return { gateResultId, gateVerdict, verdict, passed: gateVerdict === 'pass', failedCheckIds, primaryReasonCode }
   }
@@ -160,16 +163,9 @@ const STATUS_RANK = { not_applicable: 0, any: 1, unknown: 2, specified: 3 }
 
 function valuesOf(d) { return Array.isArray(d?.values) ? d.values : [] }
 
-/** 祖先闭包包含判定：a 的取值（含祖先）是否 ⊆ container 的取值（含祖先）。 */
-function valueSubset(aValues, bValues, closure) {
-  const bSet = new Set()
-  for (const v of bValues) { bSet.add(v); for (const anc of closure(v) ?? []) bSet.add(anc) }
-  for (const v of aValues) {
-    // a 的祖先若落在 b，或 a 自身落在 b（含 b 的祖先闭包）即视为包含
-    const aChain = [v, ...(closure(v) ?? [])]
-    if (!aChain.some(x => bSet.has(x))) return false
-  }
-  return true
+/** 统一包含语义（与 scope-match 共用 scope-subset.mjs；方向：a 落在 b 之内）。 */
+export function valueSubset(aValues, bValues, closure) {
+  return valuesSubset(aValues, bValues, closure)
 }
 
 function unionDimension(premises, dimKey) {
@@ -253,6 +249,9 @@ export function isExpansion(C, Pset, closure = () => []) {
   if (isCrossPremiseStitching(C, Pset, closure)) {
     if (!hits.some(h => h.kind === 'cross_premise_stitching')) hits.push({ dimension: null, kind: 'cross_premise_stitching' })
   }
+  // ③ 条件与有效时间：结论不得比前提更宽
+  if (conditionsWithin(C.conditions, Pset).broadened) hits.push({ dimension: null, kind: 'conditions_broadened' })
+  if (validTimeWithin(C.valid_time, Pset).broadened) hits.push({ dimension: null, kind: 'valid_time_broadened' })
   return { expansion: hits.length > 0, hits }
 }
 

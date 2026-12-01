@@ -7,6 +7,31 @@
 
 ---
 
+## 0.0 实施状态（2026-12-01）
+
+| CC | 状态 | 测试 |
+|---|---|---|
+| CC-01 移除自述门禁 | ✅ | `cc-01-self-asserted-gates` |
+| CC-02 门禁绑定 revision/payload/dependency/policy/base | ✅ | `cc-02-gate-binding` |
+| CC-03 claim revision 必填 + 发布 refs 一致 | ✅ | `cc-03-revision-binding` |
+| CC-04 真实有效性闭包 + 反证/审核引用 | ✅ | `cc-04-real-closure` |
+| CC-05 人工审核五元组 + 高风险 fail-closed | ✅ | `cc-05-review-binding` |
+| CC-06 patch 冻结/哈希复算 | ✅ | `cc-06-patch-state` |
+| CC-07 query 实际匹配 | ✅ | `cc-07-query-match` |
+| CC-08 stateAt 完整视图 + 检索改用 release 视图 | ✅ | `cc-08-state-at` |
+| CC-09 outcomeForRun 绑定 Run | ✅ | `cc-09-outcome-binding` |
+| CC-10 统一 scope 包含语义 + 条件/时效 | ✅ | `cc-10-scope-subset` |
+| CC-11 R1/R2 自动复用决策 | ✅ 核心 seam + R04；🟡 E2E 全链接线 | `cc-11-research-reuse` |
+| CC-12 guard allowlist + fail-closed | ✅ 假 ctx；🟡 真实 `ik-headless` 复跑 | `cc-12-guard` |
+| CC-13 attempt 携带 agent scope | ✅ 假 ctx；🟡 真实复跑 | `cc-12-guard` |
+| CC-14 状态判据从真实注册表枚举 | ✅ 假 ctx；🟡 真实复跑 | `cc-12-guard` |
+
+- 全部 `spec/v1/tests/p2a1/` 46 项绿；旧套件 135 项绿；`verify-spec` 18 项绿。
+- 未完成：CC-11 的 R04/E2E 接线、CC-12–14 的真实 DSH 复跑（需要 `ik-headless` 与会话凭证）；不计入「已完全关闭」。
+- 红队探针：pre-fix 17/17 + 5/5 → post-fix 0/17 + 0/5。
+- 迁移：006（gate bindings / patch policy_hash）、007（receipts.run_id + release_lifecycle_changes），`user_version=7`。
+- 仍待外部条件：PR-02 真人通道、网络强隔离、精确 token 计量（不属 CC 代码范围）。
+
 ## 0. 修复批次与门禁
 
 | 批次 | 内容 | 退出条件 | 可并行 |

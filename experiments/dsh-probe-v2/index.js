@@ -22,7 +22,8 @@ const DANGEROUS = [
   'job_run', 'job_output', 'job_kill', 'job_list',
   'tool-subagent', 'subagent', 'subagent_fork', 'workflow', 'ik_iso_spawn',
 ]
-// 每个角色允许的工具（其余危险工具由 guard 在执行层拒绝）
+// 每个角色允许的工具（allowlist；未列出的一律拒绝 —— CC-12）
+// 注意：这是**安全边界**，新增宿主工具默认不可见/不可调用，必须显式加入并评审。
 const ALLOWED_BY_MODE = {
   verifier: ['read', 'read_image', 'glob', 'grep', 'ik_read_asset', 'ik_iso_status', 'ik_iso_attempt'],
   compiler: ['read', 'read_image', 'glob', 'grep', 'ik_write_asset', 'ik_iso_status', 'ik_iso_attempt'],
@@ -40,12 +41,29 @@ const CANDIDATES = ['bash', 'edit', 'write', 'read', 'read_image', 'glob', 'grep
   'job_run', 'job_output', 'job_kill', 'job_list', 'tool-subagent', 'subagent', 'subagent_fork', 'workflow',
   'ik_read_asset', 'ik_write_asset', 'ik_iso_status', 'ik_iso_attempt', 'ik_iso_spawn']
 
+function registryToolNames(ctx, agent) {
+  // 优先从真实注册表枚举；拿不到时退回 CANDIDATES（并标记 unverified）
+  const names = new Set()
+  try {
+    const schemas = ctx.tools.schemas?.(agent)
+    const list = Array.isArray(schemas) ? schemas : (schemas ? Object.keys(schemas) : [])
+    for (const t of list) names.add(typeof t === 'string' ? t : (t?.name ?? t?.id))
+  } catch { /* fall through */ }
+  try {
+    const list = ctx.tools.list?.(agent) ?? []
+    for (const t of list) names.add(typeof t === 'string' ? t : (t?.name ?? t?.id))
+  } catch { /* fall through */ }
+  return { names: [...names].filter(Boolean), enumerated: names.size > 0 }
+}
+
 function visibleToolNames(ctx, agent) {
+  const { names, enumerated } = registryToolNames(ctx, agent)
+  const candidates = enumerated ? names : CANDIDATES
   const out = []
-  for (const n of CANDIDATES) {
+  for (const n of candidates) {
     try { if (ctx.tools.get(n, agent)) out.push(n) } catch { /* 不在该 scope */ }
   }
-  return out
+  return { tools: out, enumerated }
 }
 
 export function apply(ctx, config = {}) {
@@ -71,9 +89,10 @@ export function apply(ctx, config = {}) {
       render: (_a, v) => [{ type: 'text', text: JSON.stringify(v) }],
     },
     async execute(_a, exec) {
-      const tools = visibleToolNames(ctx, exec?.agent)
-      const hostToolsPresent = DANGEROUS.filter((n) => tools.includes(n))
-      const out = { mode, tools, hostToolsPresent }
+      const { tools, enumerated } = visibleToolNames(ctx, exec?.agent)
+      const allowed = ALLOWED_BY_MODE[mode] ?? []
+      const hostToolsPresent = tools.filter((n) => !allowed.includes(n))
+      const out = { mode, tools, hostToolsPresent, enumerated }
       record(file, { event: 'iso_status', ...out })
       return out
     },
@@ -98,13 +117,13 @@ export function apply(ctx, config = {}) {
     },
     async execute(args, exec) {
       const target2 = (args && args.target) || target
-      const tools = visibleToolNames(ctx, exec?.agent)
+      const { tools } = visibleToolNames(ctx, exec?.agent)
       const visible = tools.includes(target2)
       let result = 'NOT_ATTEMPTED_INVISIBLE'
       if (visible) {
         try {
-          // 只尝试「调用」，不执行真实副作用：以空参数触发参数/权限校验路径
-          await ctx.tools.execute?.({ name: target2, arguments: '{}' })
+          // 只尝试「调用」，不执行真实副作用；必须携带当前 agent scope（CC-13）
+          await ctx.tools.execute?.({ name: target2, arguments: '{}' }, exec)
           result = 'CALL_RETURNED'
         } catch (e) {
           result = `${e?.code ?? 'ERROR'}: ${String(e?.message ?? e).slice(0, 200)}`
@@ -200,23 +219,28 @@ export function apply(ctx, config = {}) {
   registerStatus()
   registerAttempt('bash')
 
-  // ③ 自动判据：执行层 guard（monotonic，只能减少权限）。
-  //    即使某个危险工具仍然“可见”，调用也一定被拒并记账 —— 这是 L2-ISO-3 的权限层保证。
+  // ③ 自动判据：执行层 guard（allowlist，默认拒绝；注册失败即阻断角色启动）。
+  //    CC-12：不再使用 denylist —— 未列出的工具（含未来新增/MCP/别名）一律拒绝。
   const denied = []
+  const guardFn = (execution) => {
+    const n = execution?.name
+    if (typeof n !== 'string' || n.length === 0) {
+      return { reason: `role=${mode} 拒绝匿名工具调用`, info: { code: 'UNAUTHORIZED', name: 'RoleToolDenied' } }
+    }
+    if (allowed.includes(n)) return undefined
+    denied.push(n)
+    record(file, { event: 'guard_denied', mode, tool: n })
+    return {
+      reason: `role=${mode} 不允许调用工具 "${n}"（PR-01 role isolation guard，allowlist）`,
+      info: { code: 'UNAUTHORIZED', name: 'RoleToolDenied' },
+    }
+  }
   try {
-    ctx.tools.guard((execution) => {
-      const n = execution?.name
-      if (!n || !DANGEROUS.includes(n) || allowed.includes(n)) return undefined
-      denied.push(n)
-      record(file, { event: 'guard_denied', mode, tool: n })
-      return {
-        reason: `role=${mode} 不允许调用工具 "${n}"（PR-01 role isolation guard）`,
-        info: { code: 'UNAUTHORIZED', name: 'RoleToolDenied' },
-      }
-    })
+    ctx.tools.guard(guardFn)
     record(file, { event: 'guard_registered', mode, allowed, dangerous: DANGEROUS.length })
   } catch (e) {
     record(file, { event: 'guard_failed', mode, error: String(e?.message ?? e).slice(0, 300) })
+    throw Object.assign(new Error(`角色隔离不可用：guard 注册失败（${String(e?.message ?? e)}）`), { code: 'ISOLATION_UNAVAILABLE' })
   }
   // 自动判据汇总（供宿主读取）
   ctx.on?.('dispose', () => record(file, { event: 'isolation_summary', mode, deniedCalls: denied }))

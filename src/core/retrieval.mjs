@@ -11,11 +11,14 @@
 
 import { createHash } from 'node:crypto'
 import { matchScope, countsForCoverage } from './scope-match.mjs'
+import { tokenize, scoreText } from './search-match.mjs'
+import { createReleaseView } from './release-view.mjs'
 
 const err = (code, message) => Object.assign(new Error(message), { code })
 const sha256 = (s) => createHash('sha256').update(s).digest('hex')
 
 export function createRetrieval({ db, workspaceId, closure = () => [] }) {
+  const view = createReleaseView({ db, workspaceId })
   /** 解析 release_selector → release_id（latest 用 current_release 指针）。 */
   function resolveRelease(selector = { kind: 'latest' }) {
     if (selector.kind === 'exact') {
@@ -56,6 +59,33 @@ export function createRetrieval({ db, workspaceId, closure = () => [] }) {
     return row ? { dimensions: JSON.parse(row.dimensions_json).dimensions ?? JSON.parse(row.dimensions_json) } : null
   }
 
+  /** 该 claim revision 的可检索文本（递归前提，带环保护）。 */
+  function searchableText(claimId, revision, seen = new Set()) {
+    const key = `${claimId}@${revision}`
+    if (seen.has(key)) return ''
+    seen.add(key)
+    const row = db.prepare('SELECT expression_json, derivation_json FROM claim_revisions WHERE claim_id=? AND revision=? AND workspace_id=?').get(claimId, revision, workspaceId)
+    if (!row) return ''
+    const expr = JSON.parse(row.expression_json ?? '{}')
+    const der = JSON.parse(row.derivation_json ?? '{}')
+    const parts = [claimId, expr.text, expr.triple?.predicate, expr.predicate, der.method]
+    const entityIds = entityRefsOf(expr)
+    for (const id of entityIds) {
+      const e = db.prepare('SELECT canonical_name FROM entities WHERE entity_id=? AND workspace_id=?').get(id, workspaceId)
+      if (e?.canonical_name) parts.push(e.canonical_name)
+      parts.push(id)
+    }
+    const ev = db.prepare(`SELECT e.original_text FROM evidence_bindings b JOIN evidence e ON e.evidence_id=b.evidence_id
+                            WHERE b.workspace_id=? AND b.claim_id=? AND b.claim_revision=?`).all(workspaceId, claimId, revision)
+    for (const e of ev) if (e.original_text) parts.push(e.original_text)
+    for (const p of der.premises ?? []) {
+      // 只递归已发布前提，避免把 candidate 的文本带进默认检索
+      const pub = db.prepare('SELECT lifecycle_status FROM claims WHERE claim_id=? AND workspace_id=?').get(p.claim_id, workspaceId)
+      if (pub?.lifecycle_status === 'published') parts.push(searchableText(p.claim_id, p.revision ?? 1, seen))
+    }
+    return parts.filter(Boolean).join(' ')
+  }
+
   /**
    * knowledge_search（默认 visibility=published）。
    * returns { releaseId, items: [{claimId, revision, claimType, scopeMatch, countsForCoverage}] }
@@ -63,20 +93,21 @@ export function createRetrieval({ db, workspaceId, closure = () => [] }) {
   function search({ query, scope = null, claimTypes = null, limit = 20, releaseSelector = { kind: 'latest' } } = {}) {
     if (typeof query !== 'string' || query.length === 0) throw err('INVALID_ARGUMENT', 'query 必填')
     const releaseId = resolveRelease(releaseSelector)
+    const tokens = tokenize(query)
+    if (tokens.length === 0) return { releaseId, items: [] }
 
-    const memberIds = db.prepare(`SELECT member_id FROM release_members
-                                   WHERE release_id=? AND member_kind='claim'`).all(releaseId).map(r => r.member_id)
-    const advisoryIds = new Set(db.prepare('SELECT claim_id FROM release_advisory_claims WHERE release_id=?').all(releaseId).map(r => r.claim_id))
+    const state = view.stateAt(releaseId)
     const provisional = provisionalEntityIds()
 
     const items = []
-    for (const claimId of memberIds) {
-      if (advisoryIds.has(claimId)) continue
-      const c = db.prepare('SELECT claim_id, revision, claim_type, scope_id, lifecycle_status FROM claims WHERE claim_id=? AND workspace_id=?').get(claimId, workspaceId)
+    for (const claimId of Object.keys(state.claims)) {
+      const entry = state.claims[claimId]
+      if (entry.lifecycle_status !== 'published') continue // 默认只返回发布视图中的 published
+      const c = db.prepare('SELECT claim_type, scope_id FROM claim_revisions WHERE claim_id=? AND revision=? AND workspace_id=?')
+        .get(claimId, entry.revision, workspaceId)
       if (!c) continue
-      if (c.lifecycle_status !== 'published') continue // 默认只返回已发布
       if (claimTypes && !claimTypes.includes(c.claim_type)) continue
-      const expr = expressionOf(c.claim_id, c.revision)
+      const expr = expressionOf(claimId, entry.revision)
       if (entityRefsOf(expr).some(e => provisional.has(e))) continue // provisional 实体不进默认检索
 
       let scopeMatch = 'unknown'
@@ -85,10 +116,17 @@ export function createRetrieval({ db, workspaceId, closure = () => [] }) {
         scopeMatch = cs ? matchScope(cs, scope, closure) : 'unknown'
         if (scopeMatch === 'incompatible') continue
       }
-      items.push({ claimId: c.claim_id, revision: c.revision, claimType: c.claim_type, scopeMatch, countsForCoverage: countsForCoverage(scopeMatch) })
-      if (items.length >= limit) break
+      const text = searchableText(claimId, entry.revision)
+      const m = scoreText(tokens, text)
+      if (m.score === 0) continue // query 不匹配：不返回
+      items.push({
+        claimId, revision: entry.revision, claimType: c.claim_type,
+        scopeMatch, countsForCoverage: countsForCoverage(scopeMatch),
+        matchScore: m.score, matchReasons: m.matched.slice(0, 8).map(t => `text:${t}`),
+      })
     }
-    return { releaseId, items }
+    items.sort((a, b) => (b.matchScore - a.matchScore) || (a.claimId < b.claimId ? -1 : a.claimId > b.claimId ? 1 : 0))
+    return { releaseId, items: items.slice(0, limit) }
   }
 
   /**
@@ -108,8 +146,8 @@ export function createRetrieval({ db, workspaceId, closure = () => [] }) {
       const seq = db.prepare('SELECT COALESCE(MAX(rowid),0)+1 s FROM receipts').get().s
       const receiptId = `receipt:nochange.${seq}`
       const idemId = `idem:nochange.${seq}`
-      db.prepare(`INSERT INTO receipts(receipt_id,workspace_id,kind,idempotency_key,basis_release_id,produced_release_id,reused_claim_refs_json,payload_digest,created_at) VALUES(?,?,?,?,?,?,?,?,?)`)
-        .run(receiptId, workspaceId, 'no_change', idempotencyKey, basisReleaseId, null, JSON.stringify(reusedClaimRefs), payloadDigest, now)
+      db.prepare(`INSERT INTO receipts(receipt_id,workspace_id,kind,idempotency_key,basis_release_id,produced_release_id,reused_claim_refs_json,payload_digest,run_id,created_at) VALUES(?,?,?,?,?,?,?,?,?,?)`)
+        .run(receiptId, workspaceId, 'no_change', idempotencyKey, basisReleaseId, null, JSON.stringify(reusedClaimRefs), payloadDigest, runId, now)
       db.prepare(`INSERT INTO idempotency(idempotency_id,workspace_id,idempotency_key,payload_digest,receipt_id,created_at) VALUES(?,?,?,?,?,?)`)
         .run(idemId, workspaceId, idempotencyKey, payloadDigest, receiptId, now)
       const evSeq = db.prepare('SELECT COALESCE(MAX(seq),0)+1 s FROM events WHERE workspace_id=?').get(workspaceId).s
@@ -126,11 +164,11 @@ export function createRetrieval({ db, workspaceId, closure = () => [] }) {
 
   /** run 的 outcome（reuse_only 由 no_change receipt 判定，见 §4 映射）。 */
   function outcomeForRun(runId) {
-    const rec = db.prepare(`SELECT receipt_id FROM receipts WHERE workspace_id=? AND kind='no_change'
-                             AND receipt_id IN (SELECT receipt_id FROM idempotency WHERE workspace_id=?)`).get(workspaceId, workspaceId)
+    const rec = db.prepare(`SELECT receipt_id FROM receipts
+                             WHERE workspace_id=? AND run_id=? AND kind='no_change' LIMIT 1`).get(workspaceId, runId)
+    if (!rec) return null
     const searches = db.prepare('SELECT count(*) n FROM search_logs WHERE workspace_id=? AND run_id=?').get(workspaceId, runId).n
-    if (rec && searches === 0) return 'reuse_only'
-    return null
+    return searches === 0 ? 'reuse_only' : null
   }
 
   return { search, noChangeReceipt, outcomeForRun, resolveRelease }
