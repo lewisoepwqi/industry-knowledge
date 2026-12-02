@@ -1,0 +1,23 @@
+{
+  "idempotencyKey": "idem:k03-r1-v05",
+  "firstReleaseId": "release:workspacek01.r3",
+  "replayReleaseId": "release:workspacek01.r3",
+  "replayed": true,
+  "countsBeforeReplay": {
+    "claims": 30,
+    "claim_revisions": 30,
+    "entities": 3,
+    "evidence": 9,
+    "evidence_bindings": 30,
+    "releases": 3
+  },
+  "countsAfterReplay": {
+    "claims": 30,
+    "claim_revisions": 30,
+    "entities": 3,
+    "evidence": 9,
+    "evidence_bindings": 30,
+    "releases": 3
+  },
+  "zeroRowDelta": true
+}

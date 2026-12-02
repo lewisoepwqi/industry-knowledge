@@ -1,0 +1,7 @@
+{
+  "rejected": true,
+  "errorCode": "PUBLISHABLE_REQUIRED",
+  "errorMessage": "存在不可发布的 op：[{\"opId\":\"op:k03.conflict_neg\",\"reasons\":[\"G3: gate_verdict=blocked 不构成通过（只认显式 pass）\"]}]",
+  "currentReleaseUnchanged": true,
+  "currentRelease": "release:workspacek01.r3"
+}

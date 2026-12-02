@@ -1,0 +1,10 @@
+{
+  "workspaceId": "workspace:k01",
+  "taskId": "task:k03.r1",
+  "runId": "run:k03.r1",
+  "mode": "continuous",
+  "basisReleaseId": "release:workspacek01.r2",
+  "previousRunId": null,
+  "replayed": false,
+  "stagingSha256": "a24baf01bb57b1bb72718eb3c3b8616e4fabb0e69b98c009fa424225223e4b24"
+}

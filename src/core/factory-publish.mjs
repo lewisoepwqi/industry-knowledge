@@ -123,6 +123,7 @@ export function publishFactoryCandidates({
     VALUES (?, 1, ?, ?, 1, ?, 'supports', 'direct', 'exact', ?, ?, 1)`)
 
   const claimRecords = []
+  const opSalt = H('factory_op_salt', { runId, idempotencyKey }).slice(7, 15)
   let opIndex = 0
 
   for (const candidate of eligible) {
@@ -138,7 +139,7 @@ export function publishFactoryCandidates({
         insertEntity.run(ent.entity_id, workspaceId, entType, ontologyVersion, ent.name || ent.entity_id, now, now)
         const payload = { entityId: ent.entity_id, entityType: entType, canonicalName: ent.name || ent.entity_id }
         ops.push({
-          opId: `op:ent:${opIndex}`,
+          opId: `op:ent:${opSalt}:${opIndex}`,
           index: opIndex++,
           kind: 'add_entity',
           targetId: ent.entity_id,
@@ -193,7 +194,7 @@ export function publishFactoryCandidates({
     const opPayload = { claimId: candidate.id, revision: 1, scopeId, evidenceIds: [...candidate.evidenceIds].sort() }
     const payloadHash = H('factory_claim_op', opPayload)
     ops.push({
-      opId: `op:claim:${opIndex}`,
+      opId: `op:claim:${opSalt}:${opIndex}`,
       index: opIndex++,
       kind: 'propose_claim_revision',
       targetId: candidate.id,

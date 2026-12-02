@@ -1,0 +1,98 @@
+{
+  "workspaceId": "workspace:k01",
+  "fromReleaseId": "release:workspacek01.r2",
+  "toReleaseId": "release:workspacek01.r3",
+  "steppedReleases": [
+    "release:workspacek01.r3"
+  ],
+  "totals": {
+    "claimCountBefore": 28,
+    "claimCountAfter": 30
+  },
+  "changes": {
+    "claims": {
+      "added": [
+        {
+          "id": "claim:factory.dace7c423a0e37c687e4833920b107132a5d9823d26669afa41a6fd8c1bc1f86",
+          "revision": 1,
+          "since_release": "release:workspacek01.r3",
+          "lifecycle_status": "published"
+        },
+        {
+          "id": "claim:factory.e771ee7f5afb20fb93a9366aa9182db549ba82a1ebf8f55b05c7909950fd99fc",
+          "revision": 1,
+          "since_release": "release:workspacek01.r3",
+          "lifecycle_status": "published"
+        }
+      ],
+      "revised": [],
+      "removed": [],
+      "lifecycle": []
+    },
+    "entities": {
+      "added": [],
+      "revised": [],
+      "removed": []
+    },
+    "evidence": {
+      "added": [
+        {
+          "kind": "evidence",
+          "id": "ev:k03.tongfu.p12",
+          "revision": 0,
+          "state": "published",
+          "since_release": "release:workspacek01.r3"
+        }
+      ],
+      "revised": [],
+      "removed": []
+    },
+    "snapshots": {
+      "added": [],
+      "revised": [],
+      "removed": []
+    },
+    "bindings": {
+      "added": [
+        {
+          "kind": "binding",
+          "id": "bind:factory.53fa28c17046687d1bcea3d2990b27b14d5f9d6a09bfd48e43878e840eab84e9",
+          "revision": 1,
+          "state": "published",
+          "since_release": "release:workspacek01.r3"
+        },
+        {
+          "kind": "binding",
+          "id": "bind:factory.cbc759ae3e94e5f6a5544ca4fef460a9abe920f7b3e86c643452e1e4cab45378",
+          "revision": 1,
+          "state": "published",
+          "since_release": "release:workspacek01.r3"
+        }
+      ],
+      "revised": [],
+      "removed": []
+    },
+    "scopes": {
+      "added": [
+        {
+          "kind": "scope",
+          "id": "scope:factory.98e71605d5ab69f21b42bb8c9272621434874f275bf2bae874020f233ae02a1f",
+          "revision": 0,
+          "state": "published",
+          "since_release": "release:workspacek01.r3"
+        }
+      ],
+      "revised": [],
+      "removed": []
+    },
+    "inferences": {
+      "added": [],
+      "revised": [],
+      "removed": []
+    }
+  },
+  "reusedEntityReferences": [],
+  "supplementation": [],
+  "disputes": [],
+  "unchanged": false
+}
