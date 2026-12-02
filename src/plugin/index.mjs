@@ -7,8 +7,11 @@ import { randomUUID } from 'node:crypto'
 //   * 角色模式（researcher/compiler/verifier/consulting）强制 restrict + allowlist guard（fail-closed）；
 //   * 所有 SQLite 连接通过 ctx.on('dispose') 自动关闭。
 
-import { existsSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
+import { join } from 'node:path'
+import { fileURLToPath } from 'node:url'
 import { openQueryStore, openStore } from '../core/store.mjs'
+import { createKnowledgeApiHandler } from '../ui/api.mjs'
 import { createArtifactStore } from '../core/artifact-store.mjs'
 import { createImporter } from '../providers/importer.mjs'
 import { createBudgetLedger } from '../core/budget.mjs'
@@ -200,9 +203,21 @@ export function apply(ctx, config = {}) {
               sessionId: parent.id + '-ik-visual-' + randomUUID(), agentOptions: model,
             })
             try {
+              const doclingDir = pilot.doclingDir ?? null
+              const doclingLoader = doclingDir
+                ? (snapshot, locator) => {
+                  if (locator?.kind !== 'pdf') return null
+                  const safeId = snapshot.snapshotId.replace(/[^a-zA-Z0-9_-]/g, '_')
+                  const filePath = join(doclingDir, `${safeId}-p${locator.page}.json`)
+                  return existsSync(filePath) ? JSON.parse(readFileSync(filePath, 'utf8')) : null
+                }
+                : null
               return await runFactoryCompiler({ workspace, executor, parent, signal: exec.signal, targetScope: pilot.compileScope,
                 groundedNarratives: pilot.groundedNarratives === true,
                 segmentedExtraction: pilot.segmentedExtraction === true,
+                skipLegacyFreeExtraction: pilot.skipLegacyFreeExtraction === true,
+                useDocumentProfile: pilot.useDocumentProfile === true,
+                doclingLoader,
                 visual: visualParent && { model, diagramRelations: pilot.diagramRelations === true, parent: visualParent.agent, saveImage: options => attachments.saveImage(options) } })
             } finally {
               await visualParent?.dispose()
@@ -246,6 +261,44 @@ export function apply(ctx, config = {}) {
     registerIsoStatus()
     registerKnowledgeSearch(false)
     registerIndustryKnowledge()
+
+    ctx.inject?.(['webServer'], scoped => {
+      const api = createKnowledgeApiHandler({
+        getDbPath: () => dbPath,
+        getWorkspaceId: () => workspaceId,
+        getWorkspaceDir: () => config.research?.workspaceDir ?? null,
+        getConfiguredReleaseId: () => configuredReleaseId,
+      })
+      const uiRoot = fileURLToPath(new URL('../ui/', import.meta.url))
+      const uiFiles = {
+        '/ik': { file: 'index.html', mime: 'text/html; charset=utf-8' },
+        '/ik/index.html': { file: 'index.html', mime: 'text/html; charset=utf-8' },
+        '/ik/app.js': { file: 'app.js', mime: 'application/javascript; charset=utf-8' },
+        '/ik/styles.css': { file: 'styles.css', mime: 'text/css; charset=utf-8' },
+      }
+      const uiHandler = (req, res) => {
+        if (req.method !== 'GET' && req.method !== 'HEAD') {
+          res.writeHead(405, { 'content-type': 'text/plain; charset=utf-8' })
+          return res.end('Method Not Allowed')
+        }
+        const pathname = new URL(req.url, 'http://127.0.0.1').pathname
+        const entry = uiFiles[pathname]
+        if (!entry) {
+          res.writeHead(404, { 'content-type': 'text/plain; charset=utf-8' })
+          return res.end('Not Found')
+        }
+        const body = readFileSync(join(uiRoot, entry.file))
+        res.writeHead(200, { 'content-type': entry.mime, 'cache-control': 'no-store' })
+        res.end(req.method === 'HEAD' ? undefined : body)
+      }
+      const unregisterApi = scoped.webServer.register({ kind: 'prefix', path: '/api/ik', handler: api.handler })
+      const unregisterUi = scoped.webServer.register({ kind: 'prefix', path: '/ik', handler: uiHandler })
+      scoped.on('dispose', () => {
+        try { unregisterApi?.() } catch { /* ignore */ }
+        try { unregisterUi?.() } catch { /* ignore */ }
+        api.dispose()
+      })
+    })
     return
   }
 

@@ -4,7 +4,8 @@
   "private": true,
   "type": "module",
   "exports": {
-    ".": "./src/plugin/index.mjs"
+    ".": "./src/plugin/index.mjs",
+    "./client": "./src/plugin/client.js"
   },
   "files": [
     "src/",
@@ -16,6 +17,12 @@
   "dsh": {
     "bundle": {
       "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-sidebar"
+      ],
+      "platform": "web"
     }
   },
   "engines": {

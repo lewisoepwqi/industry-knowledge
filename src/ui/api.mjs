@@ -1,0 +1,486 @@
+import { existsSync } from 'node:fs'
+import { openQueryStore } from '../core/store.mjs'
+import { createReleaseView } from '../core/release-view.mjs'
+import { claimEvidence } from '../core/evidence-access.mjs'
+import { computeFourCoverages } from '../core/coverage-v3.mjs'
+import { createArtifactStore } from '../core/artifact-store.mjs'
+import { findFactorySnapshot } from '../core/factory-snapshot.mjs'
+import { verifyQuote } from '../providers/parser.mjs'
+
+function sendJson(res, status, data) {
+  const body = JSON.stringify(data)
+  res.writeHead(status, {
+    'content-type': 'application/json; charset=utf-8',
+    'cache-control': 'no-store',
+  })
+  res.end(body)
+}
+
+function safeJson(raw, fallback = null) {
+  try {
+    return JSON.parse(raw ?? '') ?? fallback
+  } catch {
+    return fallback
+  }
+}
+
+export function createKnowledgeApiHandler({
+  getDbPath,
+  getWorkspaceId,
+  getWorkspaceDir = () => null,
+  getConfiguredReleaseId = () => null,
+}) {
+  let cachedStore = null
+  let cachedPath = null
+
+  function getDb() {
+    const dbPath = getDbPath?.()
+    if (!dbPath) {
+      throw Object.assign(new Error('插件未配置 dbPath（请在 cordis.patch.yml 中配置 dsh-ik-host.config.dbPath）'), {
+        code: 'WORKSPACE_NOT_CONFIGURED',
+        status: 400,
+      })
+    }
+    if (!existsSync(dbPath)) {
+      throw Object.assign(new Error(`SQLite 库不存在: ${dbPath}`), {
+        code: 'NOT_FOUND',
+        status: 404,
+      })
+    }
+    if (!cachedStore || cachedPath !== dbPath) {
+      try { cachedStore?.close() } catch { /* ignore */ }
+      cachedStore = openQueryStore(dbPath)
+      cachedPath = dbPath
+    }
+    return cachedStore.db
+  }
+
+  function resolveActiveReleaseId(db, workspaceId, requested) {
+    if (requested) return requested
+    const configured = getConfiguredReleaseId?.()
+    if (configured) return configured
+    const row = db.prepare('SELECT release_id FROM current_release WHERE workspace_id=?').get(workspaceId)
+    return row?.release_id ?? 'release:genesis'
+  }
+
+  function readArtifactPayload(db, workspaceId, row) {
+    if (!row) return null
+    const workspaceDir = getWorkspaceDir?.() ?? null
+    if (workspaceDir && existsSync(workspaceDir)) {
+      try {
+        const store = createArtifactStore({ workspaceDir, db, workspaceId })
+        return safeJson(store.getArtifact(row.artifact_id)?.payload, null)
+      } catch { /* fallback to artifact_json */ }
+    }
+    return safeJson(row.artifact_json, null)
+  }
+
+  function loadPlanSlots(db, workspaceId, runId = null) {
+    const row = runId
+      ? db.prepare(`SELECT artifact_id, artifact_json FROM stage_artifacts
+          WHERE workspace_id=? AND run_id=? AND artifact_kind='factory_plan' ORDER BY artifact_id DESC LIMIT 1`)
+          .get(workspaceId, runId)
+      : db.prepare(`SELECT artifact_id, artifact_json FROM stage_artifacts
+          WHERE workspace_id=? AND artifact_kind='factory_plan' ORDER BY created_at DESC, artifact_id DESC LIMIT 1`)
+          .get(workspaceId)
+    const plan = readArtifactPayload(db, workspaceId, row)
+    return Array.isArray(plan?.slots) ? plan.slots : []
+  }
+
+  function handleStatus(res) {
+    const dbPath = getDbPath?.() ?? null
+    const workspaceId = getWorkspaceId?.() ?? 'workspace:default'
+    if (!dbPath || !existsSync(dbPath)) {
+      return sendJson(res, 200, {
+        configured: false,
+        exists: false,
+        workspaceId,
+        dbPath,
+        activeReleaseId: null,
+        releasesCount: 0,
+        claimsCount: 0,
+        entitiesCount: 0,
+        runsCount: 0,
+        snapshotsCount: 0,
+      })
+    }
+    const db = getDb()
+    const activeReleaseId = resolveActiveReleaseId(db, workspaceId, null)
+    const state = createReleaseView({ db, workspaceId }).stateAt(activeReleaseId)
+    const releasesCount = db.prepare('SELECT count(*) AS n FROM releases WHERE workspace_id=?').get(workspaceId)?.n ?? 0
+    const runsCount = db.prepare('SELECT count(*) AS n FROM runs WHERE workspace_id=?').get(workspaceId)?.n ?? 0
+    const snapshotsCount = db.prepare('SELECT count(*) AS n FROM snapshots WHERE workspace_id=?').get(workspaceId)?.n ?? 0
+    return sendJson(res, 200, {
+      configured: true,
+      exists: true,
+      workspaceId,
+      dbPath,
+      workspaceDir: getWorkspaceDir?.() ?? null,
+      activeReleaseId,
+      releasesCount,
+      claimsCount: Object.keys(state.claims).length,
+      entitiesCount: state.entities.filter(e => e.state === 'published').length,
+      runsCount,
+      snapshotsCount,
+    })
+  }
+
+  function handleReleases(res) {
+    const workspaceId = getWorkspaceId?.() ?? 'workspace:default'
+    const db = getDb()
+    const activeReleaseId = resolveActiveReleaseId(db, workspaceId, null)
+    const view = createReleaseView({ db, workspaceId })
+    const rows = db.prepare(`SELECT release_id, parent_release_id, seq, published_at, ontology_version, predicate_registry_version
+      FROM releases WHERE workspace_id=? ORDER BY seq DESC`).all(workspaceId)
+    const releases = rows.map(r => {
+      const state = view.stateAt(r.release_id)
+      return {
+        releaseId: r.release_id,
+        parentReleaseId: r.parent_release_id,
+        seq: r.seq,
+        publishedAt: r.published_at,
+        ontologyVersion: r.ontology_version,
+        predicateRegistryVersion: r.predicate_registry_version,
+        isActive: r.release_id === activeReleaseId,
+        claimCount: Object.keys(state.claims).length,
+        entityCount: state.entities.filter(e => e.state === 'published').length,
+      }
+    })
+    return sendJson(res, 200, { workspaceId, activeReleaseId, releases })
+  }
+
+  function handleClaims(res, url) {
+    const workspaceId = getWorkspaceId?.() ?? 'workspace:default'
+    const db = getDb()
+    const releaseId = resolveActiveReleaseId(db, workspaceId, url.searchParams.get('releaseId'))
+    const compareReleaseId = url.searchParams.get('compareReleaseId') || null
+    const filterEntityId = url.searchParams.get('entityId') || null
+    const q = (url.searchParams.get('q') || '').trim().toLowerCase()
+
+    const view = createReleaseView({ db, workspaceId })
+    const state = view.stateAt(releaseId)
+    const compareState = compareReleaseId ? view.stateAt(compareReleaseId) : null
+
+    const entityStmt = db.prepare('SELECT entity_id, entity_type, canonical_name FROM entities WHERE workspace_id=? AND entity_id=?')
+    const entities = state.entities
+      .filter(e => e.state === 'published')
+      .map(e => {
+        const row = entityStmt.get(workspaceId, e.id)
+        return {
+          entityId: e.id,
+          revision: e.revision,
+          entityType: row?.entity_type ?? 'Enterprise',
+          canonicalName: row?.canonical_name ?? e.id,
+        }
+      })
+    const entityNameById = new Map(entities.map(e => [e.entityId, e.canonicalName]))
+
+    const revStmt = db.prepare(`SELECT claim_type, polarity, modality, scope_id, expression_json
+      FROM claim_revisions WHERE workspace_id=? AND claim_id=? AND revision=?`)
+    const scopeStmt = db.prepare('SELECT dimensions_json, valid_time_json FROM scopes WHERE workspace_id=? AND scope_id=?')
+
+    const claims = []
+    for (const claimId of Object.keys(state.claims).sort()) {
+      const entry = state.claims[claimId]
+      const rev = revStmt.get(workspaceId, claimId, entry.revision)
+      const expression = safeJson(rev?.expression_json, {})
+      const sc = rev?.scope_id ? scopeStmt.get(workspaceId, rev.scope_id) : null
+      const dims = safeJson(sc?.dimensions_json, {})?.dimensions ?? safeJson(sc?.dimensions_json, {})
+      const validTime = safeJson(sc?.valid_time_json, {})
+      const enterpriseId = dims?.enterprise?.values?.[0] ?? null
+      const enterpriseName = enterpriseId ? (entityNameById.get(enterpriseId) ?? enterpriseId) : (expression?.slots?.issuer ?? null)
+      const reportedTime = validTime?.status === 'specified' ? (validTime.valid_from ?? null) : null
+      const statement = expression?.statements?.[0] ?? expression?.text ?? JSON.stringify(expression)
+
+      const bindings = claimEvidence(db, workspaceId, claimId, entry.revision, 'query', entry.since_release).rows
+      const evidences = bindings.map(b => ({
+        evidenceId: b.evidence_id,
+        snapshotId: b.snapshot_id,
+        uri: b.uri,
+        relationship: b.relationship,
+        locatorKind: b.locator_kind,
+        locator: safeJson(b.locator_json, {}),
+        quote: b.original_text,
+        quoteHash: b.quote_hash,
+        retrievedAt: b.retrieved_at,
+      }))
+
+      const diffStatus = compareState
+        ? (compareState.claims[claimId] ? 'unchanged' : 'added')
+        : 'unchanged'
+
+      if (filterEntityId && enterpriseId !== filterEntityId) continue
+      if (q) {
+        const hay = `${statement} ${enterpriseName ?? ''} ${claimId} ${evidences.map(e => e.quote).join(' ')}`.toLowerCase()
+        if (!hay.includes(q)) continue
+      }
+
+      claims.push({
+        claimId,
+        revision: entry.revision,
+        sinceRelease: entry.since_release,
+        claimType: rev?.claim_type ?? 'descriptive',
+        polarity: rev?.polarity ?? 'positive',
+        modality: rev?.modality ?? 'actual',
+        enterpriseId,
+        enterpriseName,
+        reportedTime,
+        scope: { dimensions: dims, validTime },
+        statement,
+        expression,
+        diffStatus,
+        evidences,
+      })
+    }
+
+    return sendJson(res, 200, {
+      workspaceId,
+      releaseId,
+      compareReleaseId,
+      entities,
+      claims,
+    })
+  }
+
+  function handleRuns(res) {
+    const workspaceId = getWorkspaceId?.() ?? 'workspace:default'
+    const db = getDb()
+    const runRows = db.prepare(`SELECT r.run_id, r.task_id, r.spec_revision, r.base_release_id, r.produced_release_id,
+      r.state, r.started_at, r.ended_at, s.original_request, s.questions_json, s.knowledge_domains_json, s.budget_json
+      FROM runs r
+      LEFT JOIN research_specs s ON s.workspace_id=r.workspace_id AND s.task_id=r.task_id AND s.spec_revision=r.spec_revision
+      WHERE r.workspace_id=? ORDER BY r.started_at DESC, r.run_id DESC`).all(workspaceId)
+
+    const artStmt = db.prepare(`SELECT artifact_id, artifact_kind, stage, artifact_json, created_at
+      FROM stage_artifacts WHERE workspace_id=? AND run_id=? ORDER BY created_at ASC, artifact_id ASC`)
+    const receiptStmt = db.prepare(`SELECT payload_json FROM events
+      WHERE workspace_id=? AND run_id=? AND event_type='model_dispatch_receipt' ORDER BY seq ASC`)
+
+    const runs = runRows.map(r => {
+      const arts = artStmt.all(workspaceId, r.run_id)
+      const slots = loadPlanSlots(db, workspaceId, r.run_id)
+      const discoveryRounds = []
+      let latestCompile = null
+      let latestVerify = null
+
+      for (const a of arts) {
+        const payload = readArtifactPayload(db, workspaceId, a)
+        if (!payload) continue
+        if (a.artifact_kind === 'factory_discovery_round') {
+          discoveryRounds.push({
+            artifactId: a.artifact_id,
+            slotId: payload.slotId ?? null,
+            query: payload.query ?? null,
+            hits: payload.hits ?? null,
+            selected: payload.selected ?? null,
+            evidenceId: payload.evidenceId ?? null,
+            snapshotId: payload.snapshotId ?? null,
+            disposition: payload.assessment?.disposition ?? null,
+            rejection: payload.rejection ?? null,
+            issuer: payload.issuer?.name ?? null,
+          })
+        } else if (a.artifact_kind === 'factory_compile') {
+          latestCompile = payload
+        } else if (a.artifact_kind === 'factory_verify') {
+          latestVerify = payload
+        }
+      }
+
+      const receipts = receiptStmt.all(workspaceId, r.run_id).map(row => safeJson(row.payload_json, {}))
+      let totalTokens = 0
+      let inputTokens = 0
+      let outputTokens = 0
+      for (const rc of receipts) {
+        totalTokens += rc?.tokens?.totalTokens ?? 0
+        inputTokens += rc?.tokens?.inputTokens ?? 0
+        outputTokens += rc?.tokens?.outputTokens ?? 0
+      }
+
+      const candidates = latestCompile?.candidates ?? []
+      const decisions = latestVerify?.decisions ?? []
+      const verifySummary = { supported: 0, contradicted: 0, insufficient: 0 }
+      for (const d of decisions) {
+        if (verifySummary[d.outcome] !== undefined) verifySummary[d.outcome]++
+      }
+
+      return {
+        runId: r.run_id,
+        taskId: r.task_id,
+        state: r.state,
+        baseReleaseId: r.base_release_id,
+        producedReleaseId: r.produced_release_id,
+        startedAt: r.started_at,
+        completedAt: r.ended_at,
+        request: r.original_request,
+        domains: safeJson(r.knowledge_domains_json, []),
+        questions: safeJson(r.questions_json, []),
+        budget: safeJson(r.budget_json, {}),
+        slotsCount: slots.length,
+        slots,
+        discoveryRounds,
+        compileSummary: {
+          candidatesCount: candidates.length,
+          narrativeCount: candidates.filter(c => c.expression?.template_id === 'reported_operational_disclosure' && !c.id?.startsWith('table:')).length,
+          tableCount: candidates.filter(c => c.id?.startsWith('table:')).length,
+          deferredCount: latestCompile?.deferred?.length ?? 0,
+        },
+        verifySummary,
+        decisions: decisions.slice(0, 60),
+        usage: {
+          modelCalls: receipts.length,
+          totalTokens,
+          inputTokens,
+          outputTokens,
+        },
+      }
+    })
+
+    return sendJson(res, 200, { workspaceId, runs })
+  }
+
+  function handleGaps(res, url) {
+    const workspaceId = getWorkspaceId?.() ?? 'workspace:default'
+    const db = getDb()
+    const releaseId = resolveActiveReleaseId(db, workspaceId, url.searchParams.get('releaseId'))
+    const slots = loadPlanSlots(db, workspaceId, null)
+    const coverages = computeFourCoverages({ db, workspaceId, releaseId, slots, operation: 'query' })
+
+    const view = createReleaseView({ db, workspaceId })
+    const state = view.stateAt(releaseId)
+    const publishedCount = Object.keys(state.claims).length
+    const evCount = db.prepare(`SELECT count(*) AS n FROM evidence WHERE workspace_id=? AND status IN ('candidate','admitted')`)
+      .get(workspaceId)?.n ?? 0
+
+    const roundRows = db.prepare(`SELECT artifact_id, artifact_json FROM stage_artifacts
+      WHERE workspace_id=? AND artifact_kind='factory_discovery_round'`).all(workspaceId)
+    const roundsBySlot = new Map()
+    for (const row of roundRows) {
+      const p = readArtifactPayload(db, workspaceId, row) ?? {}
+      if (!p?.slotId) continue
+      if (!roundsBySlot.has(p.slotId)) roundsBySlot.set(p.slotId, [])
+      roundsBySlot.get(p.slotId).push(p)
+    }
+
+    const slotDetails = slots.map(s => {
+      const slotRounds = roundsBySlot.get(s.slotId) ?? []
+      const evidenceIds = slotRounds.map(r => r.evidenceId).filter(Boolean)
+      return {
+        slotId: s.slotId,
+        domain: s.domain ?? '未分类',
+        question: s.question,
+        acceptance: s.acceptance ?? '',
+        counterQuestion: s.counterQuestion ?? '',
+        evidenceCount: evidenceIds.length,
+        evidenceIds,
+        status: evidenceIds.length > 0 ? (publishedCount > 0 ? 'partial' : 'evidence_only') : 'missing',
+      }
+    })
+
+    return sendJson(res, 200, {
+      workspaceId,
+      releaseId,
+      publishedCount,
+      admittedEvidenceCount: evCount,
+      coverages,
+      slots: slotDetails,
+    })
+  }
+
+  function loadEvidenceSnapshot(evidenceId) {
+    const workspaceId = getWorkspaceId?.() ?? 'workspace:default'
+    const workspaceDir = getWorkspaceDir?.() ?? null
+    const db = getDb()
+    const row = db.prepare(`SELECT e.evidence_id, e.snapshot_id, e.locator_kind, e.locator_json, e.original_text, e.quote_hash,
+      sn.uri, sn.retrieved_at, sn.storage_ref
+      FROM evidence e JOIN snapshots sn ON sn.workspace_id=e.workspace_id AND sn.snapshot_id=e.snapshot_id
+      WHERE e.workspace_id=? AND e.evidence_id=?`).get(workspaceId, evidenceId)
+    if (!row) {
+      throw Object.assign(new Error(`证据 ${evidenceId} 不存在`), { code: 'NOT_FOUND', status: 404 })
+    }
+    const locator = safeJson(row.locator_json, {})
+    let snap = null
+    if (workspaceDir && existsSync(workspaceDir)) {
+      try {
+        const artifactStore = createArtifactStore({ workspaceDir, db, workspaceId })
+        snap = findFactorySnapshot({ workspaceDir, db, workspaceId, artifactStore, snapshotId: row.snapshot_id, url: row.uri, includeRaw: true })
+      } catch {
+        snap = null
+      }
+    }
+    return { row, locator, snap }
+  }
+
+  function handleEvidencePage(res, evidenceId) {
+    const { row, locator, snap } = loadEvidenceSnapshot(evidenceId)
+    let pageText = null
+    let verified = false
+    if (snap?.parsed) {
+      if (locator?.kind === 'pdf' && locator?.page) {
+        pageText = snap.parsed.pages?.find(p => p.page === locator.page)?.text ?? null
+      } else {
+        pageText = snap.parsed.fullText ?? null
+      }
+      verified = verifyQuote(snap.parsed, locator, row.original_text).matched
+    }
+    return sendJson(res, 200, {
+      evidenceId: row.evidence_id,
+      snapshotId: row.snapshot_id,
+      uri: row.uri,
+      retrievedAt: row.retrieved_at,
+      locatorKind: row.locator_kind,
+      locator,
+      quote: row.original_text,
+      quoteHash: row.quote_hash,
+      verified,
+      pageText,
+      hasPdfBlob: Boolean(snap?.raw && locator?.kind === 'pdf'),
+    })
+  }
+
+  function handleEvidencePdf(res, evidenceId) {
+    const { snap, locator } = loadEvidenceSnapshot(evidenceId)
+    if (!snap?.raw || locator?.kind !== 'pdf') {
+      return sendJson(res, 404, { error: 'PDF_BLOB_UNAVAILABLE', message: '本地原件 PDF blob 不可用或未配置 workspaceDir' })
+    }
+    res.writeHead(200, {
+      'content-type': 'application/pdf',
+      'content-disposition': 'inline',
+      'cache-control': 'no-store',
+    })
+    res.end(snap.raw)
+  }
+
+  async function handler(req, res) {
+    try {
+      if (req.method !== 'GET' && req.method !== 'HEAD') {
+        return sendJson(res, 405, { error: 'METHOD_NOT_ALLOWED', message: '只读 API 仅支持 GET/HEAD' })
+      }
+      const url = new URL(req.url, 'http://127.0.0.1')
+      const pathname = url.pathname
+      if (pathname === '/api/ik/status') return handleStatus(res)
+      if (pathname === '/api/ik/releases') return handleReleases(res)
+      if (pathname === '/api/ik/claims') return handleClaims(res, url)
+      if (pathname === '/api/ik/runs') return handleRuns(res)
+      if (pathname === '/api/ik/gaps') return handleGaps(res, url)
+
+      const evPageMatch = /^\/api\/ik\/evidence\/([^/]+)\/page$/.exec(pathname)
+      if (evPageMatch) return handleEvidencePage(res, decodeURIComponent(evPageMatch[1]))
+
+      const evPdfMatch = /^\/api\/ik\/evidence\/([^/]+)\/pdf$/.exec(pathname)
+      if (evPdfMatch) return handleEvidencePdf(res, decodeURIComponent(evPdfMatch[1]))
+
+      return sendJson(res, 404, { error: 'NOT_FOUND', message: `未知接口: ${pathname}` })
+    } catch (error) {
+      const status = error.status ?? (error.code === 'RELEASE_NOT_FOUND' ? 404 : 500)
+      return sendJson(res, status, { error: error.code ?? 'INTERNAL_ERROR', message: error.message })
+    }
+  }
+
+  function dispose() {
+    try { cachedStore?.close() } catch { /* ignore */ }
+    cachedStore = null
+    cachedPath = null
+  }
+
+  return { handler, dispose }
+}
