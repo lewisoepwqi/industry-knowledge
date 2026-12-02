@@ -100,6 +100,14 @@ function fakeContext({ configForms, remote } = {}) {
   return { ctx, record }
 }
 
+test('client manifest injects every package that declares a used slot', () => {
+  const manifest = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'))
+  const inject = manifest.dsh.client.inject
+  assert.ok(inject.includes('@deepseek-ai/dsh-client-ui-tool'), 'tool.call.toolview is declared by dsh-client-ui-tool')
+  assert.ok(inject.includes('@deepseek-ai/dsh-client-ui-settings'), 'settings.section is declared by dsh-client-ui-settings')
+  assert.ok(inject.includes('@deepseek-ai/dsh-client-ui-plugin-manager'), 'plugins.row.config is declared by dsh-client-ui-plugin-manager')
+})
+
 test('P1 client registers the sidebar icon and main panel under one id', () => {
   const definition = loadClientArtifact()
   assert.equal(definition.id, 'dsh-industry-knowledge')
