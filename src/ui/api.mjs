@@ -155,6 +155,7 @@ export function createKnowledgeApiHandler({
     const releaseId = resolveActiveReleaseId(db, workspaceId, url.searchParams.get('releaseId'))
     const compareReleaseId = url.searchParams.get('compareReleaseId') || null
     const filterEntityId = url.searchParams.get('entityId') || null
+    const filterClaimId = url.searchParams.get('claimId') || null
     const q = (url.searchParams.get('q') || '').trim().toLowerCase()
 
     const view = createReleaseView({ db, workspaceId })
@@ -238,7 +239,7 @@ export function createKnowledgeApiHandler({
       releaseId,
       compareReleaseId,
       entities,
-      claims,
+      claims: filterClaimId ? claims.filter(claim => claim.claimId === filterClaimId) : claims,
     })
   }
 

@@ -136,6 +136,12 @@ test('createKnowledgeApiHandler 提供只读状态、版本对比、Run 漏斗�
   assert.equal(diffBody.claims.find(c => c.claimId === c1.id).diffStatus, 'unchanged')
   assert.equal(diffBody.claims.find(c => c.claimId === c2.id).diffStatus, 'added')
 
+  const singleRes = mockRes()
+  await api.handler({ method: 'GET', url: `/api/ik/claims?claimId=${encodeURIComponent(c1.id)}` }, singleRes)
+  assert.equal(singleRes.status, 200)
+  assert.equal(singleRes.json().claims.length, 1)
+  assert.equal(singleRes.json().claims[0].claimId, c1.id)
+
   const runsRes = mockRes()
   await api.handler({ method: 'GET', url: '/api/ik/runs' }, runsRes)
   assert.equal(runsRes.status, 200)

@@ -5,10 +5,11 @@
   "type": "module",
   "exports": {
     ".": "./src/plugin/index.mjs",
-    "./client": "./src/plugin/client.js"
+    "./client": "./lib/client.js"
   },
   "files": [
     "src/",
+    "lib/",
     "spec/v1/migrations/",
     "spec/v1/ontology/",
     "cordis.patch.yml",
@@ -20,7 +21,8 @@
     },
     "client": {
       "inject": [
-        "@deepseek-ai/dsh-client-ui-sidebar"
+        "@deepseek-ai/dsh-client-ui-sidebar",
+        "@deepseek-ai/dsh-client-ui-sidebar-right"
       ],
       "platform": "web"
     }
@@ -36,6 +38,10 @@
     "verify": "node tools/verify-spec.mjs",
     "probes": "node tools/p2a1-probes.mjs && node tools/p2a1-guard-probes.mjs",
     "exp2:sample": "node tools/exp2-sample-check.mjs",
-    "check": "npm run verify && npm test && npm run probes && npm run exp2:sample -- --if-present"
+    "check": "npm run verify && npm test && npm run probes && npm run exp2:sample -- --if-present && npm run build:client -- --check",
+    "build:client": "node tools/build-client.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
   }
 }

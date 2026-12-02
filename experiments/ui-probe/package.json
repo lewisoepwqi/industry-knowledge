@@ -1,0 +1,28 @@
+{
+  "name": "@local/dsh-ik-ui-probe",
+  "version": "0.0.1-p0",
+  "private": true,
+  "type": "module",
+  "description": "P0 seat probe: verify panellist/main/rightbar/toolview/settings registrations in the live DSH Web GUI.",
+  "exports": {
+    ".": "./plugin/index.mjs",
+    "./client": "./client.js"
+  },
+  "files": [
+    "plugin/",
+    "client.js",
+    "cordis.patch.yml"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-sidebar",
+        "@deepseek-ai/dsh-client-ui-sidebar-right"
+      ]
+    }
+  }
+}

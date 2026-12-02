@@ -1,0 +1,5 @@
+# P0 座位探针的宿主层：插入一个只注册诊断工具的最小 row。
+# 客户端半由 package.json 的 dsh.client 声明，宿主扫描到本包后自动装配。
+- insert:
+    - id: dsh-ik-ui-probe
+      name: "@local/dsh-ik-ui-probe"
