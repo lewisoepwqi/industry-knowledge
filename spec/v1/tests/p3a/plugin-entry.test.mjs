@@ -12,7 +12,7 @@ import { createPublisher } from '../../../../src/core/publish.mjs'
 import { addScope, addClaim, addEvidenceBundle, addBinding, addPatch, gateAll, T0, WS, TASK, RUN } from '../p2a1/fixture.mjs'
 
 function makeCtx({ guardThrows = false, extraTools = [] } = {}) {
-  const state = { defs: new Map(), guard: null, restricted: [], disposed: 0, disposeHandlers: [] }
+  const state = { defs: new Map(), guard: null, restricted: [], disposed: 0, disposeHandlers: [], injected: [] }
   const ctx = {
     tools: {
       register(def) { state.defs.set(def.name, def); return () => state.defs.delete(def.name) },
@@ -30,6 +30,10 @@ function makeCtx({ guardThrows = false, extraTools = [] } = {}) {
     },
     on(ev, fn) {
       if (ev === 'dispose') state.disposeHandlers.push(fn)
+    },
+    inject(names) {
+      state.injected.push(names.join(','))
+      return () => {}
     },
   }
   const dispose = () => {
@@ -58,6 +62,55 @@ test('DSH plugin: host 模式只注册只读工具，不注册写工具', async 
     () => state.defs.get('knowledge_search').execute({ query: '计划' }, {}),
     (e) => e.code === 'WORKSPACE_NOT_CONFIGURED',
   )
+})
+
+test('DSH plugin: only the host instance mounts the configuration Remote', () => {
+  const host = makeCtx()
+  plugin.apply(host.ctx, { mode: 'host' })
+  assert.ok(host.state.injected.includes('configEditor,typert'))
+
+  const role = makeCtx()
+  plugin.apply(role.ctx, { mode: 'consulting' })
+  assert.equal(role.state.injected.includes('configEditor,typert'), false)
+})
+
+test('DSH plugin: configured search limit is the default for both search entry points', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'ik-plug-limit-'))
+  const dbPath = join(dir, 'ik.sqlite')
+  try {
+    const store = openStore(dbPath)
+    bootstrapGenesis(store.db, { workspaceId: WS, taskId: TASK, runId: RUN, now: T0, spec: { budget_json: '{}' } })
+    addScope(store.db, 'scope:s1', { industry: { status: 'specified', values: ['半导体封装测试'] } })
+    const c1 = addClaim(store.db, 'claim:c1', {
+      scopeId: 'scope:s1', expression: { text: '气派科技设有独立计划部', slot_id: 'S-05' },
+    })
+    const ev1 = addEvidenceBundle(store.db, { suffix: '1' })
+    addBinding(store.db, { bindingId: 'bind:1', claimId: 'claim:c1', evidenceId: ev1.evidenceId })
+    const c2 = addClaim(store.db, 'claim:c2', {
+      scopeId: 'scope:s1', expression: { text: '气派科技计划部统一编排生产任务', slot_id: 'S-06' },
+    })
+    const gates = createGateRunner({ db: store.db, workspaceId: WS, clock: () => T0 })
+    const p1 = addPatch(store.db, { patchId: 'patch:1', ops: [
+      { opId: 'op:1', targetId: 'claim:c1', expectedRevision: 1 },
+      { opId: 'op:2', targetId: 'claim:c2', expectedRevision: 1 },
+    ] })
+    gateAll(gates, p1, { 'claim:c1': c1, 'claim:c2': c2 })
+    createPublisher({ db: store.db, workspaceId: WS, clock: () => T0 }).commit({ patchId: p1.patchId, approvedOpIds: ['op:1', 'op:2'] })
+    store.close()
+
+    const { ctx, state, dispose } = makeCtx()
+    plugin.apply(ctx, { mode: 'host', dbPath, workspaceId: WS, search: { defaultLimit: 1 } })
+    try {
+      const direct = await state.defs.get('knowledge_search').execute({ query: '气派' }, {})
+      assert.equal(direct.items.length, 1)
+      const explicit = await state.defs.get('knowledge_search').execute({ query: '气派', limit: 2 }, {})
+      assert.equal(explicit.items.length, 2)
+      const unified = await state.defs.get('industry_knowledge').execute({ action: 'search', query: '气派' }, {})
+      assert.equal(unified.items.length, 1)
+    } finally { dispose() }
+  } finally {
+    rmSync(dir, { recursive: true, force: true })
+  }
 })
 
 test('DSH plugin: consulting 模式 allowlist 隔离 + 真实 SQLite 查询与 dispose 关闭', async () => {

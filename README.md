@@ -48,7 +48,11 @@ dsh plugin --profile web add "$PWD"
 # HMR 开启时无需重启；未开启时重启 dsh web
 ```
 
-- host 插件默认未配 `dbPath`，`knowledge_search` 会报 `WORKSPACE_NOT_CONFIGURED`；需要检索时在 profile 的 `cordis.patch.yml` 覆盖（override 会整体替换 `config`，字段写全）：
+- 安装后打开 **Settings → Industry knowledge**：
+  - **即时配置**：固定发布版本、`knowledge_search` 默认条数；保存后下一次操作生效。
+  - **高级部署配置**：Owner 可编辑 `dbPath`、`workspaceId`、`research` 工作流/授权/来源/工厂管线/超时；`mode` 为只读部署策略，保存前会校验，保存后由 Loader 重挂载。活动研究 Run 或保存进行中时禁止保存。
+  - **Open profile config**：打开原生 profile patch；Headless 或无法打开编辑器时仍可手工维护 YAML。
+- host 插件默认未配 `dbPath`，`knowledge_search` 会报 `WORKSPACE_NOT_CONFIGURED`。Headless 部署可在 profile 的 `cordis.patch.yml` 覆盖（override 会整体替换 `config`，字段写全）：
 
 ```yaml
 - id: dsh-ik-host

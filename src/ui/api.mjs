@@ -24,11 +24,18 @@ function safeJson(raw, fallback = null) {
   }
 }
 
+function maskPath(value) {
+  if (typeof value !== 'string' || value === '') return value ?? null
+  const parts = value.split(/[\\/]/).filter(Boolean)
+  return parts.length ? `…/${parts.at(-1)}` : value
+}
+
 export function createKnowledgeApiHandler({
   getDbPath,
   getWorkspaceId,
   getWorkspaceDir = () => null,
   getConfiguredReleaseId = () => null,
+  getMode = () => 'host',
 }) {
   let cachedStore = null
   let cachedPath = null
@@ -94,8 +101,9 @@ export function createKnowledgeApiHandler({
       return sendJson(res, 200, {
         configured: false,
         exists: false,
+        mode: getMode(),
         workspaceId,
-        dbPath,
+        dbPath: maskPath(dbPath),
         activeReleaseId: null,
         releasesCount: 0,
         claimsCount: 0,
@@ -113,9 +121,10 @@ export function createKnowledgeApiHandler({
     return sendJson(res, 200, {
       configured: true,
       exists: true,
+      mode: getMode(),
       workspaceId,
-      dbPath,
-      workspaceDir: getWorkspaceDir?.() ?? null,
+      dbPath: maskPath(dbPath),
+      workspaceDir: maskPath(getWorkspaceDir?.() ?? null),
       activeReleaseId,
       releasesCount,
       claimsCount: Object.keys(state.claims).length,

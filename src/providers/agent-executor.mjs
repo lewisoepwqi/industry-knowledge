@@ -25,6 +25,8 @@ export function createAgentExecutor({
   runId,
   budget = null,
   modelBudget = null,
+  maxSchemaRepairRetries = 1,
+  defaultTimeoutMs = 30000,
   clock = () => new Date().toISOString(),
 }) {
   async function runSingleActivation({ presetId, prompt, parent, timeoutMs, signal, outputSchema, unitId, activationKey }) {
@@ -110,7 +112,7 @@ export function createAgentExecutor({
     unitId = null,
     schemaValidate = null,
     outputSchema = undefined,
-    timeoutMs = 30000,
+    timeoutMs = defaultTimeoutMs,
     signal = null,
     callKey = null,
     onAdmission = null,
@@ -122,7 +124,7 @@ export function createAgentExecutor({
     let lastResult = null
     let currentPrompt = prompt
 
-    for (let tryIdx = 0; tryIdx < 2; tryIdx++) {
+    for (let tryIdx = 0; tryIdx <= maxSchemaRepairRetries; tryIdx++) {
       attempts++
       let resId = null
       if (budget) {
@@ -194,8 +196,8 @@ export function createAgentExecutor({
       if (!schemaValidate) break
       const check = schemaValidate(lastResult?.structured)
       if (check === true || check?.ok === true) break
-      if (tryIdx === 1) {
-        throw err('INVALID_SCHEMA', `角色 ${role} 结构化输出校验失败（已重试 1 次）：${check?.reason ?? 'schema mismatch'}`)
+      if (tryIdx === maxSchemaRepairRetries) {
+        throw err('INVALID_SCHEMA', `角色 ${role} 结构化输出校验失败（已重试 ${maxSchemaRepairRetries} 次）：${check?.reason ?? 'schema mismatch'}`)
       }
       const repair = `[STRUCTURE_REPAIR] 上次输出未通过 Schema 校验：${check?.reason ?? 'invalid structure'}。请仅输出合法 JSON 对象。`
       currentPrompt = Array.isArray(prompt) ? [...prompt, { type: 'text', text: repair }]

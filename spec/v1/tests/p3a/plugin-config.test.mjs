@@ -1,0 +1,296 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { mkdtempSync, rmSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { Context, Service } from '@deepseek-ai/cordis'
+import {
+  Config,
+  configFingerprint,
+  countActiveRuns,
+  resolveRawConfig,
+  summarizeConfig,
+  validateRawConfig,
+} from '../../../../src/plugin/config.mjs'
+import { IkConfigService } from '../../../../src/plugin/config-service.mjs'
+import { openStore, bootstrapGenesis } from '../../../../src/core/store.mjs'
+import { IK_CONFIG_REMOTE } from '../../../../src/shared/ik-config-remote.js'
+
+function ownerContext(overrides = {}) {
+  return {
+    invocation: { peer: { principal: { kind: 'owner' } } },
+    configEditor: {
+      configuration: () => [],
+      edit: async (_entry, change) => { change({}, {}) },
+    },
+    ...overrides,
+  }
+}
+
+function serviceFor(ctx, hooks) {
+  const service = Object.create(IkConfigService.prototype)
+  service.ctx = ctx
+  service.hooks = hooks
+  return service
+}
+
+test('Config keeps research absent by default and validates volatile fields', () => {
+  const empty = resolveRawConfig({})
+  assert.equal(empty.mode, 'host')
+  assert.equal(empty.workspaceId, 'workspace:default')
+  assert.equal(empty.search.defaultLimit, 20)
+  assert.equal(Boolean(empty.research), false)
+
+  const explicitNull = resolveRawConfig({ research: null })
+  assert.equal(Boolean(explicitNull.research), false)
+
+  const explicitObject = resolveRawConfig({ research: {} })
+  assert.equal(Boolean(explicitObject.research), true)
+  assert.equal(Boolean(explicitObject.research.visualModel), false)
+  assert.equal(Boolean(explicitObject.research.compileScope), false)
+  assert.equal(Boolean(explicitObject.research.discovery), false)
+  assert.equal(explicitObject.research.maxSchemaRepairRetries, 1)
+  assert.equal(explicitObject.research.timeouts.planMs, 90_000)
+
+  assert.throws(() => Config({ mode: 'unknown' }), /mode/)
+  assert.throws(() => Config({ search: { defaultLimit: 0 } }), /defaultLimit/)
+  assert.throws(() => Config({ search: { defaultLimit: 1.5 } }), /defaultLimit/)
+})
+
+test('config summary masks host paths and session identity', () => {
+  const summary = summarizeConfig(resolveRawConfig({
+    dbPath: '/home/alice/private/ik.sqlite',
+    workspaceId: 'workspace:demo',
+    research: {
+      runId: 'run:1',
+      sessionId: 'session:very-secret',
+      workspaceDir: '/home/alice/private/workspace',
+      workflow: 'factory',
+      discovery: { domains: ['example.com'], rights: { access_level: 'public', use_scope: 'cite_only', retention: 'short_excerpt' } },
+    },
+  }))
+  assert.equal(summary.dbPath, '…/ik.sqlite')
+  assert.equal(summary.research.workspaceDir, '…/workspace')
+  assert.equal(summary.research.sessionId, 'sess…cret')
+  assert.equal(summary.research.sourceCount, 0)
+  assert.deepEqual(summary.research.discovery.domains, ['example.com'])
+})
+
+test('resource validation rejects relative and missing paths', () => {
+  const relative = validateRawConfig({ dbPath: 'relative.sqlite' })
+  assert.equal(relative.ok, false)
+  assert.ok(relative.errors.some(row => row.path === 'dbPath'))
+
+  const dir = mkdtempSync(join(tmpdir(), 'ik-config-'))
+  try {
+    const missing = validateRawConfig({ dbPath: join(dir, 'missing.sqlite') })
+    assert.equal(missing.ok, false)
+    assert.ok(missing.errors.some(row => row.path === 'dbPath'))
+  } finally {
+    rmSync(dir, { recursive: true, force: true })
+  }
+})
+
+test('ikConfig Remote is owner-only and exposes the expected methods', () => {
+  assert.deepEqual(IK_CONFIG_REMOTE.descriptors.map(row => row.method), ['describe', 'validate', 'save'])
+  const service = serviceFor(ownerContext({ invocation: { peer: { principal: { kind: 'viewer' } } } }), {})
+  assert.throws(() => service.describe(), /Only the Host owner/)
+})
+
+test('active run count includes non-terminal database runs', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'ik-active-runs-'))
+  const dbPath = join(dir, 'ik.sqlite')
+  try {
+    const store = openStore(dbPath)
+    bootstrapGenesis(store.db, {
+      workspaceId: 'workspace:test', taskId: 'task:test', runId: 'run:test', now: '2026-12-03T00:00:00.000Z',
+      spec: { budget_json: '{}' },
+    })
+    store.db.prepare("UPDATE runs SET state='researching' WHERE run_id='run:test'").run()
+    assert.equal(countActiveRuns(dbPath, 'workspace:test'), 1, 'a started genesis-baseline run is a real active run')
+    store.db.prepare("UPDATE runs SET state='completed' WHERE run_id='run:test'").run()
+    assert.equal(countActiveRuns(dbPath, 'workspace:test'), 0)
+    store.db.prepare(`INSERT INTO runs(run_id,workspace_id,task_id,spec_revision,state,base_release_id,started_at)
+      VALUES('run:real','workspace:test','task:test',1,'planning','release:genesis',?)`).run('2026-12-03T00:00:00.000Z')
+    assert.equal(countActiveRuns(dbPath, 'workspace:test'), 1)
+    store.db.prepare("UPDATE runs SET state='completed' WHERE run_id='run:real'").run()
+    assert.equal(countActiveRuns(dbPath, 'workspace:test'), 0)
+    store.close()
+  } finally {
+    rmSync(dir, { recursive: true, force: true })
+  }
+})
+
+test('Factory validation rejects rights that cannot save full source copies', () => {
+  const result = validateRawConfig({
+    dbPath: null,
+    research: {
+      runId: 'run:test', sessionId: 'session:test', workspaceDir: '/tmp', workflow: 'factory',
+      discovery: {
+        domains: ['example.com'],
+        rights: { access_level: 'public', use_scope: 'cite_only', retention: 'short_excerpt' },
+      },
+    },
+  })
+  assert.equal(result.ok, false)
+  assert.ok(result.errors.some(row => row.path === 'research.discovery.rights'))
+})
+
+test('IkConfigService binds the Host Gateway and registers the industryConfig namespace', async () => {
+  class FakeService extends Service {}
+  const ctx = new Context()
+  const configEditor = new FakeService(ctx, 'configEditor')
+  configEditor.configuration = () => []
+  configEditor.edit = async () => {}
+  const typert = new FakeService(ctx, 'typert')
+  let contribution
+  typert.register = value => { contribution = value; return () => {} }
+  const service = new IkConfigService(ctx, {
+    entry: { options: { id: 'dsh-ik-host', config: { mode: 'host' } } },
+    getConfig: () => Config({ mode: 'host' }),
+    getActiveRuns: () => 0,
+    setConfigSaving: () => {},
+  })
+  assert.equal(service.typertRemote.serviceKey, 'ikConfig')
+  assert.equal(service.typertRemote.namespace, 'industryConfig')
+  assert.equal(contribution.face, 'host')
+  assert.deepEqual(contribution.invocations.map(row => `${row.namespace}/${row.method}`), [
+    'industryConfig/describe',
+    'industryConfig/validate',
+    'industryConfig/save',
+  ])
+})
+
+test('ikConfig describe returns a revision and active run count', () => {
+  const service = serviceFor(ownerContext(), {
+    entry: { options: { id: 'dsh-ik-host', config: { mode: 'host' } } },
+    getConfig: () => Config({ mode: 'host' }),
+    getActiveRuns: () => 2,
+  })
+  const view = service.describe()
+  assert.equal(view.config.mode, 'host')
+  assert.equal(typeof view.revision, 'string')
+  assert.equal(view.activeRuns, 2)
+  assert.equal(view.writable, true)
+})
+
+test('ikConfig save refuses active runs and stale revisions', async () => {
+  const active = serviceFor(ownerContext(), {
+    entry: { options: { id: 'dsh-ik-host' } },
+    getConfig: () => Config({ mode: 'host' }),
+    getActiveRuns: () => 1,
+    setConfigSaving: () => {},
+  })
+  await assert.rejects(
+    () => active.save({ mode: 'host' }, 'revision', new AbortController().signal),
+    cause => cause.code === 'ikConfig/run-active',
+  )
+
+  const stale = serviceFor(ownerContext({
+    configEditor: {
+      configuration: () => [],
+      edit: async (_entry, change) => change({ mode: 'consulting' }, {}),
+    },
+  }), {
+    entry: { options: { id: 'dsh-ik-host' } },
+    getConfig: () => Config({ mode: 'host' }),
+    getActiveRuns: () => 0,
+    setConfigSaving: () => {},
+  })
+  await assert.rejects(
+    () => stale.save({ mode: 'host' }, 'stale', new AbortController().signal),
+    cause => cause.code === 'ikConfig/conflict',
+  )
+})
+
+test('ikConfig save keeps mode read-only to avoid removing its own Remote and API', async () => {
+  const service = serviceFor(ownerContext({
+    configEditor: {
+      configuration: () => [],
+      edit: async () => { throw new Error('must not edit') },
+    },
+  }), {
+    entry: { options: { id: 'dsh-ik-host' } },
+    getConfig: () => Config({ mode: 'host' }),
+    getActiveRuns: () => 0,
+    setConfigSaving: () => {},
+  })
+  const result = await service.save({ mode: 'consulting' }, configFingerprint({ mode: 'host' }, {}), new AbortController().signal)
+  assert.equal(result.ok, false)
+  assert.equal(result.errors[0].path, 'mode')
+})
+
+test('ikConfig save persists a validated candidate through configEditor', async () => {
+  let saved
+  const service = serviceFor(ownerContext({
+    configEditor: {
+      configuration: () => [],
+      edit: async (_entry, change) => { saved = change({ mode: 'host' }, {}) },
+    },
+  }), {
+    entry: { options: { id: 'dsh-ik-host' } },
+    getConfig: () => Config({ mode: 'host' }),
+    getActiveRuns: () => 0,
+    setConfigSaving: () => {},
+  })
+  const result = await service.save(
+    { mode: 'host', search: { defaultLimit: 5 } },
+    configFingerprint({ mode: 'host' }, {}),
+    new AbortController().signal,
+  )
+  assert.equal(result.ok, true)
+  assert.equal(result.requiresRemount, true)
+  assert.equal(saved.mode, 'host')
+  assert.equal(saved.search.defaultLimit, 5)
+})
+
+test('ikConfig revision uses the same entry config that configEditor.edit receives', async () => {
+  const entry = { options: { id: 'dsh-ik-host', config: { mode: 'host' } } }
+  const inherited = { mode: 'host' }
+  let saved
+  const service = serviceFor(ownerContext({
+    configEditor: {
+      configuration: () => [{ entry, inherited, override: {} }],
+      edit: async (_entry, change) => { saved = change(entry.options.config, inherited) },
+    },
+  }), {
+    entry,
+    getConfig: () => Config({ mode: 'host' }),
+    getActiveRuns: () => 0,
+    setConfigSaving: () => {},
+  })
+  const view = service.describe()
+  assert.equal(view.revision, configFingerprint({ mode: 'host' }, { mode: 'host' }))
+  const result = await service.save({ mode: 'host', search: { defaultLimit: 7 } }, view.revision, new AbortController().signal)
+  assert.equal(result.ok, true)
+  assert.equal(saved.search.defaultLimit, 7)
+})
+
+test('config summary is a strict allowlist and never echoes unknown secret keys', () => {
+  const summary = summarizeConfig(resolveRawConfig({
+    search: { defaultLimit: 20, debugToken: 'search-secret' },
+    research: {
+      runId: 'run:1',
+      sessionId: 'session:very-secret',
+      workspaceDir: '/home/alice/private/workspace',
+      visualModel: { provider: 'p', model: 'm', apiKey: 'model-secret' },
+      timeouts: { agentMs: 1000, internalToken: 'timeout-secret' },
+      discovery: {
+        domains: ['example.com'],
+        rights: { access_level: 'public', use_scope: 'local_copy', retention: 'full_text', apiKey: 'rights-secret' },
+      },
+    },
+  }))
+  const encoded = JSON.stringify(summary)
+  for (const secret of ['search-secret', 'model-secret', 'timeout-secret', 'rights-secret']) {
+    assert.equal(encoded.includes(secret), false)
+  }
+  assert.deepEqual(summary.search, { defaultLimit: 20 })
+  assert.deepEqual(summary.research.visualModel, { provider: 'p', model: 'm' })
+  assert.deepEqual(summary.research.timeouts, {
+    agentMs: 1000, planMs: 90_000, compileMs: 100_000, verifyMs: 240_000, screenMs: 75_000,
+  })
+  assert.deepEqual(summary.research.discovery.rights, {
+    access_level: 'public', use_scope: 'local_copy', retention: 'full_text',
+  })
+})

@@ -25,8 +25,8 @@ const schema = {
   } } },
 }
 
-function validPlan(plan) {
-  if (!Array.isArray(plan?.units) || plan.units.length < 1 || plan.units.length > 24) return false
+function validPlan(plan, maxUnits = 24) {
+  if (!Array.isArray(plan?.units) || plan.units.length < 1 || plan.units.length > maxUnits) return false
   const questions = new Set()
   for (const unit of plan.units) {
     if (!knowledgeDomains.includes(unit?.domain) || !fields.every(key => validText(unit[key]))) return false
@@ -37,7 +37,7 @@ function validPlan(plan) {
 
 // Planning uses the approved run's request, scope and budget. Only an empty
 // question set may be filled. Existing reference runs cannot be repurposed.
-export async function planFactoryRun({ db, workspaceId, workspaceDir, runId, executor, parent, signal }) {
+export async function planFactoryRun({ db, workspaceId, workspaceDir, runId, executor, parent, signal, timeoutMs = 90000, maxUnits = 24 }) {
   const load = () => db.prepare(`SELECT s.*, r.base_release_id AS run_base FROM research_specs s JOIN runs r
     ON r.workspace_id=s.workspace_id AND r.task_id=s.task_id AND r.spec_revision=s.spec_revision
     WHERE r.workspace_id=? AND r.run_id=?`).get(workspaceId, runId)
@@ -63,13 +63,13 @@ export async function planFactoryRun({ db, workspaceId, workspaceDir, runId, exe
   if (spec.spec_hash || spec.frozen_at || JSON.parse(spec.questions_json).length ||
       !inputs.topic.trim() || !['max_agent_invocations','max_model_calls','max_units'].every(
         key => Number.isSafeInteger(budget[key]) && budget[key] > 0)) throw new Error('规划需要空白问题集、主题和明确预算')
-  const maxUnits = Math.min(24, budget.max_units)
+  const unitCap = Math.min(24, maxUnits)
   const output = await executor.invoke({
     role: 'researcher', presetId: 'ik-researcher', callKey: 'factory-plan:' + runId,
-    parent, signal, timeoutMs: 90000, outputSchema: schema, schemaValidate: value => validPlan(value) && value.units.length <= maxUnits,
+    parent, signal, timeoutMs, outputSchema: schema, schemaValidate: value => validPlan(value, unitCap) && value.units.length <= unitCap,
     prompt: '为输入主题分解行业管理知识研究任务。每项给出可查证问题、首轮检索式、来源筛选策略、答足条件和反证问题。首轮检索式用3至6个简短关键词，适合搜索中文公开披露文件。' +
       '系统性研究覆盖前六个域，保留其他域缺口；具体主题选择相关域。每项只选一个登记域。' +
-      JSON.stringify({ ...inputs, maxUnits, domains: knowledgeDomains }),
+      JSON.stringify({ ...inputs, maxUnits: unitCap, domains: knowledgeDomains }),
   })
   const slots = output.structured.units.map((unit, i) => ({ ...unit, slotId: 'S-' + (i + 1), scope: inputs.scope, required: true }))
   const gaps = createReuse({ retrieval: createRetrieval({ db, workspaceId }) })

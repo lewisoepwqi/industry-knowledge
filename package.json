@@ -22,7 +22,10 @@
     "client": {
       "inject": [
         "@deepseek-ai/dsh-client-ui-sidebar",
-        "@deepseek-ai/dsh-client-ui-sidebar-right"
+        "@deepseek-ai/dsh-client-ui-sidebar-right",
+        "@deepseek-ai/dsh-client-ui-settings",
+        "@deepseek-ai/dsh-client-ui-plugin-manager",
+        "@deepseek-ai/dsh-api-remotes"
       ],
       "platform": "web"
     }
@@ -40,6 +43,11 @@
     "exp2:sample": "node tools/exp2-sample-check.mjs",
     "check": "npm run verify && npm test && npm run probes && npm run exp2:sample -- --if-present && npm run build:client -- --check",
     "build:client": "node tools/build-client.mjs"
+  },
+  "dependencies": {
+    "@deepseek-ai/cordis": "~4.1.0",
+    "@deepseek-ai/dsh-typert-protocol": "0.2.2-rc.5",
+    "@deepseek-ai/schemastery": "~3.19.0"
   },
   "devDependencies": {
     "esbuild": "^0.28.2"

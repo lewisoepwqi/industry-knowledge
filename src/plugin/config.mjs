@@ -1,0 +1,277 @@
+import { accessSync, constants, existsSync, statSync } from 'node:fs'
+import { isAbsolute } from 'node:path'
+import z from '@deepseek-ai/schemastery'
+import { openQueryStore } from '../core/store.mjs'
+import { permitsEvidence, permitsLocalCopy } from '../core/evidence-access.mjs'
+
+const Id = z.string().min(1)
+const PositiveInt = (min, max) => z.number().step(1).min(min).max(max)
+
+const Rights = z.object({
+  access_level: z.string(),
+  use_scope: z.string(),
+  retention: z.string(),
+  expires_at: z.string(),
+})
+
+const Source = z.object({
+  sourceId: Id.required(),
+  sourceFamilyId: Id.required(),
+  relativePath: Id.required(),
+  rights: Rights.required(),
+  origin: z.string().default('project_internal'),
+  role: z.string().default('primary'),
+  canonicalUri: z.string(),
+  publishedAt: z.string(),
+})
+
+const Discovery = z.object({
+  domains: z.array(Id).required(),
+  rights: Rights.required(),
+  coverage: z.string(),
+  strategy: z.string(),
+  maxResults: PositiveInt(1, 50).default(10),
+}).default(null)
+
+const Timeouts = z.object({
+  agentMs: PositiveInt(1000, 600_000).default(30_000),
+  planMs: PositiveInt(1000, 600_000).default(90_000),
+  compileMs: PositiveInt(1000, 600_000).default(100_000),
+  verifyMs: PositiveInt(1000, 600_000).default(240_000),
+  screenMs: PositiveInt(1000, 600_000).default(75_000),
+}).default({})
+
+export const Config = z.object({
+  mode: z.union(['host', 'consulting', 'verifier', 'compiler', 'researcher']).default('host'),
+  dbPath: z.union([z.string(), z.const(null)]).default(null),
+  workspaceId: z.string().default('workspace:default'),
+  releaseId: z.union([z.string(), z.const(null)]).default(null).volatile(),
+
+  search: z.object({
+    defaultLimit: PositiveInt(1, 50).default(20).volatile(),
+  }).default({}),
+
+  research: z.object({
+    workflow: z.union(['reference', 'factory']),
+    runId: Id,
+    sessionId: Id,
+    workspaceDir: z.string(),
+    sources: z.array(Source),
+    visualModel: z.object({
+      provider: Id,
+      model: Id,
+    }).default(null),
+    doclingDir: z.string(),
+    compileScope: z.dict(z.any()).default(null),
+    groundedNarratives: z.boolean().default(false),
+    segmentedExtraction: z.boolean().default(false),
+    skipLegacyFreeExtraction: z.boolean().default(false),
+    useDocumentProfile: z.boolean().default(false),
+    diagramRelations: z.boolean().default(false),
+    maxSchemaRepairRetries: PositiveInt(0, 1).default(1),
+    timeouts: Timeouts,
+    discovery: Discovery,
+  }).default(null),
+})
+
+export function toPlainConfig(value) {
+  if (value && typeof value.get === 'function') return toPlainConfig(value.get())
+  if (Array.isArray(value)) return value.map(toPlainConfig)
+  if (value && typeof value === 'object') {
+    return Object.fromEntries(Object.entries(value)
+      .map(([key, child]) => [key, toPlainConfig(child)])
+      .filter(([, child]) => child !== undefined))
+  }
+  return value
+}
+
+export function resolveRawConfig(raw = {}) {
+  return toPlainConfig(Config(raw))
+}
+
+export function configFingerprint(current, inherited) {
+  return JSON.stringify([current ?? {}, inherited ?? {}])
+}
+
+function error(path, message) {
+  return { path, message }
+}
+
+function checkPath(candidate, path, errors, { directory = false } = {}) {
+  const value = candidate[path]
+  if (value === undefined || value === null || value === '') return
+  if (typeof value !== 'string' || !isAbsolute(value)) {
+    errors.push(error(path, '必须是绝对路径'))
+    return
+  }
+  if (!existsSync(value)) {
+    errors.push(error(path, '路径不存在'))
+    return
+  }
+  try {
+    const stat = statSync(value)
+    if (directory && !stat.isDirectory()) errors.push(error(path, '必须是目录'))
+    if (!directory && !stat.isFile()) errors.push(error(path, '必须是文件'))
+    accessSync(value, constants.R_OK)
+  } catch {
+    errors.push(error(path, '路径不可读'))
+  }
+}
+
+function checkDatabase(candidate, errors) {
+  if (!candidate.dbPath || errors.some(row => row.path === 'dbPath')) return
+  let store
+  try {
+    store = openQueryStore(candidate.dbPath)
+    const workspace = store.db.prepare('SELECT workspace_id FROM workspaces WHERE workspace_id=?').get(candidate.workspaceId)
+    if (!workspace) errors.push(error('workspaceId', '数据库中不存在该工作区'))
+    if (candidate.releaseId) {
+      const release = store.db.prepare('SELECT release_id FROM releases WHERE workspace_id=? AND release_id=?')
+        .get(candidate.workspaceId, candidate.releaseId)
+      if (!release) errors.push(error('releaseId', '发布版本不属于该工作区'))
+    }
+  } catch (cause) {
+    errors.push(error('dbPath', `无法打开 SQLite 数据库：${String(cause?.message ?? cause)}`))
+  } finally {
+    try { store?.close() } catch { /* ignore */ }
+  }
+}
+
+function checkResearch(candidate, errors) {
+  const research = candidate.research
+  if (!research) return
+  if (!candidate.dbPath) errors.push(error('dbPath', '启用研究配置前需要先配置 dbPath'))
+  for (const field of ['runId', 'sessionId', 'workspaceDir']) {
+    if (!research[field]) errors.push(error(`research.${field}`, '启用研究配置时必填'))
+  }
+  if (research.visualModel && (!research.visualModel.provider || !research.visualModel.model)) {
+    errors.push(error('research.visualModel', '视觉模型需要 provider 和 model'))
+  }
+  checkPath(research, 'workspaceDir', errors, { directory: true })
+  checkPath(research, 'doclingDir', errors, { directory: true })
+  if (research.workflow === 'factory') {
+    if (!research.discovery) errors.push(error('research.discovery', 'Factory 工作流需要 discovery 配置'))
+    else {
+      if (!research.discovery.domains?.length) errors.push(error('research.discovery.domains', '至少允许一个来源域'))
+      const rights = research.discovery.rights ?? {}
+      if (!permitsEvidence(rights)) errors.push(error('research.discovery.rights', 'Factory 取证需要有效且允许引用的 public 权限'))
+      if (!permitsLocalCopy(rights)) errors.push(error('research.discovery.rights', 'Factory 取证需要允许保存全文原件'))
+    }
+  }
+  for (const [index, source] of (research.sources ?? []).entries()) {
+    if (!source.sourceId) errors.push(error(`research.sources.${index}.sourceId`, '来源 id 必填'))
+    if (!source.sourceFamilyId) errors.push(error(`research.sources.${index}.sourceFamilyId`, '来源族 id 必填'))
+    if (!source.relativePath) errors.push(error(`research.sources.${index}.relativePath`, '来源相对路径必填'))
+    if (source.origin === 'public' && !permitsEvidence(source.rights)) {
+      errors.push(error(`research.sources.${index}.rights`, 'public 来源需要允许引用'))
+    }
+    if (!permitsLocalCopy(source.rights)) {
+      errors.push(error(`research.sources.${index}.rights`, '来源需要允许保存全文原件'))
+    }
+  }
+}
+
+export function validateRawConfig(raw = {}) {
+  let candidate
+  try {
+    candidate = resolveRawConfig(raw)
+  } catch (cause) {
+    return { ok: false, errors: [error('$', String(cause?.message ?? cause))] }
+  }
+  const errors = []
+  if (typeof candidate.workspaceId !== 'string' || candidate.workspaceId.trim() === '') {
+    errors.push(error('workspaceId', '工作区 id 不能为空'))
+  }
+  if (candidate.releaseId && !candidate.dbPath) errors.push(error('releaseId', '固定发布版本需要先配置 dbPath'))
+  checkPath(candidate, 'dbPath', errors)
+  checkDatabase(candidate, errors)
+  checkResearch(candidate, errors)
+  return errors.length ? { ok: false, errors } : { ok: true, value: candidate }
+}
+
+export function countActiveRuns(dbPath, workspaceId) {
+  if (!dbPath || !existsSync(dbPath)) return 0
+  let store
+  try {
+    store = openQueryStore(dbPath)
+    const row = store.db.prepare(`SELECT count(*) AS n FROM runs r
+      WHERE r.workspace_id=? AND r.state NOT IN ('completed','canceled','failed')
+        AND NOT (
+          r.state='created'
+          AND EXISTS (
+            SELECT 1 FROM patches p
+            WHERE p.workspace_id=r.workspace_id AND p.patch_id='patch:genesis' AND p.run_id=r.run_id
+          )
+          AND NOT EXISTS (SELECT 1 FROM events e WHERE e.workspace_id=r.workspace_id AND e.run_id=r.run_id)
+          AND NOT EXISTS (SELECT 1 FROM stage_artifacts a WHERE a.workspace_id=r.workspace_id AND a.run_id=r.run_id)
+          AND NOT EXISTS (SELECT 1 FROM units u WHERE u.workspace_id=r.workspace_id AND u.run_id=r.run_id)
+        )`).get(workspaceId)
+    return Number(row?.n ?? 0)
+  } catch {
+    return 0
+  } finally {
+    try { store?.close() } catch { /* ignore */ }
+  }
+}
+
+function maskPath(value) {
+  if (typeof value !== 'string' || value === '') return value ?? null
+  const parts = value.split(/[\\/]/).filter(Boolean)
+  return parts.length ? `…/${parts.at(-1)}` : value
+}
+
+function maskId(value) {
+  if (typeof value !== 'string' || value === '') return value ?? null
+  return value.length <= 8 ? '…' : `${value.slice(0, 4)}…${value.slice(-4)}`
+}
+
+export function summarizeConfig(config) {
+  const plain = toPlainConfig(config)
+  const research = plain.research
+  const visual = research?.visualModel
+  const timeouts = research?.timeouts
+  const rights = research?.discovery?.rights
+  return {
+    mode: plain.mode,
+    dbPath: maskPath(plain.dbPath),
+    workspaceId: plain.workspaceId,
+    releaseId: plain.releaseId,
+    search: { defaultLimit: plain.search?.defaultLimit },
+    research: research ? {
+      workflow: research.workflow ?? null,
+      runId: research.runId ?? null,
+      sessionId: maskId(research.sessionId),
+      workspaceDir: maskPath(research.workspaceDir),
+      sources: (research.sources ?? []).map(source => source.sourceId),
+      sourceCount: (research.sources ?? []).length,
+      visualModel: visual ? { provider: visual.provider, model: visual.model } : null,
+      doclingDir: maskPath(research.doclingDir),
+      compileScopeConfigured: Boolean(research.compileScope),
+      groundedNarratives: research.groundedNarratives === true,
+      segmentedExtraction: research.segmentedExtraction === true,
+      skipLegacyFreeExtraction: research.skipLegacyFreeExtraction === true,
+      useDocumentProfile: research.useDocumentProfile === true,
+      diagramRelations: research.diagramRelations === true,
+      maxSchemaRepairRetries: research.maxSchemaRepairRetries,
+      timeouts: timeouts ? {
+        agentMs: timeouts.agentMs,
+        planMs: timeouts.planMs,
+        compileMs: timeouts.compileMs,
+        verifyMs: timeouts.verifyMs,
+        screenMs: timeouts.screenMs,
+      } : null,
+      discovery: research.discovery ? {
+        domains: research.discovery.domains,
+        coverage: research.discovery.coverage ?? null,
+        strategy: research.discovery.strategy ?? null,
+        maxResults: research.discovery.maxResults,
+        rights: rights ? {
+          access_level: rights.access_level,
+          use_scope: rights.use_scope,
+          retention: rights.retention,
+          ...(rights.expires_at !== undefined ? { expires_at: rights.expires_at } : {}),
+        } : null,
+      } : null,
+    } : null,
+  }
+}

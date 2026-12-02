@@ -24,6 +24,8 @@ import { createModelBudget } from '../providers/model-budget.mjs'
 import { createAgentExecutor } from '../providers/agent-executor.mjs'
 import { createRetrieval } from '../core/retrieval.mjs'
 import { createConsultingAgent } from '../agents/consulting-agent.mjs'
+import { Config, countActiveRuns } from './config.mjs'
+import { IkConfigService } from './config-service.mjs'
 import {
   DANGEROUS_TOOLS,
   ALLOWED_BY_MODE,
@@ -33,6 +35,7 @@ import {
 
 export const name = 'dsh-industry-knowledge'
 export const inject = ['tools', 'subagents', 'agents']
+export { Config }
 
 const err = (code, message) => Object.assign(new Error(message), { code })
 
@@ -43,11 +46,13 @@ const FALLBACK_CANDIDATES = [
   'knowledge_search', 'knowledge_get', 'knowledge_coverage', 'knowledge_reuse', 'research_request_create',
 ]
 
-export function apply(ctx, config = {}) {
-  const mode = config.mode ?? 'host'
-  const dbPath = config.dbPath ?? null
-  const workspaceId = config.workspaceId ?? 'workspace:default'
-  const configuredReleaseId = config.releaseId ?? null
+export function apply(ctx, rawConfig = {}) {
+  const config = rawConfig && typeof rawConfig.releaseId?.get === 'function' ? rawConfig : Config(rawConfig)
+  const mode = config.mode
+  const dbPath = config.dbPath
+  const workspaceId = config.workspaceId
+  let activeRuns = 0
+  let configSaving = 0
 
   const modelBudget = mode === 'host' && config.research ? createModelBudget() : null
   if (modelBudget) ctx.on('llm/stream', modelBudget.stream)
@@ -63,6 +68,18 @@ export function apply(ctx, config = {}) {
       scoped.on('dispose', () => { discoveryWeb = null })
     })
   }
+
+  if (mode === 'host') {
+    ctx.inject(['configEditor', 'typert'], scoped => {
+      new IkConfigService(scoped, {
+        entry: ctx.fiber?.entry,
+        getConfig: () => config,
+        getActiveRuns: () => Math.max(activeRuns, countActiveRuns(dbPath, workspaceId)),
+        setConfigSaving: value => { configSaving = Math.max(0, configSaving + (value ? 1 : -1)) },
+      })
+    })
+  }
+
   let openedStore = null
   const getDb = () => {
     if (!dbPath) throw err('WORKSPACE_NOT_CONFIGURED', '插件未配置 dbPath（只读查询需指向已初始化的 SQLite 库）')
@@ -78,6 +95,7 @@ export function apply(ctx, config = {}) {
   }
 
   const resolveActiveReleaseId = (db) => {
+    const configuredReleaseId = config.releaseId.get()
     if (configuredReleaseId) return configuredReleaseId
     const row = db.prepare('SELECT release_id FROM current_release WHERE workspace_id=?').get(workspaceId)
     if (!row) throw err('NO_CURRENT_RELEASE', `workspace ${workspaceId} 无 current_release`)
@@ -141,15 +159,17 @@ export function apply(ctx, config = {}) {
     },
     async execute(args) {
       const db = getDb()
+      const releaseId = config.releaseId.get()
+      const defaultLimit = config.search.defaultLimit.get()
       if (lockedRelease) {
         const agent = createConsultingAgent({ db, workspaceId, releaseId: resolveActiveReleaseId(db) })
-        return agent.knowledge_search(args)
+        return agent.knowledge_search({ ...args, limit: args.limit ?? defaultLimit })
       }
       const retrieval = createRetrieval({ db, workspaceId })
       return retrieval.search({
         query: args.query,
-        limit: args.limit ?? 20,
-        releaseSelector: configuredReleaseId ? { kind: 'exact', value: configuredReleaseId } : { kind: 'latest' },
+        limit: args.limit ?? defaultLimit,
+        releaseSelector: releaseId ? { kind: 'exact', value: releaseId } : { kind: 'latest' },
       })
     },
   }))
@@ -181,9 +201,12 @@ export function apply(ctx, config = {}) {
             !parent || parent.id !== pilot.sessionId || ctx.agents?.get(parent.id) !== parent) {
           throw err('UNAUTHORIZED', '试点写入只开放给配置中授权的活动会话')
         }
-        getDb() // Verify the existing database before acquiring a writing connection.
-        const store = openStore(dbPath)
+        if (configSaving > 0) throw err('CONFIG_SAVING', '配置正在保存，请稍后重试研究操作')
+        activeRuns += 1
+        let store = null
         try {
+          getDb() // Verify the existing database before acquiring a writing connection.
+          store = openStore(dbPath)
           const { db } = store
           const workspace = { db, workspaceId, workspaceDir: pilot.workspaceDir, runId: pilot.runId }
           if (args.action === 'import') {
@@ -194,7 +217,8 @@ export function apply(ctx, config = {}) {
             return importer.importEvidence(source)
           }
           const budget = createBudgetLedger({ db, workspaceId })
-          const executor = createAgentExecutor({ subagents: ctx.subagents, db, workspaceId, runId: pilot.runId, budget, modelBudget })
+          const executor = createAgentExecutor({ subagents: ctx.subagents, db, workspaceId, runId: pilot.runId, budget, modelBudget,
+            maxSchemaRepairRetries: pilot.maxSchemaRepairRetries ?? 1, defaultTimeoutMs: pilot.timeouts?.agentMs ?? 30000 })
           if (args.action === 'compile') {
             if (pilot.workflow !== 'factory') throw err('UNAUTHORIZED', '编译仅开放给知识工厂运行')
             const model = pilot.visualModel
@@ -217,6 +241,8 @@ export function apply(ctx, config = {}) {
                 segmentedExtraction: pilot.segmentedExtraction === true,
                 skipLegacyFreeExtraction: pilot.skipLegacyFreeExtraction === true,
                 useDocumentProfile: pilot.useDocumentProfile === true,
+                timeoutMs: pilot.timeouts?.compileMs ?? 100000,
+                verifyTimeoutMs: pilot.timeouts?.verifyMs ?? 240000,
                 doclingLoader,
                 visual: visualParent && { model, diagramRelations: pilot.diagramRelations === true, parent: visualParent.agent, saveImage: options => attachments.saveImage(options) } })
             } finally {
@@ -225,13 +251,15 @@ export function apply(ctx, config = {}) {
           }
           if (args.action === 'plan' || args.action === 'discover') {
             if (pilot.workflow !== 'factory') throw err('UNAUTHORIZED', '规划仅开放给知识工厂运行')
-            const plan = await planFactoryRun({ ...workspace, executor, parent, signal: exec.signal })
+            const plan = await planFactoryRun({ ...workspace, executor, parent, signal: exec.signal,
+              timeoutMs: pilot.timeouts?.planMs ?? 90000 })
             if (args.action === 'plan') return plan
             return await discoverFactoryEvidence({ workspace, plan, policy: pilot.discovery, budget, signal: exec.signal,
-              screen: options => screenFactoryPassages({ ...options, executor, parent, signal: exec.signal }),
+              screen: options => screenFactoryPassages({ ...options, executor, parent, signal: exec.signal,
+                timeoutMs: pilot.timeouts?.screenMs ?? 75000 }),
               searchTransport: async ({ query }) => {
                 if (!discoveryWeb) throw err('PROVIDER_UNAVAILABLE', '研究搜索服务尚未就绪')
-                const result = await discoveryWeb.search({ query, maxResults: 10 }, exec.signal)
+                const result = await discoveryWeb.search({ query, maxResults: pilot.discovery?.maxResults ?? 10 }, exec.signal)
                 return result.sources.map(({ url, title }) => ({ url, title }))
               },
             })
@@ -239,13 +267,14 @@ export function apply(ctx, config = {}) {
           const research = createResearchEntry({ ...workspace, executor, referenceWorkflow: pilot.workflow === 'reference' })
           return await research.execute({ parent, signal: exec.signal })
         } finally {
-          store.close()
+          activeRuns -= 1
+          try { store?.close() } catch { /* ignore */ }
         }
       }
       const db = getDb()
       const agent = createConsultingAgent({ db, workspaceId, releaseId: resolveActiveReleaseId(db) })
       switch (args.action) {
-        case 'search': return agent.knowledge_search({ query: args.query })
+        case 'search': return agent.knowledge_search({ query: args.query, limit: config.search.defaultLimit.get() })
         case 'trace': return agent.knowledge_get({ claimId: args.claimId })
         case 'gaps':
           if (!args.spec || (!Array.isArray(args.spec.questions) && !Array.isArray(args.spec.slots))) {
@@ -267,7 +296,8 @@ export function apply(ctx, config = {}) {
         getDbPath: () => dbPath,
         getWorkspaceId: () => workspaceId,
         getWorkspaceDir: () => config.research?.workspaceDir ?? null,
-        getConfiguredReleaseId: () => configuredReleaseId,
+        getConfiguredReleaseId: () => config.releaseId.get(),
+        getMode: () => mode,
       })
       const uiRoot = fileURLToPath(new URL('../ui/', import.meta.url))
       const uiFiles = {

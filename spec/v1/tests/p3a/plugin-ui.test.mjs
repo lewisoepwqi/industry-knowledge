@@ -119,6 +119,9 @@ test('createKnowledgeApiHandler 提供只读状态、版本对比、Run 漏斗�
   assert.equal(statusRes.status, 200)
   assert.equal(statusRes.json().claimsCount, 2)
   assert.equal(statusRes.json().entitiesCount, 1)
+  assert.equal(statusRes.json().dbPath, '…/study.sqlite')
+  assert.equal(statusRes.json().workspaceDir?.startsWith('…/'), true)
+  assert.equal(statusRes.json().workspaceDir === dir, false)
 
   const relRes = mockRes()
   await api.handler({ method: 'GET', url: '/api/ik/releases' }, relRes)

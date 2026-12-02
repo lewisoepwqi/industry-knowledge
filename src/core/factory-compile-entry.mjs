@@ -63,7 +63,7 @@ export async function verifyFactoryDrafts({ drafts, executor, parent, signal, ca
 }
 
 export async function runFactoryCompiler({ workspace, executor, parent, signal, targetScope, visual,
-  groundedNarratives = false, segmentedExtraction = false, skipLegacyFreeExtraction = false, useDocumentProfile = false, doclingLoader = null, verifyTimeoutMs = 240000 }) {
+  groundedNarratives = false, segmentedExtraction = false, skipLegacyFreeExtraction = false, useDocumentProfile = false, doclingLoader = null, verifyTimeoutMs = 240000, timeoutMs = 100000 }) {
   const { db, workspaceId, runId } = workspace
   const version = db.prepare('SELECT predicate_registry_version FROM workspaces WHERE workspace_id=?').get(workspaceId)
   if (!version) throw new Error('未找到工作区的谓词注册表版本')
@@ -139,6 +139,7 @@ export async function runFactoryCompiler({ workspace, executor, parent, signal, 
               parent,
               signal,
               callKey: 'factory-profile:' + runId + ':' + round.snapshotId,
+              timeoutMs,
             })
             store.putArtifact({
               artifactId: profileArtId,
@@ -189,7 +190,7 @@ export async function runFactoryCompiler({ workspace, executor, parent, signal, 
     return value
   }
   const compiled = await step('compile', callKey => compileFactoryInputs({ evidence, executor, parent, signal, callKey,
-    targetScope, registryVersion, groundedNarratives, segmentedExtraction, skipLegacyFreeExtraction,
+    targetScope, registryVersion, groundedNarratives, segmentedExtraction, skipLegacyFreeExtraction, timeoutMs,
     lookupScope: (id, actor) => scopeLookups.get(id)?.(actor) },
     visual && { ...visual, documentFor: source => documents.get(source.evidenceId) }))
   const textCandidates = compiled.candidates.filter(row => row.modalityOfEvidence !== 'figure')
@@ -224,7 +225,7 @@ export async function runFactoryCompiler({ workspace, executor, parent, signal, 
     const draftDigest = H('factory_evidence_drafts_for_review', drafts)
     try {
       const review = await step('draft_review', async callKey => {
-        const decisions = await verifyFactoryDrafts({ drafts, executor, parent, signal, callKey })
+        const decisions = await verifyFactoryDrafts({ drafts, executor, parent, signal, callKey, timeoutMs: verifyTimeoutMs })
         return { draftDigest, decisions }
       })
       if (review.draftDigest !== draftDigest) throw new Error('草稿核验结果与冻结版本不一致')

@@ -1,9 +1,13 @@
 import { ClaimTab, ClaimTabTitle } from './claimTab.jsx'
+import { createConfigAccessStore } from './configAccess.js'
+import { CONFIG_NAMESPACE, CONFIG_ROW_KEY } from './configForm.js'
+import { PluginRowConfigPage } from './config.jsx'
 import { Panel } from './Panel.jsx'
 import { HeaderStatus, PluginDetailSection } from './integrations.jsx'
 import { SettingsPage } from './settings.jsx'
 import { setPendingClaim } from './surface.js'
 import { ToolView } from './toolViews.jsx'
+import { IK_CONFIG_REMOTE } from '../shared/ik-config-remote.js'
 import { en, NS, zh } from './locales.js'
 import css from './styles.css'
 
@@ -49,6 +53,7 @@ export const inject = ['slots', 'locale']
 
 export function apply(ctx) {
   const t = createTranslate(ctx)
+  const configAccess = createConfigAccessStore()
 
   const openClaim = (claimId, releaseId) => {
     const right = ctx.get('sidebarRight')
@@ -117,18 +122,67 @@ export function apply(ctx) {
     }, props => <ClaimTabTitle {...props} t={t} />))
   })
 
-  // 设置页：与侧栏图标同一套 glyph；在设置导航里显示为独立一节。
+  // 设置页状态与图标始终注册；配置能力按服务可用性挂载，不能拖垮侧栏等 UI。
   ctx.slots.inject('settings.section', () => ctx.slots.register({
     name: 'settings.section',
     id: PANEL_ID,
     order: 120,
     label: () => t('settings.heading'),
-  }, () => <SettingsPage t={t} openPanel={() => openPanel()} />))
+  }, () => <SettingsPage t={t} openPanel={() => openPanel()} configAccessStore={configAccess} />))
   ctx.slots.inject('settings.section.icon', () => ctx.slots.register({
     name: 'settings.section.icon',
     id: PANEL_ID,
     order: 120,
   }, props => <Glyph size={props?.size} />))
+
+  ctx.inject(['remote', 'configForms'], child => {
+    child.effect(() => {
+      let active = true
+      let unmount
+      const canMount = typeof child.remote?.$mount === 'function'
+      configAccess.set({ remote: canMount ? null : child.remote, configForms: child.configForms, remoteError: null })
+      let mounted
+      try {
+        mounted = child.remote?.$mount?.(IK_CONFIG_REMOTE)
+      } catch (error) {
+        configAccess.set({
+          remote: child.remote,
+          configForms: child.configForms,
+          remoteError: String(error?.message ?? error),
+        })
+      }
+      if (typeof mounted === 'function') unmount = mounted
+      else if (mounted && typeof mounted.then === 'function') {
+        mounted.then(dispose => {
+          if (!active) {
+            if (typeof dispose === 'function') dispose()
+            return
+          }
+          unmount = dispose
+          configAccess.set({ remote: child.remote, configForms: child.configForms, remoteError: null })
+        }, error => {
+          if (active) configAccess.set({
+            remote: child.remote,
+            configForms: child.configForms,
+            remoteError: String(error?.message ?? error),
+          })
+        })
+      }
+      return () => {
+        active = false
+        configAccess.set(null)
+        if (typeof unmount === 'function') unmount()
+      }
+    }, 'dsh-ik: configuration Remote')
+
+    child.effect(() => {
+      if (typeof child.configForms?.whileServed !== 'function') return () => undefined
+      return child.configForms.whileServed([CONFIG_NAMESPACE], () => child.slots.inject('plugins.row.config', () => child.slots.register({
+        name: 'plugins.row.config',
+        key: CONFIG_ROW_KEY,
+      }, props => <PluginRowConfigPage {...props} t={t} configAccessStore={configAccess} />)))
+    }, 'dsh-ik: plugin row configuration')
+  })
 
   // 会话头状态 chip：只在已配置时出现，点击打开主面板。
   ctx.slots.inject('conversation.session.header.utilities', () => ctx.slots.register({

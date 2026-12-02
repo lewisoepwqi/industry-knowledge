@@ -25,7 +25,10 @@ function fakeRequire(specifier) {
       createElement: () => null,
       useState: value => [value, () => {}],
       useEffect: () => {},
+      useId: () => 'ik-test',
       useMemo: fn => fn(),
+      useRef: value => ({ current: value }),
+      useCallback: fn => fn,
     }
   }
   if (specifier === 'react/jsx-runtime') {
@@ -38,7 +41,7 @@ function fakeRequire(specifier) {
   throw new Error(`unexpected require: ${specifier}`)
 }
 
-function fakeContext() {
+function fakeContext({ configForms, remote } = {}) {
   const record = { registrations: [], injected: [], locales: [], effects: 0, tabTypes: [] }
   const slots = {
     register(options, component) {
@@ -72,7 +75,7 @@ function fakeContext() {
     },
     inject(names, callback) {
       record.injected.push(names.join(','))
-      callback({
+      const child = {
         effect: ctx.effect,
         slots: ctx.slots,
         sidebarRightTabs: {
@@ -81,7 +84,16 @@ function fakeContext() {
             return () => {}
           },
         },
-      })
+      }
+      if (names.includes('remote')) {
+        if (!remote) return () => {}
+        child.remote = remote
+      }
+      if (names.includes('configForms')) {
+        if (!configForms) return () => {}
+        child.configForms = configForms
+      }
+      callback(child)
       return () => {}
     },
   }
@@ -110,7 +122,7 @@ test('P1 client registers the sidebar icon and main panel under one id', () => {
   assert.ok(locales.dicts.zh['panel.title'])
   assert.ok(locales.dicts.en['panel.title'])
 
-  // P2：右栏类型 + body/title + 5 个工具卡；设置页仍留到 P3。
+  // P2：右栏类型 + body/title + 5 个工具卡；P3：设置状态页仍无条件注册。
   assert.equal(record.tabTypes.length, 1)
   assert.equal(record.tabTypes[0].id, 'dsh-ik-claim')
   assert.equal(record.tabTypes[0].kind, 'dsh-ik-claim')
@@ -131,6 +143,8 @@ test('P1 client registers the sidebar icon and main panel under one id', () => {
   const sectionIcon = record.registrations.find(row => row.options.name === 'settings.section.icon')
   assert.equal(section.options.id, 'dsh-ik')
   assert.equal(sectionIcon.options.id, section.options.id)
+  assert.equal(record.registrations.some(row => row.options.name === 'plugins.row.config'), false)
+  assert.ok(record.injected.includes('remote,configForms'), 'configuration services must be optional')
 
   const headerChip = record.registrations.find(row => row.options.name === 'conversation.session.header.utilities')
   const detailSection = record.registrations.find(row => row.options.name === 'plugins.detail.section')
@@ -139,6 +153,68 @@ test('P1 client registers the sidebar icon and main panel under one id', () => {
   const wrapper = detailSection.component({ subject: { kind: 'bundle', pkg: { name: 'other-package' } } })
   const rendered = wrapper && wrapper.type ? wrapper.type(wrapper.props) : wrapper
   assert.equal(rendered, null)
+})
+
+test('P3 client registers the plugin row config only when configForms is served', async () => {
+  const definition = loadClientArtifact()
+  const module = definition.factory(fakeRequire)
+  const snapshot = {
+    status: 'ready',
+    value: { releaseId: null, search: { defaultLimit: 20 } },
+    base: { releaseId: null, search: { defaultLimit: 20 } },
+    user: {},
+    revision: 1,
+    writable: true,
+  }
+  const scope = {
+    getSnapshot: () => snapshot,
+    subscribe: () => () => {},
+    mutate: async () => true,
+  }
+  const form = { state: snapshot, mutate: scope.mutate }
+  let watched = null
+  const configForms = {
+    get: id => {
+      assert.equal(id, 'dsh-ik-host')
+      return scope
+    },
+    whileServed(namespaces, register) {
+      watched = [...namespaces]
+      return register(new Set(namespaces))
+    },
+  }
+  const remote = {
+    $mount: async () => () => {},
+    industryConfig: {},
+    settings: { openSettingsDocument: async () => ({ ok: true }) },
+  }
+  const { ctx, record } = fakeContext({ configForms, remote })
+  module.apply(ctx)
+  await Promise.resolve()
+
+  assert.deepEqual(watched, ['dsh-ik-host'])
+  const row = record.registrations.find(entry => entry.options.name === 'plugins.row.config')
+  assert.ok(row, 'plugins.row.config must be registered while the namespace is served')
+  assert.equal(row.options.key, 'dsh-industry-knowledge#dsh-ik-host')
+  const summary = row.component({ view: 'summary', form })
+  assert.equal(summary.type(summary.props), 'config.rowSummary')
+  const page = row.component({ view: 'page', form })
+  const body = page.type(page.props)
+  assert.equal(body.type.name, 'PluginRowConfigPageBody')
+
+  const section = record.registrations.find(entry => entry.options.name === 'settings.section')
+  assert.equal(section.options.id, 'dsh-ik')
+  assert.ok(record.injected.includes('remote,configForms'))
+
+  const artifact = readFileSync(artifactPath, 'utf8')
+  assert.equal(artifact.includes('@deepseek-ai/dsh-client-ui-primitives'), false)
+  assert.equal(artifact.includes('/api/ik/config'), false)
+  assert.equal(artifact.includes('ik-config-readonly'), true)
+  const locale = record.locales.find(entry => entry.ns === 'dsh-ik')
+  assert.equal(locale.dicts.zh['settings.copy'], undefined)
+  assert.equal(locale.dicts.en['settings.copy'], undefined)
+  assert.ok(locale.dicts.zh['settings.openProfile'])
+  assert.ok(locale.dicts.en['config.advanced.validateSave'])
 })
 
 test('highlightSegments marks the quote and falls back to compact matching', () => {

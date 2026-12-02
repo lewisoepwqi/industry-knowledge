@@ -1,6 +1,6 @@
 # STATUS.md — 当前状态快照
 
-- 记录时间：2026-12-01（Asia/Shanghai）
+- 记录时间：2026-12-03（Asia/Shanghai）
 - 分支：`main`（本地跟踪引用与 `origin/main` 一致，0/0；未做 fetch 复核）
 - 用途：仓库唯一活状态快照（Single Source of Truth）；动态数字与阶段状态以本文件为准。
 
@@ -21,6 +21,8 @@
 **V2 界面融合 P3 完成（设置与引导）**：新增 `settings.section` + `settings.section.icon` 的「行业知识」设置页：数据源状态（dbPath / workspace / 当前与最新 release / 主张·实体·运行·原件·发布五类计数）、打开知识面板、打开旧版只读页 `/ik`、可复制的完整配置片段与重启提示；未配置时给出 `dbPath` 配置指引。插件详情页状态块（可选项）未做，留待 P4 视需要补。验证：`client-ui.test.mjs` 6/6（含 settings 契约）、全仓 `npm run check` 300/300；独立 profile 设置页实测 `workspace:ui-demo`、r3、3 主张 / 2 实体 / 1 运行 / 1 原件 / 3 发布，点击「打开知识面板」成功；无 slot 错误；3080 未动。[P3 截图](experiments/ui-probe/evidence/ik-p3-settings.png)。
 
 **V2 界面融合 P4 完成（打磨）**：Tab 支持左右方向键/Home/End（roving tabindex）；主张列表支持上下键/Home/End 选中并跟随焦点；窄屏（<900px）切换为列表 → 详情钻取并显示返回；列表超过 100 条分页「显示更多」；加载状态用 `role=status aria-live`；证据原页区分「未挂载原件」与「引文未定位」两种文案；暗色主题实测（面板 `rgb(35,35,36)`、卡片 `rgb(21,21,23)`、文字近白）。`/ik` 保留为诊断/外链入口，设置页标注为旧版只读页。会话头状态 chip（`IK · <release> · <n>`，点击打开面板）与插件详情页状态块（仅对 `dsh-industry-knowledge` 显示）已补齐。验证：全仓 `npm run check` 300/300；窄屏/暗色/键盘实测通过；无 slot 错误。[P4 暗色](experiments/ui-probe/evidence/ik-p4-dark.png) · [窄屏](experiments/ui-probe/evidence/ik-p4-narrow.png)。
+
+**配置页与高级配置编辑器完成（2026-12-03）**：新增正式 Schemastery `Config`、`releaseId`/检索默认条数 volatile 表单、`settings.section` 与 `plugins.row.config` 双入口、Owner-only `industryConfig` Remote 高级编辑器（mode 只读、dbPath/workspaceId/research/工厂管线/超时）、`configEditor.edit()` 保存与 revision 冲突、数据库非终态 Run 保存锁、资源校验与脱敏。Client 使用本地控件和主题 token，保存失败/冲突保留草稿，冲突重试按 dirty paths 三方合并，支持恢复继承值与打开 profile 配置。验证：`npm run check` 333/333 测试、18/18 verify、110/110 EXP2、Client 产物新鲜度通过；隔离 profile 真实 RPC 完成 describe → validate → save → describe，revision 更新且 profile patch 持久化；活动 Run 与 mode 变更负例被拒。
 
 **K03 同库持续积累完成**：基于 K01 正式发布 `release:workspacek01.r2` 在同一 Workspace 推进 `run:k03.r1`（增量接入 `JCET Group Co., Ltd.` p.43 与复用 `通富微电子股份有限公司` p.12；修复跨 Run `DocumentProfile` `callKey` 冲突与 `factory-publish.mjs` `op_id` 跨版本主键冲突），成功发布 **`release:workspacek01.r3`**（`claims` `28 → 30`、`entities` 保持 `3` 零重复、`removed = 0`）。`stage-round.mjs` 与 `idem:k03-r1-v05` 幂等重放均零差量，旧版 `r2` 视图保持 `28/3`，新增 `2/2 (100%)` 物理复开，受控同范围冲突负例被 `PUBLISHABLE_REQUIRED` 安全拦截。至此 **V0.5（K01 + K02 A+B + K03）主链全线实测收口**。[K03 持续积累报告](experiments/v0.5/k03/k01-continuous-accumulation/README.md)。
 

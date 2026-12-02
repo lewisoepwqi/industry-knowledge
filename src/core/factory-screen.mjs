@@ -11,10 +11,10 @@ const schema = {
   },
 }
 
-export async function screenFactoryPassages({ executor, slot, passages, documentContext, callKey, parent, signal }) {
+export async function screenFactoryPassages({ executor, slot, passages, documentContext, callKey, parent, signal, timeoutMs = 75000 }) {
   const output = await executor.invoke({
     role: 'researcher', presetId: 'ik-researcher', parent, signal, callKey,
-    timeoutMs: 75000, outputSchema: schema,
+    timeoutMs, outputSchema: schema,
     schemaValidate: value => schema.properties.disposition.enum.includes(value?.disposition) &&
       typeof value.issuerExcerpt === 'string' && value.issuerExcerpt.length <= 120 &&
       Number.isInteger(value.passage) &&
