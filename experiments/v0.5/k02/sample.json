@@ -1,0 +1,134 @@
+[
+  {
+    "file": "ase.pdf",
+    "sha256": "b3f3ba04051cf6899f9716df4d31463c365fb8e724fdf1a3ede1061f815ec179",
+    "pages": [
+      {
+        "stratum": "narrative",
+        "physicalPage": 37
+      },
+      {
+        "stratum": "image-bearing",
+        "physicalPage": 2
+      },
+      {
+        "stratum": "table-bearing",
+        "physicalPage": 21
+      }
+    ]
+  },
+  {
+    "file": "chipmos.pdf",
+    "sha256": "7f1a720ae3d1cdb92e36cb6e8d18e1dc2ad64e8ffd3e510dc34d1fa0383dee0b",
+    "pages": [
+      {
+        "stratum": "image-bearing",
+        "physicalPage": 28
+      }
+    ]
+  },
+  {
+    "file": "kulicke.pdf",
+    "sha256": "a077d0f43ee7753cf99fda7ba552602b4771f4ed23e70570eebb9dddda46e54e",
+    "pages": [
+      {
+        "stratum": "narrative",
+        "physicalPage": 18
+      },
+      {
+        "stratum": "image-bearing",
+        "physicalPage": 4
+      },
+      {
+        "stratum": "table-bearing",
+        "physicalPage": 44
+      }
+    ]
+  },
+  {
+    "file": "teradyne.pdf",
+    "sha256": "c001260f2e026df135163038945867b009f0613e7c5bf530d8d2f5295137f1bc",
+    "pages": [
+      {
+        "stratum": "image-bearing",
+        "physicalPage": 45
+      },
+      {
+        "stratum": "narrative",
+        "physicalPage": 49
+      },
+      {
+        "stratum": "table-bearing",
+        "physicalPage": 63
+      }
+    ]
+  },
+  {
+    "file": "indie.pdf",
+    "sha256": "6f4725212048127ca3a9c0388ad1e4b63ab48600f274f352ee64de125c14469d",
+    "pages": [
+      {
+        "stratum": "image-bearing",
+        "physicalPage": 49
+      },
+      {
+        "stratum": "narrative",
+        "physicalPage": 115
+      },
+      {
+        "stratum": "table-bearing",
+        "physicalPage": 91
+      }
+    ]
+  },
+  {
+    "file": "sigurd.pdf",
+    "sha256": "2df416c2d2e3295a67579d55bea1def8ca2a21fa384d96875f7bbbc89daebdb0",
+    "pages": [
+      {
+        "stratum": "narrative",
+        "physicalPage": 26
+      },
+      {
+        "stratum": "table-bearing",
+        "physicalPage": 49
+      }
+    ]
+  },
+  {
+    "file": "powertech.pdf",
+    "sha256": "8eaa5f81ff307b33299bb2042ad58ff5ca8123cfdec2aebfc949df02e13cef04",
+    "pages": [
+      {
+        "stratum": "image-bearing",
+        "physicalPage": 91
+      },
+      {
+        "stratum": "narrative",
+        "physicalPage": 48
+      },
+      {
+        "stratum": "table-bearing",
+        "physicalPage": 85
+      }
+    ]
+  },
+  {
+    "file": "mpi.pdf",
+    "sha256": "ceef2337e550fc4ed95b5ba1f10c975662ee21b91b6d26fe336d93b668472c7f",
+    "pages": [
+      {
+        "stratum": "narrative",
+        "physicalPage": 37
+      },
+      {
+        "stratum": "table-bearing",
+        "physicalPage": 130
+      },
+      {
+        "stratum": "image-bearing",
+        "physicalPage": 55
+      }
+    ]
+  }
+]

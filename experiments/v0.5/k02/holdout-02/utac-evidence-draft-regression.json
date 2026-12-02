@@ -1,0 +1,175 @@
+{
+  "developmentOnly": true,
+  "knownDocument": "utac.pdf",
+  "physicalPage": 40,
+  "pdfSha256": "52c20d0eaa4e1022c711682fce4cfdcd5a8034d9de23640734b3c0de1fd5e883",
+  "previousEdition": {
+    "run": "/tmp/ik-v05-k02-blind.k4ICOB",
+    "candidates": 0,
+    "drafts": 0,
+    "failedCitations": 4
+  },
+  "revisedEdition": {
+    "run": "/tmp/ik-v05-k02-blind.rybH3A",
+    "model": {
+      "provider": "ali-bailian",
+      "model": "deepseek-v4.1-flash-1017"
+    },
+    "modelDispatches": 1,
+    "elapsedMs": 39136,
+    "compiledSha256": "25f1e9c1e9599bfb491d8d5e2cfc9735b0e4db9786d09e596e1e7e6a7cb7a363",
+    "proposedDrafts": 8,
+    "draftsWithReopenedAnchors": 6,
+    "failedCitations": 2,
+    "compiledCandidates": 0,
+    "semanticAndReleaseReview": "pending",
+    "drafts": [
+      {
+        "id": "draft:factory.7b0e08c088507d93eefd5f18420e1095f4dabf37a95aeb7278949b82b97cba52",
+        "evidenceId": "ev:k02.blind.1",
+        "rawHash": "sha256:52c20d0eaa4e1022c711682fce4cfdcd5a8034d9de23640734b3c0de1fd5e883",
+        "statement": "Coastal floods are assessed as material only to UTAC Group's operations in China, per the Group's qualitative physical-risk assessment.",
+        "subject": "UTAC Group",
+        "conditions": "Based on qualitative assessment",
+        "modality": "reported",
+        "reason": "定性风险评估结论（风险类型+地点），无注册谓词可表达，按原披露极性记录为已披露的评估结论，而非已发生事件。",
+        "anchors": [
+          {
+            "locator": {
+              "kind": "pdf",
+              "page": 40
+            },
+            "quote": "Based on our qualitative assessment, coastal floods are only material to our operations in China, while river floods are material to China, and Thailand, with flash floods presenting risk across all in-scope sites.",
+            "quoteHash": "sha256:26b3261e52beaaa64b2dabab7ddc023f6e0874f72dee9439d4b4ebe2703c4692"
+          }
+        ],
+        "reviewStatus": "pending",
+        "publishable": false
+      },
+      {
+        "id": "draft:factory.ffaf5dc968f0a6ea007c817d0cfb79a81e6db0f9b1d59937e76f7eb7c09c929a",
+        "evidenceId": "ev:k02.blind.1",
+        "rawHash": "sha256:52c20d0eaa4e1022c711682fce4cfdcd5a8034d9de23640734b3c0de1fd5e883",
+        "statement": "River floods are assessed as material to UTAC Group's operations in China and Thailand.",
+        "subject": "UTAC Group",
+        "conditions": "Based on qualitative assessment",
+        "modality": "reported",
+        "reason": "同一句中的第二类风险及其适用地点，单独成条；地点沿用原文“China, and Thailand”。",
+        "anchors": [
+          {
+            "locator": {
+              "kind": "pdf",
+              "page": 40
+            },
+            "quote": "Based on our qualitative assessment, coastal floods are only material to our operations in China, while river floods are material to China, and Thailand, with flash floods presenting risk across all in-scope sites.",
+            "quoteHash": "sha256:26b3261e52beaaa64b2dabab7ddc023f6e0874f72dee9439d4b4ebe2703c4692"
+          }
+        ],
+        "reviewStatus": "pending",
+        "publishable": false
+      },
+      {
+        "id": "draft:factory.84f50827848dbb9b7d3fbc37fd17745016843ad46027c464ecfab5551f13d435",
+        "evidenceId": "ev:k02.blind.1",
+        "rawHash": "sha256:52c20d0eaa4e1022c711682fce4cfdcd5a8034d9de23640734b3c0de1fd5e883",
+        "statement": "Flash floods present risk across all in-scope sites of UTAC Group.",
+        "subject": "UTAC Group",
+        "conditions": "Based on qualitative assessment",
+        "modality": "reported",
+        "reason": "第三类风险，原文未列出场址清单，故仅保留“all in-scope sites”原表述，不外推场址。",
+        "anchors": [
+          {
+            "locator": {
+              "kind": "pdf",
+              "page": 40
+            },
+            "quote": "Based on our qualitative assessment, coastal floods are only material to our operations in China, while river floods are material to China, and Thailand, with flash floods presenting risk across all in-scope sites.",
+            "quoteHash": "sha256:26b3261e52beaaa64b2dabab7ddc023f6e0874f72dee9439d4b4ebe2703c4692"
+          }
+        ],
+        "reviewStatus": "pending",
+        "publishable": false
+      },
+      {
+        "id": "draft:factory.c519ebb7b3f197c19420b2ccd653915e90af4c69bfae0fcf459c6620e2e79afe",
+        "evidenceId": "ev:k02.blind.1",
+        "rawHash": "sha256:52c20d0eaa4e1022c711682fce4cfdcd5a8034d9de23640734b3c0de1fd5e883",
+        "statement": "The severity and likelihood of floods is expected to increase materially over time, particularly under the high emission scenario and to some extent under the low emission scenario.",
+        "subject": "UTAC Group",
+        "conditions": "high emission scenario, and to an extent the low emission scenario",
+        "modality": "forecast",
+        "reason": "前瞻性风险趋势判断（情景分析），非已发生事实，标 forecast 并保留两个情景。",
+        "anchors": [
+          {
+            "locator": {
+              "kind": "pdf",
+              "page": 40
+            },
+            "quote": "The severity and likelihood of floods is likely to increase materially over time, particularly in the high emission scenario, but also to an extent in the low emission scenario.",
+            "quoteHash": "sha256:701f821052d45ef7553f8d054724d57a6ae33a60a6d9b29f0744f3585ab5fec9"
+          }
+        ],
+        "reviewStatus": "pending",
+        "publishable": false
+      },
+      {
+        "id": "draft:factory.3028d483aa29e4bcc3792f123a85a093e1be55f09a0bff8d0fd3bb9a7b91fcda",
+        "evidenceId": "ev:k02.blind.1",
+        "rawHash": "sha256:52c20d0eaa4e1022c711682fce4cfdcd5a8034d9de23640734b3c0de1fd5e883",
+        "statement": "For flash and river floods, material impacts are expected across all future time horizons assessed by UTAC Group.",
+        "subject": "UTAC Group",
+        "conditions": "未披露",
+        "modality": "forecast",
+        "reason": "时段维度的预期判断（all future time horizons），属预期而非事实。",
+        "anchors": [
+          {
+            "locator": {
+              "kind": "pdf",
+              "page": 40
+            },
+            "quote": "For flash and river floods, this is expected to occur material for all future time horizons, however, for coastal floods, the impact is expected to only materialize in the medium- to long-term time horizon",
+            "quoteHash": "sha256:b1de797c347deb93a2f3eaf460c3da9e8f5f6afa3a4da05ab3cd0f9d388146eb"
+          }
+        ],
+        "reviewStatus": "pending",
+        "publishable": false
+      },
+      {
+        "id": "draft:factory.31a6333330cba5c93b2f0b196fb6069d2c67c2dd561497713d4ac3f25efa1262",
+        "evidenceId": "ev:k02.blind.1",
+        "rawHash": "sha256:52c20d0eaa4e1022c711682fce4cfdcd5a8034d9de23640734b3c0de1fd5e883",
+        "statement": "For coastal floods, material impact on UTAC Group is expected to materialize only in the medium- to long-term time horizon.",
+        "subject": "UTAC Group",
+        "conditions": "未披露",
+        "modality": "forecast",
+        "reason": "时段以文字表述，需借场景分析口径（p.37 时间轴 2030/2040/2050）理解；仅引用其中连续原文“Medium-term: 2040”，不据此外推场址或数值。",
+        "anchors": [
+          {
+            "locator": {
+              "kind": "pdf",
+              "page": 40
+            },
+            "quote": "For flash and river floods, this is expected to occur material for all future time horizons, however, for coastal floods, the impact is expected to only materialize in the medium- to long-term time horizon",
+            "quoteHash": "sha256:b1de797c347deb93a2f3eaf460c3da9e8f5f6afa3a4da05ab3cd0f9d388146eb"
+          },
+          {
+            "locator": {
+              "kind": "pdf",
+              "page": 37
+            },
+            "quote": "Medium-term: 2040",
+            "quoteHash": "sha256:09c1392a6f8024d7fdc7bcabe9be8438d86e7c604dbee533ae10e1686f60b50c"
+          }
+        ],
+        "reviewStatus": "pending",
+        "publishable": false
+      }
+    ]
+  },
+  "productionEntryReplay": {
+    "persistedDrafts": 5,
+    "cacheReused": true,
+    "publishableCandidates": 0,
+    "additionalReleases": 0
+  }
+}

@@ -1,0 +1,1289 @@
+{
+  "developmentOnly": true,
+  "threePrimitivesIntegrated": true,
+  "recallFix3Page": true,
+  "sourceRunDir": "/tmp/ik-v05-k02-recall-fix-3page",
+  "compiledOutputSha256": "5a5fa1af63e21d21a2b7df4f369bd13dea2036e8a5773834660b3a5163b43524",
+  "elapsedMs": 353372,
+  "modelCalls": {
+    "total": 23,
+    "usageKnown": 22,
+    "usageUnknown": 1,
+    "knownTotalTokens": 139614
+  },
+  "docProfiles": {
+    "jcet.pdf": {
+      "aliases": [
+        {
+          "alias": "JCET",
+          "page": 2,
+          "quote": "For ease of expression and reading, JCET Group Co., Ltd. is referred to as \"JCET,\" \"the Company,\" or \"we\" in this report."
+        },
+        {
+          "alias": "the Company",
+          "page": 2,
+          "quote": "For ease of expression and reading, JCET Group Co., Ltd. is referred to as \"JCET,\" \"the Company,\" or \"we\" in this report."
+        },
+        {
+          "alias": "we",
+          "page": 2,
+          "quote": "For ease of expression and reading, JCET Group Co., Ltd. is referred to as \"JCET,\" \"the Company,\" or \"we\" in this report."
+        },
+        {
+          "alias": "JCET D3",
+          "page": 6,
+          "quote": "JCET Group Co., Ltd (JCET D3)"
+        }
+      ],
+      "businessActivities": [
+        {
+          "summary": "JCET Group positions itself as a leading global provider of integrated circuit manufacturing and technology services, offering one-stop chip manufacturing solutions covering microsystem integration, design simulation, wafer probing, chip and device packaging, final testing, product certification and global shipment.",
+          "page": 5,
+          "quote": "JCET Group is a leading global provider of integrated circuit manufacturing and technology services, offering a full range of one-stop chip manufacturing solutions to semiconductor customers worldwide, covering microsystem integration, design simulation, wafer probing, chip and device packaging, final testing, product certification, and direct global shipment."
+        },
+        {
+          "summary": "The Company states its mission of providing advanced and reliable integrated circuit back-end manufacturing technology and services, and its technology portfolio spans WLP, 2.5D/3D packaging, SiP, flip chip, wire bonding and traditional packaging.",
+          "page": 5,
+          "quote": "JCET remains committed to its mission of “providing advanced and reliable integrated circuit back-end manufacturing technology and services for a smarter world.” The Company offers a full suite of advanced and comprehensive chip manufacturing technologies, including wafer-level packaging (WLP), 2.5D/3D packaging, system-in-package (SiP), flip chip packaging, wire bonding packaging, and advanced solutions for traditional packaging."
+        },
+        {
+          "summary": "In the CEO message the Company describes itself as continuing to pursue leadership in semiconductor assembly, packaging and testing within the global semiconductor industry, working across the entire industry chain on advanced packaging technologies.",
+          "page": 4,
+          "quote": "In 2024, JCET leveraged platforms such as our Developer Conference to focus on the practical application needs of advanced packaging technologies, including process, materials, equipment, design, and testing."
+        }
+      ],
+      "reportingBoundaries": [
+        {
+          "scope": "Eight plants (manufacturing sites within the reporting boundary, excluding plants under construction)",
+          "sites": [
+            "JCET Co., Ltd (JCET D3)",
+            "JCET (Suqian) Co., Ltd.",
+            "JCET (Chuzhou) Co., Ltd.",
+            "STATS ChipPAC Semiconductor (Jiangyin) Co., Ltd.",
+            "Jiangyin JCET Advanced Packaging Co., Ltd.",
+            "STATS ChipPAC Pte. Ltd.",
+            "STATS ChipPAC Korea Ltd.",
+            "JCET STATS ChipPAC Korea Ltd."
+          ],
+          "page": 103,
+          "quote": "3. Eight plants: This scope includes eight manufacturing plants of JCET (excluding those under construction), namely: JCET Co., Ltd (JCET D3), JCET (Suqian) Co., Ltd., JCET (Chuzhou) Co., Ltd., STATS ChipPAC Semiconductor (Jiangyin) Co., Ltd., Jiangyin JCET Advanced Packaging Co., Ltd., STATS ChipPAC Pte. Ltd., STATS ChipPAC Korea Ltd., and JCET STATS ChipPAC Korea Ltd."
+        },
+        {
+          "scope": "Consolidated financial statements scope — all subsidiaries and associates included in the consolidated financial statements",
+          "sites": [],
+          "page": 103,
+          "quote": "1. Consistent with the scope of consolidated financial statements: This scope covers all subsidiaries and associates included in the consolidated financial statements."
+        },
+        {
+          "scope": "Consolidated scope excluding Sondrel Semiconductor",
+          "sites": [],
+          "page": 103,
+          "quote": "2. Excluding Sondrel Semiconductor: This scope includes all subsidiaries and associates except Sondrel Semiconductor."
+        },
+        {
+          "scope": "Enumerated plants and abbreviations used throughout the report (8 existing plants, 2 under construction, 1 newly acquired)",
+          "sites": [],
+          "page": 6,
+          "quote": "8 existing plants (unless otherwise specified, \"the 8 plants\" in this report refer to those within the scope defined herein)"
+        }
+      ]
+    },
+    "utac.pdf": {
+      "aliases": [
+        {
+          "alias": "UTAC",
+          "page": 3,
+          "quote": "operational control (collectively known as the ‘UTAC’ or ‘UTAC Group’)"
+        },
+        {
+          "alias": "UTAC Group",
+          "page": 3,
+          "quote": "operational control (collectively known as the ‘UTAC’ or ‘UTAC Group’)"
+        }
+      ],
+      "businessActivities": [
+        {
+          "summary": "Self-identification as a leading Outsourced Semiconductor Assembly and Test (OSAT) provider operating since 1997.",
+          "page": 10,
+          "quote": "As a leading Outsourced Semiconductor Assembly and Test (OSAT) provider, we have been at the forefront of semiconductor assembly and testing since 1997, delivering cutting-edge solutions that drive the devices and applications shaping our world."
+        },
+        {
+          "summary": "Business framed as semiconductor assembly and testing; company positions itself in the technology value chain.",
+          "page": 10,
+          "quote": "At UTAC Group, we’re not just assembling and testing semiconductors - we’re powering the future of technology."
+        },
+        {
+          "summary": "No change to core activities, value chain or business relationships during the reporting period (confirms business/industry stability).",
+          "page": 8,
+          "quote": "The Group has experienced no significant changes to its core activities, value chain, or business relationships during the reporting period."
+        }
+      ],
+      "reportingBoundaries": [
+        {
+          "scope": "Operational footprint boundary stated as 10 manufacturing facilities located across Thailand (Bangkok), Indonesia (West Java), China (Dongguan, Yantai, Shanghai) and Singapore (Singapore), each identified by a site code in the global footprint map.",
+          "sites": [
+            "UTL1",
+            "UTL2",
+            "UTL3",
+            "UID",
+            "UDG",
+            "UYT",
+            "UST",
+            "USG1",
+            "USG2",
+            "USG3"
+          ],
+          "page": 9,
+          "quote": "Thailand Indonesia China Singapore (Bangkok) (West Java) (Dongguan, Yantai, Shanghai) (Singapore) UTL1 UTL2 UTL3 UID UDG UYT UST USG1 USG2 USG3"
+        }
+      ]
+    },
+    "unisem.pdf": {
+      "aliases": [
+        {
+          "alias": "Unisem",
+          "page": 4,
+          "quote": "Unisem (M) Berhad (“Unisem”"
+        },
+        {
+          "alias": "the Company",
+          "page": 4,
+          "quote": "or “the Company”) presents"
+        },
+        {
+          "alias": "Unisem Ipoh",
+          "page": 12,
+          "quote": "UNISEM (M) BERHAD (“Unisem Ipoh”)"
+        }
+      ],
+      "businessActivities": [
+        {
+          "summary": "主营业务（总述）：Unisem Group 提供一体化的“封装与测试服务”（packaging and test services），即半导体封测（OSAT）业务。",
+          "page": 10,
+          "quote": "Unisem Group offers an integrated suit of packaging and test services, as follows:"
+        },
+        {
+          "summary": "战略定位：以“turnkey assembly and test solutions（一站式封测解决方案）”全球领先供应商为愿景，支撑其行业与业务范围表述。",
+          "page": 11,
+          "quote": "We believe that holistic and balanced approach to value creation, underpinned by our core values, supports our ambition to be a leading global provider of turnkey assembly and test solutions, exemplifying responsible business conduct and corporate citizenship."
+        }
+      ],
+      "reportingBoundaries": [
+        {
+          "scope": "地区与厂区边界：全球约 7,400 名员工，在马来西亚霹雳州 Simpang Pulai、Gopeng 及中国四川成都拥有 3 座半导体封装测试厂与 2 座晶圆凸块（wafer bumping）厂。",
+          "sites": [
+            "Gopeng, Perak, Malaysia",
+            "Chengdu, Sichuan, People’s Republic of China"
+          ],
+          "page": 11,
+          "quote": "With approximately 7,400 employees worldwide, Unisem has 3 semiconductor packaging and testing facilities and 2 wafer bumping facilities in Simpang Pulai and Gopeng, Perak, Malaysia and Chengdu, Sichuan, People’s Republic of China (“China”)."
+        },
+        {
+          "scope": "运营站点边界：Unisem (M) Berhad（“Unisem Ipoh”）下设 Simpang Pulai Plant 与 Gopeng Plant 两个马来西亚霹雳州厂区（分别于 1992 年、2025 年投产）。",
+          "sites": [],
+          "page": 12,
+          "quote": "UNISEM (M) BERHAD (“Unisem Ipoh”) SIMPANG PULAI, PERAK, MALAYSIA GOPENG, PERAK, MALAYSIA (“Simpang Pulai Plant”) (“Gopeng Plant”)"
+        }
+      ]
+    }
+  },
+  "results": [
+    {
+      "file": "unisem.pdf",
+      "page": 152,
+      "evidenceId": "ev:k02.blind.1",
+      "elapsedMs": 133120,
+      "error": null,
+      "narrativeStages": [
+        {
+          "evidenceId": "ev:k02.blind.1",
+          "eligibleDrafts": 0,
+          "proposed": 4,
+          "expanded": 4,
+          "anchored": 3,
+          "supported": 3,
+          "bindingRefusals": {
+            "business_scope": 1
+          }
+        }
+      ],
+      "tableStages": [],
+      "candidatesCount": 3,
+      "candidates": [
+        {
+          "id": "claim:factory.fc98b76155648959f6cfa3fa4d6e0dee69fabfda650c216c8d00ddb38a63e98d",
+          "enterprise": {
+            "entity_id": "ent:factory.66d58299e7353ff6eb85ca42f682bf14fe1687c6658b0a3a271a77e83f7a031f",
+            "name": "Unisem",
+            "entity_type": "Enterprise"
+          },
+          "expression": {
+            "kind": "template",
+            "template_id": "reported_operational_disclosure",
+            "template_version": "1.0.0",
+            "slots": {
+              "issuer": "Unisem",
+              "actor": "Unisem",
+              "action": "are guided by",
+              "object": "an Environmental Policy",
+              "category": "reported_practice",
+              "period": "unknown"
+            }
+          },
+          "scope": {
+            "reportedTime": null,
+            "enterpriseId": "ent:factory.66d58299e7353ff6eb85ca42f682bf14fe1687c6658b0a3a271a77e83f7a031f"
+          },
+          "claimType": "descriptive",
+          "modality": "actual",
+          "polarity": "positive",
+          "evidenceIds": [
+            "ev:k02.blind.1"
+          ],
+          "statements": [
+            "Unisem are guided by an Environmental Policy"
+          ],
+          "anchors": [
+            {
+              "evidenceId": "ev:k02.blind.1",
+              "locator": {
+                "kind": "pdf",
+                "page": 152
+              },
+              "quote": "The Group's environmental management practices are guided by an Environmental Policy outlining our commitment to the conservation of natural resources, energy efficiency, environmental pollution reduction, proper handling of hazardous substances, and initiatives for recycling and reuse.",
+              "rawHash": "sha256:c35acb05fd2787f107e57d5a8614db2579944ce2227987208eb70558bbfa0516",
+              "scopeAnchor": {
+                "issuerText": "Unisem",
+                "quote": "    FC                                                                                       Unisem provides semiconductor assembly\n               Mainly equity and funds generated from investments and operations,\n               complemented with credit facilities.                                             and test services and offers turnkey\n•    RM1,759 million cost of sales and operating expenses                                       solutions and an integrated suite of\n•    Available cash and cash equivalent of RM239 million and unutilised credit banking             packaging and test services.\n     facilities of RM451 million\n•    Total shareholders’ equity of RM2.1 billion",
+                "line": "Unisem provides semiconductor assembly",
+                "fromColumn": 93,
+                "page": 54,
+                "id": "operating-profile-p54",
+                "kind": "operating-profile",
+                "locator": {
+                  "kind": "pdf",
+                  "page": 54
+                }
+              },
+              "textHash": "sha256:6c15217ecb8ac1a3e0945edfd3baccceb184f16f00aaf1fe7b168444ccf715e3",
+              "boxCentipoints": [
+                5833,
+                26968,
+                28019,
+                26296
+              ],
+              "attribution": {
+                "issuerText": "Unisem",
+                "quote": "    FC                                                                                       Unisem provides semiconductor assembly\n               Mainly equity and funds generated from investments and operations,\n               complemented with credit facilities.                                             and test services and offers turnkey\n•    RM1,759 million cost of sales and operating expenses                                       solutions and an integrated suite of\n•    Available cash and cash equivalent of RM239 million and unutilised credit banking             packaging and test services.\n     facilities of RM451 million\n•    Total shareholders’ equity of RM2.1 billion",
+                "line": "Unisem provides semiconductor assembly",
+                "fromColumn": 93,
+                "page": 54,
+                "id": "operating-profile-p54",
+                "kind": "operating-profile",
+                "locator": {
+                  "kind": "pdf",
+                  "page": 54
+                }
+              }
+            }
+          ],
+          "narrativeReview": {
+            "outcome": "supported",
+            "reason": "原句完整事实：\"The Group's environmental management practices are guided by an Environmental Policy\"，当事主体为 Unisem（The Group），动作为 are guided by，对象为 an Environmental Policy，语气为实际已发生（陈述性），无期间或附加限定缺失，与原句逐字一致。scopeQuote/attribution 明确 \"Unisem provides semiconductor assembly and test services and offers turnkey solutions and an integrated suite of packaging and test services\"，即该集团业务本身即为封测，故集团层面的环境管理实践属于封测业务管理范围，非仅凭公司名或章标题推断。"
+          }
+        },
+        {
+          "id": "claim:factory.8409299a132e32c6f78045d7ea5d4e52267936705093a9cdfa129c40245b1991",
+          "enterprise": {
+            "entity_id": "ent:factory.66d58299e7353ff6eb85ca42f682bf14fe1687c6658b0a3a271a77e83f7a031f",
+            "name": "Unisem",
+            "entity_type": "Enterprise"
+          },
+          "expression": {
+            "kind": "template",
+            "template_id": "reported_operational_disclosure",
+            "template_version": "1.0.0",
+            "slots": {
+              "issuer": "Unisem",
+              "actor": "Unisem",
+              "action": "are certified with",
+              "object": "ISO14001:2015 Environmental Management System",
+              "category": "reported_practice",
+              "period": "unknown"
+            }
+          },
+          "scope": {
+            "reportedTime": null,
+            "enterpriseId": "ent:factory.66d58299e7353ff6eb85ca42f682bf14fe1687c6658b0a3a271a77e83f7a031f"
+          },
+          "claimType": "descriptive",
+          "modality": "actual",
+          "polarity": "positive",
+          "evidenceIds": [
+            "ev:k02.blind.1"
+          ],
+          "statements": [
+            "Unisem are certified with ISO14001:2015 Environmental Management System"
+          ],
+          "anchors": [
+            {
+              "evidenceId": "ev:k02.blind.1",
+              "locator": {
+                "kind": "pdf",
+                "page": 152
+              },
+              "quote": "All the Group's production sites are certified with ISO14001:2015 Environmental Management System and are subject to regular independent audits, including SAQ, VAP, customer audits, and internal audits.",
+              "rawHash": "sha256:c35acb05fd2787f107e57d5a8614db2579944ce2227987208eb70558bbfa0516",
+              "scopeAnchor": {
+                "issuerText": "Unisem",
+                "quote": "    FC                                                                                       Unisem provides semiconductor assembly\n               Mainly equity and funds generated from investments and operations,\n               complemented with credit facilities.                                             and test services and offers turnkey\n•    RM1,759 million cost of sales and operating expenses                                       solutions and an integrated suite of\n•    Available cash and cash equivalent of RM239 million and unutilised credit banking             packaging and test services.\n     facilities of RM451 million\n•    Total shareholders’ equity of RM2.1 billion",
+                "line": "Unisem provides semiconductor assembly",
+                "fromColumn": 93,
+                "page": 54,
+                "id": "operating-profile-p54",
+                "kind": "operating-profile",
+                "locator": {
+                  "kind": "pdf",
+                  "page": 54
+                }
+              },
+              "textHash": "sha256:6c15217ecb8ac1a3e0945edfd3baccceb184f16f00aaf1fe7b168444ccf715e3",
+              "boxCentipoints": [
+                5833,
+                26968,
+                28019,
+                26296
+              ],
+              "attribution": {
+                "issuerText": "Unisem",
+                "quote": "    FC                                                                                       Unisem provides semiconductor assembly\n               Mainly equity and funds generated from investments and operations,\n               complemented with credit facilities.                                             and test services and offers turnkey\n•    RM1,759 million cost of sales and operating expenses                                       solutions and an integrated suite of\n•    Available cash and cash equivalent of RM239 million and unutilised credit banking             packaging and test services.\n     facilities of RM451 million\n•    Total shareholders’ equity of RM2.1 billion",
+                "line": "Unisem provides semiconductor assembly",
+                "fromColumn": 93,
+                "page": 54,
+                "id": "operating-profile-p54",
+                "kind": "operating-profile",
+                "locator": {
+                  "kind": "pdf",
+                  "page": 54
+                }
+              }
+            }
+          ],
+          "narrativeReview": {
+            "outcome": "supported",
+            "reason": "引文与条目逐字对应：\"All the Group's production sites are certified with ISO14001:2015 Environmental Management System\"；主体为 Unisem 集团全部生产场所，动作为 are certified with，对象为 ISO14001:2015 Environmental Management System，属实际状态（现在时、已完成认证），未超出原句陈述范围。scopeQuote/attribution 直接说明 Unisem 提供半导体封装与测试服务，其\"生产场所\"即封测生产基地，业务归属由原句出处与同段业务陈述共同支持，未推广至同行或其他站点。"
+          }
+        },
+        {
+          "id": "claim:factory.d65ce8b58773e079a1518a720b5a9720e35bdb6e3c5590a440d67c24f24871ed",
+          "enterprise": {
+            "entity_id": "ent:factory.66d58299e7353ff6eb85ca42f682bf14fe1687c6658b0a3a271a77e83f7a031f",
+            "name": "Unisem",
+            "entity_type": "Enterprise"
+          },
+          "expression": {
+            "kind": "template",
+            "template_id": "reported_operational_disclosure",
+            "template_version": "1.0.0",
+            "slots": {
+              "issuer": "Unisem",
+              "actor": "Unisem",
+              "action": "are subject to",
+              "object": "regular independent audits",
+              "category": "reported_practice",
+              "period": "unknown",
+              "qualification": "including SAQ, VAP, customer audits, and internal audits"
+            }
+          },
+          "scope": {
+            "reportedTime": null,
+            "enterpriseId": "ent:factory.66d58299e7353ff6eb85ca42f682bf14fe1687c6658b0a3a271a77e83f7a031f"
+          },
+          "claimType": "descriptive",
+          "modality": "actual",
+          "polarity": "positive",
+          "evidenceIds": [
+            "ev:k02.blind.1"
+          ],
+          "statements": [
+            "Unisem are subject to regular independent audits (including SAQ, VAP, customer audits, and internal audits)"
+          ],
+          "anchors": [
+            {
+              "evidenceId": "ev:k02.blind.1",
+              "locator": {
+                "kind": "pdf",
+                "page": 152
+              },
+              "quote": "All the Group's production sites are certified with ISO14001:2015 Environmental Management System and are subject to regular independent audits, including SAQ, VAP, customer audits, and internal audits.",
+              "rawHash": "sha256:c35acb05fd2787f107e57d5a8614db2579944ce2227987208eb70558bbfa0516",
+              "scopeAnchor": {
+                "issuerText": "Unisem",
+                "quote": "    FC                                                                                       Unisem provides semiconductor assembly\n               Mainly equity and funds generated from investments and operations,\n               complemented with credit facilities.                                             and test services and offers turnkey\n•    RM1,759 million cost of sales and operating expenses                                       solutions and an integrated suite of\n•    Available cash and cash equivalent of RM239 million and unutilised credit banking             packaging and test services.\n     facilities of RM451 million\n•    Total shareholders’ equity of RM2.1 billion",
+                "line": "Unisem provides semiconductor assembly",
+                "fromColumn": 93,
+                "page": 54,
+                "id": "operating-profile-p54",
+                "kind": "operating-profile",
+                "locator": {
+                  "kind": "pdf",
+                  "page": 54
+                }
+              },
+              "textHash": "sha256:6c15217ecb8ac1a3e0945edfd3baccceb184f16f00aaf1fe7b168444ccf715e3",
+              "boxCentipoints": [
+                5833,
+                26968,
+                28019,
+                26296
+              ],
+              "attribution": {
+                "issuerText": "Unisem",
+                "quote": "    FC                                                                                       Unisem provides semiconductor assembly\n               Mainly equity and funds generated from investments and operations,\n               complemented with credit facilities.                                             and test services and offers turnkey\n•    RM1,759 million cost of sales and operating expenses                                       solutions and an integrated suite of\n•    Available cash and cash equivalent of RM239 million and unutilised credit banking             packaging and test services.\n     facilities of RM451 million\n•    Total shareholders’ equity of RM2.1 billion",
+                "line": "Unisem provides semiconductor assembly",
+                "fromColumn": 93,
+                "page": 54,
+                "id": "operating-profile-p54",
+                "kind": "operating-profile",
+                "locator": {
+                  "kind": "pdf",
+                  "page": 54
+                }
+              }
+            }
+          ],
+          "narrativeReview": {
+            "outcome": "supported",
+            "reason": "原句\"...and are subject to regular independent audits, including SAQ, VAP, customer audits, and internal audits\"完整支撑动作 are subject to、对象 regular independent audits，限定包括 SAQ、VAP、客户审核与内部审核，与条目 qualification 一致，且为实际执行的持续安排，无期间缺失。scopeQuote/attribution 明确 Unisem 为半导体封装测试服务提供方，故其集团生产场所的审核安排落在封测业务管理范围内；未把审核清单推断为独立流程先后、隶属关系或统计结论。"
+          }
+        }
+      ]
+    },
+    {
+      "file": "utac.pdf",
+      "page": 70,
+      "evidenceId": "ev:k02.blind.2",
+      "elapsedMs": 86469,
+      "error": null,
+      "narrativeStages": [
+        {
+          "evidenceId": "ev:k02.blind.2",
+          "eligibleDrafts": 0,
+          "proposed": 8,
+          "expanded": 8,
+          "anchored": 8,
+          "supported": 0,
+          "bindingRefusals": {}
+        }
+      ],
+      "tableStages": [],
+      "candidatesCount": 0,
+      "candidates": []
+    },
+    {
+      "file": "jcet.pdf",
+      "page": 43,
+      "evidenceId": "ev:k02.blind.3",
+      "elapsedMs": 352699,
+      "error": null,
+      "narrativeStages": [
+        {
+          "evidenceId": "ev:k02.blind.3",
+          "eligibleDrafts": 0,
+          "proposed": 11,
+          "expanded": 11,
+          "anchored": 6,
+          "supported": 4,
+          "bindingRefusals": {
+            "attribution": 3,
+            "period": 2
+          }
+        }
+      ],
+      "tableStages": [
+        {
+          "evidenceId": "ev:k02.blind.3",
+          "tableIndex": 0,
+          "proposed": 25,
+          "anchored": 22,
+          "supported": 7,
+          "bindingRefusals": {
+            "missing_qualification": 3
+          }
+        },
+        {
+          "evidenceId": "ev:k02.blind.3",
+          "tableIndex": 0,
+          "phase": "verify",
+          "batch": 3,
+          "error": "DEADLINE_EXCEEDED"
+        }
+      ],
+      "candidatesCount": 11,
+      "candidates": [
+        {
+          "id": "claim:factory.3556bbfb60d3b42f1034bbbcf96da5f76ba20de9f84f6a667ffcdfc18260dd66",
+          "enterprise": {
+            "entity_id": "ent:factory.d8150b2f5fb61a47e560746d7a8d22e377ef57aa9bf5db3700d043616c503879",
+            "name": "JCET Group",
+            "entity_type": "Enterprise"
+          },
+          "expression": {
+            "kind": "template",
+            "template_id": "reported_operational_disclosure",
+            "template_version": "1.0.0",
+            "slots": {
+              "issuer": "JCET Group",
+              "actor": "JCET (Chuzhou) Co., Ltd.",
+              "action": "installed",
+              "object": "water heat exchangers",
+              "category": "operation_event",
+              "period": "unknown"
+            }
+          },
+          "scope": {
+            "reportedTime": null,
+            "enterpriseId": "ent:factory.d8150b2f5fb61a47e560746d7a8d22e377ef57aa9bf5db3700d043616c503879"
+          },
+          "claimType": "descriptive",
+          "modality": "actual",
+          "polarity": "positive",
+          "evidenceIds": [
+            "ev:k02.blind.3"
+          ],
+          "statements": [
+            "JCET (Chuzhou) Co., Ltd. installed water heat exchangers"
+          ],
+          "anchors": [
+            {
+              "evidenceId": "ev:k02.blind.3",
+              "locator": {
+                "kind": "pdf",
+                "page": 43
+              },
+              "quote": "JCET (Chuzhou) Co., Ltd. installed water heat exchangers in the centrifugal compressor cooling system, channeling hot water for air conditioning use through dedicated pipelines, thereby reducing steam consumption.",
+              "rawHash": "sha256:05a5efce897dcf9fe71bc5463cd2bb527370760be09ea662af8574130b125be0",
+              "scopeAnchor": {
+                "locator": {
+                  "kind": "pdf",
+                  "page": 103
+                },
+                "quote": "2024 Environmental, Social, and Governance (ESG) Report                                                              Appendix\nAppendix\nReporting Boundary\nThe reporting boundary of this report is defined based on the actual management scope in 2024 and is specified as follows:\n1. Consistent with the scope of consolidated financial statements: This scope covers all subsidiaries and associates included\nin the consolidated financial statements.\n2. Excluding Sondrel Semiconductor: This scope includes all subsidiaries and associates except Sondrel Semiconductor.\n3. Eight plants: This scope includes eight manufacturing plants of JCET (excluding those under construction), namely: JCET\nCo., Ltd (JCET D3), JCET (Suqian) Co., Ltd., JCET (Chuzhou) Co., Ltd., STATS ChipPAC Semiconductor (Jiangyin) Co., Ltd.,\nJiangyin JCET Advanced Packaging Co., Ltd., STATS ChipPAC Pte. Ltd., STATS ChipPAC Korea Ltd., and JCET STATS ChipPAC\nKorea Ltd.\n                                                                     Coverage Scope\n        Report Content\n                                 Consistent with the scope of          Excluding SanDisk\n                                                                                                          8 plants\n                               consolidated financial statements        Semiconductor\n                                        01 Stable and Efficient Operations\n  Corporate Governance                                      ●\n  Business Ethics                                           ●\n  Information Security                                                                     ●\n                                        02 Clean and Low-Carbon Development\n                                                                                                             ●\n  Environmental Compliance\n  Management\n  Addressing Climate Change                                                                                  ●\n                                                                                                             ●\n  Water Resource\n  Management\n                                                                                                             ●\n  Mitigating Environmental\n  Impact"
+              },
+              "textHash": "sha256:e86cbe22ed59d37669490f1fb7629e1b2327eca148493370af0e5f00c8d4b147",
+              "boxCentipoints": [
+                8932,
+                70349,
+                26946,
+                69561
+              ]
+            }
+          ],
+          "narrativeReview": {
+            "outcome": "supported",
+            "reason": "Quote names the same actor (JCET (Chuzhou) Co., Ltd.), the same accomplished action (installed water heat exchangers in the centrifugal compressor cooling system) and the same object, with no period/modality drift; the \"reducing steam consumption\" effect is retained. Scope: the boundary statement on p.103 lists JCET (Chuzhou) Co., Ltd. as one of the eight in-scope manufacturing plants for the 2024 management scope, and the item is a plant-level energy/water management measure, so the plant attribution and reporting boundary are supplied by the same report rather than by the company name alone."
+          }
+        },
+        {
+          "id": "claim:factory.8023b7cd2e625b2e56e121d5ad46a2dcc9e49a8ac89f140f0c6b81efda52264b",
+          "enterprise": {
+            "entity_id": "ent:factory.d8150b2f5fb61a47e560746d7a8d22e377ef57aa9bf5db3700d043616c503879",
+            "name": "JCET Group",
+            "entity_type": "Enterprise"
+          },
+          "expression": {
+            "kind": "template",
+            "template_id": "reported_operational_disclosure",
+            "template_version": "1.0.0",
+            "slots": {
+              "issuer": "JCET Group",
+              "actor": "JCET (Suqian) Co., Ltd.",
+              "action": "implemented",
+              "object": "PID automated temperature control upgrades",
+              "category": "operation_event",
+              "period": "unknown"
+            }
+          },
+          "scope": {
+            "reportedTime": null,
+            "enterpriseId": "ent:factory.d8150b2f5fb61a47e560746d7a8d22e377ef57aa9bf5db3700d043616c503879"
+          },
+          "claimType": "descriptive",
+          "modality": "actual",
+          "polarity": "positive",
+          "evidenceIds": [
+            "ev:k02.blind.3"
+          ],
+          "statements": [
+            "JCET (Suqian) Co., Ltd. implemented PID automated temperature control upgrades"
+          ],
+          "anchors": [
+            {
+              "evidenceId": "ev:k02.blind.3",
+              "locator": {
+                "kind": "pdf",
+                "page": 43
+              },
+              "quote": "JCET (Suqian) Co., Ltd. implemented PID automated temperature control upgrades for 12 cooling tower fans in the east plant area, serving ice machines and air compressor cooling towers.",
+              "rawHash": "sha256:05a5efce897dcf9fe71bc5463cd2bb527370760be09ea662af8574130b125be0",
+              "scopeAnchor": {
+                "locator": {
+                  "kind": "pdf",
+                  "page": 103
+                },
+                "quote": "2024 Environmental, Social, and Governance (ESG) Report                                                              Appendix\nAppendix\nReporting Boundary\nThe reporting boundary of this report is defined based on the actual management scope in 2024 and is specified as follows:\n1. Consistent with the scope of consolidated financial statements: This scope covers all subsidiaries and associates included\nin the consolidated financial statements.\n2. Excluding Sondrel Semiconductor: This scope includes all subsidiaries and associates except Sondrel Semiconductor.\n3. Eight plants: This scope includes eight manufacturing plants of JCET (excluding those under construction), namely: JCET\nCo., Ltd (JCET D3), JCET (Suqian) Co., Ltd., JCET (Chuzhou) Co., Ltd., STATS ChipPAC Semiconductor (Jiangyin) Co., Ltd.,\nJiangyin JCET Advanced Packaging Co., Ltd., STATS ChipPAC Pte. Ltd., STATS ChipPAC Korea Ltd., and JCET STATS ChipPAC\nKorea Ltd.\n                                                                     Coverage Scope\n        Report Content\n                                 Consistent with the scope of          Excluding SanDisk\n                                                                                                          8 plants\n                               consolidated financial statements        Semiconductor\n                                        01 Stable and Efficient Operations\n  Corporate Governance                                      ●\n  Business Ethics                                           ●\n  Information Security                                                                     ●\n                                        02 Clean and Low-Carbon Development\n                                                                                                             ●\n  Environmental Compliance\n  Management\n  Addressing Climate Change                                                                                  ●\n                                                                                                             ●\n  Water Resource\n  Management\n                                                                                                             ●\n  Mitigating Environmental\n  Impact"
+              },
+              "textHash": "sha256:393ece6654e7091009787543bdd4514867aaac3c11a26e45bf391d23beddf1c6",
+              "boxCentipoints": [
+                8932,
+                57825,
+                34491,
+                57037
+              ]
+            }
+          ],
+          "narrativeReview": {
+            "outcome": "supported",
+            "reason": "Quote matches the claim exactly: JCET (Suqian) Co., Ltd. implemented PID automated temperature control upgrades, actual/past tense, no period asserted; the omitted details (12 cooling tower fans, east plant area, ice machines and air compressor cooling towers) narrow the application but do not change or overstate the stated action/object. Scope: JCET (Suqian) Co., Ltd. is explicitly enumerated among the eight plants inside the 2024 reporting boundary, so the site-level fact is inside the declared scope."
+          }
+        },
+        {
+          "id": "claim:factory.4d52e080e8dbc2ee06373f8fb63d0b7df4fab4ad1af52b0f5313a047a99ab6a6",
+          "enterprise": {
+            "entity_id": "ent:factory.d8150b2f5fb61a47e560746d7a8d22e377ef57aa9bf5db3700d043616c503879",
+            "name": "JCET Group",
+            "entity_type": "Enterprise"
+          },
+          "expression": {
+            "kind": "template",
+            "template_id": "reported_operational_disclosure",
+            "template_version": "1.0.0",
+            "slots": {
+              "issuer": "JCET Group",
+              "actor": "JCET",
+              "action": "incorporates green electricity",
+              "object": "its production operations",
+              "category": "reported_practice",
+              "period": "unknown",
+              "qualification": "through the development of photovoltaic power generation projects and the procurement of green electricity"
+            }
+          },
+          "scope": {
+            "reportedTime": null,
+            "enterpriseId": "ent:factory.d8150b2f5fb61a47e560746d7a8d22e377ef57aa9bf5db3700d043616c503879"
+          },
+          "claimType": "descriptive",
+          "modality": "actual",
+          "polarity": "positive",
+          "evidenceIds": [
+            "ev:k02.blind.3"
+          ],
+          "statements": [
+            "JCET incorporates green electricity its production operations (through the development of photovoltaic power generation projects and the procurement of green electricity)"
+          ],
+          "anchors": [
+            {
+              "evidenceId": "ev:k02.blind.3",
+              "locator": {
+                "kind": "pdf",
+                "page": 43
+              },
+              "quote": "JCET actively incorporates green electricity into its production operations, constantly optimizing its energy structure through the development of photovoltaic power generation projects and the procurement of green electricity.",
+              "rawHash": "sha256:05a5efce897dcf9fe71bc5463cd2bb527370760be09ea662af8574130b125be0",
+              "scopeAnchor": {
+                "quote": "2024 Environmental, Social, and Governance (ESG) Report                                                    About JCET\nAbout JCET\n           Company Profile\nJCET Group is a leading global provider of integrated circuit manufacturing and technology services, offering\na full range of one-stop chip manufacturing solutions to semiconductor customers worldwide, covering\nmicrosystem integration, design simulation, wafer probing, chip and device packaging, final testing, product\ncertification, and direct global shipment.\nJCET remains committed to its mission of “providing advanced and reliable integrated circuit back-end\nmanufacturing technology and services for a smarter world.” The Company offers a full suite of advanced and\ncomprehensive chip manufacturing technologies, including wafer-level packaging (WLP), 2.5D/3D packaging,",
+                "line": "JCET Group is a leading global provider of integrated circuit manufacturing and technology services, offering",
+                "fromColumn": 0,
+                "page": 5,
+                "shortName": "JCET",
+                "id": "operating-profile-p5",
+                "kind": "operating-profile",
+                "locator": {
+                  "kind": "pdf",
+                  "page": 5
+                }
+              },
+              "textHash": "sha256:ca2fdbc6575228b6b8ac099929f4f4b341c72119104cffbbff08f03df6431962",
+              "boxCentipoints": [
+                7108,
+                41689,
+                24136,
+                40459
+              ],
+              "attribution": {
+                "id": "doc-profile-alias-p2-JCET",
+                "kind": "document-profile-alias",
+                "alias": "JCET",
+                "locator": {
+                  "kind": "pdf",
+                  "page": 2
+                },
+                "quote": "For ease of expression and reading, JCET Group Co., Ltd. is referred to as \"JCET,\" \"the Company,\" or \"we\" in this report."
+              }
+            }
+          ],
+          "narrativeReview": {
+            "outcome": "supported",
+            "reason": "Quote states JCET actively incorporates green electricity into its production operations, constantly optimizing its energy structure via photovoltaic projects and green electricity procurement; the claim keeps actor, action, object and the means-qualification, and the modality is an ongoing actual practice, not a plan. Scope: the About JCET page establishes that \"JCET\" denotes JCET Group Co., Ltd. (attribution) and that its business includes chip and device packaging and final testing, so the group-level practice is attributable to the issuer's packaging/test operations rather than being extended to other sites or peers."
+          }
+        },
+        {
+          "id": "claim:factory.7d2ab9d1726943a093f0a972fc59bdf5edd4dc248e35cf34ac343746dbd67386",
+          "enterprise": {
+            "entity_id": "ent:factory.d8150b2f5fb61a47e560746d7a8d22e377ef57aa9bf5db3700d043616c503879",
+            "name": "JCET Group",
+            "entity_type": "Enterprise"
+          },
+          "expression": {
+            "kind": "template",
+            "template_id": "reported_operational_disclosure",
+            "template_version": "1.0.0",
+            "slots": {
+              "issuer": "JCET Group",
+              "actor": "JCET",
+              "action": "optimizing",
+              "object": "its energy structure",
+              "category": "reported_practice",
+              "period": "unknown",
+              "qualification": "through the development of photovoltaic power generation projects and the procurement of green electricity"
+            }
+          },
+          "scope": {
+            "reportedTime": null,
+            "enterpriseId": "ent:factory.d8150b2f5fb61a47e560746d7a8d22e377ef57aa9bf5db3700d043616c503879"
+          },
+          "claimType": "descriptive",
+          "modality": "actual",
+          "polarity": "positive",
+          "evidenceIds": [
+            "ev:k02.blind.3"
+          ],
+          "statements": [
+            "JCET optimizing its energy structure (through the development of photovoltaic power generation projects and the procurement of green electricity)"
+          ],
+          "anchors": [
+            {
+              "evidenceId": "ev:k02.blind.3",
+              "locator": {
+                "kind": "pdf",
+                "page": 43
+              },
+              "quote": "JCET actively incorporates green electricity into its production operations, constantly optimizing its energy structure through the development of photovoltaic power generation projects and the procurement of green electricity.",
+              "rawHash": "sha256:05a5efce897dcf9fe71bc5463cd2bb527370760be09ea662af8574130b125be0",
+              "scopeAnchor": {
+                "quote": "2024 Environmental, Social, and Governance (ESG) Report                                                    About JCET\nAbout JCET\n           Company Profile\nJCET Group is a leading global provider of integrated circuit manufacturing and technology services, offering\na full range of one-stop chip manufacturing solutions to semiconductor customers worldwide, covering\nmicrosystem integration, design simulation, wafer probing, chip and device packaging, final testing, product\ncertification, and direct global shipment.\nJCET remains committed to its mission of “providing advanced and reliable integrated circuit back-end\nmanufacturing technology and services for a smarter world.” The Company offers a full suite of advanced and\ncomprehensive chip manufacturing technologies, including wafer-level packaging (WLP), 2.5D/3D packaging,",
+                "line": "JCET Group is a leading global provider of integrated circuit manufacturing and technology services, offering",
+                "fromColumn": 0,
+                "page": 5,
+                "shortName": "JCET",
+                "id": "operating-profile-p5",
+                "kind": "operating-profile",
+                "locator": {
+                  "kind": "pdf",
+                  "page": 5
+                }
+              },
+              "textHash": "sha256:ca2fdbc6575228b6b8ac099929f4f4b341c72119104cffbbff08f03df6431962",
+              "boxCentipoints": [
+                7108,
+                41689,
+                24136,
+                40459
+              ],
+              "attribution": {
+                "id": "doc-profile-alias-p2-JCET",
+                "kind": "document-profile-alias",
+                "alias": "JCET",
+                "locator": {
+                  "kind": "pdf",
+                  "page": 2
+                },
+                "quote": "For ease of expression and reading, JCET Group Co., Ltd. is referred to as \"JCET,\" \"the Company,\" or \"we\" in this report."
+              }
+            }
+          ],
+          "narrativeReview": {
+            "outcome": "supported",
+            "reason": "The optimizing action, its object (its energy structure) and the \"through the development of photovoltaic power generation projects and the procurement of green electricity\" qualifier are all carried over from the same sentence, with present/ongoing (actual) modality and no period distortion. Scope: same About JCET page identifies JCET as JCET Group Co., Ltd. and describes its packaging and final-testing services, so the energy-structure optimization attaches to the issuer's packaging/test operations."
+          }
+        },
+        {
+          "id": "claim:factory.5f4588c03d72e79115f7104fe77588892bfd0a55537aefb6fe3a666d806afaf9",
+          "enterprise": {
+            "entity_id": "ent:factory.d8150b2f5fb61a47e560746d7a8d22e377ef57aa9bf5db3700d043616c503879",
+            "name": "JCET Group",
+            "entity_type": "Enterprise"
+          },
+          "expression": {
+            "kind": "template",
+            "template_id": "reported_operational_disclosure",
+            "template_version": "1.0.0",
+            "slots": {
+              "issuer": "JCET Group",
+              "actor": "STATS ChipPAC Pte. Ltd.",
+              "action": "Installed PV Capacity",
+              "object": "1.032 MW",
+              "category": "generic_table",
+              "period": "unknown"
+            }
+          },
+          "scope": {
+            "reportedTime": null,
+            "enterpriseId": "ent:factory.d8150b2f5fb61a47e560746d7a8d22e377ef57aa9bf5db3700d043616c503879"
+          },
+          "claimType": "descriptive",
+          "modality": "actual",
+          "polarity": "positive",
+          "modalityOfEvidence": "table",
+          "evidenceIds": [
+            "ev:k02.blind.3"
+          ],
+          "statements": [
+            "STATS ChipPAC Pte. Ltd. Installed PV Capacity 1.032 MW"
+          ],
+          "anchors": [
+            {
+              "evidenceId": "ev:k02.blind.3",
+              "locator": {
+                "kind": "pdf",
+                "page": 43
+              },
+              "quote": "1.032",
+              "rawHash": "sha256:05a5efce897dcf9fe71bc5463cd2bb527370760be09ea662af8574130b125be0",
+              "scopeAnchor": {
+                "locator": {
+                  "kind": "pdf",
+                  "page": 43
+                },
+                "quote": "2024 Environmental, Social, and Governance (ESG) Report                                         Clean and Low-Carbon Development\n      Centrifugal Compressor Heat Recovery Project\n      JCET (Chuzhou) Co., Ltd. installed water heat exchangers in the centrifugal compressor cooling system, channeling hot water\n      for air conditioning use through dedicated pipelines, thereby reducing steam consumption. This initiative recycles excess heat\n      generated during compressor operation into the air conditioning hot water system, replacing the original steam heating method.\n      This solution miti"
+              },
+              "tableIndex": 0,
+              "rowIndex": 2,
+              "colIndex": 2,
+              "rowHeader": "STATS ChipPAC Pte. Ltd.",
+              "colHeader": "Installed PV Capacity (MW)",
+              "boxCentipoints": [
+                39089,
+                54708,
+                40914,
+                55331
+              ]
+            }
+          ],
+          "tableReview": {
+            "outcome": "supported",
+            "reason": "数值 1.032 与摘录一致，列标题 Installed PV Capacity (MW) 的单位 MW 与数值相符；行标题归属 STATS ChipPAC Pte. Ltd.，位于 2024 ESG 报告“Renewable Energy Utilization”表，无跨列/跨年混用，模态为实际披露。摘录仅为单元格数值，行归属依据给定的表格坐标与行/列标题确定，未见矛盾。主体为 JCET 旗下封测（OSAT）企业，属于半导体封装测试业务范围，scopeQuote 亦确认报告主体为 JCET 集团。"
+          }
+        },
+        {
+          "id": "claim:factory.2ea7faafc6eac7a8649771ff66f2969c8b2cc6dd4538bb31563d38f1d07eae1a",
+          "enterprise": {
+            "entity_id": "ent:factory.d8150b2f5fb61a47e560746d7a8d22e377ef57aa9bf5db3700d043616c503879",
+            "name": "JCET Group",
+            "entity_type": "Enterprise"
+          },
+          "expression": {
+            "kind": "template",
+            "template_id": "reported_operational_disclosure",
+            "template_version": "1.0.0",
+            "slots": {
+              "issuer": "JCET Group",
+              "actor": "STATS ChipPAC Pte. Ltd.",
+              "action": "Power Generation",
+              "object": "124 10,000 kWh/year",
+              "category": "generic_table",
+              "period": "unknown"
+            }
+          },
+          "scope": {
+            "reportedTime": null,
+            "enterpriseId": "ent:factory.d8150b2f5fb61a47e560746d7a8d22e377ef57aa9bf5db3700d043616c503879"
+          },
+          "claimType": "descriptive",
+          "modality": "actual",
+          "polarity": "positive",
+          "modalityOfEvidence": "table",
+          "evidenceIds": [
+            "ev:k02.blind.3"
+          ],
+          "statements": [
+            "STATS ChipPAC Pte. Ltd. Power Generation 124 10,000 kWh/year"
+          ],
+          "anchors": [
+            {
+              "evidenceId": "ev:k02.blind.3",
+              "locator": {
+                "kind": "pdf",
+                "page": 43
+              },
+              "quote": "124",
+              "rawHash": "sha256:05a5efce897dcf9fe71bc5463cd2bb527370760be09ea662af8574130b125be0",
+              "scopeAnchor": {
+                "locator": {
+                  "kind": "pdf",
+                  "page": 43
+                },
+                "quote": "2024 Environmental, Social, and Governance (ESG) Report                                         Clean and Low-Carbon Development\n      Centrifugal Compressor Heat Recovery Project\n      JCET (Chuzhou) Co., Ltd. installed water heat exchangers in the centrifugal compressor cooling system, channeling hot water\n      for air conditioning use through dedicated pipelines, thereby reducing steam consumption. This initiative recycles excess heat\n      generated during compressor operation into the air conditioning hot water system, replacing the original steam heating method.\n      This solution miti"
+              },
+              "tableIndex": 0,
+              "rowIndex": 2,
+              "colIndex": 3,
+              "rowHeader": "STATS ChipPAC Pte. Ltd.",
+              "colHeader": "Power Generation (10,000 kWh/year)",
+              "boxCentipoints": [
+                43954,
+                54717,
+                45095,
+                55320
+              ]
+            }
+          ],
+          "tableReview": {
+            "outcome": "supported",
+            "reason": "数值 124 与摘录一致，列标题 Power Generation (10,000 kWh/year) 的单位与数值匹配（约 124 万 kWh/年，与 1.032 MW 装机容量的年发电量量级相容）；行归属 STATS ChipPAC Pte. Ltd.，报告为 2024 年度，无年份跨列问题，模态为实际披露。摘录仅含数值，归属由表格坐标与标题确定。主体属 JCET 封测业务范围。"
+          }
+        },
+        {
+          "id": "claim:factory.884a3fe53ce6faac31efa89bfc63accaeca6947c82c1db7b0ef1fae1791e0086",
+          "enterprise": {
+            "entity_id": "ent:factory.d8150b2f5fb61a47e560746d7a8d22e377ef57aa9bf5db3700d043616c503879",
+            "name": "JCET Group",
+            "entity_type": "Enterprise"
+          },
+          "expression": {
+            "kind": "template",
+            "template_id": "reported_operational_disclosure",
+            "template_version": "1.0.0",
+            "slots": {
+              "issuer": "JCET Group",
+              "actor": "STATS ChipPAC Pte. Ltd.",
+              "action": "Estimated Carbon Reduction",
+              "object": "543 tons of CO₂ equivalent/year",
+              "category": "generic_table",
+              "period": "unknown"
+            }
+          },
+          "scope": {
+            "reportedTime": null,
+            "enterpriseId": "ent:factory.d8150b2f5fb61a47e560746d7a8d22e377ef57aa9bf5db3700d043616c503879"
+          },
+          "claimType": "descriptive",
+          "modality": "actual",
+          "polarity": "positive",
+          "modalityOfEvidence": "table",
+          "evidenceIds": [
+            "ev:k02.blind.3"
+          ],
+          "statements": [
+            "STATS ChipPAC Pte. Ltd. Estimated Carbon Reduction 543 tons of CO₂ equivalent/year"
+          ],
+          "anchors": [
+            {
+              "evidenceId": "ev:k02.blind.3",
+              "locator": {
+                "kind": "pdf",
+                "page": 43
+              },
+              "quote": "543",
+              "rawHash": "sha256:05a5efce897dcf9fe71bc5463cd2bb527370760be09ea662af8574130b125be0",
+              "scopeAnchor": {
+                "locator": {
+                  "kind": "pdf",
+                  "page": 43
+                },
+                "quote": "2024 Environmental, Social, and Governance (ESG) Report                                         Clean and Low-Carbon Development\n      Centrifugal Compressor Heat Recovery Project\n      JCET (Chuzhou) Co., Ltd. installed water heat exchangers in the centrifugal compressor cooling system, channeling hot water\n      for air conditioning use through dedicated pipelines, thereby reducing steam consumption. This initiative recycles excess heat\n      generated during compressor operation into the air conditioning hot water system, replacing the original steam heating method.\n      This solution miti"
+              },
+              "tableIndex": 0,
+              "rowIndex": 2,
+              "colIndex": 4,
+              "rowHeader": "STATS ChipPAC Pte. Ltd.",
+              "colHeader": "Estimated Carbon Reduction (tons of CO₂ equivalent/year)",
+              "boxCentipoints": [
+                48798,
+                54728,
+                50122,
+                55331
+              ]
+            }
+          ],
+          "tableReview": {
+            "outcome": "supported",
+            "reason": "数值 543 与摘录一致，列标题 Estimated Carbon Reduction (tons of CO₂ equivalent/year) 的单位与数值相符；行归属 STATS ChipPAC Pte. Ltd.，2024 报告年度，无跨列年份混用。指标名称本身含“Estimated”，即报告期估算减排量，按报告实际披露值计，与“actual”模态之间无实质冲突（非目标/预测值）。主体属封测（OSAT）业务范围。"
+          }
+        },
+        {
+          "id": "claim:factory.c3ec499b802eca92edcea98f6768dfb91fbfc8ad9a953b01be16adae56e1c6fc",
+          "enterprise": {
+            "entity_id": "ent:factory.d8150b2f5fb61a47e560746d7a8d22e377ef57aa9bf5db3700d043616c503879",
+            "name": "JCET Group",
+            "entity_type": "Enterprise"
+          },
+          "expression": {
+            "kind": "template",
+            "template_id": "reported_operational_disclosure",
+            "template_version": "1.0.0",
+            "slots": {
+              "issuer": "JCET Group",
+              "actor": "JCET Group Co., Ltd (JCET D3)",
+              "action": "Project Status",
+              "object": "Grid-connected",
+              "category": "generic_table",
+              "period": "unknown"
+            }
+          },
+          "scope": {
+            "reportedTime": null,
+            "enterpriseId": "ent:factory.d8150b2f5fb61a47e560746d7a8d22e377ef57aa9bf5db3700d043616c503879"
+          },
+          "claimType": "descriptive",
+          "modality": "actual",
+          "polarity": "positive",
+          "modalityOfEvidence": "table",
+          "evidenceIds": [
+            "ev:k02.blind.3"
+          ],
+          "statements": [
+            "JCET Group Co., Ltd (JCET D3) Project Status Grid-connected"
+          ],
+          "anchors": [
+            {
+              "evidenceId": "ev:k02.blind.3",
+              "locator": {
+                "kind": "pdf",
+                "page": 43
+              },
+              "quote": "Grid-connected",
+              "rawHash": "sha256:05a5efce897dcf9fe71bc5463cd2bb527370760be09ea662af8574130b125be0",
+              "scopeAnchor": {
+                "locator": {
+                  "kind": "pdf",
+                  "page": 43
+                },
+                "quote": "2024 Environmental, Social, and Governance (ESG) Report                                         Clean and Low-Carbon Development\n      Centrifugal Compressor Heat Recovery Project\n      JCET (Chuzhou) Co., Ltd. installed water heat exchangers in the centrifugal compressor cooling system, channeling hot water\n      for air conditioning use through dedicated pipelines, thereby reducing steam consumption. This initiative recycles excess heat\n      generated during compressor operation into the air conditioning hot water system, replacing the original steam heating method.\n      This solution miti"
+              },
+              "tableIndex": 0,
+              "rowIndex": 3,
+              "colIndex": 1,
+              "rowHeader": "JCET Group Co., Ltd (JCET D3)",
+              "colHeader": "Project Status",
+              "boxCentipoints": [
+                27857,
+                57327,
+                33080,
+                57947
+              ]
+            }
+          ],
+          "tableReview": {
+            "outcome": "supported",
+            "reason": "单元格文本 Grid-connected 与摘录一致，Project Status 列无数值单位问题；行标题为 JCET Group Co., Ltd (JCET D3)，D3 为 JCET 封测厂区，2024 报告期内状态为已并网，模态为实际状态，无年份错配。摘录仅含状态词，行归属由表格坐标与行标题确定。主体属半导体封装测试业务范围。"
+          }
+        },
+        {
+          "id": "claim:factory.6661c9458ed6d63a32853732f9a770d4b9bc91f115a6e2729c08cd146dc74565",
+          "enterprise": {
+            "entity_id": "ent:factory.d8150b2f5fb61a47e560746d7a8d22e377ef57aa9bf5db3700d043616c503879",
+            "name": "JCET Group",
+            "entity_type": "Enterprise"
+          },
+          "expression": {
+            "kind": "template",
+            "template_id": "reported_operational_disclosure",
+            "template_version": "1.0.0",
+            "slots": {
+              "issuer": "JCET Group",
+              "actor": "STATS ChipPAC Semiconductor (Jiangyin) Co., Ltd.",
+              "action": "Project Status",
+              "object": "Grid-connected",
+              "category": "generic_table",
+              "period": "unknown"
+            }
+          },
+          "scope": {
+            "reportedTime": null,
+            "enterpriseId": "ent:factory.d8150b2f5fb61a47e560746d7a8d22e377ef57aa9bf5db3700d043616c503879"
+          },
+          "claimType": "descriptive",
+          "modality": "actual",
+          "polarity": "positive",
+          "modalityOfEvidence": "table",
+          "evidenceIds": [
+            "ev:k02.blind.3"
+          ],
+          "statements": [
+            "STATS ChipPAC Semiconductor (Jiangyin) Co., Ltd. Project Status Grid-connected"
+          ],
+          "anchors": [
+            {
+              "evidenceId": "ev:k02.blind.3",
+              "locator": {
+                "kind": "pdf",
+                "page": 43
+              },
+              "quote": "STATS ChipPAC Semiconductor (Jiangyin) Co., Ltd. | Grid-connected",
+              "rawHash": "sha256:05a5efce897dcf9fe71bc5463cd2bb527370760be09ea662af8574130b125be0",
+              "scopeAnchor": {
+                "locator": {
+                  "kind": "pdf",
+                  "page": 43
+                },
+                "quote": "2024 Environmental, Social, and Governance (ESG) Report                                         Clean and Low-Carbon Development\n      Centrifugal Compressor Heat Recovery Project\n      JCET (Chuzhou) Co., Ltd. installed water heat exchangers in the centrifugal compressor cooling system, channeling hot water\n      for air conditioning use through dedicated pipelines, thereby reducing steam consumption. This initiative recycles excess heat\n      generated during compressor operation into the air conditioning hot water system, replacing the original steam heating method.\n      This solution miti"
+              },
+              "tableIndex": 0,
+              "rowIndex": 4,
+              "colIndex": 1,
+              "rowHeader": "STATS ChipPAC Semiconductor (Jiangyin) Co., Ltd.",
+              "colHeader": "Project Status",
+              "boxCentipoints": [
+                27857,
+                57327,
+                33080,
+                57947
+              ]
+            }
+          ],
+          "tableReview": {
+            "outcome": "supported",
+            "reason": "摘录同时包含行标题 STATS ChipPAC Semiconductor (Jiangyin) Co., Ltd. 与单元格值 Grid-connected，主体归属与 Project Status 状态均直接可核；无数值单位问题，2024 报告期实际状态，无跨列年份混用。该江阴主体为 JCET 旗下封装测试企业，属于目标封测业务范围。"
+          }
+        },
+        {
+          "id": "claim:factory.3cec84ecf4f2b6540517aa70c5196962252b97cf29dd52d3e521a9a9624bbd4a",
+          "enterprise": {
+            "entity_id": "ent:factory.d8150b2f5fb61a47e560746d7a8d22e377ef57aa9bf5db3700d043616c503879",
+            "name": "JCET Group",
+            "entity_type": "Enterprise"
+          },
+          "expression": {
+            "kind": "template",
+            "template_id": "reported_operational_disclosure",
+            "template_version": "1.0.0",
+            "slots": {
+              "issuer": "JCET Group",
+              "actor": "Jiangyin JCET Advanced Packaging Co., Ltd.",
+              "action": "Project Status",
+              "object": "Grid-connected",
+              "category": "generic_table",
+              "period": "unknown"
+            }
+          },
+          "scope": {
+            "reportedTime": null,
+            "enterpriseId": "ent:factory.d8150b2f5fb61a47e560746d7a8d22e377ef57aa9bf5db3700d043616c503879"
+          },
+          "claimType": "descriptive",
+          "modality": "actual",
+          "polarity": "positive",
+          "modalityOfEvidence": "table",
+          "evidenceIds": [
+            "ev:k02.blind.3"
+          ],
+          "statements": [
+            "Jiangyin JCET Advanced Packaging Co., Ltd. Project Status Grid-connected"
+          ],
+          "anchors": [
+            {
+              "evidenceId": "ev:k02.blind.3",
+              "locator": {
+                "kind": "pdf",
+                "page": 43
+              },
+              "quote": "Jiangyin JCET Advanced Packaging Co., Ltd. | Grid-connected",
+              "rawHash": "sha256:05a5efce897dcf9fe71bc5463cd2bb527370760be09ea662af8574130b125be0",
+              "scopeAnchor": {
+                "locator": {
+                  "kind": "pdf",
+                  "page": 43
+                },
+                "quote": "Renewable Energy Utilization Jiangyin JCET Advanced Packaging Co., Ltd. Grid-connected"
+              },
+              "tableIndex": 0,
+              "rowIndex": 5,
+              "colIndex": 1,
+              "rowHeader": "Jiangyin JCET Advanced Packaging Co., Ltd.",
+              "colHeader": "Project Status",
+              "boxCentipoints": [
+                27857,
+                57327,
+                33080,
+                57947
+              ]
+            }
+          ],
+          "tableReview": {
+            "outcome": "supported",
+            "reason": "The cell is transcribed faithfully: rowHeader \"Jiangyin JCET Advanced Packaging Co., Ltd.\", colHeader \"Project Status\", cellText \"Grid-connected\", with the quote being the row/column intersection; it is a qualitative status field so empty unit/period and modality actual are consistent, and no year comparison is implied. Scope is satisfied because the subject entity's own name carries the scope term \"Advanced Packaging\" (and packaging/JCET) and the row sits in JCET's own ESG renewable-energy table, placing the grid-connected PV project within the semiconductor packaging and testing management boundary. Caveat: the scopeQuote is circular (it merely restates the table row), so the scope finding rests on the entity designation rather than on independent descriptive text."
+          }
+        },
+        {
+          "id": "claim:factory.857439aa983d5f0ac46583bc68ad57e2b387a28ef29a9dae456d8393a7708156",
+          "enterprise": {
+            "entity_id": "ent:factory.d8150b2f5fb61a47e560746d7a8d22e377ef57aa9bf5db3700d043616c503879",
+            "name": "JCET Group",
+            "entity_type": "Enterprise"
+          },
+          "expression": {
+            "kind": "template",
+            "template_id": "reported_operational_disclosure",
+            "template_version": "1.0.0",
+            "slots": {
+              "issuer": "JCET Group",
+              "actor": "STATS ChipPAC Korea Ltd. (JCET STATS ChipPAC Korea Ltd.)",
+              "action": "Power Generation",
+              "object": "1,231.7 10,000 kWh/year",
+              "category": "generic_table",
+              "period": "unknown"
+            }
+          },
+          "scope": {
+            "reportedTime": null,
+            "enterpriseId": "ent:factory.d8150b2f5fb61a47e560746d7a8d22e377ef57aa9bf5db3700d043616c503879"
+          },
+          "claimType": "descriptive",
+          "modality": "actual",
+          "polarity": "positive",
+          "modalityOfEvidence": "table",
+          "evidenceIds": [
+            "ev:k02.blind.3"
+          ],
+          "statements": [
+            "STATS ChipPAC Korea Ltd. (JCET STATS ChipPAC Korea Ltd.) Power Generation 1,231.7 10,000 kWh/year"
+          ],
+          "anchors": [
+            {
+              "evidenceId": "ev:k02.blind.3",
+              "locator": {
+                "kind": "pdf",
+                "page": 43
+              },
+              "quote": "1,231.7",
+              "rawHash": "sha256:05a5efce897dcf9fe71bc5463cd2bb527370760be09ea662af8574130b125be0",
+              "scopeAnchor": {
+                "locator": {
+                  "kind": "pdf",
+                  "page": 43
+                },
+                "quote": "2024 Environmental, Social, and Governance (ESG) Report                                         Clean and Low-Carbon Development\n      Centrifugal Compressor Heat Recovery Project\n      JCET (Chuzhou) Co., Ltd. installed water heat exchangers in the centrifugal compressor cooling system, channeling hot water\n      for air conditioning use through dedicated pipelines, thereby reducing steam consumption. This initiative recycles excess heat\n      generated during compressor operation into the air conditioning hot water system, replacing the original steam heating method.\n      This solution miti"
+              },
+              "tableIndex": 0,
+              "rowIndex": 7,
+              "colIndex": 3,
+              "rowHeader": "STATS ChipPAC Korea Ltd. JCET STATS ChipPAC Korea Ltd.",
+              "colHeader": "Power Generation (10,000 kWh/year)",
+              "boxCentipoints": [
+                43388,
+                67704,
+                45656,
+                68403
+              ]
+            }
+          ],
+          "tableReview": {
+            "outcome": "supported",
+            "reason": "Table title \"Renewable Energy Utilization\", row header \"STATS ChipPAC Korea Ltd. / JCET STATS ChipPAC Korea Ltd.\" and column header \"Power Generation (10,000 kWh/year)\" are reproduced in subject (STATS ChipPAC Korea Ltd. (JCET STATS ChipPAC Korea Ltd.)), attribute (Power Generation) and unit (10,000 kWh/year); cellText and quote both read \"1,231.7\", so the value is faithful with no cross-column mixing. Modality is stated as actual, consistent with a metered generation figure (no \"estimated\"/\"target\" marker in the column header). Caveat: period is left empty — the table itself carries no year label (only the 2024 ESG report title in the scopeQuote), so no year is asserted and none is contradicted; the omission should be noted rather than treated as an error. Scope: the subject is JCET's Korean subsidiary STATS ChipPAC Korea, a semiconductor assembly/packaging-and-test (OSAT) operation covered by the JCET Group ESG report identified in the scopeQuote, so the metric is operational data of an in-scope 封测 entity."
+          }
+        }
+      ]
+    }
+  ]
+}

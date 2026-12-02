@@ -24,17 +24,17 @@ export function addScope(db, scopeId = 'scope:s1', dimensions = {}, { workspaceI
 }
 
 export function addClaim(db, claimId, {
-  workspaceId = WS, revision = 1, lifecycle = 'verified', claimType = 'descriptive',
+  workspaceId = WS, revision = 1, lifecycle = 'verified', claimType = 'descriptive', polarity = 'positive',
   causal = false, derivationMethod = 'direct_extraction', derivation = {}, expression = { text: '生产计划 排产 交付' },
   scopeId = 'scope:s1', maturity = 'K2', dependencyHash = sha(`dep:${claimId}:${revision}`), publishedInReleaseId = null,
 } = {}) {
   const basis = claimType === 'normative' ? JSON.stringify({ basis: 'fixture' }) : null
   db.prepare(`INSERT INTO claims(claim_id,workspace_id,revision,claim_type,polarity,modality,scope_id,derivation_method,causal_claim,created_at,updated_at,lifecycle_status,maturity,published_in_release_id) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)`)
-    .run(claimId, workspaceId, revision, claimType, 'positive', 'actual', scopeId, derivationMethod, causal ? 1 : 0, T0, T0, lifecycle, maturity, publishedInReleaseId)
+    .run(claimId, workspaceId, revision, claimType, polarity, 'actual', scopeId, derivationMethod, causal ? 1 : 0, T0, T0, lifecycle, maturity, publishedInReleaseId)
   for (let r = 1; r <= revision; r++) {
     const dep = r === revision ? dependencyHash : sha(`dep:${claimId}:${r}`)
     db.prepare(`INSERT INTO claim_revisions(claim_id,revision,workspace_id,claim_type,expression_json,polarity,modality,scope_id,causal_claim,derivation_json,lifecycle_json,normative_basis_json,content_hash,ontology_version,predicate_registry_version,dependency_hash,recorded_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`)
-      .run(claimId, r, workspaceId, claimType, JSON.stringify(expression), 'positive', 'actual', scopeId, causal ? 1 : 0,
+      .run(claimId, r, workspaceId, claimType, JSON.stringify(expression), polarity, 'actual', scopeId, causal ? 1 : 0,
         JSON.stringify(derivation), '{}', basis, sha(`${claimId}:${r}`), '1.0.0', '1.2.0', dep, T0)
   }
   return { claimId, revision, dependencyHash }

@@ -1,0 +1,13 @@
+[
+  {
+    "evidenceId": "ev:draft:d505e58414c43f7b2150b720e800b0b69a712cc3faf0f3e72041d61df5a05155",
+    "locator": {
+      "kind": "pdf",
+      "page": 38
+    },
+    "rawHash": "sha256:742440c99e7224b688106544c049c5925f3ed9296e6a9101b7b7c717075c4251",
+    "rawVerified": true,
+    "parsedVerified": true,
+    "quoteVerified": true
+  }
+]

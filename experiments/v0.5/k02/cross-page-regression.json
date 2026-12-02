@@ -1,0 +1,68 @@
+{
+  "mode": "known_cross_page_failure_regression",
+  "compiledSha256": "9c5e3cdb24602bfad8f2311b3804181b63e3889ab19adaa296556e3a109536ed",
+  "blindPagesSha256": "f160f2d5ee683a0225a49dd482e9c3bdc3b9b0cb39731181cbcbd3bcee0c6e60",
+  "pages": [
+    {
+      "file": "kulicke.pdf",
+      "page": 4,
+      "labelCount": 18,
+      "previousCandidates": 0,
+      "candidates": 2,
+      "deferred": 10,
+      "error": null,
+      "verifiedBridges": 0,
+      "bridgePages": []
+    },
+    {
+      "file": "kulicke.pdf",
+      "page": 44,
+      "labelCount": 34,
+      "previousCandidates": 0,
+      "candidates": 3,
+      "deferred": 32,
+      "error": null,
+      "verifiedBridges": 3,
+      "bridgePages": [
+        4,
+        13
+      ]
+    },
+    {
+      "file": "indie.pdf",
+      "page": 91,
+      "labelCount": 0,
+      "previousCandidates": 0,
+      "candidates": 0,
+      "deferred": 4,
+      "error": null,
+      "verifiedBridges": 0,
+      "bridgePages": []
+    },
+    {
+      "file": "powertech.pdf",
+      "page": 91,
+      "labelCount": 33,
+      "previousCandidates": 20,
+      "candidates": 21,
+      "deferred": 5,
+      "error": null,
+      "verifiedBridges": 0,
+      "bridgePages": []
+    },
+    {
+      "file": "mpi.pdf",
+      "page": 37,
+      "labelCount": 47,
+      "previousCandidates": 0,
+      "candidates": 3,
+      "deferred": 17,
+      "error": null,
+      "verifiedBridges": 3,
+      "bridgePages": [
+        4
+      ]
+    }
+  ],
+  "modelCalls": 7
+}

@@ -1,0 +1,2346 @@
+{
+  "goldSha256": "c62d159546423d9694220260cda85add62d627bbfa4cd43e30fa64caf3228925",
+  "sealedOutputSha256": "8377621cdbfaf8b9bba8aadbbfcfbcce2fe46739a624332e94b22503d0b3f4b9",
+  "releaseSample": [],
+  "labelModalities": [
+    {
+      "goldRef": [
+        "jcet.pdf",
+        "b:7:A01"
+      ],
+      "medium": "narrative"
+    },
+    {
+      "goldRef": [
+        "jcet.pdf",
+        "a:7:A02"
+      ],
+      "medium": "narrative"
+    },
+    {
+      "goldRef": [
+        "jcet.pdf",
+        "b:7:A03"
+      ],
+      "medium": "narrative"
+    },
+    {
+      "goldRef": [
+        "jcet.pdf",
+        "a:7:A04"
+      ],
+      "medium": "narrative"
+    },
+    {
+      "goldRef": [
+        "jcet.pdf",
+        "b:7:A05"
+      ],
+      "medium": "narrative"
+    },
+    {
+      "goldRef": [
+        "jcet.pdf",
+        "b:7:A06"
+      ],
+      "medium": "narrative"
+    },
+    {
+      "goldRef": [
+        "jcet.pdf",
+        "a:7:A07"
+      ],
+      "medium": "narrative"
+    },
+    {
+      "goldRef": [
+        "jcet.pdf",
+        "b:7:A08"
+      ],
+      "medium": "narrative"
+    },
+    {
+      "goldRef": [
+        "jcet.pdf",
+        "b:7:A09"
+      ],
+      "medium": "narrative"
+    },
+    {
+      "goldRef": [
+        "jcet.pdf",
+        "b:43:A01"
+      ],
+      "medium": "narrative"
+    },
+    {
+      "goldRef": [
+        "jcet.pdf",
+        "a:43:A02"
+      ],
+      "medium": "narrative"
+    },
+    {
+      "goldRef": [
+        "jcet.pdf",
+        "a:43:A03"
+      ],
+      "medium": "narrative"
+    },
+    {
+      "goldRef": [
+        "jcet.pdf",
+        "b:43:A05"
+      ],
+      "medium": "narrative"
+    },
+    {
+      "goldRef": [
+        "jcet.pdf",
+        "a:43:A05"
+      ],
+      "medium": "narrative"
+    },
+    {
+      "goldRef": [
+        "jcet.pdf",
+        "a:43:A06"
+      ],
+      "medium": "narrative"
+    },
+    {
+      "goldRef": [
+        "jcet.pdf",
+        "b:43:A09"
+      ],
+      "medium": "narrative"
+    },
+    {
+      "goldRef": [
+        "jcet.pdf",
+        "a:43:A08"
+      ],
+      "medium": "narrative"
+    },
+    {
+      "goldRef": [
+        "jcet.pdf",
+        "a:43:A14"
+      ],
+      "medium": "table"
+    },
+    {
+      "goldRef": [
+        "jcet.pdf",
+        "b:43:A18"
+      ],
+      "medium": "table"
+    },
+    {
+      "goldRef": [
+        "jcet.pdf",
+        "a:43:A16"
+      ],
+      "medium": "table"
+    },
+    {
+      "goldRef": [
+        "jcet.pdf",
+        "a:43:A17"
+      ],
+      "medium": "table"
+    },
+    {
+      "goldRef": [
+        "jcet.pdf",
+        "a:43:A18"
+      ],
+      "medium": "table"
+    },
+    {
+      "goldRef": [
+        "jcet.pdf",
+        "a:43:A19"
+      ],
+      "medium": "table"
+    },
+    {
+      "goldRef": [
+        "jcet.pdf",
+        "a:43:A20"
+      ],
+      "medium": "table"
+    },
+    {
+      "goldRef": [
+        "jcet.pdf",
+        "a:43:A21"
+      ],
+      "medium": "table"
+    },
+    {
+      "goldRef": [
+        "jcet.pdf",
+        "a:43:A22"
+      ],
+      "medium": "table"
+    },
+    {
+      "goldRef": [
+        "jcet.pdf",
+        "a:43:A23"
+      ],
+      "medium": "table"
+    },
+    {
+      "goldRef": [
+        "jcet.pdf",
+        "a:43:A24"
+      ],
+      "medium": "table"
+    },
+    {
+      "goldRef": [
+        "jcet.pdf",
+        "a:43:A25"
+      ],
+      "medium": "table"
+    },
+    {
+      "goldRef": [
+        "jcet.pdf",
+        "a:43:A26"
+      ],
+      "medium": "table"
+    },
+    {
+      "goldRef": [
+        "jcet.pdf",
+        "a:43:A27"
+      ],
+      "medium": "table"
+    },
+    {
+      "goldRef": [
+        "jcet.pdf",
+        "a:43:A28"
+      ],
+      "medium": "table"
+    },
+    {
+      "goldRef": [
+        "jcet.pdf",
+        "a:43:A29"
+      ],
+      "medium": "table"
+    },
+    {
+      "goldRef": [
+        "jcet.pdf",
+        "a:43:A30"
+      ],
+      "medium": "table"
+    },
+    {
+      "goldRef": [
+        "jcet.pdf",
+        "a:43:A31"
+      ],
+      "medium": "table"
+    },
+    {
+      "goldRef": [
+        "jcet.pdf",
+        "b:43:A35"
+      ],
+      "medium": "table"
+    },
+    {
+      "goldRef": [
+        "jcet.pdf",
+        "b:43:A36"
+      ],
+      "medium": "table"
+    },
+    {
+      "goldRef": [
+        "jcet.pdf",
+        "b:43:A37"
+      ],
+      "medium": "table"
+    },
+    {
+      "goldRef": [
+        "jcet.pdf",
+        "b:43:A04"
+      ],
+      "medium": "narrative"
+    },
+    {
+      "goldRef": [
+        "jcet.pdf",
+        "b:43:A06"
+      ],
+      "medium": "narrative"
+    },
+    {
+      "goldRef": [
+        "jcet.pdf",
+        "b:43:A12"
+      ],
+      "medium": "narrative"
+    },
+    {
+      "goldRef": [
+        "jcet.pdf",
+        "b:55:A01"
+      ],
+      "medium": "narrative"
+    },
+    {
+      "goldRef": [
+        "jcet.pdf",
+        "b:55:A02"
+      ],
+      "medium": "narrative"
+    },
+    {
+      "goldRef": [
+        "jcet.pdf",
+        "b:55:A03"
+      ],
+      "medium": "narrative"
+    },
+    {
+      "goldRef": [
+        "jcet.pdf",
+        "b:55:A06"
+      ],
+      "medium": "narrative"
+    },
+    {
+      "goldRef": [
+        "jcet.pdf",
+        "b:55:A07"
+      ],
+      "medium": "narrative"
+    },
+    {
+      "goldRef": [
+        "jcet.pdf",
+        "b:55:A08"
+      ],
+      "medium": "narrative"
+    },
+    {
+      "goldRef": [
+        "jcet.pdf",
+        "b:55:A09"
+      ],
+      "medium": "narrative"
+    },
+    {
+      "goldRef": [
+        "jcet.pdf",
+        "b:55:A13"
+      ],
+      "medium": "narrative"
+    },
+    {
+      "goldRef": [
+        "jcet.pdf",
+        "b:55:A14"
+      ],
+      "medium": "narrative"
+    },
+    {
+      "goldRef": [
+        "jcet.pdf",
+        "a:55:A14"
+      ],
+      "medium": "narrative"
+    },
+    {
+      "goldRef": [
+        "jcet.pdf",
+        "b:55:A17"
+      ],
+      "medium": "narrative"
+    },
+    {
+      "goldRef": [
+        "jcet.pdf",
+        "b:55:A19"
+      ],
+      "medium": "table"
+    },
+    {
+      "goldRef": [
+        "jcet.pdf",
+        "b:55:A20"
+      ],
+      "medium": "table"
+    },
+    {
+      "goldRef": [
+        "jcet.pdf",
+        "a:55:A22"
+      ],
+      "medium": "table"
+    },
+    {
+      "goldRef": [
+        "jcet.pdf",
+        "a:55:A23"
+      ],
+      "medium": "table"
+    },
+    {
+      "goldRef": [
+        "jcet.pdf",
+        "b:55:A24"
+      ],
+      "medium": "table"
+    },
+    {
+      "goldRef": [
+        "jcet.pdf",
+        "b:55:A25"
+      ],
+      "medium": "table"
+    },
+    {
+      "goldRef": [
+        "jcet.pdf",
+        "a:55:A26"
+      ],
+      "medium": "table"
+    },
+    {
+      "goldRef": [
+        "jcet.pdf",
+        "a:55:A28"
+      ],
+      "medium": "table"
+    },
+    {
+      "goldRef": [
+        "jcet.pdf",
+        "b:55:A04"
+      ],
+      "medium": "narrative"
+    },
+    {
+      "goldRef": [
+        "jcet.pdf",
+        "b:55:A26"
+      ],
+      "medium": "table"
+    },
+    {
+      "goldRef": [
+        "utac.pdf",
+        "a:29:A01"
+      ],
+      "medium": "narrative"
+    },
+    {
+      "goldRef": [
+        "utac.pdf",
+        "b:29:A02"
+      ],
+      "medium": "narrative"
+    },
+    {
+      "goldRef": [
+        "utac.pdf",
+        "a:29:A03"
+      ],
+      "medium": "narrative"
+    },
+    {
+      "goldRef": [
+        "utac.pdf",
+        "a:29:A04"
+      ],
+      "medium": "narrative"
+    },
+    {
+      "goldRef": [
+        "utac.pdf",
+        "a:29:A05"
+      ],
+      "medium": "narrative"
+    },
+    {
+      "goldRef": [
+        "utac.pdf",
+        "b:29:A06"
+      ],
+      "medium": "narrative"
+    },
+    {
+      "goldRef": [
+        "utac.pdf",
+        "a:29:A07"
+      ],
+      "medium": "narrative"
+    },
+    {
+      "goldRef": [
+        "utac.pdf",
+        "a:29:A08"
+      ],
+      "medium": "narrative"
+    },
+    {
+      "goldRef": [
+        "utac.pdf",
+        "a:29:A09"
+      ],
+      "medium": "narrative"
+    },
+    {
+      "goldRef": [
+        "utac.pdf",
+        "a:29:A10"
+      ],
+      "medium": "narrative"
+    },
+    {
+      "goldRef": [
+        "utac.pdf",
+        "a:29:A11"
+      ],
+      "medium": "table"
+    },
+    {
+      "goldRef": [
+        "utac.pdf",
+        "a:29:A12"
+      ],
+      "medium": "table"
+    },
+    {
+      "goldRef": [
+        "utac.pdf",
+        "a:29:A13"
+      ],
+      "medium": "table"
+    },
+    {
+      "goldRef": [
+        "utac.pdf",
+        "a:29:A14"
+      ],
+      "medium": "table"
+    },
+    {
+      "goldRef": [
+        "utac.pdf",
+        "a:29:A15"
+      ],
+      "medium": "table"
+    },
+    {
+      "goldRef": [
+        "utac.pdf",
+        "a:29:A16"
+      ],
+      "medium": "table"
+    },
+    {
+      "goldRef": [
+        "utac.pdf",
+        "a:29:A17"
+      ],
+      "medium": "table"
+    },
+    {
+      "goldRef": [
+        "utac.pdf",
+        "a:29:A18"
+      ],
+      "medium": "table"
+    },
+    {
+      "goldRef": [
+        "utac.pdf",
+        "a:29:A19"
+      ],
+      "medium": "table"
+    },
+    {
+      "goldRef": [
+        "utac.pdf",
+        "a:29:A20"
+      ],
+      "medium": "table"
+    },
+    {
+      "goldRef": [
+        "utac.pdf",
+        "a:29:A21"
+      ],
+      "medium": "table"
+    },
+    {
+      "goldRef": [
+        "utac.pdf",
+        "a:29:A22"
+      ],
+      "medium": "table"
+    },
+    {
+      "goldRef": [
+        "utac.pdf",
+        "a:29:A23"
+      ],
+      "medium": "table"
+    },
+    {
+      "goldRef": [
+        "utac.pdf",
+        "a:29:A24"
+      ],
+      "medium": "table"
+    },
+    {
+      "goldRef": [
+        "utac.pdf",
+        "a:29:A25"
+      ],
+      "medium": "table"
+    },
+    {
+      "goldRef": [
+        "utac.pdf",
+        "a:29:A26"
+      ],
+      "medium": "table"
+    },
+    {
+      "goldRef": [
+        "utac.pdf",
+        "a:29:A27"
+      ],
+      "medium": "table"
+    },
+    {
+      "goldRef": [
+        "utac.pdf",
+        "a:29:A28"
+      ],
+      "medium": "table"
+    },
+    {
+      "goldRef": [
+        "utac.pdf",
+        "a:29:A29"
+      ],
+      "medium": "table"
+    },
+    {
+      "goldRef": [
+        "utac.pdf",
+        "a:29:A30"
+      ],
+      "medium": "table"
+    },
+    {
+      "goldRef": [
+        "utac.pdf",
+        "a:40:A01"
+      ],
+      "medium": "table"
+    },
+    {
+      "goldRef": [
+        "utac.pdf",
+        "a:40:A02"
+      ],
+      "medium": "table"
+    },
+    {
+      "goldRef": [
+        "utac.pdf",
+        "a:40:A03"
+      ],
+      "medium": "table"
+    },
+    {
+      "goldRef": [
+        "utac.pdf",
+        "a:40:A04"
+      ],
+      "medium": "table"
+    },
+    {
+      "goldRef": [
+        "utac.pdf",
+        "a:40:A05"
+      ],
+      "medium": "table"
+    },
+    {
+      "goldRef": [
+        "utac.pdf",
+        "a:40:A06"
+      ],
+      "medium": "table"
+    },
+    {
+      "goldRef": [
+        "utac.pdf",
+        "a:40:A07"
+      ],
+      "medium": "table"
+    },
+    {
+      "goldRef": [
+        "utac.pdf",
+        "a:40:A08"
+      ],
+      "medium": "table"
+    },
+    {
+      "goldRef": [
+        "utac.pdf",
+        "a:70:A01"
+      ],
+      "medium": "narrative"
+    },
+    {
+      "goldRef": [
+        "utac.pdf",
+        "a:70:A02"
+      ],
+      "medium": "narrative"
+    },
+    {
+      "goldRef": [
+        "utac.pdf",
+        "a:70:A03"
+      ],
+      "medium": "narrative"
+    },
+    {
+      "goldRef": [
+        "utac.pdf",
+        "a:70:A04"
+      ],
+      "medium": "narrative"
+    },
+    {
+      "goldRef": [
+        "utac.pdf",
+        "a:70:A05"
+      ],
+      "medium": "narrative"
+    },
+    {
+      "goldRef": [
+        "utac.pdf",
+        "a:70:A06"
+      ],
+      "medium": "narrative"
+    },
+    {
+      "goldRef": [
+        "utac.pdf",
+        "a:70:A07"
+      ],
+      "medium": "narrative"
+    },
+    {
+      "goldRef": [
+        "utac.pdf",
+        "a:70:A08"
+      ],
+      "medium": "narrative"
+    },
+    {
+      "goldRef": [
+        "utac.pdf",
+        "a:70:A09"
+      ],
+      "medium": "narrative"
+    },
+    {
+      "goldRef": [
+        "shinko.pdf",
+        "a:20:A03"
+      ],
+      "medium": "table"
+    },
+    {
+      "goldRef": [
+        "unisem.pdf",
+        "b:66:A03"
+      ],
+      "medium": "narrative"
+    },
+    {
+      "goldRef": [
+        "unisem.pdf",
+        "a:66:A03"
+      ],
+      "medium": "narrative"
+    },
+    {
+      "goldRef": [
+        "unisem.pdf",
+        "a:66:A01"
+      ],
+      "medium": "narrative"
+    },
+    {
+      "goldRef": [
+        "unisem.pdf",
+        "a:66:A02"
+      ],
+      "medium": "narrative"
+    },
+    {
+      "goldRef": [
+        "unisem.pdf",
+        "a:66:A05"
+      ],
+      "medium": "narrative"
+    },
+    {
+      "goldRef": [
+        "unisem.pdf",
+        "a:66:A06"
+      ],
+      "medium": "narrative"
+    },
+    {
+      "goldRef": [
+        "unisem.pdf",
+        "a:66:A07"
+      ],
+      "medium": "narrative"
+    },
+    {
+      "goldRef": [
+        "unisem.pdf",
+        "a:66:A08"
+      ],
+      "medium": "narrative"
+    },
+    {
+      "goldRef": [
+        "unisem.pdf",
+        "a:66:A09"
+      ],
+      "medium": "narrative"
+    },
+    {
+      "goldRef": [
+        "unisem.pdf",
+        "a:66:A10"
+      ],
+      "medium": "narrative"
+    },
+    {
+      "goldRef": [
+        "unisem.pdf",
+        "a:66:A11"
+      ],
+      "medium": "narrative"
+    },
+    {
+      "goldRef": [
+        "unisem.pdf",
+        "a:66:A12"
+      ],
+      "medium": "narrative"
+    },
+    {
+      "goldRef": [
+        "unisem.pdf",
+        "a:66:A13"
+      ],
+      "medium": "narrative"
+    },
+    {
+      "goldRef": [
+        "unisem.pdf",
+        "a:66:A14"
+      ],
+      "medium": "narrative"
+    },
+    {
+      "goldRef": [
+        "unisem.pdf",
+        "a:66:A15"
+      ],
+      "medium": "narrative"
+    },
+    {
+      "goldRef": [
+        "unisem.pdf",
+        "a:66:A16"
+      ],
+      "medium": "narrative"
+    },
+    {
+      "goldRef": [
+        "unisem.pdf",
+        "a:66:A17"
+      ],
+      "medium": "narrative"
+    },
+    {
+      "goldRef": [
+        "unisem.pdf",
+        "a:66:A18"
+      ],
+      "medium": "narrative"
+    },
+    {
+      "goldRef": [
+        "unisem.pdf",
+        "a:66:A19"
+      ],
+      "medium": "narrative"
+    },
+    {
+      "goldRef": [
+        "unisem.pdf",
+        "a:66:A20"
+      ],
+      "medium": "narrative"
+    },
+    {
+      "goldRef": [
+        "unisem.pdf",
+        "a:66:A24"
+      ],
+      "medium": "narrative"
+    },
+    {
+      "goldRef": [
+        "unisem.pdf",
+        "a:66:A25"
+      ],
+      "medium": "narrative"
+    },
+    {
+      "goldRef": [
+        "unisem.pdf",
+        "a:66:A26"
+      ],
+      "medium": "narrative"
+    },
+    {
+      "goldRef": [
+        "unisem.pdf",
+        "a:66:A04"
+      ],
+      "medium": "narrative"
+    },
+    {
+      "goldRef": [
+        "unisem.pdf",
+        "b:66:A28"
+      ],
+      "medium": "narrative"
+    },
+    {
+      "goldRef": [
+        "unisem.pdf",
+        "b:66:A18"
+      ],
+      "medium": "narrative"
+    },
+    {
+      "goldRef": [
+        "unisem.pdf",
+        "a:152:A01"
+      ],
+      "medium": "narrative"
+    },
+    {
+      "goldRef": [
+        "unisem.pdf",
+        "a:152:A02"
+      ],
+      "medium": "narrative"
+    },
+    {
+      "goldRef": [
+        "unisem.pdf",
+        "a:152:A03"
+      ],
+      "medium": "narrative"
+    },
+    {
+      "goldRef": [
+        "unisem.pdf",
+        "a:152:A04"
+      ],
+      "medium": "narrative"
+    },
+    {
+      "goldRef": [
+        "unisem.pdf",
+        "a:152:A05"
+      ],
+      "medium": "narrative"
+    },
+    {
+      "goldRef": [
+        "unisem.pdf",
+        "a:152:A06"
+      ],
+      "medium": "narrative"
+    },
+    {
+      "goldRef": [
+        "unisem.pdf",
+        "a:152:A07"
+      ],
+      "medium": "narrative"
+    },
+    {
+      "goldRef": [
+        "unisem.pdf",
+        "a:152:A08"
+      ],
+      "medium": "narrative"
+    },
+    {
+      "goldRef": [
+        "unisem.pdf",
+        "a:152:A09"
+      ],
+      "medium": "narrative"
+    },
+    {
+      "goldRef": [
+        "unisem.pdf",
+        "a:152:A10"
+      ],
+      "medium": "narrative"
+    },
+    {
+      "goldRef": [
+        "unisem.pdf",
+        "a:152:A11"
+      ],
+      "medium": "narrative"
+    },
+    {
+      "goldRef": [
+        "unisem.pdf",
+        "a:152:A12"
+      ],
+      "medium": "narrative"
+    },
+    {
+      "goldRef": [
+        "unisem.pdf",
+        "b:152:A01"
+      ],
+      "medium": "narrative"
+    },
+    {
+      "goldRef": [
+        "unisem.pdf",
+        "b:152:A11"
+      ],
+      "medium": "narrative"
+    },
+    {
+      "goldRef": [
+        "globetronics.pdf",
+        "a:23:A01"
+      ],
+      "medium": "narrative"
+    },
+    {
+      "goldRef": [
+        "globetronics.pdf",
+        "a:23:A02"
+      ],
+      "medium": "narrative"
+    },
+    {
+      "goldRef": [
+        "globetronics.pdf",
+        "a:23:A04"
+      ],
+      "medium": "narrative"
+    },
+    {
+      "goldRef": [
+        "globetronics.pdf",
+        "a:23:A05"
+      ],
+      "medium": "narrative"
+    },
+    {
+      "goldRef": [
+        "globetronics.pdf",
+        "a:23:A06"
+      ],
+      "medium": "narrative"
+    },
+    {
+      "goldRef": [
+        "globetronics.pdf",
+        "a:23:A07"
+      ],
+      "medium": "narrative"
+    },
+    {
+      "goldRef": [
+        "globetronics.pdf",
+        "a:23:A08"
+      ],
+      "medium": "narrative"
+    },
+    {
+      "goldRef": [
+        "globetronics.pdf",
+        "a:23:A09"
+      ],
+      "medium": "narrative"
+    },
+    {
+      "goldRef": [
+        "globetronics.pdf",
+        "a:23:A10"
+      ],
+      "medium": "narrative"
+    },
+    {
+      "goldRef": [
+        "globetronics.pdf",
+        "a:23:A12"
+      ],
+      "medium": "narrative"
+    },
+    {
+      "goldRef": [
+        "globetronics.pdf",
+        "a:23:A14"
+      ],
+      "medium": "narrative"
+    },
+    {
+      "goldRef": [
+        "globetronics.pdf",
+        "b:23:A15"
+      ],
+      "medium": "narrative"
+    },
+    {
+      "goldRef": [
+        "globetronics.pdf",
+        "a:23:A17"
+      ],
+      "medium": "narrative"
+    },
+    {
+      "goldRef": [
+        "globetronics.pdf",
+        "a:23:A18"
+      ],
+      "medium": "figure"
+    },
+    {
+      "goldRef": [
+        "globetronics.pdf",
+        "a:23:A19"
+      ],
+      "medium": "figure"
+    },
+    {
+      "goldRef": [
+        "globetronics.pdf",
+        "a:23:A20"
+      ],
+      "medium": "figure"
+    },
+    {
+      "goldRef": [
+        "globetronics.pdf",
+        "a:23:A21"
+      ],
+      "medium": "narrative"
+    },
+    {
+      "goldRef": [
+        "globetronics.pdf",
+        "a:23:A25"
+      ],
+      "medium": "narrative"
+    },
+    {
+      "goldRef": [
+        "globetronics.pdf",
+        "a:23:A26"
+      ],
+      "medium": "narrative"
+    },
+    {
+      "goldRef": [
+        "globetronics.pdf",
+        "a:23:A27"
+      ],
+      "medium": "narrative"
+    },
+    {
+      "goldRef": [
+        "hana.pdf",
+        "a:71:A04"
+      ],
+      "medium": "table"
+    },
+    {
+      "goldRef": [
+        "hana.pdf",
+        "a:238:A01"
+      ],
+      "medium": "table"
+    },
+    {
+      "goldRef": [
+        "hana.pdf",
+        "a:238:A02"
+      ],
+      "medium": "table"
+    },
+    {
+      "goldRef": [
+        "hana.pdf",
+        "a:238:A04"
+      ],
+      "medium": "table"
+    },
+    {
+      "goldRef": [
+        "hana.pdf",
+        "a:238:A03"
+      ],
+      "medium": "table"
+    }
+  ],
+  "decisions": [
+    {
+      "candidateRef": [
+        "unisem.pdf",
+        152,
+        "claim:factory.101e71ed108d0c34ab230803f9f605b5240f0763435a368bfee7d6be16800a42"
+      ],
+      "goldRef": [
+        "unisem.pdf",
+        "a:152:A01"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "绩效亮点第1项，FY2025实绩下降3.0%，目标下降15%。第95页限定可适用合并主体，第163页支持FY2020基期和Scope 1及2。"
+    },
+    {
+      "candidateRef": [
+        "unisem.pdf",
+        152,
+        "claim:factory.b2e111f9bffcf5eeaaa9963e62ae3b3a29a46e60eb4bec90bb803b5705801693"
+      ],
+      "goldRef": [
+        "unisem.pdf",
+        "a:152:A02"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "绩效亮点第2项，实绩上升2.8%，目标下降10%。第95页限定可适用合并主体，第160页提供FY2020基期。"
+    },
+    {
+      "candidateRef": [
+        "unisem.pdf",
+        152,
+        "claim:factory.6ee3f6c026b31c20e692ed969535f1af41255217093b065acafb30f184119364"
+      ],
+      "goldRef": [
+        "unisem.pdf",
+        "a:152:A03"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "绩效亮点第3项，实绩下降82%，超过目标降幅80%。第94页限定主要经营场址，第170页支持FY2020基期。"
+    },
+    {
+      "candidateRef": [
+        "unisem.pdf",
+        152,
+        "claim:factory.520c0456f8e36c08142375979996b7d2c9d0dec39a33ad8153fd0f8de27c28e3"
+      ],
+      "goldRef": [
+        "unisem.pdf",
+        "a:152:A04"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "绩效亮点第4项，实绩回收率65%、目标55%。第94页限定主要经营场址。"
+    },
+    {
+      "candidateRef": [
+        "unisem.pdf",
+        152,
+        "claim:factory.2b1e96a33f36b20fb40ea3a0a465fa6485eaa56af663b9f8b0552faebff151ef"
+      ],
+      "goldRef": [
+        "unisem.pdf",
+        "a:152:A05"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "绩效亮点第5项为该公司对遵守大气排放法规的披露。第94页提供报告场址范围。"
+    },
+    {
+      "candidateRef": [
+        "unisem.pdf",
+        152,
+        "claim:factory.b49c360ddf81778dab65d4da2872432f2c8c4497f56657de86f00968bc659d1a"
+      ],
+      "goldRef": [
+        "unisem.pdf",
+        "a:152:A06"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "绩效亮点第6项为该公司对遵守污水及废水排放法规的披露。第94页提供报告场址范围。"
+    },
+    {
+      "candidateRef": [
+        "unisem.pdf",
+        152,
+        "claim:factory.1a125ed0de1c744f4b75dfb4cbbf7e8c534738136ee8fdcd519dcc3757bcec16"
+      ],
+      "goldRef": [
+        "unisem.pdf",
+        "b:152:A01"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "环境导语明确采用预防性做法，应对自身运营潜在不利环境影响。"
+    },
+    {
+      "candidateRef": [
+        "unisem.pdf",
+        152,
+        "claim:factory.f9fcf22b9b11068ae4888382b9001211bb2e74c1e04d8f609959afc98cb615c6"
+      ],
+      "goldRef": [
+        "unisem.pdf",
+        "a:152:A07"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "环境管理首段说明报告涉及的全部生产场址获得ISO14001:2015认证。"
+    },
+    {
+      "candidateRef": [
+        "unisem.pdf",
+        152,
+        "claim:factory.876f49ab444eff4e57524c7807e8802b480e85bb0c9ec10b3f13d35979cfa05a"
+      ],
+      "goldRef": [
+        "unisem.pdf",
+        "a:152:A08"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "环境管理首段说明生产场址接受定期审核，保留 SAQ、VAP、客户及内部审核原列举。"
+    },
+    {
+      "candidateRef": [
+        "unisem.pdf",
+        152,
+        "claim:factory.6e3faa5047ca443bcd71eedcab107e3389fa13ac3e3e3307837d5184592b23c5"
+      ],
+      "goldRef": [
+        "unisem.pdf",
+        "a:152:A09"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "环境管理首段指出环境政策指导各场址管理和运营，并与RBA行为准则一致。"
+    },
+    {
+      "candidateRef": [
+        "unisem.pdf",
+        152,
+        "claim:factory.a95d666d0c138c2abecb46f00152f17f7cb2a4065c72e3ff0a8db9c22df3142c"
+      ],
+      "goldRef": [
+        "unisem.pdf",
+        "a:152:A10"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "环境管理第3段明确由相应环境工作委员会监督本场址的环境管理和绩效。"
+    },
+    {
+      "candidateRef": [
+        "unisem.pdf",
+        152,
+        "claim:factory.5b4af17f032139edb7d97da925a8a33bfdb471aa1ea3b95646201211c5da0d46"
+      ],
+      "goldRef": [
+        "unisem.pdf",
+        "a:152:A11"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "环境管理第3段中评估方为场址工作委员会，评估对象为环境绩效。"
+    },
+    {
+      "candidateRef": [
+        "unisem.pdf",
+        152,
+        "claim:factory.9a3f6992d6363c62c1a308736186d4a717fb258295a84dc4f7ac353f36f00175"
+      ],
+      "goldRef": [
+        "unisem.pdf",
+        "a:152:A12"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "环境管理第3段中环境绩效每年通过ESG委员会报董事会，保留报告频次和路径。"
+    },
+    {
+      "candidateRef": [
+        "unisem.pdf",
+        66,
+        "claim:factory.a0f0cb44f625e5d6f994ba1b116b23689bf9530db170c17318ddf2dcde3570b0"
+      ],
+      "goldRef": [
+        "unisem.pdf",
+        "a:66:A10"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "原件第66页战略重点A第4段及物理坐标复开。原句明确公司正在逐步从 Simpang Pulai 工厂向 Gopeng 转移生产，保留由持续工序认证支持的限定。原句未列转移的起止时间。报告第54页支持发行人封测业务归属。"
+    },
+    {
+      "candidateRef": [
+        "utac.pdf",
+        70,
+        "claim:factory.daa4f495f63aa4a5f52aebd2b84c171427bb49f28eeb0b9af0c46257dff2f77f"
+      ],
+      "goldRef": [
+        "utac.pdf",
+        "a:70:A01"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "第70页左栏同一培训项的原文明确包含“Covers fundamental safety rules, emergency evacuation procedures, and corporate EHS policy”；第69页提供泰国、新加坡、中国、印度尼西亚的报告生产场址范围。"
+    },
+    {
+      "candidateRef": [
+        "utac.pdf",
+        70,
+        "claim:factory.f3061ff15e297e4253cf01c3ac74882c735a0f8d2c80525f04252ec5fb7057e5"
+      ],
+      "goldRef": [
+        "utac.pdf",
+        "a:70:A02"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "第70页左栏同一培训项的原文明确包含“Dedicated training programs to align external partners with UTAC safety protocols before work commences”；第69页提供泰国、新加坡、中国、印度尼西亚的报告生产场址范围。"
+    },
+    {
+      "candidateRef": [
+        "utac.pdf",
+        70,
+        "claim:factory.1e2ec437331fc6f04e67343bd85ff8d136393de86b47dff9e37549a9cbd342a7"
+      ],
+      "goldRef": [
+        "utac.pdf",
+        "a:70:A03"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "第70页左栏同一培训项的原文明确包含“All new hires and contractors are informed of their right to refuse unsafe work during initial orientation”；第69页提供泰国、新加坡、中国、印度尼西亚的报告生产场址范围。"
+    },
+    {
+      "candidateRef": [
+        "utac.pdf",
+        70,
+        "claim:factory.4eaf1ceb25d7d25bff9d0acace4b5fecc90c47cf680f1e373227781bae398a2b"
+      ],
+      "goldRef": [
+        "utac.pdf",
+        "a:70:A04"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "第70页右栏同一培训项的原文明确包含“Role-specific instruction based on the hazard profile of each workstation”；第69页提供泰国、新加坡、中国、印度尼西亚的报告生产场址范围。"
+    },
+    {
+      "candidateRef": [
+        "utac.pdf",
+        70,
+        "claim:factory.044b8a518ee7c5af8021cda2d10a29d6a554701b92262004e28559d947d89b58"
+      ],
+      "goldRef": [
+        "utac.pdf",
+        "a:70:A05"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "第70页右栏同一培训项的原文明确包含“Handling, storage, and emergency response for hazardous substances”；第69页提供泰国、新加坡、中国、印度尼西亚的报告生产场址范围。"
+    },
+    {
+      "candidateRef": [
+        "utac.pdf",
+        70,
+        "claim:factory.ce02140a7a20d86109d85472cd28fe1dae4a7c9e93a7ad49b6bb106248ffa171"
+      ],
+      "goldRef": [
+        "utac.pdf",
+        "a:70:A06"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "第70页右栏同一培训项的原文明确包含“Safe operation and interaction with production equipment”；第69页提供泰国、新加坡、中国、印度尼西亚的报告生产场址范围。"
+    },
+    {
+      "candidateRef": [
+        "utac.pdf",
+        70,
+        "claim:factory.d7fc1d1060a37f37c1f702dc2e2561d8e773380dd2b1d764d47e8d3d8307d48e"
+      ],
+      "goldRef": [
+        "utac.pdf",
+        "a:70:A07"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "第70页右栏同一培训项的原文明确包含“Required for maintenance personnel”；第69页提供泰国、新加坡、中国、印度尼西亚的报告生产场址范围。"
+    },
+    {
+      "candidateRef": [
+        "utac.pdf",
+        70,
+        "claim:factory.8f1fa38a3d39600e9587408ebd3c33d9adf49476a72765bac1c4e8bf5406a990"
+      ],
+      "goldRef": [
+        "utac.pdf",
+        "a:70:A08"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "第70页右栏同一培训项的原文明确包含“managed through the PTW system”；第69页提供泰国、新加坡、中国、印度尼西亚的报告生产场址范围。"
+    },
+    {
+      "candidateRef": [
+        "utac.pdf",
+        70,
+        "claim:factory.2960015945730735cdcb282a4ef3d94ec08520bb721bee2600642edbc21832ef"
+      ],
+      "goldRef": [
+        "utac.pdf",
+        "a:70:A09"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "第70页右栏同一培训项的原文明确包含“Hazard prediction methodology to build anticipatory safety awareness before tasks begin”；第69页提供泰国、新加坡、中国、印度尼西亚的报告生产场址范围。"
+    },
+    {
+      "candidateRef": [
+        "utac.pdf",
+        40,
+        "claim:factory.85623dd71230db4ed13fa98cd6cbe6ce9efbe75d0b125f71aac2cf9c358a616b"
+      ],
+      "goldRef": [
+        "utac.pdf",
+        "a:40:A01"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "保留沿海洪水仅对中国运营具有重大性的定性判断。原件第40页气候风险表洪水行右栏复开。第37页口径为报告定性情景评估。"
+    },
+    {
+      "candidateRef": [
+        "utac.pdf",
+        40,
+        "claim:factory.cce4fd56fc860a42be0588cd4f21933f08bef6de57d8673debe0d051208f09ff"
+      ],
+      "goldRef": [
+        "utac.pdf",
+        "a:40:A02"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "保留河流洪水对中国和泰国运营具有重大性的定性判断。原件第40页气候风险表洪水行右栏复开。第37页口径为报告定性情景评估。"
+    },
+    {
+      "candidateRef": [
+        "utac.pdf",
+        40,
+        "claim:factory.9d9a0faaa29538cc63b099c9ae84a4490d82d67b7f59078073e32fdd1b1c26d7"
+      ],
+      "goldRef": [
+        "utac.pdf",
+        "a:40:A03"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "骤发洪水对所有评估范围内场址有风险，第37页提供四国现场范围。原件第40页气候风险表洪水行右栏复开。第37页口径为报告定性情景评估。"
+    },
+    {
+      "candidateRef": [
+        "utac.pdf",
+        40,
+        "claim:factory.14094dd4ba17b8f31b7e6ae06854c10e6361e4db55a631a532a740abe917fabb"
+      ],
+      "goldRef": [
+        "utac.pdf",
+        "a:40:A06"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "保留洪水严重性和可能性随时间增加的展望及高低排放条件差异。原件第40页气候风险表洪水行右栏复开。第37页口径为报告定性情景评估。"
+    },
+    {
+      "candidateRef": [
+        "utac.pdf",
+        40,
+        "claim:factory.c8160579b1a803199bec2a58a932a368d982425ba0a57359c44f0f5beb9b0e09"
+      ],
+      "goldRef": [
+        "utac.pdf",
+        "a:40:A07"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "保留骤发及河流洪水在所评估的所有未来时段有重大影响的展望。原文措辞有语法缺损，从承接上句的范围理解。原件第40页气候风险表洪水行右栏复开。第37页口径为报告定性情景评估。"
+    },
+    {
+      "candidateRef": [
+        "utac.pdf",
+        40,
+        "claim:factory.37037d967bc571f7269ce2239511d9b099fec32e08010750de60c5554c84ceac"
+      ],
+      "goldRef": [
+        "utac.pdf",
+        "a:40:A08"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "保留沿海洪水影响预计仅在中长期显现的限制。原件第40页气候风险表洪水行右栏复开。第37页口径为报告定性情景评估。"
+    },
+    {
+      "candidateRef": [
+        "hana.pdf",
+        238,
+        "claim:factory.5c68c82a87c4782560f7c7b8f647f6a18b6589fcdba2a5e1f1ee0e1f25a1537c"
+      ],
+      "goldRef": [
+        "hana.pdf",
+        "a:238:A03"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "执行副总裁与半导体业务首席运营官为同一高管表同一行列示的兼任角色。复开物理页 238 名册、页 1 封面与页 33 封测业务；2025 为披露年，29 Apr 2022 单列为首次任命日，候选未设定各岗位生效时间。"
+    },
+    {
+      "candidateRef": [
+        "hana.pdf",
+        238,
+        "claim:factory.78ace8293b811f16398b8123c3c225c7e43d4b7be58fd88f9056807bfd2d26eb"
+      ],
+      "goldRef": [
+        "hana.pdf",
+        "a:238:A01"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "完整保留半导体业务限定。复开物理页 238 名册、页 1 封面与页 33 封测业务；2025 为披露年，29 Apr 2022 单列为首次任命日，候选未设定各岗位生效时间。"
+    },
+    {
+      "candidateRef": [
+        "hana.pdf",
+        238,
+        "claim:factory.7eab03d29c2f6e62ef75bfbb56f464f7251db9822b806217bd669ca1f85f4a62"
+      ],
+      "goldRef": [
+        "hana.pdf",
+        "a:238:A02"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "首席营销官与半导体业务首席运营官为同一高管表同一行列示的兼任角色。复开物理页 238 名册、页 1 封面与页 33 封测业务；2025 为披露年，29 Apr 2022 单列为首次任命日，候选未设定各岗位生效时间。"
+    },
+    {
+      "candidateRef": [
+        "hana.pdf",
+        238,
+        "claim:factory.ca1fbcf4bf15cfce67b12bef1ab3f5ffae7d02dd1256e4a4ea4bf7b0681e2a1a"
+      ],
+      "goldRef": [
+        "hana.pdf",
+        "a:238:A04"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "四项均为同一人的已披露个人专长，主体与右栏原文一致。复开物理页 238 名册、页 1 封面与页 33 封测业务；2025 为披露年，29 Apr 2022 单列为首次任命日，候选未设定各岗位生效时间。"
+    },
+    {
+      "candidateRef": [
+        "jcet.pdf",
+        7,
+        "claim:factory.c1b07b54a633c1605389bb95a0fb9c5263d8878b995237ef928834f36210b954"
+      ],
+      "goldRef": null,
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "物理页 7 的 2024 年 5 月段称 STATS ChipPAC Semiconductor (Jiangyin) Co., Ltd. 为 JCET 子公司，页 5 验证 JCET Group 是所指发行人。该月限定获证事件而非子公司关系的生效，在结构中仍为未知时点。旧标签 a:7:A07 记录获证的两款产品，未单列组织归属。"
+    },
+    {
+      "candidateRef": [
+        "jcet.pdf",
+        7,
+        "claim:factory.21a7592e6b8b81eeddc07570736b79bf1dd679fe283ef55d076be6580fc02c3e"
+      ],
+      "goldRef": null,
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "物理页 7 的 2024 年 5 月段称 Jiangyin JCET Advanced Packaging Co., Ltd. 为 JCET 子公司，页 5 验证 JCET Group 是所指发行人。该月限定获证事件而非子公司关系的生效，在结构中仍为未知时点。旧标签 a:7:A07 记录获证的两款产品，未单列组织归属。"
+    },
+    {
+      "candidateRef": [
+        "jcet.pdf",
+        55,
+        "claim:factory.eeb111c0eedf52ceac867ae541b38412e12a949bf41c24054ebf8b333c3df2d3"
+      ],
+      "goldRef": null,
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "物理页 55 同句支持专利部按月监测和按季分析两个动作及后者的分析维度，时间字段未设具体发生期。候选将两个动作编码成一个活动对象，旧基准 b:55:A06、b:55:A07 分列两个原子事实，因此该组合不计逐项召回。"
+    },
+    {
+      "candidateRef": [
+        "jcet.pdf",
+        55,
+        "claim:factory.052d0f6a8ff3343f83479964f4368284f2a4442c27e63261156594f0b3267f47"
+      ],
+      "goldRef": [
+        "jcet.pdf",
+        "b:55:A08"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "在候选所定位的物理页 55 复开引文，紧邻前句明确 the department 指长电科技专利部。候选保留监测分析前提、对齐研发与市场趋势及五个示例行业的封测技术需求。实际发生时点仍为未知。"
+    },
+    {
+      "candidateRef": [
+        "jcet.pdf",
+        55,
+        "claim:factory.bf0ef200e0d895bc098f3eaf88a73bf50a2729759261d338d87ac739efcd302f"
+      ],
+      "goldRef": [
+        "jcet.pdf",
+        "b:55:A14"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "物理页 55 原句披露中国及韩国两座主要研发中心，页 5 复开发行人名称与封测业务。候选保留两国合计、主要中心口径及未披露的设立时间，未指定各国各一座。"
+    },
+    {
+      "candidateRef": [
+        "jcet.pdf",
+        43,
+        "claim:factory.ed52fcc05a7be0e7dbbfdd9fe3e71398f5de3074394925d8292df9dcb0614386"
+      ],
+      "goldRef": [
+        "jcet.pdf",
+        "a:43:A17"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "复开物理页 43 同一 PDF 哈希、渲染哈希、表头格、数值格及站点位置。Installed PV Capacity 为 5 MW。范围为 JCET (Chuzhou) Co., Ltd. 单一站点。跨页复开第 5 页封测业务及第 6、103 页八厂边界。"
+    },
+    {
+      "candidateRef": [
+        "jcet.pdf",
+        43,
+        "claim:factory.9a4e66ba13d9e3e04cfc54d169dace8af6bfcbc441d16f70d73ab32f1db43ae8"
+      ],
+      "goldRef": [
+        "jcet.pdf",
+        "a:43:A18"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "复开物理页 43 同一 PDF 哈希、渲染哈希、表头格、数值格及站点位置。Power Generation 为 665 10,000 kWh/year。范围为 JCET (Chuzhou) Co., Ltd. 单一站点。年发电量是表列参数，未称作报告期实发。跨页复开第 5 页封测业务及第 6、103 页八厂边界。"
+    },
+    {
+      "candidateRef": [
+        "jcet.pdf",
+        43,
+        "claim:factory.baedd50fc1bb2d92d3a4bb903b7eb05d5a86d3b21ebdc1101421b6c813da8288"
+      ],
+      "goldRef": [
+        "jcet.pdf",
+        "a:43:A19"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "复开物理页 43 同一 PDF 哈希、渲染哈希、表头格、数值格及站点位置。Estimated Carbon Reduction 为 3,724 tons of CO₂ equivalent/year。范围为 JCET (Chuzhou) Co., Ltd. 单一站点。减碳项明确为估计年值。跨页复开第 5 页封测业务及第 6、103 页八厂边界。"
+    },
+    {
+      "candidateRef": [
+        "jcet.pdf",
+        43,
+        "claim:factory.13050d56efe91cb6b3e8ac000a6a386bb56820eb40cdc55ce06d85b1cfd4543c"
+      ],
+      "goldRef": [
+        "jcet.pdf",
+        "a:43:A20"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "复开物理页 43 同一 PDF 哈希、渲染哈希、表头格、数值格及站点位置。Installed PV Capacity 为 1.032 MW。范围为 STATS ChipPAC Pte. Ltd. 单一站点。跨页复开第 5 页封测业务及第 6、103 页八厂边界。"
+    },
+    {
+      "candidateRef": [
+        "jcet.pdf",
+        43,
+        "claim:factory.3d046c8cece08ee544be3751334352719822f351d3d49db9b7811d3610e87940"
+      ],
+      "goldRef": [
+        "jcet.pdf",
+        "a:43:A21"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "复开物理页 43 同一 PDF 哈希、渲染哈希、表头格、数值格及站点位置。Power Generation 为 124 10,000 kWh/year。范围为 STATS ChipPAC Pte. Ltd. 单一站点。年发电量是表列参数，未称作报告期实发。跨页复开第 5 页封测业务及第 6、103 页八厂边界。"
+    },
+    {
+      "candidateRef": [
+        "jcet.pdf",
+        43,
+        "claim:factory.8a0bc920ca474146b9d4e7b7722fe76909468ec1a4ec0c69aadae058d57cdf40"
+      ],
+      "goldRef": [
+        "jcet.pdf",
+        "a:43:A22"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "复开物理页 43 同一 PDF 哈希、渲染哈希、表头格、数值格及站点位置。Estimated Carbon Reduction 为 543 tons of CO₂ equivalent/year。范围为 STATS ChipPAC Pte. Ltd. 单一站点。减碳项明确为估计年值。跨页复开第 5 页封测业务及第 6、103 页八厂边界。"
+    },
+    {
+      "candidateRef": [
+        "jcet.pdf",
+        43,
+        "claim:factory.7cd36461b00a78c456ba604a4a639152151240ddde2c821128fa0acd9659b12c"
+      ],
+      "goldRef": [
+        "jcet.pdf",
+        "a:43:A23"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "复开物理页 43 同一 PDF 哈希、渲染哈希、表头格、数值格及站点位置。Installed PV Capacity 为 12 MW。合并行的值由JCET Group Co., Ltd (JCET D3)、STATS ChipPAC Semiconductor (Jiangyin) Co., Ltd.、Jiangyin JCET Advanced Packaging Co., Ltd.共享，未拆作各厂实绩。跨页复开第 5 页封测业务及第 6、103 页八厂边界。"
+    },
+    {
+      "candidateRef": [
+        "jcet.pdf",
+        43,
+        "claim:factory.c5d599059f6d955b6624742d6218361c300f3d2283a996fd479fbbbd7df0b692"
+      ],
+      "goldRef": [
+        "jcet.pdf",
+        "a:43:A24"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "复开物理页 43 同一 PDF 哈希、渲染哈希、表头格、数值格及站点位置。Power Generation 为 1,175.6 10,000 kWh/year。合并行的值由JCET Group Co., Ltd (JCET D3)、STATS ChipPAC Semiconductor (Jiangyin) Co., Ltd.、Jiangyin JCET Advanced Packaging Co., Ltd.共享，未拆作各厂实绩。年发电量是表列参数，未称作报告期实发。跨页复开第 5 页封测业务及第 6、103 页八厂边界。"
+    },
+    {
+      "candidateRef": [
+        "jcet.pdf",
+        43,
+        "claim:factory.22211d1d3154a48430467e80f4641493004a335f410b3def470819e716186c29"
+      ],
+      "goldRef": [
+        "jcet.pdf",
+        "a:43:A25"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "复开物理页 43 同一 PDF 哈希、渲染哈希、表头格、数值格及站点位置。Estimated Carbon Reduction 为 8,229 tons of CO₂ equivalent/year。合并行的值由JCET Group Co., Ltd (JCET D3)、STATS ChipPAC Semiconductor (Jiangyin) Co., Ltd.、Jiangyin JCET Advanced Packaging Co., Ltd.共享，未拆作各厂实绩。减碳项明确为估计年值。跨页复开第 5 页封测业务及第 6、103 页八厂边界。"
+    },
+    {
+      "candidateRef": [
+        "jcet.pdf",
+        43,
+        "claim:factory.c4e0f02c301a8b4f43c362dc66c2bf3f77f1745f4e50028b4fb6ffb578608cae"
+      ],
+      "goldRef": [
+        "jcet.pdf",
+        "a:43:A26"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "复开物理页 43 同一 PDF 哈希、渲染哈希、表头格、数值格及站点位置。Installed PV Capacity 为 11 MW。范围为 JCET (Suqian) Co., Ltd. 单一站点。原表所列宿迁项目状态为 2025 年 3 月完工。跨页复开第 5 页封测业务及第 6、103 页八厂边界。"
+    },
+    {
+      "candidateRef": [
+        "jcet.pdf",
+        43,
+        "claim:factory.3451ae5a8987c1c85fca9b51f821f1451594ebf6398d1c239ad3575d65525aaf"
+      ],
+      "goldRef": [
+        "jcet.pdf",
+        "a:43:A27"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "复开物理页 43 同一 PDF 哈希、渲染哈希、表头格、数值格及站点位置。Power Generation 为 1,009 10,000 kWh/year。范围为 JCET (Suqian) Co., Ltd. 单一站点。原表所列宿迁项目状态为 2025 年 3 月完工。年发电量是表列参数，未称作报告期实发。跨页复开第 5 页封测业务及第 6、103 页八厂边界。"
+    },
+    {
+      "candidateRef": [
+        "jcet.pdf",
+        43,
+        "claim:factory.e2de9a24cea3cdea7c149a10cf0304e67255d2911431992939363db50d94da51"
+      ],
+      "goldRef": [
+        "jcet.pdf",
+        "a:43:A28"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "复开物理页 43 同一 PDF 哈希、渲染哈希、表头格、数值格及站点位置。Estimated Carbon Reduction 为 7,063 tons of CO₂ equivalent/year。范围为 JCET (Suqian) Co., Ltd. 单一站点。原表所列宿迁项目状态为 2025 年 3 月完工。减碳项明确为估计年值。跨页复开第 5 页封测业务及第 6、103 页八厂边界。"
+    },
+    {
+      "candidateRef": [
+        "jcet.pdf",
+        43,
+        "claim:factory.69118877b181bc411cd26050d0c64ed2a40e46cee60a2142a0d923c959d100fd"
+      ],
+      "goldRef": [
+        "jcet.pdf",
+        "a:43:A29"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "复开物理页 43 同一 PDF 哈希、渲染哈希、表头格、数值格及站点位置。Installed PV Capacity 为 9.1 MW。合并行的值由STATS ChipPAC Korea Ltd.、JCET STATS ChipPAC Korea Ltd.共享，未拆作各厂实绩。两处韩国站点在建，预计 2025 年 9 月完工，候选保持预测口径。跨页复开第 5 页封测业务及第 6、103 页八厂边界。"
+    },
+    {
+      "candidateRef": [
+        "jcet.pdf",
+        43,
+        "claim:factory.c1d0103b74377bae1792c9ec40b3f061517df6bee0fa16f9b3cfb676dbee51f3"
+      ],
+      "goldRef": [
+        "jcet.pdf",
+        "a:43:A30"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "复开物理页 43 同一 PDF 哈希、渲染哈希、表头格、数值格及站点位置。Power Generation 为 1,231.7 10,000 kWh/year。合并行的值由STATS ChipPAC Korea Ltd.、JCET STATS ChipPAC Korea Ltd.共享，未拆作各厂实绩。两处韩国站点在建，预计 2025 年 9 月完工，候选保持预测口径。年发电量是表列参数，未称作报告期实发。跨页复开第 5 页封测业务及第 6、103 页八厂边界。"
+    },
+    {
+      "candidateRef": [
+        "jcet.pdf",
+        43,
+        "claim:factory.8a319c8098ffec08fc4a6cd5c69dc3ad77ef37778f6f3eef3d0e33b0a20be1ae"
+      ],
+      "goldRef": [
+        "jcet.pdf",
+        "a:43:A31"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "复开物理页 43 同一 PDF 哈希、渲染哈希、表头格、数值格及站点位置。Estimated Carbon Reduction 为 5,665 tons of CO₂ equivalent/year。合并行的值由STATS ChipPAC Korea Ltd.、JCET STATS ChipPAC Korea Ltd.共享，未拆作各厂实绩。两处韩国站点在建，预计 2025 年 9 月完工，候选保持预测口径。减碳项明确为估计年值。跨页复开第 5 页封测业务及第 6、103 页八厂边界。"
+    },
+    {
+      "candidateRef": [
+        "jcet.pdf",
+        43,
+        "claim:factory.7a5208002806015b6f7e7855a0ee1d64732afd8e9ea87decc4b0048e8576c6d2"
+      ],
+      "goldRef": [
+        "jcet.pdf",
+        "b:43:A35"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "复开物理页 43 同一 PDF 哈希、渲染哈希、表头格、数值格及站点位置。Installed PV Capacity 为 38.132 MW。该值为八厂表内合计，纳入并网、已完工和仍在建项目，候选保留可能模态。跨页复开第 5 页封测业务及第 6、103 页八厂边界。"
+    },
+    {
+      "candidateRef": [
+        "jcet.pdf",
+        43,
+        "claim:factory.308d870b78467be9af1c14c126ff339bda320a3eab6465722c88c765f47316dd"
+      ],
+      "goldRef": [
+        "jcet.pdf",
+        "b:43:A36"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "复开物理页 43 同一 PDF 哈希、渲染哈希、表头格、数值格及站点位置。Power Generation 为 4,205.3 10,000 kWh/year。该值为八厂表内合计，纳入并网、已完工和仍在建项目，候选保留可能模态。年发电量是表列参数，未称作报告期实发。跨页复开第 5 页封测业务及第 6、103 页八厂边界。"
+    },
+    {
+      "candidateRef": [
+        "jcet.pdf",
+        43,
+        "claim:factory.18d1abb928c850d78d6140d99adaac387582d9bb1ab33a76bd6a8d8ec0710e86"
+      ],
+      "goldRef": [
+        "jcet.pdf",
+        "b:43:A37"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "复开物理页 43 同一 PDF 哈希、渲染哈希、表头格、数值格及站点位置。Estimated Carbon Reduction 为 25,224 tons of CO₂ equivalent/year。该值为八厂表内合计，纳入并网、已完工和仍在建项目，候选保留可能模态。减碳项明确为估计年值。跨页复开第 5 页封测业务及第 6、103 页八厂边界。"
+    },
+    {
+      "candidateRef": [
+        "globetronics.pdf",
+        23,
+        "claim:factory.193712faf8847f6717a0949a5d139f46d2ab10b220e1977271ab0e36d59e3e64"
+      ],
+      "goldRef": [
+        "globetronics.pdf",
+        "a:23:A20"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "figure",
+      "reason": "重开原件第23页图块与同行业原文；Partnership with External Technology (Start-ups and accelerators) 的引线指向 outer 圈层，候选仅陈述图内关系。"
+    },
+    {
+      "candidateRef": [
+        "globetronics.pdf",
+        23,
+        "claim:factory.3c7a9ff9eace6e3ea2dc2606c3a7fdeb50fb66a6df329f170eba9882b253ee38"
+      ],
+      "goldRef": [
+        "globetronics.pdf",
+        "a:23:A19"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "figure",
+      "reason": "重开原件第23页图块与同行业原文；POC Centres 的引线指向 middle 圈层，候选仅陈述图内关系。"
+    },
+    {
+      "candidateRef": [
+        "globetronics.pdf",
+        23,
+        "claim:factory.9d5fb8e53288d25196acb1ec5b289ad07450bf2b74d65500b9177dcd9337ef43"
+      ],
+      "goldRef": [
+        "globetronics.pdf",
+        "a:23:A18"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "figure",
+      "reason": "重开原件第23页图块与同行业原文；Organic Internal Technology Expertise 的引线指向 core 圈层，候选仅陈述图内关系。"
+    }
+  ]
+}

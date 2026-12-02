@@ -1,0 +1,56 @@
+{
+  "developmentOnly": true,
+  "file": "jcet.pdf",
+  "page": 55,
+  "inputSha256": "100fcc12a2f7c0a729b145ce4db5440fe54610f121ce98cc43e9e1405cb24faf",
+  "priorRunCompiledSha256": "6ecf0618776186263eae84e329e17e2750045158f9e2ee0bbb2b0a74e4e78e53",
+  "source": "fixed_model_output",
+  "networkCalls": 0,
+  "before": {
+    "id": "claim:factory.979b0d2aaced6a117d423e8073b5eda3d0c16172452a948979194283788c8454",
+    "scope": {
+      "enterpriseId": "ent:factory.d8150b2f5fb61a47e560746d7a8d22e377ef57aa9bf5db3700d043616c503879",
+      "reportedTime": "2024"
+    },
+    "statements": [
+      "Based on monitoring and analysis results, the Patent Department aligns R&D efforts with market trends, considering needs for advanced packaging and testing technologies in consumer electronics, automotive electronics, industrial control, cloud computing, and data centers."
+    ],
+    "evidenceIds": [
+      "ev:k02.blind.20"
+    ],
+    "scopeAnchors": [
+      {
+        "evidenceId": "ev:k02.blind.20",
+        "locator": {
+          "kind": "pdf",
+          "page": 55
+        },
+        "quote": "Based on monitoring and analysis results, the department aligns R&D efforts with market trends, considering the need for advanced packaging and testing technologies in multiple sectors such as consumer electronics, automotive electronics, industrial control, cloud computing, and data centers."
+      }
+    ]
+  },
+  "after": {
+    "id": "claim:factory.39cf456efbd74953f130ed683df3bd814604f2c5fbc593b0d16a0b361a6df01d",
+    "scope": {
+      "enterpriseId": "ent:factory.d8150b2f5fb61a47e560746d7a8d22e377ef57aa9bf5db3700d043616c503879",
+      "reportedTime": null,
+      "unresolvedTimeInDocument": "sha256:05a5efce897dcf9fe71bc5463cd2bb527370760be09ea662af8574130b125be0"
+    },
+    "statements": [
+      "Based on monitoring and analysis results, the Patent Department aligns R&D efforts with market trends, considering needs for advanced packaging and testing technologies in consumer electronics, automotive electronics, industrial control, cloud computing, and data centers."
+    ],
+    "evidenceIds": [
+      "ev:k02.blind.20"
+    ],
+    "scopeAnchors": [
+      {
+        "evidenceId": "ev:k02.blind.20",
+        "locator": {
+          "kind": "pdf",
+          "page": 55
+        },
+        "quote": "Based on monitoring and analysis results, the department aligns R&D efforts with market trends, considering the need for advanced packaging and testing technologies in multiple sectors such as consumer electronics, automotive electronics, industrial control, cloud computing, and data centers."
+      }
+    ]
+  }
+}

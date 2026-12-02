@@ -1,0 +1,318 @@
+{
+  "developmentOnly": true,
+  "reviewSha256": "ff7e7fa8659d7c007c4c01d6abe5356208935eaacdcf1023652b6feae21fa0e7",
+  "sealedOutputSha256": "f6b1848bbfa79bf2493d0d7dfc251063087aee816bbbbf40cb1fd9216641ea98",
+  "goldSha256": "c62d159546423d9694220260cda85add62d627bbfa4cd43e30fa64caf3228925",
+  "totalMissed": 114,
+  "timeoutPageMissed": 41,
+  "pages": [
+    {
+      "file": "unisem.pdf",
+      "page": 66,
+      "expected": 26,
+      "matched": 0,
+      "missed": {
+        "narrative": 26,
+        "table": 0,
+        "figure": 0
+      },
+      "unverifiedDrafts": 0,
+      "candidates": 0,
+      "modelStageError": "DEADLINE_EXCEEDED"
+    },
+    {
+      "file": "utac.pdf",
+      "page": 29,
+      "expected": 30,
+      "matched": 10,
+      "missed": {
+        "narrative": 10,
+        "table": 10,
+        "figure": 0
+      },
+      "unverifiedDrafts": 2,
+      "candidates": 10,
+      "modelStageError": null
+    },
+    {
+      "file": "globetronics.pdf",
+      "page": 23,
+      "expected": 20,
+      "matched": 0,
+      "missed": {
+        "narrative": 17,
+        "table": 0,
+        "figure": 3
+      },
+      "unverifiedDrafts": 0,
+      "candidates": 0,
+      "modelStageError": null
+    },
+    {
+      "file": "jcet.pdf",
+      "page": 55,
+      "expected": 21,
+      "matched": 1,
+      "missed": {
+        "narrative": 11,
+        "table": 9,
+        "figure": 0
+      },
+      "unverifiedDrafts": 2,
+      "candidates": 2,
+      "modelStageError": null
+    },
+    {
+      "file": "jcet.pdf",
+      "page": 43,
+      "expected": 32,
+      "matched": 18,
+      "missed": {
+        "narrative": 11,
+        "table": 3,
+        "figure": 0
+      },
+      "unverifiedDrafts": 0,
+      "candidates": 18,
+      "modelStageError": "DEADLINE_EXCEEDED"
+    },
+    {
+      "file": "jcet.pdf",
+      "page": 7,
+      "expected": 9,
+      "matched": 0,
+      "missed": {
+        "narrative": 9,
+        "table": 0,
+        "figure": 0
+      },
+      "unverifiedDrafts": 1,
+      "candidates": 2,
+      "modelStageError": null
+    },
+    {
+      "file": "utac.pdf",
+      "page": 40,
+      "expected": 8,
+      "matched": 6,
+      "missed": {
+        "narrative": 0,
+        "table": 2,
+        "figure": 0
+      },
+      "unverifiedDrafts": 6,
+      "candidates": 6,
+      "modelStageError": null
+    },
+    {
+      "file": "unisem.pdf",
+      "page": 152,
+      "expected": 14,
+      "matched": 13,
+      "missed": {
+        "narrative": 1,
+        "table": 0,
+        "figure": 0
+      },
+      "unverifiedDrafts": 0,
+      "candidates": 13,
+      "modelStageError": "DEADLINE_EXCEEDED"
+    },
+    {
+      "file": "hana.pdf",
+      "page": 71,
+      "expected": 1,
+      "matched": 0,
+      "missed": {
+        "narrative": 0,
+        "table": 1,
+        "figure": 0
+      },
+      "unverifiedDrafts": 0,
+      "candidates": 0,
+      "modelStageError": null
+    },
+    {
+      "file": "shinko.pdf",
+      "page": 20,
+      "expected": 1,
+      "matched": 0,
+      "missed": {
+        "narrative": 0,
+        "table": 1,
+        "figure": 0
+      },
+      "unverifiedDrafts": 0,
+      "candidates": 0,
+      "modelStageError": null
+    },
+    {
+      "file": "unisem.pdf",
+      "page": 223,
+      "expected": 0,
+      "matched": 0,
+      "missed": {
+        "narrative": 0,
+        "table": 0,
+        "figure": 0
+      },
+      "unverifiedDrafts": 0,
+      "candidates": 0,
+      "modelStageError": null
+    },
+    {
+      "file": "utac.pdf",
+      "page": 70,
+      "expected": 9,
+      "matched": 9,
+      "missed": {
+        "narrative": 0,
+        "table": 0,
+        "figure": 0
+      },
+      "unverifiedDrafts": 0,
+      "candidates": 9,
+      "modelStageError": null
+    },
+    {
+      "file": "inari.pdf",
+      "page": 231,
+      "expected": 0,
+      "matched": 0,
+      "missed": {
+        "narrative": 0,
+        "table": 0,
+        "figure": 0
+      },
+      "unverifiedDrafts": 0,
+      "candidates": 0,
+      "modelStageError": null
+    },
+    {
+      "file": "inari.pdf",
+      "page": 286,
+      "expected": 0,
+      "matched": 0,
+      "missed": {
+        "narrative": 0,
+        "table": 0,
+        "figure": 0
+      },
+      "unverifiedDrafts": 0,
+      "candidates": 0,
+      "modelStageError": null
+    },
+    {
+      "file": "inari.pdf",
+      "page": 180,
+      "expected": 0,
+      "matched": 0,
+      "missed": {
+        "narrative": 0,
+        "table": 0,
+        "figure": 0
+      },
+      "unverifiedDrafts": 0,
+      "candidates": 0,
+      "modelStageError": null
+    },
+    {
+      "file": "globetronics.pdf",
+      "page": 73,
+      "expected": 0,
+      "matched": 0,
+      "missed": {
+        "narrative": 0,
+        "table": 0,
+        "figure": 0
+      },
+      "unverifiedDrafts": 0,
+      "candidates": 0,
+      "modelStageError": "DEADLINE_EXCEEDED"
+    },
+    {
+      "file": "globetronics.pdf",
+      "page": 96,
+      "expected": 0,
+      "matched": 0,
+      "missed": {
+        "narrative": 0,
+        "table": 0,
+        "figure": 0
+      },
+      "unverifiedDrafts": 0,
+      "candidates": 0,
+      "modelStageError": null
+    },
+    {
+      "file": "hana.pdf",
+      "page": 238,
+      "expected": 4,
+      "matched": 4,
+      "missed": {
+        "narrative": 0,
+        "table": 0,
+        "figure": 0
+      },
+      "unverifiedDrafts": 4,
+      "candidates": 4,
+      "modelStageError": null
+    },
+    {
+      "file": "hana.pdf",
+      "page": 172,
+      "expected": 0,
+      "matched": 0,
+      "missed": {
+        "narrative": 0,
+        "table": 0,
+        "figure": 0
+      },
+      "unverifiedDrafts": 0,
+      "candidates": 0,
+      "modelStageError": null
+    },
+    {
+      "file": "shinko.pdf",
+      "page": 92,
+      "expected": 0,
+      "matched": 0,
+      "missed": {
+        "narrative": 0,
+        "table": 0,
+        "figure": 0
+      },
+      "unverifiedDrafts": 0,
+      "candidates": 0,
+      "modelStageError": null
+    },
+    {
+      "file": "shinko.pdf",
+      "page": 99,
+      "expected": 0,
+      "matched": 0,
+      "missed": {
+        "narrative": 0,
+        "table": 0,
+        "figure": 0
+      },
+      "unverifiedDrafts": 0,
+      "candidates": 0,
+      "modelStageError": null
+    },
+    {
+      "file": "tonghsing.pdf",
+      "page": 115,
+      "expected": 0,
+      "matched": 0,
+      "missed": {
+        "narrative": 0,
+        "table": 0,
+        "figure": 0
+      },
+      "unverifiedDrafts": 0,
+      "candidates": 0,
+      "modelStageError": null
+    }
+  ]
+}

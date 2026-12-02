@@ -1,0 +1,83 @@
+{
+  "batch": "k02-development-three-primitives-22page",
+  "developmentOnly": true,
+  "sealedOutputSha256": "50aa822b4b56bc1c78ad3ff7736191f469a7af710fdb9de4b070cc682388f3bb",
+  "goldSha256": "c62d159546423d9694220260cda85add62d627bbfa4cd43e30fa64caf3228925",
+  "totalGold": 175,
+  "totalCandidates": 161,
+  "candidatesCorrectAllDimensions": 127,
+  "uniqueGoldMatched": 51,
+  "recallRate": 0.2914,
+  "seriousErrors": 20,
+  "byMedium": {
+    "narrative": {
+      "uniqueGoldMatched": 17,
+      "goldTotal": 108
+    },
+    "table": {
+      "uniqueGoldMatched": 31,
+      "goldTotal": 64
+    },
+    "figure": {
+      "uniqueGoldMatched": 3,
+      "goldTotal": 3
+    }
+  },
+  "byFile": {
+    "jcet.pdf": {
+      "goldTotal": 62,
+      "candidatesCount": 17,
+      "uniqueGoldMatched": 13,
+      "seriousErrors": 0
+    },
+    "utac.pdf": {
+      "goldTotal": 47,
+      "candidatesCount": 25,
+      "uniqueGoldMatched": 23,
+      "seriousErrors": 0
+    },
+    "unisem.pdf": {
+      "goldTotal": 40,
+      "candidatesCount": 35,
+      "uniqueGoldMatched": 6,
+      "seriousErrors": 6
+    },
+    "globetronics.pdf": {
+      "goldTotal": 20,
+      "candidatesCount": 28,
+      "uniqueGoldMatched": 7,
+      "seriousErrors": 14
+    },
+    "hana.pdf": {
+      "goldTotal": 5,
+      "candidatesCount": 54,
+      "uniqueGoldMatched": 2,
+      "seriousErrors": 0
+    },
+    "shinko.pdf": {
+      "goldTotal": 1,
+      "candidatesCount": 2,
+      "uniqueGoldMatched": 0,
+      "seriousErrors": 0
+    },
+    "inari.pdf": {
+      "goldTotal": 0,
+      "candidatesCount": 0,
+      "uniqueGoldMatched": 0,
+      "seriousErrors": 0
+    },
+    "tonghsing.pdf": {
+      "goldTotal": 0,
+      "candidatesCount": 0,
+      "uniqueGoldMatched": 0,
+      "seriousErrors": 0
+    }
+  },
+  "comparisonVsBatchedBaseline": {
+    "baselineScoreFile": "experiments/v0.5/k02/holdout-02/unified-development-batched-narrative-score.json",
+    "baselineUniqueGoldMatched": 74,
+    "baselineRecallRate": 0.4229,
+    "baselineSeriousErrors": 0,
+    "deltaUniqueGoldMatched": -23
+  }
+}

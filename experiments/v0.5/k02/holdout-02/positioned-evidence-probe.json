@@ -1,0 +1,404 @@
+{
+  "stage": "known-source geometry probe",
+  "coordinateSystem": "PDF points or pixels from 72 dpi raster, origin at top left",
+  "positionedTextBlocks": {
+    "jcet:43": {
+      "pdfSha256": "05a5efce897dcf9fe71bc5463cd2bb527370760be09ea662af8574130b125be0",
+      "blocks": [
+        {
+          "block": 6,
+          "boxPts": [
+            84.63,
+            257.77,
+            359.25,
+            338.38
+          ],
+          "matchingTerms": [
+            "21,000"
+          ],
+          "lines": [
+            "JCET (Suqian) Co., Ltd. implemented PID automated temperature control upgrades",
+            "for 12 cooling tower fans in the east plant area, serving ice machines and air",
+            "compressor cooling towers. This enhancement enables automatic water temperature",
+            "adjustment, minimizing equipment abnormalities and fan power waste caused by",
+            "delayed temperature adjustments due to significant temperature variations. The",
+            "upgrade reduces cooling tower fan power consumption and enhances refrigeration",
+            "machine operational stability, resulting in electricity savings of approximately 21,000",
+            "kWh per month."
+          ]
+        },
+        {
+          "block": 8,
+          "boxPts": [
+            402.48,
+            306.36,
+            485.47,
+            335.53
+          ],
+          "matchingTerms": [
+            "18.1029"
+          ],
+          "lines": [
+            "18.1029"
+          ]
+        },
+        {
+          "block": 24,
+          "boxPts": [
+            433.66,
+            593.2,
+            456.77,
+            603.81
+          ],
+          "matchingTerms": [
+            "1,175.6"
+          ],
+          "lines": [
+            "1,175.6"
+          ]
+        },
+        {
+          "block": 25,
+          "boxPts": [
+            484.12,
+            593.2,
+            505.05,
+            603.81
+          ],
+          "matchingTerms": [
+            "8,229"
+          ],
+          "lines": [
+            "8,229"
+          ]
+        }
+      ]
+    },
+    "jcet:7": {
+      "pdfSha256": "05a5efce897dcf9fe71bc5463cd2bb527370760be09ea662af8574130b125be0",
+      "blocks": [
+        {
+          "block": 5,
+          "boxPts": [
+            87.13,
+            223.44,
+            179.38,
+            240.68
+          ],
+          "matchingTerms": [
+            "February"
+          ],
+          "lines": [
+            "February 2024"
+          ]
+        },
+        {
+          "block": 6,
+          "boxPts": [
+            70.3,
+            260.27,
+            507.85,
+            320.88
+          ],
+          "matchingTerms": [
+            "4.4",
+            "February"
+          ],
+          "lines": [
+            "Following approval by the Company's 8th Board of Directors' 4th meeting and the 2024 First Extraordinary General",
+            "Meeting of Shareholders, our subsidiary JCET Automotive Electronics (Shanghai) Co., Ltd. secured an RMB 4.4",
+            "billion investment from the National Integrated Circuit Industry Investment Fund (Phase II), Shanghai State-owned",
+            "Assets Operation Co., Ltd., and Shanghai Integrated Circuit Industry Investment Fund (Phase II). The capital increase",
+            "agreement, effective February 5, 2024, supports JCET's initiative to establish its first state-of-the-art automotive-",
+            "grade chip smart manufacturing and lean production flagship facility."
+          ]
+        }
+      ]
+    },
+    "hana:238": {
+      "pdfSha256": "9eef1a59e1e02d734a454b329c59affd1cc8e3d1d1051229ab1f22b26438fb73",
+      "blocks": [
+        {
+          "block": 7,
+          "boxPts": [
+            55.88,
+            113.11,
+            203.4,
+            308.87
+          ],
+          "matchingTerms": [
+            "Sanjay"
+          ],
+          "lines": [
+            "3. Mr. Sanjay Nirendra Mitra",
+            "Gender: Male",
+            "Age : 61 years",
+            "Highest level of education : Master's",
+            "degree",
+            "Study field of the highest level of",
+            "education : Engineering",
+            "Thai nationality : No",
+            "Residing in Thailand : Yes",
+            "Highest responsibility in corporate",
+            "accounting and finance : No",
+            "Accounting supervisor : No"
+          ]
+        },
+        {
+          "block": 10,
+          "boxPts": [
+            427.12,
+            113.11,
+            524.72,
+            179.27
+          ],
+          "matchingTerms": [
+            "Electronic"
+          ],
+          "lines": [
+            "Electronic Components,",
+            "Strategic Management,",
+            "Risk Management,",
+            "Leadership"
+          ]
+        },
+        {
+          "block": 14,
+          "boxPts": [
+            427.12,
+            331.96,
+            524.72,
+            398.12
+          ],
+          "matchingTerms": [
+            "Electronic"
+          ],
+          "lines": [
+            "Strategic Management,",
+            "Electronic Components,",
+            "Leadership, Risk",
+            "Management"
+          ]
+        },
+        {
+          "block": 18,
+          "boxPts": [
+            427.12,
+            550.81,
+            525.47,
+            616.97
+          ],
+          "matchingTerms": [
+            "Electronic"
+          ],
+          "lines": [
+            "Electronic Components,",
+            "Engineering, Marketing,",
+            "Corporate Management,",
+            "Strategic Management"
+          ]
+        }
+      ]
+    }
+  },
+  "diagram": {
+    "file": "globetronics.pdf",
+    "physicalPage": 23,
+    "pdfSha256": "7498b84d51f5666ad64d4d90dd9d7b7e51797901a6ff2d50164c2ad487ed69a9",
+    "renderSha256": "627fb48b9a17fdd0c3712e8d7b4fc0f762818c470ea1f31f278cf625f66801af",
+    "renderDimensionsPx": [
+      1191,
+      842
+    ],
+    "diagramRegionPts": [
+      941,
+      230,
+      1134,
+      414
+    ],
+    "labelBoxes": [
+      {
+        "boxPts": [
+          993.28,
+          232.27,
+          1081.85,
+          245.13
+        ],
+        "text": "Innovation Ecosystem"
+      },
+      {
+        "boxPts": [
+          952.58,
+          251.54,
+          1055.95,
+          262.55
+        ],
+        "text": "Partnership with External"
+      },
+      {
+        "boxPts": [
+          952.58,
+          260.54,
+          1052.35,
+          271.55
+        ],
+        "text": "(Start-ups and accelerators)"
+      },
+      {
+        "boxPts": [
+          1064.17,
+          251.54,
+          1103.74,
+          262.55
+        ],
+        "text": "Technology"
+      },
+      {
+        "boxPts": [
+          1078.41,
+          375.79,
+          1123.44,
+          386.8
+        ],
+        "text": "POC Centres"
+      },
+      {
+        "boxPts": [
+          977.53,
+          396.58,
+          1111.89,
+          407.6
+        ],
+        "text": "Organic Internal Technology Expertise"
+      }
+    ],
+    "ringColorCheck": [
+      {
+        "role": "core",
+        "pointPx": [
+          1037,
+          333
+        ],
+        "rgb": [
+          239,
+          77,
+          71
+        ]
+      },
+      {
+        "role": "middle",
+        "pointPx": [
+          1010,
+          333
+        ],
+        "rgb": [
+          237,
+          190,
+          28
+        ]
+      },
+      {
+        "role": "outer",
+        "pointPx": [
+          991,
+          333
+        ],
+        "rgb": [
+          28,
+          56,
+          111
+        ]
+      }
+    ],
+    "visualReview": [
+      {
+        "role": "core",
+        "label": "Organic Internal Technology Expertise"
+      },
+      {
+        "role": "middle",
+        "label": "POC Centres"
+      },
+      {
+        "role": "outer",
+        "label": "Partnership with External Technology (Start-ups and accelerators)"
+      }
+    ],
+    "labelsFound": 3,
+    "relationsReopenedByVisualInspection": 3,
+    "modelPair": {
+      "addedOnly": "manually selected render crop of the same diagram",
+      "cropSha256": "36b4bee594f6028425615c008a04a555f36ea2ca370e938098b78f326cb1f7a7",
+      "expectedRelations": 3,
+      "inputCropDiscoveredAutomatically": false,
+      "relationExtractionEvaluatedOnManuallySelectedCrop": true,
+      "variants": [
+        {
+          "variant": "labels",
+          "run": "/tmp/ik-v05-k02-blind.kdMkDk",
+          "model": {
+            "provider": "ali-bailian",
+            "model": "qwen4-max"
+          },
+          "inputSha256": "6b433b179fd858cdb55841ce28aac69a5e7874376d0d3053fc535ef3b96f7eb1",
+          "compiledSha256": "044f1114de3eb9971f00c617972e24d10ce231a0fe468c0dd156fd841949ff83",
+          "elapsedMs": 13498,
+          "modelDispatches": 1,
+          "tokens": 2261,
+          "matchedLabels": 0,
+          "relationProposals": [
+            {
+              "zone": "core",
+              "label": "",
+              "evidence": "输入仅为扁平文本清单（Innovation Ecosystem / Partnership with External (Start-ups and accelerators) / Technology / POC Centres / Organic Internal Technology Expertise），未提供同心圆图形、引线或任何坐标/层圈位置信息，无法在输入中复开指向 core 圈的引线证据。虽然按语义可猜测 'Organic Internal Technology Expertise' 属内圈，但这只是推断而非材料中的位置证据。缺少：原图（含各圈与标签之间的引线或标签在圈内的排布）。"
+            },
+            {
+              "zone": "middle",
+              "label": "",
+              "evidence": "输入中没有任何标注中层圆环的引线或位置信息；且 'Technology' 与 'POC Centres' 在文本中分行出现，无法确认它们是同一标签 'Technology POC Centres' 还是两个独立标签，更无法核实其是否连接 middle 圈。缺少：原图中 middle 环的引线端点或标签嵌入位置，以及 'Technology'/'POC Centres' 的原始排版关系。"
+            },
+            {
+              "zone": "outer",
+              "label": "",
+              "evidence": "输入不含图形或坐标，无法复开指向最外圈的引线；'Partnership with External (Start-ups and accelerators)' 仅在文本序列中排在前列，文本顺序不能证明其对应 outer 圈（可能是阅读顺序、图例列表顺序等）。缺少：原图中 outer 圈与该标签之间的引线或外圈位置标注。"
+            }
+          ],
+          "compiledCandidates": 0
+        },
+        {
+          "variant": "diagram",
+          "run": "/tmp/ik-v05-k02-blind.7sA9Vs",
+          "model": {
+            "provider": "ali-bailian",
+            "model": "qwen4-max"
+          },
+          "inputSha256": "6b433b179fd858cdb55841ce28aac69a5e7874376d0d3053fc535ef3b96f7eb1",
+          "compiledSha256": "6e80dd922451a7b4482355a47513cac4bc32d58b1a7cb0f8c8ca86f1e938b35a",
+          "elapsedMs": 9087,
+          "modelDispatches": 1,
+          "tokens": 2581,
+          "matchedLabels": 3,
+          "relationProposals": [
+            {
+              "zone": "core",
+              "label": "Organic Internal Technology Expertise",
+              "evidence": "图中最内层为红色实心圆（中心约 x=290, y=310）。一条红色引线从红色圆心下缘（约 y=365）垂直向下穿过黄色环和蓝色环，直达图底部约 y=490 处的红色文字标签 'Organic Internal Technology Expertise'（约 y=510）。引线颜色与核心圆及标签文字颜色一致（红色），可在原图沿 x≈290 的垂直线复开验证。"
+            },
+            {
+              "zone": "middle",
+              "label": "POC Centres",
+              "evidence": "中间层为黄色圆环（外径约 x=180–397）。一条黄色引线从黄色环右缘（约 x=397, y=330）水平向右延伸至约 x=487，再垂直向下至约 y=435，指向右下方黄色文字标签 'POC Centres'（约 x=410–545, y=445）。引线与黄色环及标签同为黄色，可在原图沿 y≈330 的水平线段复开验证。"
+            },
+            {
+              "zone": "outer",
+              "label": "Partnership with External Technology (Start-ups and accelerators)",
+              "evidence": "最外层为深蓝色圆环。一条深蓝色引线从左上角标签 'Partnership with External Technology (Start-ups and accelerators)'（约 y=75–115）下方约 x=90 处垂直向下至约 y=330，再水平向右接入蓝色外环左缘（约 x=115, y=330）。引线颜色与外环及标签文字一致（深蓝），可在原图沿 x≈90 的垂直线段复开验证。"
+            }
+          ],
+          "compiledCandidates": 0
+        }
+      ]
+    },
+    "productionPipelineRelationshipExtractionEvaluated": false
+  }
+}

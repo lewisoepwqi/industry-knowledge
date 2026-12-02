@@ -1,0 +1,45 @@
+{
+  "developmentOnly": true,
+  "initial": {
+    "workspaceId": "workspace:reference-v04",
+    "taskId": "task:k03.development.next",
+    "runId": "run:k03.development.next",
+    "mode": "continuous",
+    "basisReleaseId": "release:workspacereferencev04.r3",
+    "previousRunId": "run:m3.t2.context.hybrid",
+    "replayed": false,
+    "stagingSha256": "cb8ba1c12e27dce249bca6ff138242cf6fcd7edcf6f4560a9b0d336b9bd00113"
+  },
+  "repeat": {
+    "workspaceId": "workspace:reference-v04",
+    "taskId": "task:k03.development.next",
+    "runId": "run:k03.development.next",
+    "mode": "continuous",
+    "basisReleaseId": "release:workspacereferencev04.r3",
+    "previousRunId": "run:m3.t2.context.hybrid",
+    "replayed": true,
+    "stagingSha256": "cb8ba1c12e27dce249bca6ff138242cf6fcd7edcf6f4560a9b0d336b9bd00113"
+  },
+  "isolated": {
+    "workspaceId": "workspace:k03.development.isolated",
+    "taskId": "task:k03.development.next",
+    "runId": "run:k03.development.next",
+    "mode": "isolated",
+    "basisReleaseId": "release:genesis",
+    "previousRunId": null,
+    "replayed": false,
+    "stagingSha256": "d00128c994bd042ea36c1e555aadc583e64e457fb6311d604fc38fd2bf750e53"
+  },
+  "versions": {
+    "ontologyVersion": "1.0.0",
+    "predicateRegistryVersion": "1.2.0",
+    "policyVersion": "policy:reference-v04-disclosure"
+  },
+  "controlVersions": {
+    "ontologyVersion": "1.0.0",
+    "predicateRegistryVersion": "1.2.0",
+    "policyVersion": "policy:reference-v04-disclosure"
+  },
+  "additionalReleases": 0,
+  "isolatedReleases": 1
+}

@@ -1,0 +1,371 @@
+{
+  "errors": {},
+  "plan": {
+    "inputHash": "sha256:ff6a4fe8658b78bbd665bdce33d90e4e612a951399302a3f5a8ffd7d8bd94b3b",
+    "topic": "系统研究半导体封装测试行业的经营原型、价值链与业务能力、流程、组织职能、岗位与人员能力",
+    "scope": {
+      "industry_ids": [
+        "industry:semiconductor-packaging-test"
+      ],
+      "as_of": "2026-12-01"
+    },
+    "budget": {
+      "max_units": 9,
+      "max_search_calls": 2,
+      "max_fetch_attempts": 2,
+      "max_agent_invocations": 2,
+      "max_model_calls": 4
+    },
+    "baseReleaseId": "release:genesis",
+    "taskId": "task:k01",
+    "revision": 1,
+    "eligibility": {},
+    "sourcePolicy": "policy:default",
+    "reviewPolicy": "policy:default",
+    "slots": [
+      {
+        "domain": "行业环境与经营逻辑",
+        "question": "全球 OSAT（委外封测）的经营原型是什么：收入与利润主要由哪些变量驱动（产能利用率、代工费单价、折旧与资本开支强度、产品组合）？ASE、Amkor、长电科技 2021–2025 年的产能利用率、资本开支/营收、毛利率与折旧占营业成本比各是多少？",
+        "query": "(\"outsourced semiconductor assembly and test\" OR OSAT) (\"business model\" OR \"capacity utilization\" OR capex OR depreciation) ASE Amkor 10-K 20-F 2024 2025 gross margin; 长电科技 通富微电 年报 产能利用率 资本开支 毛利率",
+        "sourceStrategy": "一手优先：ASE 20-F、Amkor 10-K（SEC EDGAR）、长电科技/通富微电/华天科技年报与业绩说明会材料、法说会简报；行业口径用 TrendForce、Yole、SEMI、DigiTimes。排除券商摘要、无年份/无口径的自媒体测算；同一指标须两家以上独立来源或公司原文+行业机构交叉。",
+        "acceptance": "至少 2 家上市 OSAT 连续 3 年（2022–2024/2025）的产能利用率或毛利率、折旧占营收比可交叉；能给出「材料+人工+折旧+制造费用」成本结构的量化区间；能说明代工费定价机制（季度议价/LTA/年度降本条款）与稼动率对毛利弹性的方向与量级。",
+        "counterQuestion": "若数据显示头部 OSAT 毛利率与产能利用率相关性弱、而主要由先进封装产品组合（如 ASE 的 ATM/先进封装营收占比）与客户结构决定，则「稼动率驱动的周期型代工生意」这一经营原型是否应改写为「组合升级驱动的结构性成长」？",
+        "slotId": "S-1",
+        "scope": {
+          "industry_ids": [
+            "industry:semiconductor-packaging-test"
+          ],
+          "as_of": "2026-12-01"
+        },
+        "required": true
+      },
+      {
+        "domain": "行业环境与经营逻辑",
+        "question": "封测需求结构与分工边界如何演变：2020–2026 年先进封装（2.5D/3D、CoWoS 类、Fan-Out、SiP、FCBGA）与传统打线封装在 OSAT 营收中的占比变化；Foundry（台积电）与 IDM 自封装在先进封装中的份额如何重塑 OSAT 角色；新增产能的区域分布（中国台湾、中国大陆、东南亚、美国）比例？",
+        "query": "advanced packaging market share 2025 2026 CoWoS fan-out SiP OSAT vs foundry TSMC in-house Yole TrendForce capacity expansion Penang Malaysia Vietnam Arizona OSAT",
+        "sourceStrategy": "Yole/TechInsights/TrendForce 公开摘要与新闻稿、SEMI World Fab Forecast 公开稿、公司投资者日与扩产公告、政策文件（CHIPS Act 奖励公告、马来西亚 NSS、越南/印度激励）。排除只讲技术概念不论产能/营收占比的科普文；口径须标注「按营收/按晶圆/按设备」中的哪一种。",
+        "acceptance": "至少给出先进封装占全球封测市场比例的 2 个独立估计（含年份与口径差异解释）；能列出前五大 OSAT 的主要基地与在建新增产能地点及投产年份；能说明 Foundry 自建先进封装对 OSAT 的替代与外溢（低阶/测试/后段）双向关系，而非单向叙事。",
+        "counterQuestion": "若先进封装的增量几乎全部由 Foundry/IDM 内部完成、OSAT 仅承接外溢的低毛利环节与测试，则「OSAT 通过先进封装实现价值跃迁」的命题是否被证伪，其成长应改由传统封装集中度提升来解释？",
+        "slotId": "S-2",
+        "scope": {
+          "industry_ids": [
+            "industry:semiconductor-packaging-test"
+          ],
+          "as_of": "2026-12-01"
+        },
+        "required": true
+      },
+      {
+        "domain": "价值链与业务能力",
+        "question": "OSAT 在半导体价值链中的位置与利润池：晶圆制造—封测—系统组装之间，封测环节的增加值占比与毛利率水平是多少；对上游（ABF 载板、引线框架、塑封料、探针卡、测试机）和下游（Fabless/IDM/EMS）的议价关系如何体现为客户集中度与账期？",
+        "query": "semiconductor value chain profit pool \"assembly and test\" value added gross margin ABF substrate probe card Advantest Teradyne customer concentration Amkor 10-K top customers 2024 2025",
+        "sourceStrategy": "公司 10-K/20-F 的客户集中度与成本明细、载板厂（Ibiden/Shinko/欣兴）与设备厂（ASMPT、Besi、Advantest、Teradyne、Disco）财报、SEMI 设备市场数据、SIA/BCG 价值链增加值研究。排除仅罗列企业名单的「产业链图谱」类内容；利润池结论必须能追到具体财报科目。",
+        "acceptance": "能量化封测环节占半导体整体增加值/营收的比例区间并注明口径；能给出 OSAT 前五大客户集中度与材料成本占营业成本比；能指出至少 2 个高集中度上游（ABF 载板、高端测试机、探针卡）及其供应商集中度证据，并说明 OSAT 的转嫁能力（涨价滞后/年降）。",
+        "counterQuestion": "若 OSAT 对上游材料设备与下游客户均无定价权、且长期 ROIC 低于 WACC，则「封测是可通过能力升级获取超额利润的环节」是否成立，还是其本质为挣加工费的资产密集型环节？",
+        "slotId": "S-3",
+        "scope": {
+          "industry_ids": [
+            "industry:semiconductor-packaging-test"
+          ],
+          "as_of": "2026-12-01"
+        },
+        "required": true
+      },
+      {
+        "domain": "价值链与业务能力",
+        "question": "头部 OSAT 的核心业务能力由哪些要素构成（wafer bumping/RDL、Flip-Chip、SiP、Fan-Out、2.5D 组装、测试程序开发与 ATE 平台覆盖、良率与交期管理），各要素的进入门槛、关键设备与材料依赖、量产成熟度（量产/送样/研发）与学习曲线指标是什么？",
+        "query": "ASE VIPack fan-out SiP bumping flip chip capability Amkor advanced packaging portfolio 2025 investor day 长电科技 XDFOI 通富微电 2.5D test program development ATE platform coverage",
+        "sourceStrategy": "公司技术白皮书/官网技术页/投资者日与法说会材料、ECTC/EPTC/IEEE 论文、专利族分析（USPTO/Espacenet 按申请人聚类）、设备商（ASMPT/Besi/Disco）的技术路线图。排除营销通稿与二手转述；每项能力须有公司原文或论文支撑量产状态。",
+        "acceptance": "至少 3 家头部 OSAT 的能力矩阵可按封装平台对齐；每项能力标注量产状态、关键设备/材料依赖与对应客户类型；能用研发费用率、专利族规模、NPI 周期（首样到量产月数）中至少 2 个指标佐证能力差异。",
+        "counterQuestion": "若封装能力实际由设备商与材料商提供、OSAT 只做工艺整合与良率爬坡，则核心竞争力是否应重新定义为「工程整合与良率学习速度」，而非「封装技术本身」？",
+        "slotId": "S-4",
+        "scope": {
+          "industry_ids": [
+            "industry:semiconductor-packaging-test"
+          ],
+          "as_of": "2026-12-01"
+        },
+        "required": true
+      },
+      {
+        "domain": "流程体系",
+        "question": "OSAT 从客户导入到量产的端到端主流程包含哪些阶段（RFQ/DFM 评审→NPI 工程批→qual/可靠性验证→pilot→ramp→量产→EOL/PCN），各阶段的关键交付物、Gate 评审判据与典型周期（NPI lead time 月数）是什么？",
+        "query": "OSAT \"new product introduction\" NPI process flow assembly test DFM review qualification first silicon pilot ramp cycle time wire bond flip chip supplier quality manual ASE Amkor",
+        "sourceStrategy": "公司公开的质量/供应商手册与 NPI 指南（ASE、Amkor 供应商质量页）、IATF16949/ISO9001 认证范围文件、JEDEC/AEC 标准、Fabless 客户供应商导入要求（AVL 审核清单）。排除泛化的「流程管理」培训文；阶段划分须有两份以上一手文件互证。",
+        "acceptance": "能给出含 ≥6 个阶段、含交付物与 gate 判据的流程骨架，并有 ≥2 个一手来源支撑；能量化 NPI 到量产的典型周期区间与判据（qual lot 数、CPK/良率门槛、PCN 通知期）；能区分「新封装平台导入」与「同平台新料号导入」两条不同路径及其周期差异。",
+        "counterQuestion": "若实际 NPI 周期主要由客户设计成熟度与设备交期决定、而非 OSAT 内部流程阶段决定，则「流程体系是交付能力核心」的判断是否被削弱，应让位于「设备与客户协同」？",
+        "slotId": "S-5",
+        "scope": {
+          "industry_ids": [
+            "industry:semiconductor-packaging-test"
+          ],
+          "as_of": "2026-12-01"
+        },
+        "required": true
+      },
+      {
+        "domain": "流程体系",
+        "question": "封装良率与品质/可靠性管理流程如何运作：SPC/PKR、良率分析（wafer map/bin map）、MRB 与 lot disposition、8D/CAR、PPAP，以及 AEC-Q100/Q101 与 JEDEC（JESD47/JESD22）可靠性认证（HTOL/THB/TC/HAST）在 OSAT 与客户之间的职责分工与数据流是怎样的？",
+        "query": "semiconductor assembly test yield management SPC \"lot disposition\" MRB 8D CAR AEC-Q100 qualification flow PPAP JEDEC JESD47 HTOL THB HAST OSAT quality manual reliability",
+        "sourceStrategy": "JEDEC/AEC 标准原文与编号、公司质量与可靠性手册、IATF 审核公开材料、良率建模学术论文、车规客户（Tier1）供应商要求文件。排除无标准编号引用的二手总结；流程描述须能对应到标准条款或手册章节。",
+        "acceptance": "能列出关键可靠性测试项目及其判据标准编号；能说明良率数据从测试机→CP/FT 数据仓库→客户报表的链路与责任方；能给出车规与消费级在认证流程上的 ≥3 项实质差异（样本量、温度等级、PPAP 要求、变更通知期）。",
+        "counterQuestion": "若车规可靠性认证实际由 IDM/Tier1 主导、OSAT 仅按标准执行测试，则「品质流程是 OSAT 差异化能力」是否只在异常响应速度与数据透明度上成立，而非标准执行本身？",
+        "slotId": "S-6",
+        "scope": {
+          "industry_ids": [
+            "industry:semiconductor-packaging-test"
+          ],
+          "as_of": "2026-12-01"
+        },
+        "required": true
+      },
+      {
+        "domain": "组织与管控",
+        "question": "头部 OSAT 的组织形态与管控机制：是按封装平台/产品线（BU）还是按厂区（site）划分损益单元；中央工程、品质、供应链与厂区制造之间的权责如何划分；集团对厂区的 KPI 体系、资本开支审批与产能/订单分配如何进行？",
+        "query": "ASE Technology organizational structure reportable segments packaging testing EMS Amkor segment reporting site plant management 长电科技 组织架构 事业部 厂区 管控 年报 分部信息",
+        "sourceStrategy": "年报分部附注与 20-F 组织架构图、公司治理报告、ESG/永续报告书中的组织与职安体系、投资者日材料；辅以招聘 JD 中的汇报线与「site/BU」表述作三角验证。排除第三方绘制的推测性组织架构图。",
+        "acceptance": "能给出 ≥2 家公司可查证的分部划分与损益口径（营收/资产/资本开支归属）；能说明 ≥3 项集团—厂区管控机制（预算与 capex 审批权限、良率/成本考核、订单与产能分配、跨厂支援）；关键组织判断有一手文件或 JD 双证。",
+        "counterQuestion": "若分部披露仅为财务合规口径（封测/材料/EMS），而实际运营是「平台×厂区」矩阵且无单一损益归属，则「按 BU 划分损益」的结论是否过度简化，管控应描述为「双轴矩阵+中央职能」？",
+        "slotId": "S-7",
+        "scope": {
+          "industry_ids": [
+            "industry:semiconductor-packaging-test"
+          ],
+          "as_of": "2026-12-01"
+        },
+        "required": true
+      },
+      {
+        "domain": "岗位与职责",
+        "question": "OSAT 工厂的关键岗位如何设置与分工：工艺（PE）、设备（EE）、测试（TE/ATE）、产品/整合（PIE）、NPI、良率、品质（QE/SQE）、生管物管，以及制造课长/领班/作业员的职责边界、汇报关系与编制比例（工程师:技术员:操作工）是多少？",
+        "query": "OSAT job description \"process engineer\" \"equipment engineer\" \"test engineer\" \"yield engineer\" NPI engineer semiconductor assembly test site headcount ratio engineer technician operator 封装 工艺工程师 职责 招聘",
+        "sourceStrategy": "公司官方招聘 JD（ASE/Amkor/长电/通富/华天官网及 104、猎聘、LinkedIn）、厂区环评/职评报告中的员工构成、产业人才报告（SEMI 人才报告、中国集成电路产业人才白皮书）。排除无来源的 JD 聚合页与薪资站推测；职责描述须来自企业官方发布。",
+        "acceptance": "能对 ≥5 个关键岗位给出一手 JD 的职责清单与任职要求（学历/经验/技能）；能给出工程师:技术员:操作工的大致比例区间及来源；能说明同一岗位在先进封装厂区与传统打线厂区的职责差异（如 TE 是否含测试程序开发）。",
+        "counterQuestion": "若 JD 显示这些岗位高度同质化、职责随订单临时调整（一人多岗、跨职能顶岗），则「稳定的岗位职责体系」是否真实存在，建模是否应改用「角色簇+技能标签」而非固定岗位？",
+        "slotId": "S-8",
+        "scope": {
+          "industry_ids": [
+            "industry:semiconductor-packaging-test"
+          ],
+          "as_of": "2026-12-01"
+        },
+        "required": true
+      },
+      {
+        "domain": "人才与能力",
+        "question": "OSAT 的人才结构与能力模型：各层级人员的学历/专业分布、关键能力项（工艺物理、统计与 DoE、设备与自动化、测试编程、可靠性与标准、客户沟通）、培养周期与认证（六西格玛、JEDEC/AEC、内部技能矩阵），以及扩产周期下的人才供给缺口率、训练时数与留任/离职率是多少？",
+        "query": "semiconductor packaging test talent shortage workforce report SEMI 2024 2025 engineer competency model turnover rate training hours OSAT 封装测试 人才 白皮书 缺口 技能矩阵 离职率",
+        "sourceStrategy": "SEMI/SIA 人才报告、中国集成电路产业人才白皮书、公司 ESG/永续报告书（训练时数、离职率、人力结构、在地聘用）、校企合作与职教项目公告、政府产业人才政策文件。排除薪酬聚合站的推测数据；缺口数据须注明统计口径（岗位类别/地区/年份）。",
+        "acceptance": "能给出 ≥2 个来源的人才缺口量化（人数或缺口率）与训练时数/离职率对照；能提出可操作的能力矩阵（≥6 项能力 × 3 个等级）并与真实岗位要求映射；能识别 ≥2 个具体供给瓶颈（如先进封装工艺工程师、ATE 测试程序开发、设备维修技师）及其培养周期。",
+        "counterQuestion": "若数据显示离职率与短缺主要由薪酬竞争力与四班三轮/轮班制度驱动，而非技能门槛，则「能力模型是人才问题核心」的判断是否应让位于「用工模式与薪酬结构」，能力建设只是次要变量？",
+        "slotId": "S-9",
+        "scope": {
+          "industry_ids": [
+            "industry:semiconductor-packaging-test"
+          ],
+          "as_of": "2026-12-01"
+        },
+        "required": true
+      }
+    ],
+    "gaps": {
+      "basisReleaseId": "release:genesis",
+      "slots": [
+        {
+          "slotId": "S-1",
+          "required": true,
+          "question": "全球 OSAT（委外封测）的经营原型是什么：收入与利润主要由哪些变量驱动（产能利用率、代工费单价、折旧与资本开支强度、产品组合）？ASE、Amkor、长电科技 2021–2025 年的产能利用率、资本开支/营收、毛利率与折旧占营业成本比各是多少？",
+          "status": "missing",
+          "relevant": false,
+          "applicable": false,
+          "sufficient": false,
+          "missingAspects": [
+            "admitted_applicable_support_missing"
+          ],
+          "claimRefs": []
+        },
+        {
+          "slotId": "S-2",
+          "required": true,
+          "question": "封测需求结构与分工边界如何演变：2020–2026 年先进封装（2.5D/3D、CoWoS 类、Fan-Out、SiP、FCBGA）与传统打线封装在 OSAT 营收中的占比变化；Foundry（台积电）与 IDM 自封装在先进封装中的份额如何重塑 OSAT 角色；新增产能的区域分布（中国台湾、中国大陆、东南亚、美国）比例？",
+          "status": "missing",
+          "relevant": false,
+          "applicable": false,
+          "sufficient": false,
+          "missingAspects": [
+            "admitted_applicable_support_missing"
+          ],
+          "claimRefs": []
+        },
+        {
+          "slotId": "S-3",
+          "required": true,
+          "question": "OSAT 在半导体价值链中的位置与利润池：晶圆制造—封测—系统组装之间，封测环节的增加值占比与毛利率水平是多少；对上游（ABF 载板、引线框架、塑封料、探针卡、测试机）和下游（Fabless/IDM/EMS）的议价关系如何体现为客户集中度与账期？",
+          "status": "missing",
+          "relevant": false,
+          "applicable": false,
+          "sufficient": false,
+          "missingAspects": [
+            "admitted_applicable_support_missing"
+          ],
+          "claimRefs": []
+        },
+        {
+          "slotId": "S-4",
+          "required": true,
+          "question": "头部 OSAT 的核心业务能力由哪些要素构成（wafer bumping/RDL、Flip-Chip、SiP、Fan-Out、2.5D 组装、测试程序开发与 ATE 平台覆盖、良率与交期管理），各要素的进入门槛、关键设备与材料依赖、量产成熟度（量产/送样/研发）与学习曲线指标是什么？",
+          "status": "missing",
+          "relevant": false,
+          "applicable": false,
+          "sufficient": false,
+          "missingAspects": [
+            "admitted_applicable_support_missing"
+          ],
+          "claimRefs": []
+        },
+        {
+          "slotId": "S-5",
+          "required": true,
+          "question": "OSAT 从客户导入到量产的端到端主流程包含哪些阶段（RFQ/DFM 评审→NPI 工程批→qual/可靠性验证→pilot→ramp→量产→EOL/PCN），各阶段的关键交付物、Gate 评审判据与典型周期（NPI lead time 月数）是什么？",
+          "status": "missing",
+          "relevant": false,
+          "applicable": false,
+          "sufficient": false,
+          "missingAspects": [
+            "admitted_applicable_support_missing"
+          ],
+          "claimRefs": []
+        },
+        {
+          "slotId": "S-6",
+          "required": true,
+          "question": "封装良率与品质/可靠性管理流程如何运作：SPC/PKR、良率分析（wafer map/bin map）、MRB 与 lot disposition、8D/CAR、PPAP，以及 AEC-Q100/Q101 与 JEDEC（JESD47/JESD22）可靠性认证（HTOL/THB/TC/HAST）在 OSAT 与客户之间的职责分工与数据流是怎样的？",
+          "status": "missing",
+          "relevant": false,
+          "applicable": false,
+          "sufficient": false,
+          "missingAspects": [
+            "admitted_applicable_support_missing"
+          ],
+          "claimRefs": []
+        },
+        {
+          "slotId": "S-7",
+          "required": true,
+          "question": "头部 OSAT 的组织形态与管控机制：是按封装平台/产品线（BU）还是按厂区（site）划分损益单元；中央工程、品质、供应链与厂区制造之间的权责如何划分；集团对厂区的 KPI 体系、资本开支审批与产能/订单分配如何进行？",
+          "status": "missing",
+          "relevant": false,
+          "applicable": false,
+          "sufficient": false,
+          "missingAspects": [
+            "admitted_applicable_support_missing"
+          ],
+          "claimRefs": []
+        },
+        {
+          "slotId": "S-8",
+          "required": true,
+          "question": "OSAT 工厂的关键岗位如何设置与分工：工艺（PE）、设备（EE）、测试（TE/ATE）、产品/整合（PIE）、NPI、良率、品质（QE/SQE）、生管物管，以及制造课长/领班/作业员的职责边界、汇报关系与编制比例（工程师:技术员:操作工）是多少？",
+          "status": "missing",
+          "relevant": false,
+          "applicable": false,
+          "sufficient": false,
+          "missingAspects": [
+            "admitted_applicable_support_missing"
+          ],
+          "claimRefs": []
+        },
+        {
+          "slotId": "S-9",
+          "required": true,
+          "question": "OSAT 的人才结构与能力模型：各层级人员的学历/专业分布、关键能力项（工艺物理、统计与 DoE、设备与自动化、测试编程、可靠性与标准、客户沟通）、培养周期与认证（六西格玛、JEDEC/AEC、内部技能矩阵），以及扩产周期下的人才供给缺口率、训练时数与留任/离职率是多少？",
+          "status": "missing",
+          "relevant": false,
+          "applicable": false,
+          "sufficient": false,
+          "missingAspects": [
+            "admitted_applicable_support_missing"
+          ],
+          "claimRefs": []
+        }
+      ],
+      "coveredRequired": 0,
+      "applicableRequired": 9,
+      "reuseSufficient": false,
+      "reusedClaimRefs": []
+    },
+    "unplannedDomains": [
+      "绩效与经营指标",
+      "风险与合规",
+      "标杆案例与实践"
+    ]
+  },
+  "discovery": {
+    "authoritative": false,
+    "rounds": [
+      {
+        "query": "(\"outsourced semiconductor assembly and test\" OR OSAT) (\"business model\" OR \"capacity utilization\" OR capex OR depreciation) ASE Amkor 10-K 20-F 2024 2025 gross margin; 长电科技 通富微电 年报 产能利用率 资本开支 毛利率",
+        "searchId": "search:60f91349-a70f-48a8-b946-d66bab8faf3a",
+        "slotId": "S-1",
+        "hits": 0,
+        "selected": null,
+        "evidenceId": null
+      },
+      {
+        "query": "若数据显示头部 OSAT 毛利率与产能利用率相关性弱、而主要由先进封装产品组合（如 ASE 的 ATM/先进封装营收占比）与客户结构决定，则「稼动率驱动的周期型代工生意」这一经营原型是否应改写为「组合升级驱动的结构性成长」？",
+        "searchId": "search:361611c5-ffd0-44e6-98c0-a5232614c7b4",
+        "slotId": "S-1",
+        "hits": 0,
+        "selected": null,
+        "evidenceId": null
+      }
+    ],
+    "stop": "two_rounds_without_evidence"
+  },
+  "planReplayed": true,
+  "calls": [
+    {
+      "subject": "agent_invocation",
+      "status": "settled",
+      "known": 0,
+      "count": 1
+    },
+    {
+      "subject": "llm_call",
+      "status": "settled",
+      "known": 1,
+      "count": 1
+    },
+    {
+      "subject": "search",
+      "status": "settled",
+      "known": 0,
+      "count": 2
+    }
+  ],
+  "modelReceipts": [
+    {
+      "sessionId": "40a84463-6313-4391-9398-86956ff38390",
+      "provider": "ali-bailian",
+      "model": "deepseek-v4.1-flash-1017",
+      "providerRequestId": null,
+      "providerResponseId": "resp_8c3be28a-00fa-97cc-bdde-1107187caab7",
+      "finishKind": "tool-calls",
+      "tokens": {
+        "inputTokens": 431,
+        "outputTokens": 8944,
+        "cacheReadTokens": 1152,
+        "totalTokens": 10527
+      },
+      "ledgerId": "ledger:k01.llm_call.run.2",
+      "callKey": "model:ledger:k01.agent_invocation.run.1:1",
+      "usageKnown": true
+    }
+  ],
+  "evidence": [],
+  "releases": [
+    {
+      "release_id": "release:genesis"
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "status": "originals_reserved_pending_sampling_and_independent_annotation",
+  "directory": "/tmp/ik-k02-holdout-03.jYnUOi",
+  "sampledPages": 0,
+  "compiledPages": 0,
+  "priorHashesCompared": 23,
+  "byteHashOverlap": 0,
+  "sources": [
+    {
+      "id": "amkor",
+      "status": "downloaded",
+      "sha256": "b64c0157a272ce6f2edd9b8ba5fa259eceddc187310f3ef0f3eff524ad7980ab",
+      "bytes": 5810682,
+      "pages": 42
+    },
+    {
+      "id": "advantest",
+      "status": "downloaded",
+      "sha256": "cbfd10db2afdebe407e85ddbfb35f9416a367367e1a4d0b113f95206e038ec7f",
+      "bytes": 18808725,
+      "pages": 71
+    },
+    {
+      "id": "besi",
+      "status": "downloaded",
+      "sha256": "a73f438f8b67a985b7a83bef305ef04f19e6aadd866e3ce5dc5d14114df0901f",
+      "bytes": 3336535,
+      "pages": 82
+    },
+    {
+      "id": "chipbond",
+      "status": "downloaded",
+      "sha256": "16c3ea32244f9bbf9a3ef71b2fb7c3077c486e4c891ca35fb3096d606a999d7c",
+      "bytes": 37873017,
+      "pages": 168
+    },
+    {
+      "id": "cohu",
+      "status": "downloaded",
+      "sha256": "30c7b1e67da900f51c9761b72617b3613b370e98e8658575953372ead5effe99",
+      "bytes": 44038130,
+      "pages": 80
+    },
+    {
+      "id": "formfactor",
+      "status": "downloaded",
+      "sha256": "982b09f251b8d29d2b1458a0c9340cd02550aeef34cee51bd11de5c7f5bf24a4",
+      "bytes": 6535776,
+      "pages": 51
+    },
+    {
+      "id": "kyec",
+      "status": "downloaded",
+      "sha256": "d480192f034ec6ebe597f8369992c0a60629ff82dba043aaa996fe03badd13e6",
+      "bytes": 30664208,
+      "pages": 156
+    },
+    {
+      "id": "technoprobe",
+      "status": "downloaded",
+      "sha256": "6a1f84ac5dc917ff444393e70502e3c86b478641a6313731af8cb93f570e0cc6",
+      "bytes": 7221283,
+      "pages": 245
+    }
+  ]
+}

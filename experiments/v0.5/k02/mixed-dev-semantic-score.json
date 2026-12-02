@@ -1,0 +1,50 @@
+{
+  "sealedOutputSha256": "c6616f65448d98282943188acbe1c718a63a41a98f5671ba1bb425ef2549e8d0",
+  "goldSha256": "eb052ff91147396bcf0456921160eb02848bd63f6f5d0711d37817945635e05b",
+  "candidates": 159,
+  "reviewedCandidates": 159,
+  "coverageComplete": true,
+  "scores": {
+    "fact": {
+      "correct": 158,
+      "total": 159,
+      "rate": 0.9937106918238994
+    },
+    "identity": {
+      "correct": 159,
+      "total": 159,
+      "rate": 1
+    },
+    "relation": {
+      "correct": 159,
+      "total": 159,
+      "rate": 1
+    },
+    "evidence": {
+      "correct": 155,
+      "total": 159,
+      "rate": 0.9748427672955975
+    },
+    "scope": {
+      "correct": 159,
+      "total": 159,
+      "rate": 1
+    }
+  },
+  "recall": {
+    "correct": 148,
+    "total": 183,
+    "rate": 0.8087431693989071,
+    "lowerBound": false
+  },
+  "seriousErrors": 0,
+  "releaseSample": {
+    "evidence": 0,
+    "scope": 0,
+    "inspected": 0,
+    "seriousErrors": 0,
+    "expected": 0,
+    "complete": false
+  },
+  "measuredThresholdsMet": false
+}

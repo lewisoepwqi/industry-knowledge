@@ -1,0 +1,138 @@
+[
+  {
+    "file": "unisem.pdf",
+    "sha256": "c35acb05fd2787f107e57d5a8614db2579944ce2227987208eb70558bbfa0516",
+    "pages": [
+      {
+        "stratum": "image-bearing",
+        "physicalPage": 152
+      },
+      {
+        "stratum": "narrative",
+        "physicalPage": 66
+      },
+      {
+        "stratum": "table-bearing",
+        "physicalPage": 223
+      }
+    ]
+  },
+  {
+    "file": "utac.pdf",
+    "sha256": "52c20d0eaa4e1022c711682fce4cfdcd5a8034d9de23640734b3c0de1fd5e883",
+    "pages": [
+      {
+        "stratum": "image-bearing",
+        "physicalPage": 70
+      },
+      {
+        "stratum": "table-bearing",
+        "physicalPage": 29
+      },
+      {
+        "stratum": "narrative",
+        "physicalPage": 40
+      }
+    ]
+  },
+  {
+    "file": "inari.pdf",
+    "sha256": "f2bce961ece85ba5b9256bfd134c0d55a73bd8071992ad66979e9ead1aa1039f",
+    "pages": [
+      {
+        "stratum": "image-bearing",
+        "physicalPage": 231
+      },
+      {
+        "stratum": "narrative",
+        "physicalPage": 286
+      },
+      {
+        "stratum": "table-bearing",
+        "physicalPage": 180
+      }
+    ]
+  },
+  {
+    "file": "globetronics.pdf",
+    "sha256": "7498b84d51f5666ad64d4d90dd9d7b7e51797901a6ff2d50164c2ad487ed69a9",
+    "pages": [
+      {
+        "stratum": "image-bearing",
+        "physicalPage": 23
+      },
+      {
+        "stratum": "table-bearing",
+        "physicalPage": 73
+      },
+      {
+        "stratum": "narrative",
+        "physicalPage": 96
+      }
+    ]
+  },
+  {
+    "file": "hana.pdf",
+    "sha256": "9eef1a59e1e02d734a454b329c59affd1cc8e3d1d1051229ab1f22b26438fb73",
+    "pages": [
+      {
+        "stratum": "image-bearing",
+        "physicalPage": 71
+      },
+      {
+        "stratum": "narrative",
+        "physicalPage": 238
+      },
+      {
+        "stratum": "table-bearing",
+        "physicalPage": 172
+      }
+    ]
+  },
+  {
+    "file": "shinko.pdf",
+    "sha256": "3fc517048719982de343ba8016e58bce1cb6ecf85ca99f559d3630b9fc533fa7",
+    "pages": [
+      {
+        "stratum": "narrative",
+        "physicalPage": 92
+      },
+      {
+        "stratum": "image-bearing",
+        "physicalPage": 20
+      },
+      {
+        "stratum": "table-bearing",
+        "physicalPage": 99
+      }
+    ]
+  },
+  {
+    "file": "jcet.pdf",
+    "sha256": "05a5efce897dcf9fe71bc5463cd2bb527370760be09ea662af8574130b125be0",
+    "pages": [
+      {
+        "stratum": "image-bearing",
+        "physicalPage": 7
+      },
+      {
+        "stratum": "narrative",
+        "physicalPage": 55
+      },
+      {
+        "stratum": "table-bearing",
+        "physicalPage": 43
+      }
+    ]
+  },
+  {
+    "file": "tonghsing.pdf",
+    "sha256": "51767c4067089d91045706408ae83adab0746377358a15989235defbf5ce99d6",
+    "pages": [
+      {
+        "stratum": "image-bearing",
+        "physicalPage": 115
+      }
+    ]
+  }
+]

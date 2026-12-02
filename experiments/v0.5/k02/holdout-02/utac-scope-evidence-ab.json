@@ -1,0 +1,155 @@
+{
+  "experiment": "UTAC physical page 29, frozen original with and without two supplemental excerpts",
+  "developmentOnly": true,
+  "sourceSha256": "52c20d0eaa4e1022c711682fce4cfdcd5a8034d9de23640734b3c0de1fd5e883",
+  "tableCells": 20,
+  "variants": [
+    {
+      "variant": "control",
+      "run": "/tmp/ik-v05-k02-blind.PjBgsn",
+      "model": {
+        "provider": "ali-bailian",
+        "model": "deepseek-v4.1-flash-1017"
+      },
+      "inputSha256": "06aa7992fbe03cef8254f8eb1d834925a66b6cf121911873aa948fc23dafc167",
+      "compiledSha256": "af51e3eb184e04fc44a0373fc2df549dea9fc97d8d24d0e7a6b86da0e45b85b3",
+      "modelDispatches": 1,
+      "scopePages": [
+        112,
+        49,
+        117,
+        8,
+        114
+      ],
+      "rawFacts": 4,
+      "rawStatistics": 24,
+      "rawTechnical": 1,
+      "scope3TableCellsInModelProposals": 20,
+      "scope3TableCellsWithRunnableValueAndBasisCheck": 20,
+      "modelStatisticsWithValueAndBasisAcceptedByCode": 21,
+      "compiledCandidates": 0,
+      "deferrals": {
+        "free-text gap": 8,
+        "缺少企业行业归类的明确原句": 1,
+        "缺少原文中的业务范围依据": 3,
+        "统计值缺少原文中的业务范围依据": 24,
+        "技术披露缺少原文动作、实体、范围或模态依据": 1
+      },
+      "witness": {
+        "subject": "UTAC Group",
+        "metric": "Scope 3 GHG emissions, total (table row: Scope 3 Emissions)",
+        "value": "313,185",
+        "unit": "tCO2e",
+        "time": "2025",
+        "valueQuote": "Scope 3 Emissions           271,895   313,185",
+        "basisQuote": "Our current Scope 3 inventory covers Categories 1 to 9, as presented above, and is prepared with reference to the GHG Protocol Corporate Value Chain (Scope 3) Accounting and Reporting Standard.",
+        "sampleFrame": "UTAC Group Scope 3 inventory, Categories 1-9, 2025 reporting year",
+        "relevanceQuote": "Scope 3 Emissions           271,895   313,185",
+        "scopeContextId": "scope-p49",
+        "scopeEntity": "UTAC Group"
+      }
+    },
+    {
+      "variant": "augmented",
+      "run": "/tmp/ik-v05-k02-blind.Y7JsyQ",
+      "model": {
+        "provider": "ali-bailian",
+        "model": "deepseek-v4.1-flash-1017"
+      },
+      "inputSha256": "b7450ce4034f10540602e8d3beaa536d6a8b38bcc180bac028dffefc3c8daf7b",
+      "compiledSha256": "6bc718d99948421a6c9b84f156ac6b370bcdf7791e8f55c310b92817814319ab",
+      "modelDispatches": 2,
+      "scopePages": [
+        112,
+        49,
+        117,
+        8,
+        114,
+        3,
+        29
+      ],
+      "rawFacts": 2,
+      "rawStatistics": 24,
+      "rawTechnical": 0,
+      "scope3TableCellsInModelProposals": 20,
+      "scope3TableCellsWithRunnableValueAndBasisCheck": 20,
+      "modelStatisticsWithValueAndBasisAcceptedByCode": 22,
+      "compiledCandidates": 0,
+      "deferrals": {
+        "free-text gap": 7,
+        "缺少企业行业归类的明确原句": 1,
+        "缺少原文中的业务范围依据": 1,
+        "统计值缺少原文中的业务范围依据": 24
+      },
+      "witness": {
+        "subject": "UTAC Group",
+        "metric": "Scope 3 GHG emissions (total)",
+        "value": "313,185",
+        "unit": "tCO2e",
+        "time": "2025",
+        "valueQuote": "Scope 3 Emissions           271,895   313,185",
+        "basisQuote": "Our current Scope 3 inventory covers Categories 1 to 9, as presented above, and is prepared with reference to the GHG Protocol Corporate Value Chain (Scope 3) Accounting and Reporting Standard.",
+        "sampleFrame": "UTAC Group 范围三排放清单合计（类别 1–9），operational control approach，日历年度 2025",
+        "relevanceQuote": "UTAC Group Sustainability Report 2025   27\nScope 3 GHG emissions",
+        "scopeContextId": "scope-p8",
+        "scopeEntity": "UTAC Group"
+      }
+    }
+  ],
+  "ruleWitness": {
+    "figure": 313185,
+    "year": 2025,
+    "alreadyValidatedQuotedValueAndBasis": true,
+    "diagnosticOnly": true,
+    "rows": [
+      {
+        "name": "old model proposal",
+        "linkPage": 8,
+        "localCitationContainsIssuer": false,
+        "localCitationContainsSectorTerm": false,
+        "citedPageContainsSectorTerm": true,
+        "citedPageContainsIssuer": true,
+        "issuerNameBlockedByCrossPageRule": true,
+        "valueAndTableBasisValid": true,
+        "admittedUnmodified": false,
+        "admittedWithOnlyIssuerGuardRemoved": false
+      },
+      {
+        "name": "replace its link with exact reporting boundary page",
+        "linkPage": 3,
+        "localCitationContainsIssuer": false,
+        "localCitationContainsSectorTerm": false,
+        "citedPageContainsSectorTerm": true,
+        "citedPageContainsIssuer": true,
+        "issuerNameBlockedByCrossPageRule": true,
+        "valueAndTableBasisValid": true,
+        "admittedUnmodified": false,
+        "admittedWithOnlyIssuerGuardRemoved": false
+      },
+      {
+        "name": "also give local citation the printed issuer header",
+        "linkPage": 3,
+        "localCitationContainsIssuer": true,
+        "localCitationContainsSectorTerm": false,
+        "citedPageContainsSectorTerm": true,
+        "citedPageContainsIssuer": true,
+        "issuerNameBlockedByCrossPageRule": true,
+        "valueAndTableBasisValid": true,
+        "admittedUnmodified": false,
+        "admittedWithOnlyIssuerGuardRemoved": true
+      },
+      {
+        "name": "use only original business introduction page with the same local header",
+        "linkPage": 8,
+        "localCitationContainsIssuer": true,
+        "localCitationContainsSectorTerm": false,
+        "citedPageContainsSectorTerm": true,
+        "citedPageContainsIssuer": true,
+        "issuerNameBlockedByCrossPageRule": true,
+        "valueAndTableBasisValid": true,
+        "admittedUnmodified": false,
+        "admittedWithOnlyIssuerGuardRemoved": true
+      }
+    ]
+  }
+}

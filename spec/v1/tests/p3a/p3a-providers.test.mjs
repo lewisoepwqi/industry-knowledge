@@ -1,5 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import { createHash } from 'node:crypto'
+import { compileFactoryInputs } from '../../../../src/core/factory-compiler.mjs'
+import { readFactoryImages, reopenFactoryVisualAnchor } from '../../../../src/core/factory-visual-evidence.mjs'
 import { mkdtempSync, writeFileSync, symlinkSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -15,16 +18,23 @@ import { createSearchProvider } from '../../../../src/providers/search.mjs'
 import { createFetchProvider } from '../../../../src/providers/fetch.mjs'
 import { createImporter } from '../../../../src/providers/importer.mjs'
 
-function buildMinimalPdf(text = null) {
+function buildMinimalPdf(text = null, image = false) {
   const esc = (s) => s.replace(/\\/g, '\\\\').replace(/\(/g, '\\(').replace(/\)/g, '\\)')
-  const streamContent = text ? `BT /F1 12 Tf 72 720 Td (${esc(text)}) Tj ET` : ''
+  const streamContent = (text ? `BT /F1 12 Tf 72 720 Td (${esc(text)}) Tj ET` : '') +
+    (image ? ' q 240 0 0 160 72 400 cm /Plot Do Q' : '')
+  const imageResource = image ? '/XObject << /Plot 6 0 R >>' : ''
   const objects = [
     '1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj\n',
     '2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj\n',
-    '3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >> endobj\n',
+    `3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> ${imageResource} >> >> endobj\n`,
     `4 0 obj << /Length ${Buffer.byteLength(streamContent, 'ascii')} >> stream\n${streamContent}\nendstream endobj\n`,
     '5 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj\n',
   ]
+  if (image) {
+    const pixels = 'F'.repeat(2 * 240 * 160) + '>'
+    objects.push('6 0 obj << /Type /XObject /Subtype /Image /Width 240 /Height 160 /ColorSpace /DeviceGray ' +
+      '/BitsPerComponent 8 /Filter /ASCIIHexDecode /Length ' + pixels.length + ' >> stream\n' + pixels + '\nendstream endobj\n')
+  }
   let pdf = '%PDF-1.4\n'
   const offsets = [0]
   for (const obj of objects) {
@@ -425,4 +435,81 @@ test('M0 failed outbound calls cannot dispatch twice against the same reserved b
     const recovery = createRecovery({ db, workspaceId: WS }).scan()
     assert.deepEqual(recovery.outboundDispatchesToReconcile.map(row => row.subject).sort(), ['fetch', 'search'])
   } finally { close() }
+})
+
+test('AgentExecutor 的结构修复保留图像附件引用', async () => {
+  const sent = []
+  const executor = createAgentExecutor({ subagents: { async startActivation(spec) {
+    sent.push(spec.prompt)
+    return { async dispose() {}, result: Promise.resolve({ structured: { valid: sent.length > 1 } }) }
+  } } })
+  const input = [{ type: 'text', text: '读取图表' }, { type: 'image', attachment: { attachmentId: 'attachment:test' } }]
+  const result = await executor.invoke({ role: 'researcher', presetId: 'ik-researcher',
+    prompt: input, schemaValidate: row => row.valid })
+  assert.equal(result.attempts, 2)
+  assert.deepEqual(sent[1].slice(0, 2), input)
+  assert.match(sent[1][2].text, /STRUCTURE_REPAIR/)
+})
+
+
+test('图形核验与文本共用编译回执并拒绝不可复读的读数', async () => {
+  const doc = buildMinimalPdf('Semiconductor assembly', true)
+  const rawHash = 'sha256:' + createHash('sha256').update(doc).digest('hex')
+  const locator = { kind: 'pdf', page: 1 }
+  const evidence = [{ evidenceId: 'ev:sample', issuer: { name: 'Issuer' }, locator,
+    quote: 'Semiconductor assembly', rawHash }]
+  const base = { series: 'Assembly', subjectType: 'Industry', metric: 'Revenue', periodKind: 'historical',
+    unit: 'USD', denominator: '', scope: 'Assembly', period: '2021', value: '501', box: [10, 10, 35, 25], readability: 'clear' }
+  const calls = []
+  const executor = { async invoke(call) {
+    calls.push(call.role)
+    let structured = { facts: [], statistics: [], gaps: [] }
+    if (call.callKey.endsWith(':basis')) {
+      structured = { decisions: [{ index: 0, confirmed: true }] }
+    } else if (call.role === 'verifier') {
+      assert.ok(!call.prompt.map(part => part.text ?? '').join(' ').includes('"value"'))
+      structured = { readings: [
+        { index: 0, status: 'clear', value: '501' },
+        { index: 2, status: 'clipped', value: '' },
+        { index: 4, status: 'clear', value: '91' },
+      ] }
+    } else if (call.callKey.includes(':image:')) {
+      structured = { readings: [
+        base, { ...base, period: '2022', readability: 'uncertain' },
+        { ...base, period: '2023', box: [10, 10, 17, 18] },
+        { ...base, period: '2024', box: [-1, 0, 50, 15] },
+        { ...base, period: '2025', value: '911' },
+      ] }
+    }
+    assert.ok(call.schemaValidate(structured))
+    return { structured }
+  } }
+  const output = await compileFactoryInputs({ evidence, executor, callKey: 'sample' }, {
+    documentFor: () => doc, saveImage: ({ name }) => ({ id: name }),
+  })
+  assert.equal(output.candidates.length, 1)
+  assert.equal(output.candidates[0].requiredVisualReview, true)
+  assert.equal(output.candidates[0].predicate, 'has_statistical_value')
+  assert.equal(output.deferred.length, 4)
+  assert.equal(output.visualDecisions.length, 1)
+  assert.deepEqual(calls, ['compiler', 'verifier', 'verifier', 'compiler'])
+
+  const [anchor] = output.candidates[0].anchors
+  const [image] = readFactoryImages(doc, rawHash, 1).images
+  assert.ok(reopenFactoryVisualAnchor(image, anchor))
+  assert.equal(reopenFactoryVisualAnchor(image, { ...anchor, valueBox: [-1, 1, 10, 10] }), false)
+  assert.equal(reopenFactoryVisualAnchor(image, { ...anchor, image: { ...anchor.image, objectId: 42 } }), false)
+  assert.throws(() => readFactoryImages(doc, 'sha256:tampered', 1), /校验失败/)
+})
+
+test('PDF 文本块按原件、物理页及坐标复开，并拒绝改写或坐标替换', async () => {
+  const { readFactoryTextBlocks, reopenFactoryTextBlock } = await import('../../../../src/core/factory-text-blocks.mjs')
+  const quote = 'Example assembly workers inspect packaging equipment before starting each shift.'
+  const raw = buildMinimalPdf(quote)
+  const hash = 'sha256:' + createHash('sha256').update(raw).digest('hex')
+  const [block] = readFactoryTextBlocks(raw, hash, 1)
+  assert.ok(reopenFactoryTextBlock(raw, hash, { ...block, quote }))
+  assert.equal(reopenFactoryTextBlock(raw, hash, { ...block, quote: 'workers inspect equipment' }), false)
+  assert.equal(reopenFactoryTextBlock(raw, hash, { ...block, quote, boxCentipoints: [0, 0, 0, 0] }), false)
+  assert.throws(() => readFactoryTextBlocks(raw, 'sha256:' + '0'.repeat(64), 1), /原件/)
 })

@@ -1,0 +1,185 @@
+{
+  "sealedOutputSha256": "5a5fa1af63e21d21a2b7df4f369bd13dea2036e8a5773834660b3a5163b43524",
+  "goldSha256": "c62d159546423d9694220260cda85add62d627bbfa4cd43e30fa64caf3228925",
+  "summary": {
+    "totalCandidates": 14,
+    "candidatesCorrectAllDimensions": 13,
+    "uniqueGoldMatched": 10,
+    "seriousErrors": 0,
+    "byPage": {
+      "jcet.pdf:43": { "candidatesCount": 11, "uniqueGoldMatched": 8, "seriousErrors": 0 },
+      "unisem.pdf:152": { "candidatesCount": 3, "uniqueGoldMatched": 2, "seriousErrors": 0 },
+      "utac.pdf:70": { "candidatesCount": 0, "uniqueGoldMatched": 0, "seriousErrors": 0 }
+    }
+  },
+  "decisions": [
+    {
+      "candidateRef": ["unisem.pdf", 152, "claim:factory.fc98b76155648959f6cfa3fa4d6e0dee69fabfda650c216c8d00ddb38a63e98d"],
+      "goldRef": ["unisem.pdf", null],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "第152页正文明确披露集团环境管理实践受Environmental Policy指导，主客体与引文一致，第54页确认封测业务边界；但该句未单独列入152页人工金标（金标仅收录下句RBA对齐表述）。"
+    },
+    {
+      "candidateRef": ["unisem.pdf", 152, "claim:factory.8409299a132e32c6f78045d7ea5d4e52267936705093a9cdfa129c40245b1991"],
+      "goldRef": ["unisem.pdf", "a:152:A07"],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "与第152页原文及金标a:152:A07（及b:152:A09）一致，集团全部生产场址均获ISO14001:2015环境管理体系认证，第54页确认封测业务归属。"
+    },
+    {
+      "candidateRef": ["unisem.pdf", 152, "claim:factory.d65ce8b58773e079a1518a720b5a9720e35bdb6e3c5590a440d67c24f24871ed"],
+      "goldRef": ["unisem.pdf", "a:152:A08"],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "与第152页原文及金标a:152:A08（及b:152:A10）一致，保留SAQ、VAP、客户及内部审核限定，第54页确认封测业务范围。"
+    },
+    {
+      "candidateRef": ["jcet.pdf", 43, "claim:factory.3556bbfb60d3b42f1034bbbcf96da5f76ba20de9f84f6a667ffcdfc18260dd66"],
+      "goldRef": ["jcet.pdf", "a:43:A01"],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "与第43页原文及金标a:43:A01（及b:43:A01）一致，长电滁州在离心压缩机冷却系统安装水换热器，第103页报告边界确认其属八大封测生产厂区。"
+    },
+    {
+      "candidateRef": ["jcet.pdf", 43, "claim:factory.8023b7cd2e625b2e56e121d5ad46a2dcc9e49a8ac89f140f0c6b81efda52264b"],
+      "goldRef": ["jcet.pdf", "a:43:A05"],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "与第43页原文及金标a:43:A05（及b:43:A07）一致，长电宿迁实施PID自动控温改造，第103页确认其属报告期内八大厂区。"
+    },
+    {
+      "candidateRef": ["jcet.pdf", 43, "claim:factory.4d52e080e8dbc2ee06373f8fb63d0b7df4fab4ad1af52b0f5313a047a99ab6a6"],
+      "goldRef": ["jcet.pdf", "b:43:A12"],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "与第43页原文及金标b:43:A12一致，JCET通过光伏项目开发与绿电采购将绿电纳入生产运营，第2、5页确认主体与封测业务范围。"
+    },
+    {
+      "candidateRef": ["jcet.pdf", 43, "claim:factory.7d2ab9d1726943a093f0a972fc59bdf5edd4dc248e35cf34ac343746dbd67386"],
+      "goldRef": ["jcet.pdf", null],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "第43页原文支持JCET通过光伏项目与绿电采购持续优化能源结构，各维度准确；但人工金标未将该分句单独拆条。"
+    },
+    {
+      "candidateRef": ["jcet.pdf", 43, "claim:factory.5f4588c03d72e79115f7104fe77588892bfd0a55537aefb6fe3a666d806afaf9"],
+      "goldRef": ["jcet.pdf", "a:43:A20"],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "与第43页光伏表（grid[2][2]）及金标a:43:A20（及b:43:A23）完全一致，STATS ChipPAC Pte. Ltd.装机容量1.032 MW，该项目已并网且属封测厂区。"
+    },
+    {
+      "candidateRef": ["jcet.pdf", 43, "claim:factory.2ea7faafc6eac7a8649771ff66f2969c8b2cc6dd4538bb31563d38f1d07eae1a"],
+      "goldRef": ["jcet.pdf", "a:43:A21"],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "与第43页光伏表（grid[2][3]）及金标a:43:A21（及b:43:A24）完全一致，STATS ChipPAC Pte. Ltd.表列发电量124万kWh/年，单位与归属准确。"
+    },
+    {
+      "candidateRef": ["jcet.pdf", 43, "claim:factory.884a3fe53ce6faac31efa89bfc63accaeca6947c82c1db7b0ef1fae1791e0086"],
+      "goldRef": ["jcet.pdf", "a:43:A22"],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "与第43页光伏表（grid[2][4]）及金标a:43:A22（及b:43:A25）完全一致，STATS ChipPAC Pte. Ltd.预计减碳量543 tCO₂e/年，列标题已明示Estimated。"
+    },
+    {
+      "candidateRef": ["jcet.pdf", 43, "claim:factory.c3ec499b802eca92edcea98f6768dfb91fbfc8ad9a953b01be16adae56e1c6fc"],
+      "goldRef": ["jcet.pdf", "a:43:A14"],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "与第43页光伏表（grid[3][1]，第1–5行合并单元格row_span=5）及金标a:43:A14一致，JCET D3项目状态为Grid-connected。"
+    },
+    {
+      "candidateRef": ["jcet.pdf", 43, "claim:factory.6661c9458ed6d63a32853732f9a770d4b9bc91f115a6e2729c08cd146dc74565"],
+      "goldRef": ["jcet.pdf", "a:43:A14"],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "与第43页光伏表（grid[4][1]，第1–5行合并单元格row_span=5）及金标a:43:A14一致，STATS ChipPAC Semiconductor (Jiangyin) Co., Ltd.项目状态为Grid-connected。"
+    },
+    {
+      "candidateRef": ["jcet.pdf", 43, "claim:factory.3cec84ecf4f2b6540517aa70c5196962252b97cf29dd52d3e521a9a9624bbd4a"],
+      "goldRef": ["jcet.pdf", "a:43:A14"],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "与第43页光伏表（grid[5][1]，第1–5行合并单元格row_span=5）及金标a:43:A14一致，Jiangyin JCET Advanced Packaging Co., Ltd.项目状态为Grid-connected。"
+    },
+    {
+      "candidateRef": ["jcet.pdf", 43, "claim:factory.857439aa983d5f0ac46583bc68ad57e2b387a28ef29a9dae456d8393a7708156"],
+      "goldRef": ["jcet.pdf", "a:43:A30"],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": false,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "数值1,231.7、单位10,000 kWh/year及韩国两厂合并行归属与第43页光伏表（grid[7][3]）及金标a:43:A30一致；但同表第7行Project Status明确为在建（Currently under construction, completion expected by September 2025），候选未保留该在建口径限定且modality标为actual（tableReview误判为实测发电量），故scope不通过。"
+    }
+  ]
+}

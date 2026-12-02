@@ -1,0 +1,232 @@
+{
+  "sealedOutputSha256": "fc6110975129106cecceae30743b573fe6e0c294c693ff20cf180a0aedd6878d",
+  "blindPagesSha256": "9be741525795d1f30e3cd85832479c3a9eed38a6886d232c61f1ba89f1051d4c",
+  "goldCandidateSha256": "eb052ff91147396bcf0456921160eb02848bd63f6f5d0711d37817945635e05b",
+  "completedPages": 21,
+  "errorPages": 1,
+  "candidates": 31,
+  "deferred": 88,
+  "labeledTargetFacts": 183,
+  "maxPossibleMatches": 31,
+  "maxPossibleRecall": 0.16939890710382513,
+  "modelCalls": 25,
+  "modelCallsWithReportedTokenCount": 25,
+  "modelCallsWithKnownTokenCount": 25,
+  "knownTokenTotal": 153186,
+  "finalizerFailure": null,
+  "audit": [
+    {
+      "file": "ase.pdf",
+      "page": 37,
+      "target": 0,
+      "candidates": 0,
+      "deferred": 4,
+      "error": null,
+      "maxPossibleMatches": 0,
+      "elapsedMs": 6989
+    },
+    {
+      "file": "ase.pdf",
+      "page": 2,
+      "target": 0,
+      "candidates": 0,
+      "deferred": 4,
+      "error": null,
+      "maxPossibleMatches": 0,
+      "elapsedMs": 5987
+    },
+    {
+      "file": "ase.pdf",
+      "page": 21,
+      "target": 0,
+      "candidates": 0,
+      "deferred": 0,
+      "error": {
+        "code": "INVALID_SCHEMA",
+        "message": "角色 compiler 结构化输出校验失败（已重试 1 次）：schema mismatch"
+      },
+      "maxPossibleMatches": 0,
+      "elapsedMs": 25628
+    },
+    {
+      "file": "chipmos.pdf",
+      "page": 28,
+      "target": 5,
+      "candidates": 0,
+      "deferred": 5,
+      "error": null,
+      "maxPossibleMatches": 0,
+      "elapsedMs": 6836
+    },
+    {
+      "file": "kulicke.pdf",
+      "page": 18,
+      "target": 4,
+      "candidates": 0,
+      "deferred": 3,
+      "error": null,
+      "maxPossibleMatches": 0,
+      "elapsedMs": 6681
+    },
+    {
+      "file": "kulicke.pdf",
+      "page": 4,
+      "target": 18,
+      "candidates": 0,
+      "deferred": 8,
+      "error": null,
+      "maxPossibleMatches": 0,
+      "elapsedMs": 36866
+    },
+    {
+      "file": "kulicke.pdf",
+      "page": 44,
+      "target": 34,
+      "candidates": 0,
+      "deferred": 3,
+      "error": null,
+      "maxPossibleMatches": 0,
+      "elapsedMs": 13449
+    },
+    {
+      "file": "teradyne.pdf",
+      "page": 45,
+      "target": 3,
+      "candidates": 1,
+      "deferred": 7,
+      "error": null,
+      "maxPossibleMatches": 1,
+      "elapsedMs": 23074
+    },
+    {
+      "file": "teradyne.pdf",
+      "page": 49,
+      "target": 0,
+      "candidates": 0,
+      "deferred": 4,
+      "error": null,
+      "maxPossibleMatches": 0,
+      "elapsedMs": 5030
+    },
+    {
+      "file": "teradyne.pdf",
+      "page": 63,
+      "target": 23,
+      "candidates": 10,
+      "deferred": 6,
+      "error": null,
+      "maxPossibleMatches": 10,
+      "elapsedMs": 31727
+    },
+    {
+      "file": "indie.pdf",
+      "page": 49,
+      "target": 0,
+      "candidates": 0,
+      "deferred": 3,
+      "error": null,
+      "maxPossibleMatches": 0,
+      "elapsedMs": 5090
+    },
+    {
+      "file": "indie.pdf",
+      "page": 115,
+      "target": 0,
+      "candidates": 0,
+      "deferred": 3,
+      "error": null,
+      "maxPossibleMatches": 0,
+      "elapsedMs": 5223
+    },
+    {
+      "file": "indie.pdf",
+      "page": 91,
+      "target": 0,
+      "candidates": 0,
+      "deferred": 7,
+      "error": null,
+      "maxPossibleMatches": 0,
+      "elapsedMs": 8115
+    },
+    {
+      "file": "sigurd.pdf",
+      "page": 26,
+      "target": 0,
+      "candidates": 0,
+      "deferred": 4,
+      "error": null,
+      "maxPossibleMatches": 0,
+      "elapsedMs": 5955
+    },
+    {
+      "file": "sigurd.pdf",
+      "page": 49,
+      "target": 0,
+      "candidates": 0,
+      "deferred": 3,
+      "error": null,
+      "maxPossibleMatches": 0,
+      "elapsedMs": 6043
+    },
+    {
+      "file": "powertech.pdf",
+      "page": 91,
+      "target": 33,
+      "candidates": 20,
+      "deferred": 7,
+      "error": null,
+      "maxPossibleMatches": 20,
+      "elapsedMs": 48345
+    },
+    {
+      "file": "powertech.pdf",
+      "page": 48,
+      "target": 6,
+      "candidates": 0,
+      "deferred": 4,
+      "error": null,
+      "maxPossibleMatches": 0,
+      "elapsedMs": 11219
+    },
+    {
+      "file": "powertech.pdf",
+      "page": 85,
+      "target": 0,
+      "candidates": 0,
+      "deferred": 3,
+      "error": null,
+      "maxPossibleMatches": 0,
+      "elapsedMs": 11100
+    },
+    {
+      "file": "mpi.pdf",
+      "page": 37,
+      "target": 47,
+      "candidates": 0,
+      "deferred": 3,
+      "error": null,
+      "maxPossibleMatches": 0,
+      "elapsedMs": 19563
+    },
+    {
+      "file": "mpi.pdf",
+      "page": 130,
+      "target": 0,
+      "candidates": 0,
+      "deferred": 3,
+      "error": null,
+      "maxPossibleMatches": 0,
+      "elapsedMs": 15445
+    },
+    {
+      "file": "mpi.pdf",
+      "page": 55,
+      "target": 10,
+      "candidates": 0,
+      "deferred": 4,
+      "error": null,
+      "maxPossibleMatches": 0,
+      "elapsedMs": 9860
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "blindPagesSha256": "fd4899cae0ba31e0740d037d8c2ce2e9b149edbeeb5a208de776740ffe3059e4",
+  "elapsedMs": 100063,
+  "results": [
+    {
+      "file": "kulicke.pdf",
+      "page": 44,
+      "evidenceId": "ev:k02.blind.1",
+      "error": {
+        "code": "DEADLINE_EXCEEDED",
+        "message": "调用超时"
+      },
+      "elapsedMs": 100050
+    }
+  ],
+  "modelCalls": 1
+}

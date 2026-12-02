@@ -1,0 +1,37 @@
+{
+  "mode": "known_position_page_evidence_comparison",
+  "compiledSha256": "4bcf5673ffe5568f949acd8bdc367c03285427f3b9e323cdd3e60a8aa452a7c1",
+  "withoutPositionEvidence": {
+    "targetFacts": 5,
+    "matched": 0,
+    "positionCandidates": 0,
+    "otherCandidates": 0
+  },
+  "automaticDocumentSearch": {
+    "targetFacts": 5,
+    "matched": 5,
+    "positionCandidates": 5,
+    "otherCandidates": 0
+  },
+  "humanSelectedSourcePages": {
+    "targetFacts": 5,
+    "matched": 5,
+    "positionCandidates": 5,
+    "otherCandidates": 0
+  },
+  "live": {
+    "targetFacts": 5,
+    "matched": 5,
+    "positionCandidates": 5,
+    "otherCandidates": 0,
+    "modelStageError": {
+      "code": "DEADLINE_EXCEEDED"
+    }
+  },
+  "crossPageContinuation": {
+    "file": "powertech.pdf",
+    "from": 48,
+    "to": 49,
+    "scopeAdmission": false
+  }
+}

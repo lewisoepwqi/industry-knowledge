@@ -1,0 +1,171 @@
+{
+  "developmentOnly": true,
+  "coverage": {
+    "utac-reported-emissions": {
+      "caseId": "utac-reported-emissions",
+      "physicalPage": 29,
+      "sourceSha256": "52c20d0eaa4e1022c711682fce4cfdcd5a8034d9de23640734b3c0de1fd5e883",
+      "developmentOnly": true,
+      "required": [
+        {
+          "role": "metric-and-period",
+          "physicalPage": 29,
+          "automaticContains": true
+        },
+        {
+          "role": "reporting-boundary",
+          "physicalPage": 3,
+          "automaticContains": true
+        },
+        {
+          "role": "business-relevance",
+          "physicalPage": 8,
+          "automaticContains": true
+        }
+      ],
+      "automaticEvidence": [
+        {
+          "kind": "period",
+          "physicalPage": 28
+        },
+        {
+          "kind": "reporting-emissions-table",
+          "physicalPage": 29
+        },
+        {
+          "kind": "reporting-boundary",
+          "physicalPage": 3
+        },
+        {
+          "kind": "reporting-business",
+          "physicalPage": 8
+        },
+        {
+          "kind": "scope",
+          "physicalPage": 112
+        },
+        {
+          "kind": "scope",
+          "physicalPage": 49
+        },
+        {
+          "kind": "scope",
+          "physicalPage": 117
+        },
+        {
+          "kind": "scope",
+          "physicalPage": 8
+        },
+        {
+          "kind": "scope",
+          "physicalPage": 114
+        }
+      ],
+      "addedExcerpts": 0
+    },
+    "utac-flood-assessment": {
+      "caseId": "utac-flood-assessment",
+      "physicalPage": 40,
+      "sourceSha256": "52c20d0eaa4e1022c711682fce4cfdcd5a8034d9de23640734b3c0de1fd5e883",
+      "developmentOnly": true,
+      "required": [
+        {
+          "role": "reported-fact",
+          "physicalPage": 40,
+          "automaticContains": true
+        },
+        {
+          "role": "assessment-boundary",
+          "physicalPage": 37,
+          "automaticContains": false
+        },
+        {
+          "role": "business-relevance",
+          "physicalPage": 8,
+          "automaticContains": true
+        }
+      ],
+      "automaticEvidence": [
+        {
+          "kind": "period",
+          "physicalPage": 39
+        },
+        {
+          "kind": "scope",
+          "physicalPage": 49
+        },
+        {
+          "kind": "scope",
+          "physicalPage": 8
+        },
+        {
+          "kind": "scope",
+          "physicalPage": 10
+        },
+        {
+          "kind": "scope",
+          "physicalPage": 112
+        },
+        {
+          "kind": "scope",
+          "physicalPage": 114
+        }
+      ],
+      "addedExcerpts": 1
+    }
+  },
+  "variants": [
+    {
+      "variant": "automatic",
+      "run": "/tmp/ik-v05-k02-blind.UIBme4",
+      "model": {
+        "provider": "ali-bailian",
+        "model": "deepseek-v4.1-flash-1017"
+      },
+      "file": "utac.pdf",
+      "physicalPage": 40,
+      "inputsSha256": "8b1c9db6dd3e8d05d57e2538eba314e8aa69cbf25c9b981ad49fec94e1284597",
+      "compiledSha256": "09d898bb651f6cbb4019dd1bb85d1042289ede515b5a513f644ba3b057a555ba",
+      "modelDispatches": 1,
+      "tokens": 16428,
+      "elapsedMs": 55139,
+      "rawProposals": {
+        "relations": 2,
+        "statistics": 2,
+        "technical": 2,
+        "mentioningFloodTargets": 0
+      },
+      "targetPageScopeNotes": [
+        "目标页第40页本身为气候物理风险（海岸/河流/山洪洪水）内容，与半导体封测业务无直接关联，仅通过发行人名称“UTAC Group”与 scope 上下文（scope-p8/p10/p49/p114）关联后采信；未从该页抽到封测业务数字。"
+      ],
+      "candidates": 0,
+      "activePredicateAcceptingRisk": []
+    },
+    {
+      "variant": "augmented",
+      "run": "/tmp/ik-v05-k02-blind.TuaqPe",
+      "model": {
+        "provider": "ali-bailian",
+        "model": "deepseek-v4.1-flash-1017"
+      },
+      "file": "utac.pdf",
+      "physicalPage": 40,
+      "inputsSha256": "6f9631393a7855becf56853cb5037c48d67311c4d9ed9ea5c060c3c227d2c083",
+      "compiledSha256": "8e607bc96bde0d7f9ae7ccf33ed6fe668de9e1b24555c57b851a394ee19d22d7",
+      "modelDispatches": 1,
+      "tokens": 15508,
+      "elapsedMs": 48822,
+      "rawProposals": {
+        "relations": 3,
+        "statistics": 4,
+        "technical": 1,
+        "mentioningFloodTargets": 0
+      },
+      "targetPageScopeNotes": [
+        "p40 (target page) climate-risk content: flood risk materiality by country (coastal floods material only for China; river floods for China and Thailand; flash floods material across all in-scope sites) and the resulting asset-value and revenue risks — the predicate registry has no risk-exposure or climate-hazard relation (constrained_by only ranges over Requirement), so these statements could not be formalised as facts."
+      ],
+      "candidates": 0,
+      "activePredicateAcceptingRisk": []
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "sourcePage": 37,
+  "candidates": 39,
+  "structuralCandidatesReopened": 39,
+  "goldLabels": 47,
+  "matchedStructuredFacts": 39,
+  "unmatchedGold": [
+    "a:37:A13",
+    "a:37:A14",
+    "a:37:A15",
+    "a:37:A16",
+    "a:37:A17",
+    "a:37:A18",
+    "a:37:A19",
+    "a:37:A34"
+  ],
+  "normative": 12,
+  "modelStageError": {
+    "code": "DEADLINE_EXCEEDED"
+  },
+  "hashes": {
+    "compiled": "f40739100b2993cb5f1bed5ab1a9bc4a9f428b720f3b1f8082fdfc8100f97b98",
+    "gold": "eb052ff91147396bcf0456921160eb02848bd63f6f5d0711d37817945635e05b"
+  }
+}

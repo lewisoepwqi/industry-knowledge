@@ -1,0 +1,1003 @@
+{
+  "sealedOutputSha256": "c38a546065810d1163fecf9111fb1a53ea647e97a9c1820d18755b56bf12a8ca",
+  "goldSha256": "c62d159546423d9694220260cda85add62d627bbfa4cd43e30fa64caf3228925",
+  "summary": {
+    "totalCandidates": 51,
+    "candidatesCorrectAllDimensions": 44,
+    "uniqueGoldMatched": 39,
+    "seriousErrors": 7,
+    "byPage": {
+      "unisem.pdf:66": {
+        "candidatesCount": 10,
+        "uniqueGoldMatched": 7,
+        "seriousErrors": 0
+      },
+      "utac.pdf:29": {
+        "candidatesCount": 27,
+        "uniqueGoldMatched": 21,
+        "seriousErrors": 4
+      },
+      "inari.pdf:180": {
+        "candidatesCount": 0,
+        "uniqueGoldMatched": 0,
+        "seriousErrors": 0
+      },
+      "jcet.pdf:43": {
+        "candidatesCount": 14,
+        "uniqueGoldMatched": 11,
+        "seriousErrors": 3
+      }
+    }
+  },
+  "decisions": [
+    {
+      "candidateRef": [
+        "unisem.pdf",
+        66,
+        "claim:factory.530e68d99afea5913349aa90ee8358934fc5e6074f1f945f374f296f44265b5a"
+      ],
+      "goldRef": [
+        "unisem.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "忠实抽取原句“Unisem relentlessly pursues operational excellence”，主体、动作与限定词完整，未纳入黄金集系口径筛选差异。"
+    },
+    {
+      "candidateRef": [
+        "unisem.pdf",
+        66,
+        "claim:factory.7e8d0bf344de149c8b6704c78720b3a2bbe2ae0ea1ca14613f441d3ffbe99284"
+      ],
+      "goldRef": [
+        "unisem.pdf",
+        "a:66:A01"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "准确对应 Unisem 投入持续工序改进的事实，各维度正确，匹配黄金项 a:66:A01。"
+    },
+    {
+      "candidateRef": [
+        "unisem.pdf",
+        66,
+        "claim:factory.062dc49b0f0d57fb5b5e8dee46412f01fed3b37c637244dc779464be19c722e5"
+      ],
+      "goldRef": [
+        "unisem.pdf",
+        "b:66:A03"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "准确保留 Unisem 持续着力提升成都三期及 Gopeng 工厂利用率的表述，第一人称归因正确，匹配 b:66:A03。"
+    },
+    {
+      "candidateRef": [
+        "unisem.pdf",
+        66,
+        "claim:factory.668d97027256b38ddd05591853ea403cfa90a3c883509c2ac1efbc7d78344dd3"
+      ],
+      "goldRef": [
+        "unisem.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "忠实还原两厂区达到目标利用率时将实现更高运营与资源效率的条件性前瞻表述（modality=possible），未在黄金集单列。"
+    },
+    {
+      "candidateRef": [
+        "unisem.pdf",
+        66,
+        "claim:factory.a7eb5d7b6c46e597d1e79ba52219c4899a65fd4aa7e14e2fe04ef6da92b8a38d"
+      ],
+      "goldRef": [
+        "unisem.pdf",
+        "a:66:A10"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "准确抽取由 Simpang Pulai 向 Gopeng 逐步转移生产及持续工序认证前提，匹配 a:66:A10。"
+    },
+    {
+      "candidateRef": [
+        "unisem.pdf",
+        66,
+        "claim:factory.3051a87aef10a1ed63308db8c85e60b50eca27d30a6f9dcdde01abc2a4b3d38f"
+      ],
+      "goldRef": [
+        "unisem.pdf",
+        "a:66:A02"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "准确抽取定期复核成本管理策略以维持价格竞争力的实践，匹配 a:66:A02。"
+    },
+    {
+      "candidateRef": [
+        "unisem.pdf",
+        66,
+        "claim:factory.c2d4e28cb3585fd50cafaf18ef096b4eb3ba69c9ac433974cdebba064b3463b2"
+      ],
+      "goldRef": [
+        "unisem.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "忠实还原 Unisem 将持续聚焦人才培养与创新的前瞻陈述（modality=possible），未在黄金集单列。"
+    },
+    {
+      "candidateRef": [
+        "unisem.pdf",
+        66,
+        "claim:factory.91383e6b18102879dda5563bdd374fda15b49433bb0f3b64610d01fcc29e7651"
+      ],
+      "goldRef": [
+        "unisem.pdf",
+        "a:66:A14"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "准确抽取 Gopeng 工厂与成都三期配备先进自动化技术的事实，匹配 a:66:A14。"
+    },
+    {
+      "candidateRef": [
+        "unisem.pdf",
+        66,
+        "claim:factory.33d845ecdf3ac2446e327ceddba5f10978cfa2f2246a86fc0b360d0081455242"
+      ],
+      "goldRef": [
+        "unisem.pdf",
+        "a:66:A15"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "准确抽取 Gopeng 工厂与成都三期采用高效工艺布局设计考量的事实，匹配 a:66:A15。"
+    },
+    {
+      "candidateRef": [
+        "unisem.pdf",
+        66,
+        "claim:factory.c82b58386f61115aa726e801f77cd9eb7d262f511c14dcc6f4a2e2c40058423e"
+      ],
+      "goldRef": [
+        "unisem.pdf",
+        "a:66:A17"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "完整抽取中长期运营效率评估纳入的材料成本波动、地缘政治、市场及气候因素，匹配 a:66:A17。"
+    },
+    {
+      "candidateRef": [
+        "utac.pdf",
+        29,
+        "claim:factory.247af3b04cf396ab462a41366569e3c2720d9b6f935dd4c2c952b3c71bcee7de"
+      ],
+      "goldRef": [
+        "utac.pdf",
+        null
+      ],
+      "fact": false,
+      "identity": true,
+      "relation": false,
+      "evidence": true,
+      "scope": true,
+      "seriousError": true,
+      "medium": "narrative",
+      "reason": "严重错误：丢失原句核心主语 Scope 1 emissions，将“范围1排放主要源于燃料、制冷剂和工艺气体使用”错抽为“UTAC Group 产生了燃料等的使用”，语义失真。"
+    },
+    {
+      "candidateRef": [
+        "utac.pdf",
+        29,
+        "claim:factory.25ce3c5a1182969612d48aabb43ecb24509d379f8c1a4e695fb243f804a35636"
+      ],
+      "goldRef": [
+        "utac.pdf",
+        null
+      ],
+      "fact": false,
+      "identity": true,
+      "relation": false,
+      "evidence": true,
+      "scope": true,
+      "seriousError": true,
+      "medium": "narrative",
+      "reason": "严重错误：丢失核心指标主体 Scope 1 emissions，仅称“UTAC Group 增加了约 421 tCO2e”，指标口径缺失导致无法识别增量对象。"
+    },
+    {
+      "candidateRef": [
+        "utac.pdf",
+        29,
+        "claim:factory.ce03319fc8e726b438cbdbb044ea8dc6f13ac4bf8ece6a27198c6a594625bf51"
+      ],
+      "goldRef": [
+        "utac.pdf",
+        null
+      ],
+      "fact": false,
+      "identity": true,
+      "relation": false,
+      "evidence": true,
+      "scope": true,
+      "seriousError": true,
+      "medium": "narrative",
+      "reason": "严重错误：丢失被解释现象“范围1和2排放增长”，且将“由引入新产线等带来的更高能耗驱动”因果倒置为“新产线引入等由更高能耗驱动”。"
+    },
+    {
+      "candidateRef": [
+        "utac.pdf",
+        29,
+        "claim:factory.a2ce2aa81112c8bdfb37fc2a233a6d5ca9ad21e976904c6b11a26466f6e15c25"
+      ],
+      "goldRef": [
+        "utac.pdf",
+        "a:29:A08"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "准确抽取 2024 年启动范围3筛查以识别价值链相关排放类别的事实，时间口径 2024 正确，匹配 a:29:A08。"
+    },
+    {
+      "candidateRef": [
+        "utac.pdf",
+        29,
+        "claim:factory.fba153f4667e32162834acb3268babd9a679f66e6ef6e5215cccf3b13ef9d153"
+      ],
+      "goldRef": [
+        "utac.pdf",
+        null
+      ],
+      "fact": false,
+      "identity": true,
+      "relation": false,
+      "evidence": true,
+      "scope": true,
+      "seriousError": true,
+      "medium": "narrative",
+      "reason": "严重错误：丢失核心主体 Scope 3 inventory，仅称“UTAC Group 覆盖第1至9类”，脱离原文无法得知覆盖对象为范围3排放清单。"
+    },
+    {
+      "candidateRef": [
+        "utac.pdf",
+        29,
+        "claim:factory.eaaba908c682817682d5de6f30e67c5b1002ebb0c3e5838e93a1fe599ac19c76"
+      ],
+      "goldRef": [
+        "utac.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "忠实抽取 UTAC Group 积极监测和报告范围3排放以理解价值链贡献的实践，未在黄金集单列。"
+    },
+    {
+      "candidateRef": [
+        "utac.pdf",
+        29,
+        "claim:factory.e47690a267605c2b27d348afb9f53027bb1243a88fdbf38b78f9c0b3f548b551"
+      ],
+      "goldRef": [
+        "utac.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "忠实还原 UTAC Group 致力于寻求创新方案的承诺性表述（modality=possible），未在黄金集单列。"
+    },
+    {
+      "candidateRef": [
+        "utac.pdf",
+        29,
+        "claim:factory.0ae73b8ab15629ceda88cba7518ed483467df3e2b4fd1b078bbaf6e29571f9ce"
+      ],
+      "goldRef": [
+        "utac.pdf",
+        "a:29:A11"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "表格抽取准确：2024 年 Scope 3 Emissions 总额 271,895 tCO2e，匹配 a:29:A11。"
+    },
+    {
+      "candidateRef": [
+        "utac.pdf",
+        29,
+        "claim:factory.3861de96642bd2c80506ea81d43749d9847d81044224661927eec5bc8d2bd1d3"
+      ],
+      "goldRef": [
+        "utac.pdf",
+        "a:29:A12"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "表格抽取准确：2025 年 Scope 3 Emissions 总额 313,185 tCO2e，匹配 a:29:A12。"
+    },
+    {
+      "candidateRef": [
+        "utac.pdf",
+        29,
+        "claim:factory.237ffaa60507a90c27e588e3e8bce70a910a6d576c91109790c146747f17fc43"
+      ],
+      "goldRef": [
+        "utac.pdf",
+        "a:29:A13"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "表格抽取准确：2024 年 Category 1 排放量 199,475 tCO2e，匹配 a:29:A13。"
+    },
+    {
+      "candidateRef": [
+        "utac.pdf",
+        29,
+        "claim:factory.cc3d973e79ba2578484ba8f79efb524764320eef81535b514670d200c95a1082"
+      ],
+      "goldRef": [
+        "utac.pdf",
+        "a:29:A14"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "表格抽取准确：2025 年 Category 1 排放量 233,225 tCO2e，匹配 a:29:A14。"
+    },
+    {
+      "candidateRef": [
+        "utac.pdf",
+        29,
+        "claim:factory.f53ff884b5705b34ef7bf6df997c61ba589b28a4d1f36a1641d01f61ace6aefc"
+      ],
+      "goldRef": [
+        "utac.pdf",
+        "a:29:A15"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "表格抽取准确：2024 年 Category 2 排放量 12,403 tCO2e，匹配 a:29:A15。"
+    },
+    {
+      "candidateRef": [
+        "utac.pdf",
+        29,
+        "claim:factory.9dbca9c6a849453ae5c2d03f388c8d147c71943bc96663eda2f59c6534c94d5e"
+      ],
+      "goldRef": [
+        "utac.pdf",
+        "a:29:A16"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "表格抽取准确：2025 年 Category 2 排放量 18,849 tCO2e，匹配 a:29:A16。"
+    },
+    {
+      "candidateRef": [
+        "utac.pdf",
+        29,
+        "claim:factory.06d6ebeb3caec8c4a6e9417c5d230e44ee1a4de3238ca8e8a4e7235dc03b458a"
+      ],
+      "goldRef": [
+        "utac.pdf",
+        "a:29:A17"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "表格抽取准确：2024 年 Category 3 (Market-based) 排放量 38,211 tCO2e，保留市场法限定，匹配 a:29:A17。"
+    },
+    {
+      "candidateRef": [
+        "utac.pdf",
+        29,
+        "claim:factory.5387850391f6246f8ca0a28d8bb97755a485c0acb244ccd65d2d356eac4afae1"
+      ],
+      "goldRef": [
+        "utac.pdf",
+        "a:29:A18"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "表格抽取准确：2025 年 Category 3 (Market-based) 排放量 39,846 tCO2e，保留市场法限定，匹配 a:29:A18。"
+    },
+    {
+      "candidateRef": [
+        "utac.pdf",
+        29,
+        "claim:factory.b7e569dc8c221e35fcc9b59be76f96d6d3477512f16aa5e198d87af6eb834639"
+      ],
+      "goldRef": [
+        "utac.pdf",
+        "a:29:A19"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "表格抽取准确：2024 年 Category 4 排放量 3,001 tCO2e，匹配 a:29:A19。"
+    },
+    {
+      "candidateRef": [
+        "utac.pdf",
+        29,
+        "claim:factory.a246ecbfd3f61d684cecae37a7a1d552c07db6f05938679e7f1a9b5a43ebfef7"
+      ],
+      "goldRef": [
+        "utac.pdf",
+        "a:29:A20"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "表格抽取准确：2025 年 Category 4 排放量 3,333 tCO2e，匹配 a:29:A20。"
+    },
+    {
+      "candidateRef": [
+        "utac.pdf",
+        29,
+        "claim:factory.635a8d4b0d6a77b02787ed667aac4d061b2163ce9d6f73aed029e2a633528c0c"
+      ],
+      "goldRef": [
+        "utac.pdf",
+        "a:29:A21"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "表格抽取准确：2024 年 Category 5 排放量 801 tCO2e，匹配 a:29:A21。"
+    },
+    {
+      "candidateRef": [
+        "utac.pdf",
+        29,
+        "claim:factory.0ab9df6c251aa37b48b270f1719b71251eb0b9dbb32eb470ebd94559a1a426b1"
+      ],
+      "goldRef": [
+        "utac.pdf",
+        "a:29:A22"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "表格抽取准确：2025 年 Category 5 排放量 657 tCO2e，匹配 a:29:A22。"
+    },
+    {
+      "candidateRef": [
+        "utac.pdf",
+        29,
+        "claim:factory.4589412ceb73ea79ce7e59e5bc2f8d438bc72baef833ae3e63ceec52ba6c9507"
+      ],
+      "goldRef": [
+        "utac.pdf",
+        "a:29:A23"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "表格抽取准确：2024 年 Category 6 排放量 830 tCO2e，匹配 a:29:A23。"
+    },
+    {
+      "candidateRef": [
+        "utac.pdf",
+        29,
+        "claim:factory.5bd92a79c8fc363aff69b54c6880233b073ea8d410c50ead2df094f40abf1e7e"
+      ],
+      "goldRef": [
+        "utac.pdf",
+        "a:29:A24"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "表格抽取准确：2025 年 Category 6 排放量 434 tCO2e，匹配 a:29:A24。"
+    },
+    {
+      "candidateRef": [
+        "utac.pdf",
+        29,
+        "claim:factory.987d42a5d03df9b2506689782ff4804ed4a3e88590c744acd120d9077ccfa9fa"
+      ],
+      "goldRef": [
+        "utac.pdf",
+        "a:29:A25"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "表格抽取准确：2024 年 Category 7 排放量 11,589 tCO2e，匹配 a:29:A25。"
+    },
+    {
+      "candidateRef": [
+        "utac.pdf",
+        29,
+        "claim:factory.8935aca5758ebd57233121d4ffd2adc39a1669587cf20b41fc5d0156d037fa94"
+      ],
+      "goldRef": [
+        "utac.pdf",
+        "a:29:A26"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "表格抽取准确：2025 年 Category 7 排放量 11,661 tCO2e，匹配 a:29:A26。"
+    },
+    {
+      "candidateRef": [
+        "utac.pdf",
+        29,
+        "claim:factory.49177190ef0c9a70b2ceb91309644385fb2b4c3c9348e755581ac8fc2e2f25e9"
+      ],
+      "goldRef": [
+        "utac.pdf",
+        "a:29:A27"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "表格抽取准确：2024 年 Category 8 排放量 47 tCO2e，匹配 a:29:A27。"
+    },
+    {
+      "candidateRef": [
+        "utac.pdf",
+        29,
+        "claim:factory.6c1e2d5c220c92b3071088d2bd16cc0f3da0c47a3ce624e6ce6677f3d556b60d"
+      ],
+      "goldRef": [
+        "utac.pdf",
+        "a:29:A28"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "表格抽取准确：2025 年 Category 8 排放量 297 tCO2e，匹配 a:29:A28。"
+    },
+    {
+      "candidateRef": [
+        "utac.pdf",
+        29,
+        "claim:factory.660bcdfecd045c64b62674c423d18f2ffe550d565b246065d7d915ff7e75d797"
+      ],
+      "goldRef": [
+        "utac.pdf",
+        "a:29:A29"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "表格抽取准确：2024 年 Category 9 排放量 5,538 tCO2e，匹配 a:29:A29。"
+    },
+    {
+      "candidateRef": [
+        "utac.pdf",
+        29,
+        "claim:factory.c464c33c289bb8d24cb7615b890789ca4c1085df3c5df20842d13e9b549562a2"
+      ],
+      "goldRef": [
+        "utac.pdf",
+        "a:29:A30"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "表格抽取准确：2025 年 Category 9 排放量 4,883 tCO2e，匹配 a:29:A30。"
+    },
+    {
+      "candidateRef": [
+        "jcet.pdf",
+        43,
+        "claim:factory.3556bbfb60d3b42f1034bbbcf96da5f76ba20de9f84f6a667ffcdfc18260dd66"
+      ],
+      "goldRef": [
+        "jcet.pdf",
+        "b:43:A01"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "准确抽取长电滁州安装水换热器的事实，主体与动作无误，匹配 b:43:A01。"
+    },
+    {
+      "candidateRef": [
+        "jcet.pdf",
+        43,
+        "claim:factory.0dba30572e4177309d4fe7219179ad0a11527fd4c3eeca9f043f3b43151ce302"
+      ],
+      "goldRef": [
+        "jcet.pdf",
+        "a:43:A05"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "准确抽取长电宿迁在东厂区为12台冷却塔风机实施 PID 自动控温改造的事实，匹配 a:43:A05。"
+    },
+    {
+      "candidateRef": [
+        "jcet.pdf",
+        43,
+        "claim:factory.22295db1b0fb6c2fddf1c7b451df0d03e6e4cffc16ed82c5c53e8bfce74bd9d4"
+      ],
+      "goldRef": [
+        "jcet.pdf",
+        "b:43:A12"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "准确抽取 JCET 在生产运营中积极纳入绿色电力的实践，匹配 b:43:A12。"
+    },
+    {
+      "candidateRef": [
+        "jcet.pdf",
+        43,
+        "claim:factory.dc91383344f27cbbb5776ab5dc9912cc4df2d45052dbc0485a16972dca581e10"
+      ],
+      "goldRef": [
+        "jcet.pdf",
+        null
+      ],
+      "fact": false,
+      "identity": true,
+      "relation": false,
+      "evidence": true,
+      "scope": true,
+      "seriousError": true,
+      "medium": "narrative",
+      "reason": "严重错误：丢失核心指标主体 self-generated photovoltaic power，仅称“JCET Group reached 9,299.62 MWh”，无法识别该电量的指标属性。"
+    },
+    {
+      "candidateRef": [
+        "jcet.pdf",
+        43,
+        "claim:factory.38a2c47f9a4cbfb97dc01a987375faac239c0abc995b6d1011953ab45439ccf7"
+      ],
+      "goldRef": [
+        "jcet.pdf",
+        null
+      ],
+      "fact": false,
+      "identity": true,
+      "relation": false,
+      "evidence": true,
+      "scope": true,
+      "seriousError": true,
+      "medium": "narrative",
+      "reason": "严重错误：丢失核心指标主体 total green energy consumption，仅称“JCET Group totaled 139,741.62 MWh”，数值失去指标含义。"
+    },
+    {
+      "candidateRef": [
+        "jcet.pdf",
+        43,
+        "claim:factory.dfb4c37084bb1d50c8f2951d65f4b3112a1dea39c7ddf937fa4c1c5605d1d53e"
+      ],
+      "goldRef": [
+        "jcet.pdf",
+        null
+      ],
+      "fact": false,
+      "identity": true,
+      "relation": false,
+      "evidence": true,
+      "scope": true,
+      "seriousError": true,
+      "medium": "narrative",
+      "reason": "严重错误：完全丢失核心投资金额“RMB 18.1029 million”，陈述仅剩无定量信息的标题片段。"
+    },
+    {
+      "candidateRef": [
+        "jcet.pdf",
+        43,
+        "claim:factory.884a3fe53ce6faac31efa89bfc63accaeca6947c82c1db7b0ef1fae1791e0086"
+      ],
+      "goldRef": [
+        "jcet.pdf",
+        "a:43:A22"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "表格抽取准确：STATS ChipPAC Pte. Ltd. 预计年减碳量 543 tCO2e/年，匹配 a:43:A22。"
+    },
+    {
+      "candidateRef": [
+        "jcet.pdf",
+        43,
+        "claim:factory.7cfc8db01c83853645fd5db29044585decd093976328bd50750c0e166a47f539"
+      ],
+      "goldRef": [
+        "jcet.pdf",
+        "a:43:A23"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "表格抽取准确：江阴三厂合并行光伏装机容量 12 MW，qualification 完整保留合并行三家主体，匹配 a:43:A23。"
+    },
+    {
+      "candidateRef": [
+        "jcet.pdf",
+        43,
+        "claim:factory.18cb07b0dffbcc5c68bf44bebb200108121565edaaefdc5f316e77b15641dda9"
+      ],
+      "goldRef": [
+        "jcet.pdf",
+        "a:43:A24"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "表格抽取准确：江阴三厂合并行光伏年发电量 1,175.6 万kWh/年，qualification 完整保留合并行三家主体，匹配 a:43:A24。"
+    },
+    {
+      "candidateRef": [
+        "jcet.pdf",
+        43,
+        "claim:factory.555bb8a7ac189b95f10868672e08bf3ce6cef9c829a29a7cbd0e78683b1a82e0"
+      ],
+      "goldRef": [
+        "jcet.pdf",
+        "a:43:A28"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "表格抽取准确：JCET (Suqian) Co., Ltd. 预计年减碳量 7,063 tCO2e/年，匹配 a:43:A28。"
+    },
+    {
+      "candidateRef": [
+        "jcet.pdf",
+        43,
+        "claim:factory.501a5e23d0f3906347af68e90ac7808d8eb13af9e2f7cd74b40bf87bc5d86de1"
+      ],
+      "goldRef": [
+        "jcet.pdf",
+        "a:43:A16"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "表格抽取准确：韩国两厂合并行项目状态为在建、预计 2025 年 9 月完工（modality=possible），匹配 a:43:A16。"
+    },
+    {
+      "candidateRef": [
+        "jcet.pdf",
+        43,
+        "claim:factory.42afb91e0670cba622aba80b1c23701c6e0cb23a5a390119ce0930ba12a162c9"
+      ],
+      "goldRef": [
+        "jcet.pdf",
+        "a:43:A29"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "表格抽取准确：韩国两厂合并行光伏装机容量 9.1 MW，匹配 a:43:A29。"
+    },
+    {
+      "candidateRef": [
+        "jcet.pdf",
+        43,
+        "claim:factory.db29ebc107924a8d391399744f60f360b22f6116a0ecfb52bda0b540b7920302"
+      ],
+      "goldRef": [
+        "jcet.pdf",
+        "a:43:A30"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "表格抽取准确：韩国两厂合并行光伏年发电量 1,231.7 万kWh/年，匹配 a:43:A30。"
+    },
+    {
+      "candidateRef": [
+        "jcet.pdf",
+        43,
+        "claim:factory.6106744467832d86585c34ac62d75a4d0154af9a797ce1581888f046c4e9df2f"
+      ],
+      "goldRef": [
+        "jcet.pdf",
+        "a:43:A31"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "表格抽取准确：韩国两厂合并行预计年减碳量 5,665 tCO2e/年，匹配 a:43:A31。"
+    }
+  ]
+}

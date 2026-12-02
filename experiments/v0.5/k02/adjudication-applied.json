@@ -1,0 +1,1597 @@
+{
+  "status": "focused_review_applied",
+  "scoring_status": "gold_not_final",
+  "input_sha256": {
+    "review": "db44366d1068626141b5acb4c59b72eb32c760196871408a7a9d5c260a57cb26",
+    "agent_a": "47796a133a05c68b3b36d5e7f95e05680a52ab177bfab8a2e4857d340d606e87",
+    "agent_b": "3b209ffec2542504dac26489a7e58d9bab83421a7b6d827fedcde8d31688603d"
+  },
+  "reviewed_items": 9,
+  "reviewer_minutes": null,
+  "total_agent_fact_rows": 606,
+  "affected_agent_fact_rows": 89,
+  "untouched_agent_fact_rows": 517,
+  "applied": [
+    {
+      "ref": [
+        "a",
+        "ase.pdf",
+        "21",
+        "A01"
+      ],
+      "review_id": "R01",
+      "state": "background",
+      "k02_recall_eligible": false
+    },
+    {
+      "ref": [
+        "a",
+        "ase.pdf",
+        "21",
+        "A02"
+      ],
+      "review_id": "R01",
+      "state": "background",
+      "k02_recall_eligible": false
+    },
+    {
+      "ref": [
+        "a",
+        "ase.pdf",
+        "21",
+        "A03"
+      ],
+      "review_id": "R01",
+      "state": "background",
+      "k02_recall_eligible": false
+    },
+    {
+      "ref": [
+        "a",
+        "ase.pdf",
+        "21",
+        "A04"
+      ],
+      "review_id": "R01",
+      "state": "background",
+      "k02_recall_eligible": false
+    },
+    {
+      "ref": [
+        "a",
+        "ase.pdf",
+        "21",
+        "A05"
+      ],
+      "review_id": "R01",
+      "state": "background",
+      "k02_recall_eligible": false
+    },
+    {
+      "ref": [
+        "a",
+        "ase.pdf",
+        "21",
+        "A06"
+      ],
+      "review_id": "R01",
+      "state": "background",
+      "k02_recall_eligible": false
+    },
+    {
+      "ref": [
+        "a",
+        "ase.pdf",
+        "21",
+        "A07"
+      ],
+      "review_id": "R01",
+      "state": "background",
+      "k02_recall_eligible": false
+    },
+    {
+      "ref": [
+        "a",
+        "ase.pdf",
+        "21",
+        "A08"
+      ],
+      "review_id": "R01",
+      "state": "background",
+      "k02_recall_eligible": false
+    },
+    {
+      "ref": [
+        "a",
+        "ase.pdf",
+        "21",
+        "A09"
+      ],
+      "review_id": "R01",
+      "state": "background",
+      "k02_recall_eligible": false
+    },
+    {
+      "ref": [
+        "a",
+        "ase.pdf",
+        "21",
+        "A10"
+      ],
+      "review_id": "R01",
+      "state": "background",
+      "k02_recall_eligible": false
+    },
+    {
+      "ref": [
+        "a",
+        "ase.pdf",
+        "21",
+        "A11"
+      ],
+      "review_id": "R01",
+      "state": "background",
+      "k02_recall_eligible": false
+    },
+    {
+      "ref": [
+        "a",
+        "ase.pdf",
+        "21",
+        "A12"
+      ],
+      "review_id": "R01",
+      "state": "background",
+      "k02_recall_eligible": false
+    },
+    {
+      "ref": [
+        "a",
+        "powertech.pdf",
+        "85",
+        "A01"
+      ],
+      "review_id": "R02",
+      "state": "background",
+      "k02_recall_eligible": false
+    },
+    {
+      "ref": [
+        "a",
+        "powertech.pdf",
+        "85",
+        "A02"
+      ],
+      "review_id": "R02",
+      "state": "background",
+      "k02_recall_eligible": false
+    },
+    {
+      "ref": [
+        "a",
+        "powertech.pdf",
+        "85",
+        "A03"
+      ],
+      "review_id": "R02",
+      "state": "background",
+      "k02_recall_eligible": false
+    },
+    {
+      "ref": [
+        "a",
+        "powertech.pdf",
+        "85",
+        "A04"
+      ],
+      "review_id": "R02",
+      "state": "background",
+      "k02_recall_eligible": false
+    },
+    {
+      "ref": [
+        "a",
+        "chipmos.pdf",
+        "28",
+        "A11"
+      ],
+      "review_id": "R03",
+      "state": "same_fact",
+      "unit": "千新台币",
+      "scope": "2025 年表列 9 名主管合计",
+      "company_and_consolidated_columns_additive": false
+    },
+    {
+      "ref": [
+        "b",
+        "chipmos.pdf",
+        "28",
+        "A11"
+      ],
+      "review_id": "R03",
+      "state": "same_fact",
+      "unit": "千新台币",
+      "scope": "2025 年表列 9 名主管合计",
+      "company_and_consolidated_columns_additive": false
+    },
+    {
+      "ref": [
+        "a",
+        "chipmos.pdf",
+        "28",
+        "A12"
+      ],
+      "review_id": "R03",
+      "state": "same_fact",
+      "unit": "千新台币",
+      "scope": "2025 年表列 9 名主管合计",
+      "company_and_consolidated_columns_additive": false
+    },
+    {
+      "ref": [
+        "b",
+        "chipmos.pdf",
+        "28",
+        "A12"
+      ],
+      "review_id": "R03",
+      "state": "same_fact",
+      "unit": "千新台币",
+      "scope": "2025 年表列 9 名主管合计",
+      "company_and_consolidated_columns_additive": false
+    },
+    {
+      "ref": [
+        "a",
+        "chipmos.pdf",
+        "28",
+        "A13"
+      ],
+      "review_id": "R03",
+      "state": "same_fact",
+      "unit": "千新台币",
+      "scope": "2025 年表列 9 名主管合计",
+      "company_and_consolidated_columns_additive": false
+    },
+    {
+      "ref": [
+        "b",
+        "chipmos.pdf",
+        "28",
+        "A13"
+      ],
+      "review_id": "R03",
+      "state": "same_fact",
+      "unit": "千新台币",
+      "scope": "2025 年表列 9 名主管合计",
+      "company_and_consolidated_columns_additive": false
+    },
+    {
+      "ref": [
+        "a",
+        "chipmos.pdf",
+        "28",
+        "A14"
+      ],
+      "review_id": "R03",
+      "state": "same_fact",
+      "unit": "千新台币",
+      "scope": "2025 年表列 9 名主管合计",
+      "company_and_consolidated_columns_additive": false
+    },
+    {
+      "ref": [
+        "b",
+        "chipmos.pdf",
+        "28",
+        "A14"
+      ],
+      "review_id": "R03",
+      "state": "same_fact",
+      "unit": "千新台币",
+      "scope": "2025 年表列 9 名主管合计",
+      "company_and_consolidated_columns_additive": false
+    },
+    {
+      "ref": [
+        "a",
+        "chipmos.pdf",
+        "28",
+        "A15"
+      ],
+      "review_id": "R03",
+      "state": "same_fact",
+      "unit": "千新台币",
+      "scope": "2025 年表列 9 名主管合计",
+      "company_and_consolidated_columns_additive": false
+    },
+    {
+      "ref": [
+        "b",
+        "chipmos.pdf",
+        "28",
+        "A15"
+      ],
+      "review_id": "R03",
+      "state": "same_fact",
+      "unit": "千新台币",
+      "scope": "2025 年表列 9 名主管合计",
+      "company_and_consolidated_columns_additive": false
+    },
+    {
+      "ref": [
+        "a",
+        "chipmos.pdf",
+        "28",
+        "A16"
+      ],
+      "review_id": "R03",
+      "state": "same_fact",
+      "unit": "%",
+      "scope": "2025 年表列 9 名主管合计",
+      "company_and_consolidated_columns_additive": false
+    },
+    {
+      "ref": [
+        "b",
+        "chipmos.pdf",
+        "28",
+        "A16"
+      ],
+      "review_id": "R03",
+      "state": "same_fact",
+      "unit": "%",
+      "scope": "2025 年表列 9 名主管合计",
+      "company_and_consolidated_columns_additive": false
+    },
+    {
+      "ref": [
+        "a",
+        "chipmos.pdf",
+        "28",
+        "A21"
+      ],
+      "review_id": "R03",
+      "state": "same_fact",
+      "scope": "2025 年表列员工酬劳分配额",
+      "context": "脚注 3，依前一年度实际分配比例计算"
+    },
+    {
+      "ref": [
+        "b",
+        "chipmos.pdf",
+        "28",
+        "A22"
+      ],
+      "review_id": "R03",
+      "state": "same_fact",
+      "scope": "2025 年表列员工酬劳分配额",
+      "context": "脚注 3，依前一年度实际分配比例计算"
+    },
+    {
+      "ref": [
+        "a",
+        "powertech.pdf",
+        "91",
+        "A01"
+      ],
+      "review_id": "R04",
+      "state": "normalized",
+      "unit": "十亿新台币",
+      "period": "historical",
+      "year": 2022,
+      "unit_evidence_pages": [
+        90,
+        91
+      ],
+      "actual_result": true
+    },
+    {
+      "ref": [
+        "a",
+        "powertech.pdf",
+        "91",
+        "A02"
+      ],
+      "review_id": "R04",
+      "state": "normalized",
+      "unit": "%",
+      "period": "historical",
+      "year": 2022,
+      "unit_evidence_pages": [
+        90,
+        91
+      ],
+      "actual_result": true
+    },
+    {
+      "ref": [
+        "a",
+        "powertech.pdf",
+        "91",
+        "A03"
+      ],
+      "review_id": "R04",
+      "state": "normalized",
+      "unit": "十亿新台币",
+      "period": "historical",
+      "year": 2023,
+      "unit_evidence_pages": [
+        90,
+        91
+      ],
+      "actual_result": true
+    },
+    {
+      "ref": [
+        "a",
+        "powertech.pdf",
+        "91",
+        "A04"
+      ],
+      "review_id": "R04",
+      "state": "normalized",
+      "unit": "%",
+      "period": "historical",
+      "year": 2023,
+      "unit_evidence_pages": [
+        90,
+        91
+      ],
+      "actual_result": true
+    },
+    {
+      "ref": [
+        "a",
+        "powertech.pdf",
+        "91",
+        "A05"
+      ],
+      "review_id": "R04",
+      "state": "normalized",
+      "unit": "十亿新台币",
+      "period": "historical",
+      "year": 2024,
+      "unit_evidence_pages": [
+        90,
+        91
+      ],
+      "actual_result": true
+    },
+    {
+      "ref": [
+        "a",
+        "powertech.pdf",
+        "91",
+        "A06"
+      ],
+      "review_id": "R04",
+      "state": "normalized",
+      "unit": "%",
+      "period": "historical",
+      "year": 2024,
+      "unit_evidence_pages": [
+        90,
+        91
+      ],
+      "actual_result": true
+    },
+    {
+      "ref": [
+        "a",
+        "powertech.pdf",
+        "91",
+        "A07"
+      ],
+      "review_id": "R04",
+      "state": "normalized",
+      "unit": "十亿新台币",
+      "period": "estimate",
+      "year": 2025,
+      "unit_evidence_pages": [
+        90,
+        91
+      ],
+      "actual_result": false
+    },
+    {
+      "ref": [
+        "a",
+        "powertech.pdf",
+        "91",
+        "A08"
+      ],
+      "review_id": "R04",
+      "state": "normalized",
+      "unit": "%",
+      "period": "estimate",
+      "year": 2025,
+      "unit_evidence_pages": [
+        90,
+        91
+      ],
+      "actual_result": false
+    },
+    {
+      "ref": [
+        "a",
+        "powertech.pdf",
+        "91",
+        "A09"
+      ],
+      "review_id": "R04",
+      "state": "normalized",
+      "unit": "十亿新台币",
+      "period": "forecast",
+      "year": 2026,
+      "unit_evidence_pages": [
+        90,
+        91
+      ],
+      "actual_result": false
+    },
+    {
+      "ref": [
+        "a",
+        "powertech.pdf",
+        "91",
+        "A10"
+      ],
+      "review_id": "R04",
+      "state": "normalized",
+      "unit": "%",
+      "period": "forecast",
+      "year": 2026,
+      "unit_evidence_pages": [
+        90,
+        91
+      ],
+      "actual_result": false
+    },
+    {
+      "ref": [
+        "a",
+        "powertech.pdf",
+        "91",
+        "A11"
+      ],
+      "review_id": "R04",
+      "state": "normalized",
+      "unit": "十亿新台币",
+      "period": "historical",
+      "year": 2022,
+      "unit_evidence_pages": [
+        90,
+        91
+      ],
+      "actual_result": true
+    },
+    {
+      "ref": [
+        "a",
+        "powertech.pdf",
+        "91",
+        "A12"
+      ],
+      "review_id": "R04",
+      "state": "normalized",
+      "unit": "%",
+      "period": "historical",
+      "year": 2022,
+      "unit_evidence_pages": [
+        90,
+        91
+      ],
+      "actual_result": true
+    },
+    {
+      "ref": [
+        "a",
+        "powertech.pdf",
+        "91",
+        "A13"
+      ],
+      "review_id": "R04",
+      "state": "normalized",
+      "unit": "十亿新台币",
+      "period": "historical",
+      "year": 2023,
+      "unit_evidence_pages": [
+        90,
+        91
+      ],
+      "actual_result": true
+    },
+    {
+      "ref": [
+        "a",
+        "powertech.pdf",
+        "91",
+        "A14"
+      ],
+      "review_id": "R04",
+      "state": "normalized",
+      "unit": "%",
+      "period": "historical",
+      "year": 2023,
+      "unit_evidence_pages": [
+        90,
+        91
+      ],
+      "actual_result": true
+    },
+    {
+      "ref": [
+        "a",
+        "powertech.pdf",
+        "91",
+        "A15"
+      ],
+      "review_id": "R04",
+      "state": "normalized",
+      "unit": "十亿新台币",
+      "period": "historical",
+      "year": 2024,
+      "unit_evidence_pages": [
+        90,
+        91
+      ],
+      "actual_result": true
+    },
+    {
+      "ref": [
+        "a",
+        "powertech.pdf",
+        "91",
+        "A16"
+      ],
+      "review_id": "R04",
+      "state": "normalized",
+      "unit": "%",
+      "period": "historical",
+      "year": 2024,
+      "unit_evidence_pages": [
+        90,
+        91
+      ],
+      "actual_result": true
+    },
+    {
+      "ref": [
+        "a",
+        "powertech.pdf",
+        "91",
+        "A17"
+      ],
+      "review_id": "R04",
+      "state": "normalized",
+      "unit": "十亿新台币",
+      "period": "estimate",
+      "year": 2025,
+      "unit_evidence_pages": [
+        90,
+        91
+      ],
+      "actual_result": false
+    },
+    {
+      "ref": [
+        "a",
+        "powertech.pdf",
+        "91",
+        "A18"
+      ],
+      "review_id": "R04",
+      "state": "normalized",
+      "unit": "%",
+      "period": "estimate",
+      "year": 2025,
+      "unit_evidence_pages": [
+        90,
+        91
+      ],
+      "actual_result": false
+    },
+    {
+      "ref": [
+        "a",
+        "powertech.pdf",
+        "91",
+        "A19"
+      ],
+      "review_id": "R04",
+      "state": "normalized",
+      "unit": "十亿新台币",
+      "period": "forecast",
+      "year": 2026,
+      "unit_evidence_pages": [
+        90,
+        91
+      ],
+      "actual_result": false
+    },
+    {
+      "ref": [
+        "a",
+        "powertech.pdf",
+        "91",
+        "A20"
+      ],
+      "review_id": "R04",
+      "state": "normalized",
+      "unit": "%",
+      "period": "forecast",
+      "year": 2026,
+      "unit_evidence_pages": [
+        90,
+        91
+      ],
+      "actual_result": false
+    },
+    {
+      "ref": [
+        "a",
+        "powertech.pdf",
+        "91",
+        "A21"
+      ],
+      "review_id": "R04",
+      "state": "normalized",
+      "unit": "十亿新台币",
+      "period": "historical",
+      "year": 2022,
+      "unit_evidence_pages": [
+        90,
+        91
+      ],
+      "actual_result": true
+    },
+    {
+      "ref": [
+        "a",
+        "powertech.pdf",
+        "91",
+        "A22"
+      ],
+      "review_id": "R04",
+      "state": "normalized",
+      "unit": "%",
+      "period": "historical",
+      "year": 2022,
+      "unit_evidence_pages": [
+        90,
+        91
+      ],
+      "actual_result": true
+    },
+    {
+      "ref": [
+        "a",
+        "powertech.pdf",
+        "91",
+        "A23"
+      ],
+      "review_id": "R04",
+      "state": "normalized",
+      "unit": "十亿新台币",
+      "period": "historical",
+      "year": 2023,
+      "unit_evidence_pages": [
+        90,
+        91
+      ],
+      "actual_result": true
+    },
+    {
+      "ref": [
+        "a",
+        "powertech.pdf",
+        "91",
+        "A24"
+      ],
+      "review_id": "R04",
+      "state": "normalized",
+      "unit": "%",
+      "period": "historical",
+      "year": 2023,
+      "unit_evidence_pages": [
+        90,
+        91
+      ],
+      "actual_result": true
+    },
+    {
+      "ref": [
+        "a",
+        "powertech.pdf",
+        "91",
+        "A25"
+      ],
+      "review_id": "R04",
+      "state": "normalized",
+      "unit": "十亿新台币",
+      "period": "historical",
+      "year": 2024,
+      "unit_evidence_pages": [
+        90,
+        91
+      ],
+      "actual_result": true
+    },
+    {
+      "ref": [
+        "a",
+        "powertech.pdf",
+        "91",
+        "A26"
+      ],
+      "review_id": "R04",
+      "state": "normalized",
+      "unit": "%",
+      "period": "historical",
+      "year": 2024,
+      "unit_evidence_pages": [
+        90,
+        91
+      ],
+      "actual_result": true
+    },
+    {
+      "ref": [
+        "a",
+        "powertech.pdf",
+        "91",
+        "A27"
+      ],
+      "review_id": "R04",
+      "state": "normalized",
+      "unit": "十亿新台币",
+      "period": "estimate",
+      "year": 2025,
+      "unit_evidence_pages": [
+        90,
+        91
+      ],
+      "actual_result": false
+    },
+    {
+      "ref": [
+        "a",
+        "powertech.pdf",
+        "91",
+        "A28"
+      ],
+      "review_id": "R04",
+      "state": "normalized",
+      "unit": "%",
+      "period": "estimate",
+      "year": 2025,
+      "unit_evidence_pages": [
+        90,
+        91
+      ],
+      "actual_result": false
+    },
+    {
+      "ref": [
+        "a",
+        "powertech.pdf",
+        "91",
+        "A29"
+      ],
+      "review_id": "R04",
+      "state": "normalized",
+      "unit": "十亿新台币",
+      "period": "forecast",
+      "year": 2026,
+      "unit_evidence_pages": [
+        90,
+        91
+      ],
+      "actual_result": false
+    },
+    {
+      "ref": [
+        "a",
+        "powertech.pdf",
+        "91",
+        "A30"
+      ],
+      "review_id": "R04",
+      "state": "normalized",
+      "unit": "%",
+      "period": "forecast",
+      "year": 2026,
+      "unit_evidence_pages": [
+        90,
+        91
+      ],
+      "actual_result": false
+    },
+    {
+      "ref": [
+        "b",
+        "powertech.pdf",
+        "91",
+        "A01"
+      ],
+      "review_id": "R04",
+      "state": "normalized",
+      "unit": "十亿新台币",
+      "period": "historical",
+      "year": 2022,
+      "unit_evidence_pages": [
+        90,
+        91
+      ],
+      "actual_result": true
+    },
+    {
+      "ref": [
+        "b",
+        "powertech.pdf",
+        "91",
+        "A02"
+      ],
+      "review_id": "R04",
+      "state": "normalized",
+      "unit": "%",
+      "period": "historical",
+      "year": 2022,
+      "unit_evidence_pages": [
+        90,
+        91
+      ],
+      "actual_result": true
+    },
+    {
+      "ref": [
+        "b",
+        "powertech.pdf",
+        "91",
+        "A03"
+      ],
+      "review_id": "R04",
+      "state": "normalized",
+      "unit": "十亿新台币",
+      "period": "historical",
+      "year": 2023,
+      "unit_evidence_pages": [
+        90,
+        91
+      ],
+      "actual_result": true
+    },
+    {
+      "ref": [
+        "b",
+        "powertech.pdf",
+        "91",
+        "A04"
+      ],
+      "review_id": "R04",
+      "state": "normalized",
+      "unit": "%",
+      "period": "historical",
+      "year": 2023,
+      "unit_evidence_pages": [
+        90,
+        91
+      ],
+      "actual_result": true
+    },
+    {
+      "ref": [
+        "b",
+        "powertech.pdf",
+        "91",
+        "A05"
+      ],
+      "review_id": "R04",
+      "state": "normalized",
+      "unit": "十亿新台币",
+      "period": "historical",
+      "year": 2024,
+      "unit_evidence_pages": [
+        90,
+        91
+      ],
+      "actual_result": true
+    },
+    {
+      "ref": [
+        "b",
+        "powertech.pdf",
+        "91",
+        "A06"
+      ],
+      "review_id": "R04",
+      "state": "normalized",
+      "unit": "%",
+      "period": "historical",
+      "year": 2024,
+      "unit_evidence_pages": [
+        90,
+        91
+      ],
+      "actual_result": true
+    },
+    {
+      "ref": [
+        "b",
+        "powertech.pdf",
+        "91",
+        "A07"
+      ],
+      "review_id": "R04",
+      "state": "normalized",
+      "unit": "十亿新台币",
+      "period": "estimate",
+      "year": 2025,
+      "unit_evidence_pages": [
+        90,
+        91
+      ],
+      "actual_result": false
+    },
+    {
+      "ref": [
+        "b",
+        "powertech.pdf",
+        "91",
+        "A08"
+      ],
+      "review_id": "R04",
+      "state": "normalized",
+      "unit": "%",
+      "period": "estimate",
+      "year": 2025,
+      "unit_evidence_pages": [
+        90,
+        91
+      ],
+      "actual_result": false
+    },
+    {
+      "ref": [
+        "b",
+        "powertech.pdf",
+        "91",
+        "A09"
+      ],
+      "review_id": "R04",
+      "state": "normalized",
+      "unit": "十亿新台币",
+      "period": "forecast",
+      "year": 2026,
+      "unit_evidence_pages": [
+        90,
+        91
+      ],
+      "actual_result": false
+    },
+    {
+      "ref": [
+        "b",
+        "powertech.pdf",
+        "91",
+        "A10"
+      ],
+      "review_id": "R04",
+      "state": "normalized",
+      "unit": "%",
+      "period": "forecast",
+      "year": 2026,
+      "unit_evidence_pages": [
+        90,
+        91
+      ],
+      "actual_result": false
+    },
+    {
+      "ref": [
+        "b",
+        "powertech.pdf",
+        "91",
+        "A11"
+      ],
+      "review_id": "R04",
+      "state": "normalized",
+      "unit": "十亿新台币",
+      "period": "historical",
+      "year": 2022,
+      "unit_evidence_pages": [
+        90,
+        91
+      ],
+      "actual_result": true
+    },
+    {
+      "ref": [
+        "b",
+        "powertech.pdf",
+        "91",
+        "A12"
+      ],
+      "review_id": "R04",
+      "state": "normalized",
+      "unit": "%",
+      "period": "historical",
+      "year": 2022,
+      "unit_evidence_pages": [
+        90,
+        91
+      ],
+      "actual_result": true
+    },
+    {
+      "ref": [
+        "b",
+        "powertech.pdf",
+        "91",
+        "A13"
+      ],
+      "review_id": "R04",
+      "state": "normalized",
+      "unit": "十亿新台币",
+      "period": "historical",
+      "year": 2023,
+      "unit_evidence_pages": [
+        90,
+        91
+      ],
+      "actual_result": true
+    },
+    {
+      "ref": [
+        "b",
+        "powertech.pdf",
+        "91",
+        "A14"
+      ],
+      "review_id": "R04",
+      "state": "normalized",
+      "unit": "%",
+      "period": "historical",
+      "year": 2023,
+      "unit_evidence_pages": [
+        90,
+        91
+      ],
+      "actual_result": true
+    },
+    {
+      "ref": [
+        "b",
+        "powertech.pdf",
+        "91",
+        "A15"
+      ],
+      "review_id": "R04",
+      "state": "normalized",
+      "unit": "十亿新台币",
+      "period": "historical",
+      "year": 2024,
+      "unit_evidence_pages": [
+        90,
+        91
+      ],
+      "actual_result": true
+    },
+    {
+      "ref": [
+        "b",
+        "powertech.pdf",
+        "91",
+        "A16"
+      ],
+      "review_id": "R04",
+      "state": "normalized",
+      "unit": "%",
+      "period": "historical",
+      "year": 2024,
+      "unit_evidence_pages": [
+        90,
+        91
+      ],
+      "actual_result": true
+    },
+    {
+      "ref": [
+        "b",
+        "powertech.pdf",
+        "91",
+        "A17"
+      ],
+      "review_id": "R04",
+      "state": "normalized",
+      "unit": "十亿新台币",
+      "period": "estimate",
+      "year": 2025,
+      "unit_evidence_pages": [
+        90,
+        91
+      ],
+      "actual_result": false
+    },
+    {
+      "ref": [
+        "b",
+        "powertech.pdf",
+        "91",
+        "A18"
+      ],
+      "review_id": "R04",
+      "state": "normalized",
+      "unit": "%",
+      "period": "estimate",
+      "year": 2025,
+      "unit_evidence_pages": [
+        90,
+        91
+      ],
+      "actual_result": false
+    },
+    {
+      "ref": [
+        "b",
+        "powertech.pdf",
+        "91",
+        "A19"
+      ],
+      "review_id": "R04",
+      "state": "normalized",
+      "unit": "十亿新台币",
+      "period": "forecast",
+      "year": 2026,
+      "unit_evidence_pages": [
+        90,
+        91
+      ],
+      "actual_result": false
+    },
+    {
+      "ref": [
+        "b",
+        "powertech.pdf",
+        "91",
+        "A20"
+      ],
+      "review_id": "R04",
+      "state": "normalized",
+      "unit": "%",
+      "period": "forecast",
+      "year": 2026,
+      "unit_evidence_pages": [
+        90,
+        91
+      ],
+      "actual_result": false
+    },
+    {
+      "ref": [
+        "a",
+        "powertech.pdf",
+        "91",
+        "A38"
+      ],
+      "review_id": "R05",
+      "state": "withheld_visual_review",
+      "admissible_value": null,
+      "unit": "亿新台币"
+    },
+    {
+      "ref": [
+        "b",
+        "powertech.pdf",
+        "91",
+        "A31"
+      ],
+      "review_id": "R05",
+      "state": "withheld_visual_review",
+      "admissible_value": null,
+      "unit": "亿新台币"
+    },
+    {
+      "ref": [
+        "a",
+        "kulicke.pdf",
+        "44",
+        "A11"
+      ],
+      "review_id": "R06",
+      "state": "same_fact",
+      "merge_constraints": "物理页44 Net Revenue表Wedge Bonding Equipment行：FY2025净收入110,593、FY2024为105,826，$ Change为正4,767，% Change为4.5%。该页单位标题显示不完整；物理页89分部经营信息表明确in thousands且收入数值一致，物理页56合并损益表亦以千美元计。A、B同主体、期间、指标和数值，配对成立。"
+    },
+    {
+      "ref": [
+        "b",
+        "kulicke.pdf",
+        "44",
+        "A11"
+      ],
+      "review_id": "R06",
+      "state": "same_fact",
+      "merge_constraints": "物理页44 Net Revenue表Wedge Bonding Equipment行：FY2025净收入110,593、FY2024为105,826，$ Change为正4,767，% Change为4.5%。该页单位标题显示不完整；物理页89分部经营信息表明确in thousands且收入数值一致，物理页56合并损益表亦以千美元计。A、B同主体、期间、指标和数值，配对成立。"
+    },
+    {
+      "ref": [
+        "a",
+        "mpi.pdf",
+        "37",
+        "A30"
+      ],
+      "review_id": "R07",
+      "state": "same_fact",
+      "merge_constraints": "物理页37 Sustainability Statement 2025，Social and environmental assessment in supply chain表Ethics行Results列明确Carsem SZ: 12/12 suppliers audited。A、B指向同一行、主体及审计结果；并非全集团所有供应商或审计全部通过。RBA及Environmental management system行也有12/12，不能仅以数字跨维度合并。匹配成立不自动决定封测业务纳入范围。"
+    },
+    {
+      "ref": [
+        "b",
+        "mpi.pdf",
+        "37",
+        "A42"
+      ],
+      "review_id": "R07",
+      "state": "same_fact",
+      "merge_constraints": "物理页37 Sustainability Statement 2025，Social and environmental assessment in supply chain表Ethics行Results列明确Carsem SZ: 12/12 suppliers audited。A、B指向同一行、主体及审计结果；并非全集团所有供应商或审计全部通过。RBA及Environmental management system行也有12/12，不能仅以数字跨维度合并。匹配成立不自动决定封测业务纳入范围。"
+    },
+    {
+      "ref": [
+        "a",
+        "powertech.pdf",
+        "48",
+        "A11"
+      ],
+      "review_id": "R08",
+      "state": "same_fact",
+      "merge_constraints": "物理页48 Environmental Issues 3(1) Summary Explanation：PTI于2004年取得OHSAS 18001认证，括注now ISO 45001。A与B为同一历史认证事件，A遗漏年份及标准沿革；合并时保留B的限定信息。不得推定2004年获得ISO 45001或推定其具体换证日期；匹配成立不自动决定封测业务纳入范围。"
+    },
+    {
+      "ref": [
+        "b",
+        "powertech.pdf",
+        "48",
+        "A15"
+      ],
+      "review_id": "R08",
+      "state": "same_fact",
+      "merge_constraints": "物理页48 Environmental Issues 3(1) Summary Explanation：PTI于2004年取得OHSAS 18001认证，括注now ISO 45001。A与B为同一历史认证事件，A遗漏年份及标准沿革；合并时保留B的限定信息。不得推定2004年获得ISO 45001或推定其具体换证日期；匹配成立不自动决定封测业务纳入范围。"
+    },
+    {
+      "ref": [
+        "a",
+        "teradyne.pdf",
+        "45",
+        "A01"
+      ],
+      "review_id": "R09",
+      "state": "same_fact",
+      "merge_constraints": "物理页45 Concentration of Credit Risk明确截至2025-12-31两家主要属于Semiconductor Test分部的客户分别占公司应收账款余额约22%和20%。A、B均描述其中约22%的客户；分母为Teradyne公司应收账款余额而非分部应收账款，客户未具名，保留约数及primarily限定。20%为另一客户的独立事实。"
+    },
+    {
+      "ref": [
+        "b",
+        "teradyne.pdf",
+        "45",
+        "A04"
+      ],
+      "review_id": "R09",
+      "state": "same_fact",
+      "merge_constraints": "物理页45 Concentration of Credit Risk明确截至2025-12-31两家主要属于Semiconductor Test分部的客户分别占公司应收账款余额约22%和20%。A、B均描述其中约22%的客户；分母为Teradyne公司应收账款余额而非分部应收账款，客户未具名，保留约数及primarily限定。20%为另一客户的独立事实。"
+    }
+  ],
+  "merged_groups": [
+    {
+      "review_id": "R03",
+      "refs": [
+        [
+          "a",
+          "chipmos.pdf",
+          "28",
+          "A11"
+        ],
+        [
+          "b",
+          "chipmos.pdf",
+          "28",
+          "A11"
+        ]
+      ],
+      "unit": "千新台币",
+      "scope": "2025 年表列 9 名主管合计",
+      "company_and_consolidated_columns_additive": false
+    },
+    {
+      "review_id": "R03",
+      "refs": [
+        [
+          "a",
+          "chipmos.pdf",
+          "28",
+          "A12"
+        ],
+        [
+          "b",
+          "chipmos.pdf",
+          "28",
+          "A12"
+        ]
+      ],
+      "unit": "千新台币",
+      "scope": "2025 年表列 9 名主管合计",
+      "company_and_consolidated_columns_additive": false
+    },
+    {
+      "review_id": "R03",
+      "refs": [
+        [
+          "a",
+          "chipmos.pdf",
+          "28",
+          "A13"
+        ],
+        [
+          "b",
+          "chipmos.pdf",
+          "28",
+          "A13"
+        ]
+      ],
+      "unit": "千新台币",
+      "scope": "2025 年表列 9 名主管合计",
+      "company_and_consolidated_columns_additive": false
+    },
+    {
+      "review_id": "R03",
+      "refs": [
+        [
+          "a",
+          "chipmos.pdf",
+          "28",
+          "A14"
+        ],
+        [
+          "b",
+          "chipmos.pdf",
+          "28",
+          "A14"
+        ]
+      ],
+      "unit": "千新台币",
+      "scope": "2025 年表列 9 名主管合计",
+      "company_and_consolidated_columns_additive": false
+    },
+    {
+      "review_id": "R03",
+      "refs": [
+        [
+          "a",
+          "chipmos.pdf",
+          "28",
+          "A15"
+        ],
+        [
+          "b",
+          "chipmos.pdf",
+          "28",
+          "A15"
+        ]
+      ],
+      "unit": "千新台币",
+      "scope": "2025 年表列 9 名主管合计",
+      "company_and_consolidated_columns_additive": false
+    },
+    {
+      "review_id": "R03",
+      "refs": [
+        [
+          "a",
+          "chipmos.pdf",
+          "28",
+          "A16"
+        ],
+        [
+          "b",
+          "chipmos.pdf",
+          "28",
+          "A16"
+        ]
+      ],
+      "unit": "%",
+      "scope": "2025 年表列 9 名主管合计",
+      "company_and_consolidated_columns_additive": false
+    },
+    {
+      "review_id": "R03",
+      "refs": [
+        [
+          "a",
+          "chipmos.pdf",
+          "28",
+          "A21"
+        ],
+        [
+          "b",
+          "chipmos.pdf",
+          "28",
+          "A22"
+        ]
+      ],
+      "scope": "2025 年表列员工酬劳分配额",
+      "context": "脚注 3，依前一年度实际分配比例计算"
+    },
+    {
+      "review_id": "R06",
+      "refs": [
+        [
+          "a",
+          "kulicke.pdf",
+          "44",
+          "A11"
+        ],
+        [
+          "b",
+          "kulicke.pdf",
+          "44",
+          "A11"
+        ]
+      ],
+      "merge_constraints": "物理页44 Net Revenue表Wedge Bonding Equipment行：FY2025净收入110,593、FY2024为105,826，$ Change为正4,767，% Change为4.5%。该页单位标题显示不完整；物理页89分部经营信息表明确in thousands且收入数值一致，物理页56合并损益表亦以千美元计。A、B同主体、期间、指标和数值，配对成立。"
+    },
+    {
+      "review_id": "R07",
+      "refs": [
+        [
+          "a",
+          "mpi.pdf",
+          "37",
+          "A30"
+        ],
+        [
+          "b",
+          "mpi.pdf",
+          "37",
+          "A42"
+        ]
+      ],
+      "merge_constraints": "物理页37 Sustainability Statement 2025，Social and environmental assessment in supply chain表Ethics行Results列明确Carsem SZ: 12/12 suppliers audited。A、B指向同一行、主体及审计结果；并非全集团所有供应商或审计全部通过。RBA及Environmental management system行也有12/12，不能仅以数字跨维度合并。匹配成立不自动决定封测业务纳入范围。"
+    },
+    {
+      "review_id": "R08",
+      "refs": [
+        [
+          "a",
+          "powertech.pdf",
+          "48",
+          "A11"
+        ],
+        [
+          "b",
+          "powertech.pdf",
+          "48",
+          "A15"
+        ]
+      ],
+      "merge_constraints": "物理页48 Environmental Issues 3(1) Summary Explanation：PTI于2004年取得OHSAS 18001认证，括注now ISO 45001。A与B为同一历史认证事件，A遗漏年份及标准沿革；合并时保留B的限定信息。不得推定2004年获得ISO 45001或推定其具体换证日期；匹配成立不自动决定封测业务纳入范围。"
+    },
+    {
+      "review_id": "R09",
+      "refs": [
+        [
+          "a",
+          "teradyne.pdf",
+          "45",
+          "A01"
+        ],
+        [
+          "b",
+          "teradyne.pdf",
+          "45",
+          "A04"
+        ]
+      ],
+      "merge_constraints": "物理页45 Concentration of Credit Risk明确截至2025-12-31两家主要属于Semiconductor Test分部的客户分别占公司应收账款余额约22%和20%。A、B均描述其中约22%的客户；分母为Teradyne公司应收账款余额而非分部应收账款，客户未具名，保留约数及primarily限定。20%为另一客户的独立事实。"
+    }
+  ]
+}

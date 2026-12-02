@@ -1,0 +1,98 @@
+{
+  "developmentOnly": true,
+  "case": "JCET physical page 43",
+  "pdfSha256": "05a5efce897dcf9fe71bc5463cd2bb527370760be09ea662af8574130b125be0",
+  "addedOnly": "46 Poppler text blocks and bounding boxes",
+  "frozenPageLabels": 32,
+  "variants": [
+    {
+      "variant": "plain",
+      "run": "/tmp/ik-v05-k02-blind.PhZ0RC",
+      "model": {
+        "provider": "ali-bailian",
+        "model": "deepseek-v4.1-flash-1017"
+      },
+      "inputsSha256": "58ffca212714c0b2c8ece2b3c2fc1fc6e6f138cc0a781654a5d32ae19db9ecfd",
+      "compiledSha256": "1d1957b61bf8fc70f9b67cf3813172d5f06290ec50b1b5c45901a87b6f372669",
+      "modelDispatches": 2,
+      "tokens": 57770,
+      "elapsedMs": 229330,
+      "rawProposals": {
+        "relations": 4,
+        "statistics": 18,
+        "technical": 2
+      },
+      "proposalsForSelectedValues": [
+        {
+          "subject": "JCET (Suqian) Co., Ltd.",
+          "metric": "Electricity savings from cooling tower PID control upgrade",
+          "value": "21,000",
+          "unit": "kWh per month",
+          "time": "2024",
+          "sampleFrame": "12 cooling tower fans in JCET (Suqian) east plant area, 2024"
+        }
+      ],
+      "compiledCandidates": 0,
+      "candidateClaims": [],
+      "exactMatchesOf32FrozenPageLabels": 0
+    },
+    {
+      "variant": "positioned",
+      "run": "/tmp/ik-v05-k02-blind.E414eO",
+      "model": {
+        "provider": "ali-bailian",
+        "model": "deepseek-v4.1-flash-1017"
+      },
+      "inputsSha256": "ff1e71ba7baa4fea1fb02ea2a6304b1a2803b5e621340dd345a0df9e21ca6713",
+      "compiledSha256": "13b9688b2be0e2b9253ac8d7989436d61baf2d36a54543e0b0c40ef1b0df303f",
+      "modelDispatches": 1,
+      "tokens": 39476,
+      "elapsedMs": 169042,
+      "rawProposals": {
+        "relations": 3,
+        "statistics": 19,
+        "technical": 3
+      },
+      "proposalsForSelectedValues": [
+        {
+          "subject": "JCET Group",
+          "metric": "investment in energy-saving renovation projects（节能改造投资额）",
+          "value": "18.1029",
+          "unit": "RMB million",
+          "time": "2024",
+          "sampleFrame": "JCET Group 2024 年节能改造项目（旁注文本框，公司层面合计，未按工厂/业务拆分）"
+        },
+        {
+          "subject": "JCET (Suqian) Co., Ltd.",
+          "metric": "electricity savings from cooling tower fan PID upgrade（节电量）",
+          "value": "21,000",
+          "unit": "kWh per month",
+          "time": "2024",
+          "sampleFrame": "JCET (Suqian) Co., Ltd. 东厂区 12 台冷却塔风机（PID 自动温控改造后）"
+        }
+      ],
+      "compiledCandidates": 3,
+      "candidateClaims": [
+        {
+          "id": "claim:factory.d5f92a0f4c236326d259d2d631127463493791e0afb3c2e0a0ed25e8f5241208",
+          "predicate": "has_organization_unit",
+          "subject": "JCET Group",
+          "object": "JCET (Chuzhou) Co., Ltd."
+        },
+        {
+          "id": "claim:factory.8e3ab2ed1186ca60c0fe76d0cbf73b31b732ba04679501b9dce4bb24b032748a",
+          "predicate": "has_organization_unit",
+          "subject": "JCET Group",
+          "object": "JCET (Suqian) Co., Ltd."
+        },
+        {
+          "id": "claim:factory.21a7592e6b8b81eeddc07570736b79bf1dd679fe283ef55d076be6580fc02c3e",
+          "predicate": "has_organization_unit",
+          "subject": "JCET Group",
+          "object": "Jiangyin JCET Advanced Packaging Co., Ltd."
+        }
+      ],
+      "exactMatchesOf32FrozenPageLabels": 0
+    }
+  ]
+}

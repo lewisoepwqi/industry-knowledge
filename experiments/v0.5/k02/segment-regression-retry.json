@@ -1,0 +1,48 @@
+{
+  "mode": "known_segment_failure_regression",
+  "file": "kulicke.pdf",
+  "page": 44,
+  "compiledSha256": "4c9736405851d5021d539963745033538e9ef6626421cd99cbcd8eb63edda91a",
+  "blindPagesSha256": "fd4899cae0ba31e0740d037d8c2ce2e9b149edbeeb5a208de776740ffe3059e4",
+  "previousStructuredSha256": "0f815af73bad87407f990d0ec77fcf0b27d37aff7c66123d7e47f267c29f9233",
+  "modelCalls": 2,
+  "registryVersion": "1.3.0",
+  "fixedModelOutput": {
+    "proposals": 24,
+    "version_1_2": {
+      "segmentStatistics": 0,
+      "segments": {},
+      "reopenedRows": 0
+    },
+    "version_1_3": {
+      "segmentStatistics": 18,
+      "segments": {
+        "Ball Bonding Equipment": 6,
+        "Wedge Bonding Equipment": 6,
+        "Advanced Solutions": 6
+      },
+      "reopenedRows": 18
+    }
+  },
+  "live": {
+    "segmentStatistics": 4,
+    "segments": {
+      "Ball Bonding Equipment": 1,
+      "Wedge Bonding Equipment": 1,
+      "Advanced Solutions": 1,
+      "All Others": 1
+    },
+    "reopenedRows": 4,
+    "candidates": 8,
+    "deferred": 33,
+    "previouslyProposedValuesMatched": 3,
+    "unmatchedValueKeys": [
+      [
+        "All Others",
+        "2025",
+        "%",
+        "3.3"
+      ]
+    ]
+  }
+}

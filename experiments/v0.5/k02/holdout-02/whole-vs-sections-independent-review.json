@@ -1,0 +1,492 @@
+{
+  "sealedOutputSha256": "3fa18494253c650b8ee8fcb001a925a1e749fef33e83b30a820970933b25145c",
+  "goldSha256": "c62d159546423d9694220260cda85add62d627bbfa4cd43e30fa64caf3228925",
+  "summary": {
+    "unisem.pdf": {
+      "page": 66,
+      "goldTotal": 26,
+      "proposalsCount": 8,
+      "proposalsSupportedBySource": 8,
+      "uniqueGoldCoveredByProposals": 6,
+      "candidatesCount": 2,
+      "candidatesCorrectFact": 2,
+      "uniqueGoldMatchedByCandidates": 2,
+      "seriousErrors": 0
+    },
+    "jcet.pdf": {
+      "page": 55,
+      "goldTotal": 21,
+      "proposalsCount": 20,
+      "proposalsSupportedBySource": 20,
+      "uniqueGoldCoveredByProposals": 15,
+      "candidatesCount": 1,
+      "candidatesCorrectFact": 1,
+      "uniqueGoldMatchedByCandidates": 1,
+      "seriousErrors": 0
+    }
+  },
+  "candidateDecisions": [
+    {
+      "candidateRef": [
+        "unisem.pdf",
+        66,
+        "claim:factory.7e8d0bf344de149c8b6704c78720b3a2bbe2ae0ea1ca14613f441d3ffbe99284"
+      ],
+      "goldRef": [
+        "unisem.pdf",
+        "a:66:A01"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "事实、主体(Unisem)、关系(invests in)均与第66页原文第12-13行一致，quote可精确复开，scopeAnchor绑定至第54页半导体封装测试业务范围，唯一匹配基准a:66:A01。"
+    },
+    {
+      "candidateRef": [
+        "unisem.pdf",
+        66,
+        "claim:factory.b8cf1dc67b2ede355357bb34ebaba013b0c7156b32ab13c091f6d170568a01bd"
+      ],
+      "goldRef": [
+        "unisem.pdf",
+        "a:66:A03"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "事实与第66页原文第16-17行一致，attribution与scopeAnchor将'We'正确绑定至Unisem及其半导体封装测试业务，quote可精确复开，唯一匹配基准a:66:A03（虽statement残留'our order books'人称代词，但不构成事实或归因错误）。"
+    },
+    {
+      "candidateRef": [
+        "jcet.pdf",
+        55,
+        "claim:factory.22bbf7afba49a992012833c1a99d49d78a3fc8b269451118482adf061f6fd530"
+      ],
+      "goldRef": [
+        "jcet.pdf",
+        "b:55:A08"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "事实与第55页原文第15-17行一致，attribution通过same_block_antecedent将'the department'准确归因至The Patent Department，quote可精确复开且包含'advanced packaging and testing technologies'满足业务范围锚定，唯一匹配基准b:55:A08。"
+    }
+  ],
+  "proposalDecisions": [
+    {
+      "file": "unisem.pdf",
+      "page": 66,
+      "proposalIndex": 0,
+      "actor": "Unisem",
+      "action": "relentlessly pursues",
+      "object": "operational excellence",
+      "modality": "actual",
+      "supportedBySource": true,
+      "matchedGoldRefs": [],
+      "lossStage": "dropped_after_propose",
+      "reason": "原文第12行支持该提议，但goldItems未收录该泛化运营目标表述；提议缺少qualification与具体业务范围词，在绑定阶段被丢弃。"
+    },
+    {
+      "file": "unisem.pdf",
+      "page": 66,
+      "proposalIndex": 1,
+      "actor": "Unisem",
+      "action": "invests in",
+      "object": "continuous process improvement",
+      "modality": "actual",
+      "supportedBySource": true,
+      "matchedGoldRefs": [
+        "a:66:A01"
+      ],
+      "lossStage": "kept_as_candidate",
+      "reason": "原文第12-13行支持，完整覆盖基准a:66:A01，成功锚定并保留为最终候选。"
+    },
+    {
+      "file": "unisem.pdf",
+      "page": 66,
+      "proposalIndex": 2,
+      "actor": "Unisem",
+      "action": "manages",
+      "object": "operational risks",
+      "modality": "actual",
+      "supportedBySource": true,
+      "matchedGoldRefs": [],
+      "lossStage": "dropped_after_propose",
+      "reason": "原文第13行支持该提议，但goldItems未收录该泛化风险管理陈述；提议缺少qualification与具体业务范围限定，在绑定阶段被丢弃。"
+    },
+    {
+      "file": "unisem.pdf",
+      "page": 66,
+      "proposalIndex": 3,
+      "actor": "Unisem",
+      "action": "reduces",
+      "object": "operational interruptions",
+      "modality": "actual",
+      "supportedBySource": true,
+      "matchedGoldRefs": [],
+      "lossStage": "dropped_after_propose",
+      "reason": "原文第13行支持该提议，但goldItems未收录；提议缺少qualification与具体业务范围限定，在绑定阶段被丢弃。"
+    },
+    {
+      "file": "unisem.pdf",
+      "page": 66,
+      "proposalIndex": 4,
+      "actor": "Unisem",
+      "action": "regularly review",
+      "object": "our cost management strategies",
+      "modality": "actual",
+      "supportedBySource": true,
+      "matchedGoldRefs": [
+        "a:66:A02"
+      ],
+      "lossStage": "dropped_after_propose",
+      "reason": "原文第13-14行支持，完整覆盖基准a:66:A02；但在绑定阶段因quote主语为'We'需跨句归因且缺少显式业务范围词而被丢弃。"
+    },
+    {
+      "file": "unisem.pdf",
+      "page": 66,
+      "proposalIndex": 5,
+      "actor": "Unisem",
+      "action": "continue to focus on",
+      "object": "driving utilisation at Chengdu Phase 3 Building and the Gopeng Plant, increasing process qualification and our order books",
+      "modality": "actual",
+      "supportedBySource": true,
+      "matchedGoldRefs": [
+        "a:66:A03",
+        "b:66:A03"
+      ],
+      "lossStage": "kept_as_candidate",
+      "reason": "原文第16-17行支持，完整覆盖基准a:66:A03并包含b:66:A03，成功锚定并保留为最终候选。"
+    },
+    {
+      "file": "unisem.pdf",
+      "page": 66,
+      "proposalIndex": 6,
+      "actor": "Unisem",
+      "action": "are executing",
+      "object": "a gradual production shift from the Simpang Pulai Plant to the more efficient Gopeng facility",
+      "modality": "actual",
+      "supportedBySource": true,
+      "matchedGoldRefs": [
+        "a:66:A10"
+      ],
+      "lossStage": "dropped_after_propose",
+      "reason": "原文第29-30行支持，完整覆盖基准a:66:A10；但在绑定阶段因quote主语为'we'且未显式出现半导体封测业务范围词而被丢弃。"
+    },
+    {
+      "file": "unisem.pdf",
+      "page": 66,
+      "proposalIndex": 7,
+      "actor": "Unisem",
+      "action": "installed",
+      "object": "PV power generation systems",
+      "modality": "actual",
+      "supportedBySource": true,
+      "matchedGoldRefs": [
+        "a:66:A08"
+      ],
+      "lossStage": "dropped_after_propose",
+      "reason": "原文第25-26行支持，部分覆盖基准a:66:A08（核心三元组侧重安装光伏系统，仅在qualification中提及主要产生集团可再生能源）；且quote仅截取短语片段、缺少主句上下文与业务范围词，在绑定阶段被丢弃。"
+    },
+    {
+      "file": "jcet.pdf",
+      "page": 55,
+      "proposalIndex": 0,
+      "actor": "JCET",
+      "action": "has established",
+      "object": "a technology evaluation system",
+      "modality": "actual",
+      "supportedBySource": true,
+      "matchedGoldRefs": [
+        "b:55:A01",
+        "b:55:A02"
+      ],
+      "lossStage": "dropped_after_propose",
+      "reason": "原文第7-8行支持，通过qualification部分/合并覆盖基准b:55:A01与b:55:A02；但在绑定阶段因quote未显式包含封测业务范围词而被丢弃。"
+    },
+    {
+      "file": "jcet.pdf",
+      "page": 55,
+      "proposalIndex": 1,
+      "actor": "JCET Group",
+      "action": "works to collect",
+      "object": "information on globally advanced technologies within the industry",
+      "modality": "actual",
+      "supportedBySource": true,
+      "matchedGoldRefs": [
+        "b:55:A03"
+      ],
+      "lossStage": "dropped_after_propose",
+      "reason": "原文第8-11行支持，完整覆盖基准b:55:A03（未将句末对标国际基准b:55:A04提取至结构化字段）；在绑定阶段因quote主语为'The Company'且缺少封测业务范围词而被丢弃。"
+    },
+    {
+      "file": "jcet.pdf",
+      "page": 55,
+      "proposalIndex": 2,
+      "actor": "The Patent Department",
+      "action": "monitors",
+      "object": "information concerning patents",
+      "modality": "actual",
+      "supportedBySource": true,
+      "matchedGoldRefs": [
+        "b:55:A06"
+      ],
+      "lossStage": "dropped_after_propose",
+      "reason": "原文第13-15行支持，完整覆盖基准b:55:A06；但在绑定阶段因主语为内部部门且quote缺少显式业务范围词而被丢弃。"
+    },
+    {
+      "file": "jcet.pdf",
+      "page": 55,
+      "proposalIndex": 3,
+      "actor": "The Patent Department",
+      "action": "conducts",
+      "object": "quarterly analysis over updates on patent application and authorization,\ngeographic distribution, and technology layout",
+      "modality": "actual",
+      "supportedBySource": true,
+      "matchedGoldRefs": [
+        "b:55:A07"
+      ],
+      "lossStage": "dropped_after_propose",
+      "reason": "原文第13-15行支持，完整覆盖基准b:55:A07；但在绑定阶段因主语为内部部门且quote缺少显式业务范围词而被丢弃。"
+    },
+    {
+      "file": "jcet.pdf",
+      "page": 55,
+      "proposalIndex": 4,
+      "actor": "The Patent Department",
+      "action": "aligns",
+      "object": "R&D efforts with market trends",
+      "modality": "actual",
+      "supportedBySource": true,
+      "matchedGoldRefs": [
+        "b:55:A08"
+      ],
+      "lossStage": "kept_as_candidate",
+      "reason": "原文第15-17行支持，完整覆盖基准b:55:A08；经同段前文归因至The Patent Department且quote包含封测业务范围词，保留为最终候选。"
+    },
+    {
+      "file": "jcet.pdf",
+      "page": 55,
+      "proposalIndex": 5,
+      "actor": "JCET Group",
+      "action": "undertake",
+      "object": "introduction evaluation of new products",
+      "modality": "actual",
+      "supportedBySource": true,
+      "matchedGoldRefs": [
+        "b:55:A09"
+      ],
+      "lossStage": "dropped_after_propose",
+      "reason": "原文第18-19行支持，完整覆盖基准b:55:A09；但在绑定阶段因quote主语为'we'且缺少显式封测业务范围词而被丢弃。"
+    },
+    {
+      "file": "jcet.pdf",
+      "page": 55,
+      "proposalIndex": 6,
+      "actor": "JCET",
+      "action": "continues to strengthen the recruitment",
+      "object": "high-end scientific and technological talent",
+      "modality": "actual",
+      "supportedBySource": true,
+      "matchedGoldRefs": [],
+      "lossStage": "dropped_after_propose",
+      "reason": "原文第22行支持该提议，但goldItems未收录；提议缺少qualification与业务范围限定，在绑定阶段被丢弃。"
+    },
+    {
+      "file": "jcet.pdf",
+      "page": 55,
+      "proposalIndex": 7,
+      "actor": "JCET",
+      "action": "improving",
+      "object": "management mechanisms",
+      "modality": "actual",
+      "supportedBySource": true,
+      "matchedGoldRefs": [],
+      "lossStage": "dropped_after_propose",
+      "reason": "原文第22-23行支持该提议，但goldItems未收录；提议缺少具体封测业务范围限定，在绑定阶段被丢弃。"
+    },
+    {
+      "file": "jcet.pdf",
+      "page": 55,
+      "proposalIndex": 8,
+      "actor": "The Company",
+      "action": "steadily advances",
+      "object": "long-term incentive programs for core personnel",
+      "modality": "actual",
+      "supportedBySource": true,
+      "matchedGoldRefs": [],
+      "lossStage": "dropped_after_propose",
+      "reason": "原文第23-24行支持该提议，但goldItems未收录；提议缺少qualification、主体为'The Company'且缺少业务范围限定，在绑定阶段被丢弃。"
+    },
+    {
+      "file": "jcet.pdf",
+      "page": 55,
+      "proposalIndex": 9,
+      "actor": "The Company",
+      "action": "regularly organizes",
+      "object": "training and exchange activities across various R&D functions",
+      "modality": "actual",
+      "supportedBySource": true,
+      "matchedGoldRefs": [],
+      "lossStage": "dropped_after_propose",
+      "reason": "原文第23-24行支持该提议，但goldItems未收录；提议缺少qualification与业务范围限定，在绑定阶段被丢弃。"
+    },
+    {
+      "file": "jcet.pdf",
+      "page": 55,
+      "proposalIndex": 10,
+      "actor": "JCET",
+      "action": "has built",
+      "object": "a global R&D and technical expert team",
+      "modality": "actual",
+      "supportedBySource": true,
+      "matchedGoldRefs": [
+        "b:55:A13"
+      ],
+      "lossStage": "dropped_after_propose",
+      "reason": "原文第24-26行支持，完整覆盖基准b:55:A13；但在绑定阶段因缺少qualification或quote未显式包含封测业务范围词而被丢弃。"
+    },
+    {
+      "file": "jcet.pdf",
+      "page": 55,
+      "proposalIndex": 11,
+      "actor": "JCET",
+      "action": "has established",
+      "object": "two major R&D centers in China and the Republic of Korea",
+      "modality": "actual",
+      "supportedBySource": true,
+      "matchedGoldRefs": [
+        "b:55:A14"
+      ],
+      "lossStage": "dropped_after_propose",
+      "reason": "原文第30行支持，完整覆盖基准b:55:A14；但在绑定阶段因缺少qualification或quote未显式包含封测业务范围词而被丢弃。"
+    },
+    {
+      "file": "jcet.pdf",
+      "page": 55,
+      "proposalIndex": 12,
+      "actor": "JCET Group",
+      "action": "has built",
+      "object": "a comprehensive R&D structure",
+      "modality": "actual",
+      "supportedBySource": true,
+      "matchedGoldRefs": [
+        "a:55:A14",
+        "b:55:A17"
+      ],
+      "lossStage": "dropped_after_propose",
+      "reason": "原文第30-33行支持，通过qualification部分/合并覆盖基准a:55:A14与b:55:A17；但在绑定阶段因主体为'the Company'需归因或业务范围门控而被丢弃。"
+    },
+    {
+      "file": "jcet.pdf",
+      "page": 55,
+      "proposalIndex": 13,
+      "actor": "JCET",
+      "action": "continues to transform",
+      "object": "its technological achievements into new quality productive forces",
+      "modality": "actual",
+      "supportedBySource": true,
+      "matchedGoldRefs": [],
+      "lossStage": "dropped_after_propose",
+      "reason": "原文第36-37行支持该提议，但goldItems未收录；提议缺少qualification与具体封测业务范围限定，在绑定阶段被丢弃。"
+    },
+    {
+      "file": "jcet.pdf",
+      "page": 55,
+      "proposalIndex": 14,
+      "actor": "the platform",
+      "action": "conducts",
+      "object": "research on market trends and technological developments",
+      "modality": "actual",
+      "supportedBySource": true,
+      "matchedGoldRefs": [],
+      "lossStage": "dropped_after_propose",
+      "reason": "原文表格National Enterprise Technology Center行支持该提议，但goldItems未收录；主语为未消解指代'the platform'且缺少封测业务范围词，在绑定阶段被丢弃。"
+    },
+    {
+      "file": "jcet.pdf",
+      "page": 55,
+      "proposalIndex": 15,
+      "actor": "the platform",
+      "action": "carries out",
+      "object": "extensive studies on common key technologies and application-related challenges across the sector",
+      "modality": "actual",
+      "supportedBySource": true,
+      "matchedGoldRefs": [],
+      "lossStage": "dropped_after_propose",
+      "reason": "原文表格National Enterprise Technology Center行支持该提议，但goldItems未收录；主语为未消解指代'the platform'（quote主语为'It'）且缺少具体封测范围，在绑定阶段被丢弃。"
+    },
+    {
+      "file": "jcet.pdf",
+      "page": 55,
+      "proposalIndex": 16,
+      "actor": "JCET",
+      "action": "is dedicated to the development of",
+      "object": "flip chip\nJiangsu Provincial Department packaging technologies",
+      "modality": "actual",
+      "supportedBySource": true,
+      "matchedGoldRefs": [
+        "a:55:A22"
+      ],
+      "lossStage": "dropped_after_propose",
+      "reason": "原文表格Jiangsu Provincial Engineering Technology Research Center行支持该事实，部分覆盖基准a:55:A22；但object与quote混入相邻审批部门列的跨栏穿插文字导致quote无法精确复开，且actor直接记为JCET而非该工程技术研究中心，在绑定阶段被丢弃。"
+    },
+    {
+      "file": "jcet.pdf",
+      "page": 55,
+      "proposalIndex": 17,
+      "actor": "The platform",
+      "action": "plays a key role in",
+      "object": "promoting the transformation and diffusion of technological achievements",
+      "modality": "actual",
+      "supportedBySource": true,
+      "matchedGoldRefs": [
+        "b:55:A26"
+      ],
+      "lossStage": "dropped_after_propose",
+      "reason": "原文表格同一行支持该事实，覆盖基准b:55:A26；但actor为泛指'The platform'未绑定具体中心名称，且quote混入相邻列穿插文字（'and Department of Finance of'）导致无法精确复开证据，在绑定阶段被丢弃。"
+    },
+    {
+      "file": "jcet.pdf",
+      "page": 55,
+      "proposalIndex": 18,
+      "actor": "This platform",
+      "action": "adopts",
+      "object": "scientific technology and management approaches pursuant to the General Requirements for the Competence of Testing and Calibration Laboratories (ISO/IEC 17025:2005)",
+      "modality": "actual",
+      "supportedBySource": true,
+      "matchedGoldRefs": [
+        "b:55:A24"
+      ],
+      "lossStage": "dropped_after_propose",
+      "reason": "原文表格CNAS-accredited Testing Laboratory行支持该提议，对应基准b:55:A24；但在绑定阶段因actor为未消解指代'This platform'且缺少封测业务范围词而被丢弃。"
+    },
+    {
+      "file": "jcet.pdf",
+      "page": 55,
+      "proposalIndex": 19,
+      "actor": "This platform",
+      "action": "conduct",
+      "object": "testing related to\nreliability and failure analysis for our products",
+      "modality": "actual",
+      "supportedBySource": true,
+      "matchedGoldRefs": [
+        "b:55:A25"
+      ],
+      "lossStage": "dropped_after_propose",
+      "reason": "原文表格CNAS-accredited Testing Laboratory行支持该提议，对应基准b:55:A25；但在绑定阶段因actor为未消解指代'This platform'且quote仅截取不定式短语片段、缺少主体与业务范围限定而被丢弃。"
+    }
+  ]
+}

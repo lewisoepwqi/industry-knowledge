@@ -6,6 +6,7 @@ import { openStore, bootstrapGenesis } from '../../../src/core/store.mjs'
 import { createPublisher } from '../../../src/core/publish.mjs'
 import { createGateRunner } from '../../../src/core/gates.mjs'
 import { createRetrieval } from '../../../src/core/retrieval.mjs'
+import { auditReplay, captureReplayState } from '../../../experiments/v0.5/k03/audit-replay.mjs'
 import { matchScope } from '../../../src/core/scope-match.mjs'
 import { T0, WS, RUN, sha, addScope, addClaim, addPatch, recordBoundGates } from './p2a1/fixture.mjs'
 
@@ -160,9 +161,50 @@ test('RP02b 同 key 二次 no_change → 返回原 receipt（幂等）', () => {
   const ctx = setup()
   const { db, retrieval } = ctx
   const a = retrieval.noChangeReceipt({ runId: RUN, patchId: 'patch:genesis', basisReleaseId: 'release:genesis', idempotencyKey: 'k:dup', payloadDigest: sha('nc') })
+  const capture = () => captureReplayState({ db, workspaceId: WS, idempotencyKey: 'k:dup' })
+  const before = capture()
   const b = retrieval.noChangeReceipt({ runId: RUN, patchId: 'patch:genesis', basisReleaseId: 'release:genesis', idempotencyKey: 'k:dup', payloadDigest: sha('nc') })
   assert.equal(b.receiptId, a.receiptId)
   assert.equal(b.replayed, true)
+  const after = capture()
+  assert.ok(auditReplay({ before, after }).zeroDuplicateWrites)
+  assert.equal(after.receipt.kind, 'no_change')
+  const altered = structuredClone(after)
+  altered.assets.evidence.rows++
+  assert.deepEqual(auditReplay({ before, after: altered }).changedAssets, ['evidence'])
   assert.equal(db.prepare("SELECT count(*) n FROM receipts WHERE kind='no_change'").get().n, 1)
   ctx.close()
+})
+
+test('K03 复用计分绑定问题、冻结基线和主张修订，区分错配与新增', async () => {
+  const { auditK03ClaimReuse } = await import('../../../experiments/v0.5/k03/audit-reuse.mjs')
+  const { buildCoverageReport } = await import('../../../src/core/coverage.mjs')
+  const ctx = setup()
+  try {
+    const { db } = ctx
+    for (const id of ['claim:right', 'claim:wrong', 'claim:missed']) addClaim(db, id)
+    const prior = publishClaims(ctx, ['claim:right', 'claim:wrong', 'claim:missed'])
+    // The new experimental run is measured from the exact published baseline.
+    db.prepare("UPDATE runs SET base_release_id=?,produced_release_id=NULL,state='completed' WHERE run_id=?").run(prior.releaseId, RUN)
+    const ref = (slotId, claimId) => ({ slotId, claimId, revision: 1 })
+    const annotation = { runId: RUN, basisReleaseId: prior.releaseId,
+      expectedReuse: [ref('slot:a', 'claim:right'), ref('slot:b', 'claim:missed')] }
+    const audit = data => auditK03ClaimReuse({ db, workspaceId: WS, annotation: data })
+    assert.equal(audit(annotation).measured, false)
+    buildCoverageReport(db, { workspaceId: WS, runId: RUN, specRevision: 1, basisReleaseId: prior.releaseId, now: T0,
+      stopReason: 'no_accessible_evidence', outcome: 'partial', slots: [
+        { slotId: 'slot:a', required: true, status: 'covered', claimRefs: [
+          ref('slot:a', 'claim:right'), ref('slot:a', 'claim:wrong'), ref('slot:a', 'claim:not-in-base'),
+        ] },
+        { slotId: 'slot:b', required: true, status: 'missing' },
+      ] })
+    const result = audit(annotation)
+    assert.deepEqual(result.correctReuse, { correct: 1, total: 2 })
+    assert.deepEqual(result.falseReuse, { incorrect: 1, total: 2 })
+    assert.deepEqual(result.missed, [ref('slot:b', 'claim:missed')])
+    assert.deepEqual(result.nonBaselineReferences, [ref('slot:a', 'claim:not-in-base')])
+    assert.throws(() => audit({ ...annotation, basisReleaseId: 'release:genesis' }), /冻结基线/)
+  } finally {
+    ctx.close()
+  }
 })

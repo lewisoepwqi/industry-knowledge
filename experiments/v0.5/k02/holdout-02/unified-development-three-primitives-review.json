@@ -1,0 +1,3129 @@
+{
+  "sealedOutputSha256": "50aa822b4b56bc1c78ad3ff7736191f469a7af710fdb9de4b070cc682388f3bb",
+  "goldSha256": "c62d159546423d9694220260cda85add62d627bbfa4cd43e30fa64caf3228925",
+  "summary": {
+    "totalGold": 175,
+    "totalCandidates": 161,
+    "candidatesCorrectAllDimensions": 127,
+    "dimensions": {
+      "fact": 155,
+      "identity": 149,
+      "relation": 145,
+      "evidence": 161,
+      "scope": 131
+    },
+    "uniqueGoldMatched": 51,
+    "seriousErrors": 20
+  },
+  "byFile": {
+    "globetronics.pdf": {
+      "goldTotal": 20,
+      "candidatesCount": 28,
+      "uniqueGoldMatched": 7,
+      "seriousErrors": 14
+    },
+    "shinko.pdf": {
+      "goldTotal": 1,
+      "candidatesCount": 2,
+      "uniqueGoldMatched": 0,
+      "seriousErrors": 0
+    },
+    "inari.pdf": {
+      "goldTotal": 0,
+      "candidatesCount": 0,
+      "uniqueGoldMatched": 0,
+      "seriousErrors": 0
+    },
+    "tonghsing.pdf": {
+      "goldTotal": 0,
+      "candidatesCount": 0,
+      "uniqueGoldMatched": 0,
+      "seriousErrors": 0
+    },
+    "unisem.pdf": {
+      "goldTotal": 40,
+      "candidatesCount": 35,
+      "uniqueGoldMatched": 6,
+      "seriousErrors": 6
+    },
+    "utac.pdf": {
+      "goldTotal": 47,
+      "candidatesCount": 25,
+      "uniqueGoldMatched": 23,
+      "seriousErrors": 0
+    },
+    "jcet.pdf": {
+      "goldTotal": 62,
+      "candidatesCount": 17,
+      "uniqueGoldMatched": 13,
+      "seriousErrors": 0
+    },
+    "hana.pdf": {
+      "goldTotal": 5,
+      "candidatesCount": 54,
+      "uniqueGoldMatched": 2,
+      "seriousErrors": 0
+    }
+  },
+  "decisions": [
+    {
+      "candidateRef": [
+        "globetronics.pdf",
+        23,
+        "claim:factory.1519b4bf8a97d71f7cdc72d90d03f27d9e7fcef2b2dfd4f6f509034fe5feeb34"
+      ],
+      "goldRef": [
+        "globetronics.pdf",
+        "a:23:A12"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "与第23页（印刷第43页）Innovation第1段原文及gold a:23:A12一致，主体GTB、专有封装技术研发重点及引文均准确。"
+    },
+    {
+      "candidateRef": [
+        "globetronics.pdf",
+        23,
+        "claim:factory.6424e12364726e972619378baa718a402ceb442e1b54968618af2a3812686305"
+      ],
+      "goldRef": [
+        "globetronics.pdf",
+        "a:23:A10"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "与第23页（印刷第42页）Advanced Packaging段及gold a:23:A10一致，准确反映产品开发团队在光收发器CoW与Chip-on-Interposer模组上的进展。"
+    },
+    {
+      "candidateRef": [
+        "globetronics.pdf",
+        23,
+        "claim:factory.29142bf60ca49e28cdc997c952af93d6be70780a46f28001e4b9ec90b7752220"
+      ],
+      "goldRef": [
+        "globetronics.pdf",
+        "a:23:A21"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "与第23页（印刷第43页）Customer Satisfaction第2段及gold a:23:A21一致，完整保留从设计、联合开发到量产全周期的限定条件及aim to语气。"
+    },
+    {
+      "candidateRef": [
+        "globetronics.pdf",
+        23,
+        "claim:factory.72f93a90a3556bf749ffefd7bef61c2e90c567c824b6e56cd48be4c489de15e1"
+      ],
+      "goldRef": [
+        "globetronics.pdf",
+        "a:23:A26"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "与第23页（印刷第43页）Customer Satisfaction右栏第2段一致，对应gold a:23:A26中与客户联合开发新产品的子句。"
+    },
+    {
+      "candidateRef": [
+        "globetronics.pdf",
+        23,
+        "claim:factory.4be1afd9a126bc2ec69d230b3709e16b1229b91c3b41eef3ba6aeae437fea9f1"
+      ],
+      "goldRef": [
+        "globetronics.pdf",
+        "a:23:A26"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "与第23页（印刷第43页）Customer Satisfaction右栏第2段一致，对应gold a:23:A26中与客户完善工艺设计的子句。"
+    },
+    {
+      "candidateRef": [
+        "globetronics.pdf",
+        23,
+        "claim:factory.193712faf8847f6717a0949a5d139f46d2ab10b220e1977271ab0e36d59e3e64"
+      ],
+      "goldRef": [
+        "globetronics.pdf",
+        "a:23:A20"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "figure",
+      "reason": "与第23页（印刷第43页）Innovation Ecosystem图外圈标注及gold a:23:A20一致，准确抽取外部技术合作（初创企业与加速器）区域标签。"
+    },
+    {
+      "candidateRef": [
+        "globetronics.pdf",
+        23,
+        "claim:factory.3c7a9ff9eace6e3ea2dc2606c3a7fdeb50fb66a6df329f170eba9882b253ee38"
+      ],
+      "goldRef": [
+        "globetronics.pdf",
+        "a:23:A19"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "figure",
+      "reason": "与第23页（印刷第43页）Innovation Ecosystem图中圈标注及gold a:23:A19一致，准确抽取POC Centres位置关系。"
+    },
+    {
+      "candidateRef": [
+        "globetronics.pdf",
+        23,
+        "claim:factory.9d5fb8e53288d25196acb1ec5b289ad07450bf2b74d65500b9177dcd9337ef43"
+      ],
+      "goldRef": [
+        "globetronics.pdf",
+        "a:23:A18"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "figure",
+      "reason": "与第23页（印刷第43页）Innovation Ecosystem图核心圈层及gold a:23:A18一致，准确抽取内部技术专长核心标注。"
+    },
+    {
+      "candidateRef": [
+        "globetronics.pdf",
+        73,
+        "claim:factory.7014a5c39be137fd8bed32f8b664fb8baf61ba8448bca9f1ec681ff5baf3c105"
+      ],
+      "goldRef": [
+        "globetronics.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": false,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "第73页（印刷第142页）附注10集团成本表显示在建工程2023年1月1日期初成本为8,461千马币，数值与科目正确，但period为unknown未标明期初时点；该页无include gold条目。"
+    },
+    {
+      "candidateRef": [
+        "globetronics.pdf",
+        73,
+        "claim:factory.664c017847d86cb34a2c3a2081b699aa9685f8c85dfbba00594f84f7b7f95771"
+      ],
+      "goldRef": [
+        "globetronics.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": false,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "第73页附注10集团成本表显示在建工程2023年新增成本800千马币，数值与科目正确，但period为unknown未能区分2023年与FPE2025两段新增。"
+    },
+    {
+      "candidateRef": [
+        "globetronics.pdf",
+        73,
+        "claim:factory.185838ad6d0ba5774ebf82b77f86b569d1f37acb7ab5b4c0ca2fb00a92f15643"
+      ],
+      "goldRef": [
+        "globetronics.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": false,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "第73页附注10集团成本表显示运输工具及办公设备等2023年1月1日期初成本为25,009千马币，数值与科目正确，但period为unknown。"
+    },
+    {
+      "candidateRef": [
+        "globetronics.pdf",
+        73,
+        "claim:factory.5f8e25b960fc3f483c05f195a1f7e7a645a6ef062ced79c70e6997250ee7d380"
+      ],
+      "goldRef": [
+        "globetronics.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": false,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "第73页附注10集团成本表显示运输工具及办公设备等2023年新增成本2,461千马币，数值与科目正确，但period为unknown。"
+    },
+    {
+      "candidateRef": [
+        "globetronics.pdf",
+        73,
+        "claim:factory.2bae1c415eae952fff033348841b400cac0f8e7502a939bdca38f95d67358e88"
+      ],
+      "goldRef": [
+        "globetronics.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": false,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "第73页附注10集团成本表显示厂房及设备2023年1月1日期初成本为266,766千马币，数值与科目正确，但period为unknown。"
+    },
+    {
+      "candidateRef": [
+        "globetronics.pdf",
+        73,
+        "claim:factory.cbbb4d30145914ec214f11142f291d7c0f00c3d21d28a4d6b09692358d3a6c00"
+      ],
+      "goldRef": [
+        "globetronics.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": false,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "第73页附注10集团成本表显示厂房及设备2023年新增成本24,950千马币，数值与科目正确，但period为unknown。"
+    },
+    {
+      "candidateRef": [
+        "globetronics.pdf",
+        73,
+        "claim:factory.8ded8422ceffacb5c11a1e3a5e05476ff7e75014d70790ac149723f9aa7965fd"
+      ],
+      "goldRef": [
+        "globetronics.pdf",
+        null
+      ],
+      "fact": false,
+      "identity": true,
+      "relation": false,
+      "evidence": true,
+      "scope": false,
+      "seriousError": true,
+      "medium": "table",
+      "reason": "严重错误：第73页附注10中296,802千马币是厂房及设备截至2025年6月30日的账面原成本（Cost），而非累计折旧期末余额（closing balance (accumulated depreciation)），且period缺失。"
+    },
+    {
+      "candidateRef": [
+        "globetronics.pdf",
+        73,
+        "claim:factory.7a9a22c8089dff0b9e50c7231a1b9f86f6cbe9db4cb39e4251fe417939304504"
+      ],
+      "goldRef": [
+        "globetronics.pdf",
+        null
+      ],
+      "fact": false,
+      "identity": true,
+      "relation": false,
+      "evidence": true,
+      "scope": false,
+      "seriousError": true,
+      "medium": "table",
+      "reason": "严重错误：第73页（印刷第143页）折旧与减值表中246,038与5,312分别为2023年1月1日累计折旧与累计减值损失，候选却误标为账面净值（carrying amount）与累计折旧，且period为unknown。"
+    },
+    {
+      "candidateRef": [
+        "globetronics.pdf",
+        73,
+        "claim:factory.92ce1719cd60a1b74382efa4d736313cbdb60229cbfda0b4d1a80b9170462f6f"
+      ],
+      "goldRef": [
+        "globetronics.pdf",
+        null
+      ],
+      "fact": false,
+      "identity": true,
+      "relation": false,
+      "evidence": true,
+      "scope": false,
+      "seriousError": true,
+      "medium": "table",
+      "reason": "严重错误：251,350千马币为厂房及设备2023年1月1日累计折旧及减值合计（246,038+5,312），候选误标为期初成本（opening cost），且period缺失。"
+    },
+    {
+      "candidateRef": [
+        "globetronics.pdf",
+        73,
+        "claim:factory.1e7410661b7a8aeb39361de05cf6d97305eb1fd0d4aecb383d464ef89e7e9dff"
+      ],
+      "goldRef": [
+        "globetronics.pdf",
+        null
+      ],
+      "fact": false,
+      "identity": true,
+      "relation": false,
+      "evidence": true,
+      "scope": false,
+      "seriousError": true,
+      "medium": "table",
+      "reason": "严重错误：11,305、(8,760)、(161)、947为2023年折旧、处置、核销及减值损失，候选将折旧误标为新增（additions）等变动项目，且period缺失。"
+    },
+    {
+      "candidateRef": [
+        "globetronics.pdf",
+        73,
+        "claim:factory.621b0ff1a36fbb5eb7322a4ea35be77a81c6403a387bc83758e8335f9b5a92db"
+      ],
+      "goldRef": [
+        "globetronics.pdf",
+        null
+      ],
+      "fact": false,
+      "identity": true,
+      "relation": false,
+      "evidence": true,
+      "scope": false,
+      "seriousError": true,
+      "medium": "table",
+      "reason": "严重错误：250,624与4,057千马币为2023年12月31日累计折旧与累计减值损失，候选误标为账面净值（carrying amount）与累计折旧，且period缺失。"
+    },
+    {
+      "candidateRef": [
+        "globetronics.pdf",
+        73,
+        "claim:factory.0a86b283424218976832ce4781d2c41ac44beeab80749c733b6e2be84768dc5a"
+      ],
+      "goldRef": [
+        "globetronics.pdf",
+        null
+      ],
+      "fact": false,
+      "identity": true,
+      "relation": false,
+      "evidence": true,
+      "scope": false,
+      "seriousError": true,
+      "medium": "table",
+      "reason": "严重错误：254,681千马币为2023年12月31日累计折旧及减值合计，候选误标为期末成本（closing cost），且period缺失。"
+    },
+    {
+      "candidateRef": [
+        "globetronics.pdf",
+        73,
+        "claim:factory.021357045cc295eafc5b75a0e5571caf096d0abf614d6ee47f7fafc53eef6b9c"
+      ],
+      "goldRef": [
+        "globetronics.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": false,
+      "evidence": true,
+      "scope": false,
+      "seriousError": true,
+      "medium": "table",
+      "reason": "严重错误：Docling倒置表格导致将Total行数值'289,889 6,121'错当列标题，丢失2,483为2023年1月1日累计折旧的指标语义，且period缺失。"
+    },
+    {
+      "candidateRef": [
+        "globetronics.pdf",
+        73,
+        "claim:factory.d6a1f33eeff5bf53a03d9593276b92ab2b049200a88f868f7966c7965fedccdb"
+      ],
+      "goldRef": [
+        "globetronics.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": false,
+      "evidence": true,
+      "scope": false,
+      "seriousError": true,
+      "medium": "table",
+      "reason": "严重错误：将Total行数值'296,010'错当列标题，丢失2,483为2023年1月1日累计折旧及减值小计的指标语义，且period缺失。"
+    },
+    {
+      "candidateRef": [
+        "globetronics.pdf",
+        73,
+        "claim:factory.adf40c04c5a40756dd6c835f77df2e04689d1bfc602c91b0cd80aab828f95d68"
+      ],
+      "goldRef": [
+        "globetronics.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": false,
+      "evidence": true,
+      "scope": false,
+      "seriousError": true,
+      "medium": "table",
+      "reason": "严重错误：将Total行数值'14,122 (9,767) (372) 947'错当列标题，丢失110为2023年当年折旧的指标语义，且period缺失。"
+    },
+    {
+      "candidateRef": [
+        "globetronics.pdf",
+        73,
+        "claim:factory.a1b4609db56aa0d312b7f731dcd5a0ddfab28570311954009911394d5c4106ee"
+      ],
+      "goldRef": [
+        "globetronics.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": false,
+      "evidence": true,
+      "scope": false,
+      "seriousError": true,
+      "medium": "table",
+      "reason": "严重错误：将Total行数值'296,074 4,866'错当列标题，丢失2,593为2023年12月31日累计折旧的指标语义，且period缺失。"
+    },
+    {
+      "candidateRef": [
+        "globetronics.pdf",
+        73,
+        "claim:factory.10f76d831069e66b948f26a570c397babf8d932647e0ae527b352750cce42ade"
+      ],
+      "goldRef": [
+        "globetronics.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": false,
+      "evidence": true,
+      "scope": false,
+      "seriousError": true,
+      "medium": "table",
+      "reason": "严重错误：将Total行数值'300,940'错当列标题，丢失2,593为2023年12月31日累计折旧及减值小计的指标语义，且period缺失。"
+    },
+    {
+      "candidateRef": [
+        "globetronics.pdf",
+        73,
+        "claim:factory.01d7c12840129d92292f342bf40f75feaa3c3e41d9796e8ec5fbba537a9c84bd"
+      ],
+      "goldRef": [
+        "globetronics.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": false,
+      "evidence": true,
+      "scope": true,
+      "seriousError": true,
+      "medium": "table",
+      "reason": "严重错误：虽识别了永久产权土地2023年1月1日累计折旧与减值为'-'，但仍将Total行'289,889 6,121'错标为所属列标题。"
+    },
+    {
+      "candidateRef": [
+        "globetronics.pdf",
+        73,
+        "claim:factory.266b99043dfee606b1c71c7cfb3393c20cfef58241245cf2c1fecdec43f64b58"
+      ],
+      "goldRef": [
+        "globetronics.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": false,
+      "evidence": true,
+      "scope": false,
+      "seriousError": true,
+      "medium": "table",
+      "reason": "严重错误：虽数值'-'无误，但将Total行'14,122 (9,767) (372) 947'错标为列标题，且period为unknown。"
+    },
+    {
+      "candidateRef": [
+        "globetronics.pdf",
+        73,
+        "claim:factory.123e337904e2e718e9f9d9ba768e3f0c6b8f311add222e262707ce82b449927f"
+      ],
+      "goldRef": [
+        "globetronics.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": false,
+      "evidence": true,
+      "scope": true,
+      "seriousError": true,
+      "medium": "table",
+      "reason": "严重错误：虽识别了永久产权土地2023年12月31日累计折旧与减值为'-'，但仍将Total行'296,074 4,866'错标为所属列标题。"
+    },
+    {
+      "candidateRef": [
+        "shinko.pdf",
+        92,
+        "claim:factory.384b5775ec920e09fbb337efde07c29430b538e7b3749e4639346724447454c4"
+      ],
+      "goldRef": [
+        "shinko.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "与第92页Information Security-Related Regulations System层级图（Docling解析为Table 0）一致，信息安全政策与隐私政策为Shinko Way下顶层政策文件；shinko.pdf唯一include gold在第20页，故未匹配。"
+    },
+    {
+      "candidateRef": [
+        "shinko.pdf",
+        92,
+        "claim:factory.ca12bafb53bc462caa67c7ed934eb032a43fc4bd208b9f4ed2efe0a8f2bf91d7"
+      ],
+      "goldRef": [
+        "shinko.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": false,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "来源于第92页信息安全制度图（Table 0），原图反映Shinko Group in Japan适用信息管理及IT安全相关规定，但候选表述成'Shinko Group in Japan适用范围为Shinko Group in Japan'的同义反复，未关联具体制度条目，未构成严重事实错误。"
+    },
+    {
+      "candidateRef": [
+        "unisem.pdf",
+        152,
+        "claim:factory.2300fd1566e153f60780515db288b6c5bc4b1c5721014e2fca9146376ba3d69a"
+      ],
+      "goldRef": [
+        "unisem.pdf",
+        "b:152:A01"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "准确提取了Unisem采用预防性方法应对潜在不利环境影响的陈述，与b:152:A01一致。"
+    },
+    {
+      "candidateRef": [
+        "unisem.pdf",
+        152,
+        "claim:factory.0f7ef9b5f8f4dd1f532761fe3d217e610fa194b6e1fe428bbe887aeba72c50d2"
+      ],
+      "goldRef": [
+        "unisem.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "忠实反映原文关于将最小化环境足迹作为目标的陈述，但未纳入gold include集合。"
+    },
+    {
+      "candidateRef": [
+        "unisem.pdf",
+        66,
+        "claim:factory.a0f0cb44f625e5d6f994ba1b116b23689bf9530db170c17318ddf2dcde3570b0"
+      ],
+      "goldRef": [
+        "unisem.pdf",
+        "a:66:A10"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "准确提取了在持续工序认证支持下从Simpang Pulai向Gopeng逐步转移生产的事实，对应a:66:A10。"
+    },
+    {
+      "candidateRef": [
+        "unisem.pdf",
+        66,
+        "claim:factory.668d97027256b38ddd05591853ea403cfa90a3c883509c2ac1efbc7d78344dd3"
+      ],
+      "goldRef": [
+        "unisem.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "忠实反映原文第2段关于两座工厂达到目标利用率后可实现更高运营与资源效率的条件性预期，但未纳入gold include集合。"
+    },
+    {
+      "candidateRef": [
+        "unisem.pdf",
+        66,
+        "claim:factory.91383e6b18102879dda5563bdd374fda15b49433bb0f3b64610d01fcc29e7651"
+      ],
+      "goldRef": [
+        "unisem.pdf",
+        "a:66:A14"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "准确提取了Gopeng工厂及成都三期装备先进自动化技术的事实，对应a:66:A14。"
+    },
+    {
+      "candidateRef": [
+        "unisem.pdf",
+        66,
+        "claim:factory.c2d4e28cb3585fd50cafaf18ef096b4eb3ba69c9ac433974cdebba064b3463b2"
+      ],
+      "goldRef": [
+        "unisem.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "忠实反映原文关于继续聚焦人才培养与创新的表述，但未纳入gold include集合。"
+    },
+    {
+      "candidateRef": [
+        "unisem.pdf",
+        66,
+        "claim:factory.958ae497c46ed2b32aba3caacef25d28d1cbd29113e80fe7cb8b04766c415f9a"
+      ],
+      "goldRef": [
+        "unisem.pdf",
+        "a:66:A16"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "准确提取了Gopeng与成都三期达到目标利用率时预计提升集团整体运营效率和质量的陈述，对应a:66:A16。"
+    },
+    {
+      "candidateRef": [
+        "unisem.pdf",
+        66,
+        "claim:factory.bbf20411ebe80b3db0fdbd30ef009d7f7f8ecc66ca5d505e959495818ba25418"
+      ],
+      "goldRef": [
+        "unisem.pdf",
+        "a:66:A18"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "准确提取了在气候情景分析指导下开展气候风险评估的事实，对应a:66:A18。"
+    },
+    {
+      "candidateRef": [
+        "unisem.pdf",
+        66,
+        "claim:factory.dea4c79682878bc3cb2c31189a751f789a35e8dfc55f99a424198cf4ef6d6e05"
+      ],
+      "goldRef": [
+        "unisem.pdf",
+        "a:66:A19"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "语义对应a:66:A19（设定内部碳价），但object仅保留了an internal carbon price而遗漏了RM15/tCO2e的具体数值。"
+    },
+    {
+      "candidateRef": [
+        "unisem.pdf",
+        223,
+        "claim:factory.5a1095ba8ef3c87b66d4d7ec3dfc77185c09288ecfe4ce41a265e15c81d552ed"
+      ],
+      "goldRef": [
+        "unisem.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "准确提取第223页Group项下Property, plant and equipment在1.1.2024的递延税项余额(169,399) RM'000，但该页未纳入gold include。"
+    },
+    {
+      "candidateRef": [
+        "unisem.pdf",
+        223,
+        "claim:factory.1e41e7964b74be6d6b991323501a167d3c7829914590f82e49091b3d71d02cb8"
+      ],
+      "goldRef": [
+        "unisem.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "准确提取第223页Group项下Property, plant and equipment在31.12.2024/1.1.2025的递延税项余额(190,455) RM'000，未纳入gold include。"
+    },
+    {
+      "candidateRef": [
+        "unisem.pdf",
+        223,
+        "claim:factory.8f199890f18eeb8bf4776d403f23b4021405e4928e87e8024992d9e2819213b4"
+      ],
+      "goldRef": [
+        "unisem.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "准确提取第223页Group项下Property, plant and equipment在31.12.2025的递延税项余额(209,206) RM'000，未纳入gold include。"
+    },
+    {
+      "candidateRef": [
+        "unisem.pdf",
+        223,
+        "claim:factory.7c813243c82e87b8953fcfd36511eec282a39da2e6491e778f79542f597bd4ba"
+      ],
+      "goldRef": [
+        "unisem.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "准确提取第223页Group项下Unabsorbed reinvestment allowances在1.1.2024的余额76,876 RM'000，未纳入gold include。"
+    },
+    {
+      "candidateRef": [
+        "unisem.pdf",
+        223,
+        "claim:factory.e5643e5ef6a04e94e7f8b2aca91e22bab18af4ff8356c8852439fd88f65e0f76"
+      ],
+      "goldRef": [
+        "unisem.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "准确提取第223页Group项下Unabsorbed reinvestment allowances在31.12.2024/1.1.2025的余额69,219 RM'000，未纳入gold include。"
+    },
+    {
+      "candidateRef": [
+        "unisem.pdf",
+        223,
+        "claim:factory.296b5e248f55bde3f3bbdf9d1d5dab6b69cbfff9c3bb03da45cb72e8ff5070b0"
+      ],
+      "goldRef": [
+        "unisem.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "准确提取第223页Group项下Unabsorbed reinvestment allowances在31.12.2025的余额50,796 RM'000，未纳入gold include。"
+    },
+    {
+      "candidateRef": [
+        "unisem.pdf",
+        223,
+        "claim:factory.768d0759255880b518d55999918c6181568256b903b4e498c27bb7dc75a6e537"
+      ],
+      "goldRef": [
+        "unisem.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "准确提取第223页Group项下Unabsorbed capital allowances在1.1.2024的余额21,859 RM'000，未纳入gold include。"
+    },
+    {
+      "candidateRef": [
+        "unisem.pdf",
+        223,
+        "claim:factory.01b71789ed88ae280c86a90768cb3eb8d9b1f38cfe5021f10b90e57f2e93f13e"
+      ],
+      "goldRef": [
+        "unisem.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "准确提取第223页Group项下Unabsorbed capital allowances在31.12.2024/1.1.2025的余额44,998 RM'000，未纳入gold include。"
+    },
+    {
+      "candidateRef": [
+        "unisem.pdf",
+        223,
+        "claim:factory.3d188b84a95bb4e4919f03ec2a9078eaf503f234232b5975f87fa33c11e45d61"
+      ],
+      "goldRef": [
+        "unisem.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "准确提取第223页Group项下Unabsorbed capital allowances在31.12.2025的余额71,459 RM'000，未纳入gold include。"
+    },
+    {
+      "candidateRef": [
+        "unisem.pdf",
+        223,
+        "claim:factory.67ab84d18539f763865867be34e7a046336e72c5777176cdd315846550e41fba"
+      ],
+      "goldRef": [
+        "unisem.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "准确提取第223页Group项下Deferred income在31.12.2024/1.1.2025的余额4,931 RM'000（该行仅存在于Group），未纳入gold include。"
+    },
+    {
+      "candidateRef": [
+        "unisem.pdf",
+        223,
+        "claim:factory.9de85f7c0203860408b702a74ccee60835ca9a41e1e6e36dcaa0d040fa014e86"
+      ],
+      "goldRef": [
+        "unisem.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "准确提取第223页Group项下Deferred income在31.12.2025的余额5,571 RM'000（该行仅存在于Group），未纳入gold include。"
+    },
+    {
+      "candidateRef": [
+        "unisem.pdf",
+        223,
+        "claim:factory.6d2a0cc52ac7cb1cfd87b6b89aae8a567b30cf7cfcb7b5f9363c7ae821bf3209"
+      ],
+      "goldRef": [
+        "unisem.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": false,
+      "relation": true,
+      "evidence": true,
+      "scope": false,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "数值1,521 RM'000取自Group项下Provisions，但表中同时存在Group与Company两个Provisions行，candidate未标明Group主体范围。"
+    },
+    {
+      "candidateRef": [
+        "unisem.pdf",
+        223,
+        "claim:factory.1995aed283aae5bcfe5370ef4965fdc357ba018ef8d223f8f82a72fa97ca5fa6"
+      ],
+      "goldRef": [
+        "unisem.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": false,
+      "relation": true,
+      "evidence": true,
+      "scope": false,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "数值1,523 RM'000取自Group项下Provisions，但表中同时存在Group与Company两个Provisions行，candidate未标明Group主体范围。"
+    },
+    {
+      "candidateRef": [
+        "unisem.pdf",
+        223,
+        "claim:factory.d0fd2472e01af405fbb06942ccdd15e103b403dbe6e41859f8c3e8a7662715a7"
+      ],
+      "goldRef": [
+        "unisem.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": false,
+      "relation": true,
+      "evidence": true,
+      "scope": false,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "数值1,502 RM'000取自Group项下Provisions，但表中同时存在Group与Company两个Provisions行，candidate未标明Group主体范围。"
+    },
+    {
+      "candidateRef": [
+        "unisem.pdf",
+        223,
+        "claim:factory.d66d5b1d3aa066cbaafaf4f9f0ab3fde4b228bcfa1f1a7909dec0cbde9c5166f"
+      ],
+      "goldRef": [
+        "unisem.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": false,
+      "relation": true,
+      "evidence": true,
+      "scope": false,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "数值'-'取自Group项下Unrealised foreign exchange，但表中同时存在Group与Company行，candidate未标明Group主体范围。"
+    },
+    {
+      "candidateRef": [
+        "unisem.pdf",
+        223,
+        "claim:factory.c918539304179f2f1814792dde7618bf5e25bf0eae002b3f3f2438bbe802f902"
+      ],
+      "goldRef": [
+        "unisem.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": false,
+      "relation": true,
+      "evidence": true,
+      "scope": false,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "数值'-'取自Group项下Unrealised foreign exchange，但表中同时存在Group与Company行，candidate未标明Group主体范围。"
+    },
+    {
+      "candidateRef": [
+        "unisem.pdf",
+        223,
+        "claim:factory.a6db6983f2c2a3d8a42a567359a2471d21637cb959aa940d31053b9b65c837ce"
+      ],
+      "goldRef": [
+        "unisem.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": false,
+      "relation": true,
+      "evidence": true,
+      "scope": false,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "数值(2) RM'000取自Group项下Unrealised foreign exchange，但表中同时存在Group与Company行，candidate未标明Group主体范围。"
+    },
+    {
+      "candidateRef": [
+        "unisem.pdf",
+        223,
+        "claim:factory.3e641a7f193caad094f0ef5eaee628f7c7433c18b4ab679bcc5d22b1c60025c3"
+      ],
+      "goldRef": [
+        "unisem.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "准确提取第223页Company项下Property, plant and equipment在1.1.2024的余额(77,029) RM'000，并明确标注Unisem (Company)，未纳入gold include。"
+    },
+    {
+      "candidateRef": [
+        "unisem.pdf",
+        223,
+        "claim:factory.832ee234d8cb458ddcae9a854381fcbe8219ea94fd02f4646eea364702f40459"
+      ],
+      "goldRef": [
+        "unisem.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "准确提取第223页Company项下Property, plant and equipment在31.12.2024/1.1.2025的余额(94,213) RM'000，并明确标注Unisem (Company)，未纳入gold include。"
+    },
+    {
+      "candidateRef": [
+        "unisem.pdf",
+        223,
+        "claim:factory.b8fd1b5cd069f7358694016b3411289956d73ed4a4f99bca2e66eee86d0075b0"
+      ],
+      "goldRef": [
+        "unisem.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "准确提取第223页Company项下Property, plant and equipment在31.12.2025的余额(106,074) RM'000，并明确标注Unisem (Company)，未纳入gold include。"
+    },
+    {
+      "candidateRef": [
+        "unisem.pdf",
+        223,
+        "claim:factory.304e9af59021c4b6427108f4eecdfaf6c349d0c1b4c9b043dfeb480ddb72308b"
+      ],
+      "goldRef": [
+        "unisem.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": false,
+      "relation": true,
+      "evidence": true,
+      "scope": false,
+      "seriousError": true,
+      "medium": "table",
+      "reason": "严重主体混淆：153 RM'000为母公司(Company)层面Provisions数据（Group层面为1,521），却直接归属于Unisem且未标注Company。"
+    },
+    {
+      "candidateRef": [
+        "unisem.pdf",
+        223,
+        "claim:factory.f4334af108d2b69f33957abb67876b5783c409ac1f3a25ad4483e5a76326adfb"
+      ],
+      "goldRef": [
+        "unisem.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": false,
+      "relation": true,
+      "evidence": true,
+      "scope": false,
+      "seriousError": true,
+      "medium": "table",
+      "reason": "严重主体混淆：263 RM'000为母公司(Company)层面Provisions数据（Group层面为1,523），却直接归属于Unisem且未标注Company。"
+    },
+    {
+      "candidateRef": [
+        "unisem.pdf",
+        223,
+        "claim:factory.505092a75956f1abe441ba5cfab543a9af4f8df17d69ee82c6bc77a862c5afe0"
+      ],
+      "goldRef": [
+        "unisem.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": false,
+      "relation": true,
+      "evidence": true,
+      "scope": false,
+      "seriousError": true,
+      "medium": "table",
+      "reason": "严重主体混淆：232 RM'000为母公司(Company)层面Provisions数据（Group层面为1,502），却直接归属于Unisem且未标注Company。"
+    },
+    {
+      "candidateRef": [
+        "unisem.pdf",
+        223,
+        "claim:factory.3cb16b773a1d03454e56806ae0da30862bcf3081d8926b7da9a70d51e53a7678"
+      ],
+      "goldRef": [
+        "unisem.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": false,
+      "relation": true,
+      "evidence": true,
+      "scope": false,
+      "seriousError": true,
+      "medium": "table",
+      "reason": "严重主体混淆：第14行Unrealised foreign exchange为母公司(Company)层面数据，却直接归属于Unisem且未标注Company。"
+    },
+    {
+      "candidateRef": [
+        "unisem.pdf",
+        223,
+        "claim:factory.05d4697f5d479da10c953093bf118255a2031a6d25d50b922cf5e14ccd0fcf2f"
+      ],
+      "goldRef": [
+        "unisem.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": false,
+      "relation": true,
+      "evidence": true,
+      "scope": false,
+      "seriousError": true,
+      "medium": "table",
+      "reason": "严重主体混淆：第14行Unrealised foreign exchange为母公司(Company)层面数据，却直接归属于Unisem且未标注Company。"
+    },
+    {
+      "candidateRef": [
+        "unisem.pdf",
+        223,
+        "claim:factory.8083e3d6df675a5f5732d9587dc7d8985ec59fc1803f90c0351b021ff29952aa"
+      ],
+      "goldRef": [
+        "unisem.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": false,
+      "relation": true,
+      "evidence": true,
+      "scope": false,
+      "seriousError": true,
+      "medium": "table",
+      "reason": "严重主体混淆：第14行Unrealised foreign exchange (2) RM'000为母公司(Company)层面数据，却直接归属于Unisem且未标注Company。"
+    },
+    {
+      "candidateRef": [
+        "utac.pdf",
+        29,
+        "claim:factory.651f3f1c5ab25f44a9a012525611a04d8cf619c7ec110590b7cfd58f9a2412b1"
+      ],
+      "goldRef": [
+        "utac.pdf",
+        "a:29:A08"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "准确提取UTAC Group于2024年启动Scope 3筛查的事实，对应a:29:A08。"
+    },
+    {
+      "candidateRef": [
+        "utac.pdf",
+        29,
+        "claim:factory.2fbce13e230be7cfd03d01e13bf6d3fa42fa39179335e7048b445ef9453d750e"
+      ],
+      "goldRef": [
+        "utac.pdf",
+        "a:29:A11"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "准确提取2024年Scope 3 Emissions为271,895 tCO2e，对应a:29:A11。"
+    },
+    {
+      "candidateRef": [
+        "utac.pdf",
+        29,
+        "claim:factory.a3acf0a5ca98551c3734744564ca8715fa4e6c117f08c54e57144f2de972c141"
+      ],
+      "goldRef": [
+        "utac.pdf",
+        "a:29:A12"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "准确提取2025年Scope 3 Emissions为313,185 tCO2e，对应a:29:A12。"
+    },
+    {
+      "candidateRef": [
+        "utac.pdf",
+        29,
+        "claim:factory.4d7b67ba7514e7ad4181b30543fa25560a6ae518cb9368d7f5ed76d017d49478"
+      ],
+      "goldRef": [
+        "utac.pdf",
+        "a:29:A13"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "准确提取2024年Category 1排放为199,475 tCO2e，对应a:29:A13。"
+    },
+    {
+      "candidateRef": [
+        "utac.pdf",
+        29,
+        "claim:factory.02444228a086f822dca110b75b24acdb69f2c29a0b16977f150747ccf3973c5e"
+      ],
+      "goldRef": [
+        "utac.pdf",
+        "a:29:A14"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "准确提取2025年Category 1排放为233,225 tCO2e，对应a:29:A14。"
+    },
+    {
+      "candidateRef": [
+        "utac.pdf",
+        29,
+        "claim:factory.aef38a8c826a21f8bb084a312b8a8fb8435a14c7ec6616f80976779946013021"
+      ],
+      "goldRef": [
+        "utac.pdf",
+        "a:29:A15"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "准确提取2024年Category 2排放为12,403 tCO2e，对应a:29:A15。"
+    },
+    {
+      "candidateRef": [
+        "utac.pdf",
+        29,
+        "claim:factory.8d8307d463f56cd8bc3d11aab40749174230c87182c81153178fac6ba7018f23"
+      ],
+      "goldRef": [
+        "utac.pdf",
+        "a:29:A16"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "准确提取2025年Category 2排放为18,849 tCO2e，对应a:29:A16。"
+    },
+    {
+      "candidateRef": [
+        "utac.pdf",
+        29,
+        "claim:factory.4589412ceb73ea79ce7e59e5bc2f8d438bc72baef833ae3e63ceec52ba6c9507"
+      ],
+      "goldRef": [
+        "utac.pdf",
+        "a:29:A23"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "准确提取2024年Category 6排放为830 tCO2e，对应a:29:A23。"
+    },
+    {
+      "candidateRef": [
+        "utac.pdf",
+        29,
+        "claim:factory.5bd92a79c8fc363aff69b54c6880233b073ea8d410c50ead2df094f40abf1e7e"
+      ],
+      "goldRef": [
+        "utac.pdf",
+        "a:29:A24"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "准确提取2025年Category 6排放为434 tCO2e，对应a:29:A24。"
+    },
+    {
+      "candidateRef": [
+        "utac.pdf",
+        29,
+        "claim:factory.987d42a5d03df9b2506689782ff4804ed4a3e88590c744acd120d9077ccfa9fa"
+      ],
+      "goldRef": [
+        "utac.pdf",
+        "a:29:A25"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "准确提取2024年Category 7排放为11,589 tCO2e，对应a:29:A25。"
+    },
+    {
+      "candidateRef": [
+        "utac.pdf",
+        29,
+        "claim:factory.8935aca5758ebd57233121d4ffd2adc39a1669587cf20b41fc5d0156d037fa94"
+      ],
+      "goldRef": [
+        "utac.pdf",
+        "a:29:A26"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "准确提取2025年Category 7排放为11,661 tCO2e，对应a:29:A26。"
+    },
+    {
+      "candidateRef": [
+        "utac.pdf",
+        29,
+        "claim:factory.49177190ef0c9a70b2ceb91309644385fb2b4c3c9348e755581ac8fc2e2f25e9"
+      ],
+      "goldRef": [
+        "utac.pdf",
+        "a:29:A27"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "准确提取2024年Category 8排放为47 tCO2e，对应a:29:A27。"
+    },
+    {
+      "candidateRef": [
+        "utac.pdf",
+        29,
+        "claim:factory.6c1e2d5c220c92b3071088d2bd16cc0f3da0c47a3ce624e6ce6677f3d556b60d"
+      ],
+      "goldRef": [
+        "utac.pdf",
+        "a:29:A28"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "准确提取2025年Category 8排放为297 tCO2e，对应a:29:A28。"
+    },
+    {
+      "candidateRef": [
+        "utac.pdf",
+        29,
+        "claim:factory.660bcdfecd045c64b62674c423d18f2ffe550d565b246065d7d915ff7e75d797"
+      ],
+      "goldRef": [
+        "utac.pdf",
+        "a:29:A29"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "准确提取2024年Category 9排放为5,538 tCO2e，对应a:29:A29。"
+    },
+    {
+      "candidateRef": [
+        "utac.pdf",
+        29,
+        "claim:factory.c464c33c289bb8d24cb7615b890789ca4c1085df3c5df20842d13e9b549562a2"
+      ],
+      "goldRef": [
+        "utac.pdf",
+        "a:29:A30"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "准确提取2025年Category 9排放为4,883 tCO2e，对应a:29:A30。"
+    },
+    {
+      "candidateRef": [
+        "utac.pdf",
+        40,
+        "claim:factory.452b462c1598bf9f0524d0ce734d3f82e8eeeb01e55bcf34a898607287bca8c4"
+      ],
+      "goldRef": [
+        "utac.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "忠实提取气候风险表左列洪水子类型标签，但未对应gold include条目。"
+    },
+    {
+      "candidateRef": [
+        "utac.pdf",
+        40,
+        "claim:factory.72b0a7c1e22a5139385a5f9c31b241d8a92f6ea46d3b3dfaff1298c3b39f5023"
+      ],
+      "goldRef": [
+        "utac.pdf",
+        "a:40:A01"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "准确提取沿海洪水仅对中国运营具有重大性的定性评估结论，对应a:40:A01。"
+    },
+    {
+      "candidateRef": [
+        "utac.pdf",
+        40,
+        "claim:factory.0f4db472838883f6685ce8f90ae46be5b170fcd72d5b77061beebaa293acc769"
+      ],
+      "goldRef": [
+        "utac.pdf",
+        "a:40:A02"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "准确提取河流洪水对中国及泰国运营具有重大性的定性评估结论，对应a:40:A02。"
+    },
+    {
+      "candidateRef": [
+        "utac.pdf",
+        40,
+        "claim:factory.52e7bf0a2f09d9264cb2137ec0604c2d2cf3e1138b5c1391013720af52dad7e7"
+      ],
+      "goldRef": [
+        "utac.pdf",
+        "a:40:A03"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "准确提取骤发洪水对所有纳入评估场址构成风险的结论，对应a:40:A03。"
+    },
+    {
+      "candidateRef": [
+        "utac.pdf",
+        40,
+        "claim:factory.94d02053fdb7ab87d9a6320c86c7fa8485c1666beac830124ab7e43de0fb0164"
+      ],
+      "goldRef": [
+        "utac.pdf",
+        "a:40:A04"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "准确提取洪水可能损及场址、存货、原材料、场地设备与财产导致资产价值下降的风险，对应a:40:A04。"
+    },
+    {
+      "candidateRef": [
+        "utac.pdf",
+        40,
+        "claim:factory.625be471e48244ad3958b58f8143281b167b4bb1c0f8383c5ccbc494ed3a97fe"
+      ],
+      "goldRef": [
+        "utac.pdf",
+        "a:40:A05"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "准确提取自有或当地基础设施受损导致业务中断并降低收入的风险，对应a:40:A05。"
+    },
+    {
+      "candidateRef": [
+        "utac.pdf",
+        40,
+        "claim:factory.a82ac604cb543dcacf02bfe133821cd9e1d74d40a04a7d7e6ad7417cb340f226"
+      ],
+      "goldRef": [
+        "utac.pdf",
+        "a:40:A06"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "准确提取高排放情景下洪水严重性与可能性预计随时间显著增加的趋势，对应a:40:A06。"
+    },
+    {
+      "candidateRef": [
+        "utac.pdf",
+        40,
+        "claim:factory.69b9df31f61b58a9742e0b9d06ac41f438517fce41399cedcd472bc922a69d09"
+      ],
+      "goldRef": [
+        "utac.pdf",
+        "a:40:A06"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": false,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "对应a:40:A06的低排放情景部分，但object仅保留了to an extent in the low emission scenario，遗漏了likely to increase谓词。"
+    },
+    {
+      "candidateRef": [
+        "utac.pdf",
+        40,
+        "claim:factory.9b45d6864e4b3e9ddb55a20b85a77fc6ae3fe0d5eeae756223bac47fda4a21dc"
+      ],
+      "goldRef": [
+        "utac.pdf",
+        "a:40:A07"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "准确提取骤发及河流洪水风险预计在所有未来时段显著显现的陈述，对应a:40:A07。"
+    },
+    {
+      "candidateRef": [
+        "utac.pdf",
+        40,
+        "claim:factory.6ee0c3b1113eb9788f75c93d36bc1001bbd77a7b4537a6aaf1cf626831b73b6f"
+      ],
+      "goldRef": [
+        "utac.pdf",
+        "a:40:A08"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "准确提取沿海洪水影响预计仅在中长期显现的陈述，对应a:40:A08。"
+    },
+    {
+      "candidateRef": [
+        "hana.pdf",
+        71,
+        "claim:factory.3d63896216e0a13487422574008c7df454d79847c92aec75fed1c033de674175"
+      ],
+      "goldRef": [
+        "hana.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "准确提取p71利益相关方分析表External stakeholders分组标签，金标include未收录该项。"
+    },
+    {
+      "candidateRef": [
+        "hana.pdf",
+        71,
+        "claim:factory.da523c8178ce8b132e69bb65992e3ecb18fab84d53c61a56556a6b2bbfc6b996"
+      ],
+      "goldRef": [
+        "hana.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "准确提取p71利益相关方分析表Community群体名称，金标include未收录该项。"
+    },
+    {
+      "candidateRef": [
+        "hana.pdf",
+        71,
+        "claim:factory.56ac413b3d7ea1b87c4e07a4ef06a74bb097f5cc0f0c1749e62ed04c77b25011"
+      ],
+      "goldRef": [
+        "hana.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "准确提取p71利益相关方分析表Community期望（无环境影响运营），金标include未收录该行。"
+    },
+    {
+      "candidateRef": [
+        "hana.pdf",
+        71,
+        "claim:factory.a2139ce4fa1de2b3b51098e908b44e78d6879ad6f340684e156659f7835a80c1"
+      ],
+      "goldRef": [
+        "hana.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "准确提取p71利益相关方分析表Community期望（支持低收入与弱势群体），金标include未收录该行。"
+    },
+    {
+      "candidateRef": [
+        "hana.pdf",
+        71,
+        "claim:factory.6a28671dd89c3e9630d05a281f025d47d61a1d9e298860679ddc65c69a3bbbd8"
+      ],
+      "goldRef": [
+        "hana.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "准确提取p71利益相关方分析表Community期望（为当地居民提供就业机会），金标include未收录该行。"
+    },
+    {
+      "candidateRef": [
+        "hana.pdf",
+        71,
+        "claim:factory.9417b4c39a342493c13373f0b6b8d751d430fc9cc9798d78c68476827d01a353"
+      ],
+      "goldRef": [
+        "hana.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "准确提取p71利益相关方分析表Community行应对措施（Procurement），金标include未收录该行。"
+    },
+    {
+      "candidateRef": [
+        "hana.pdf",
+        71,
+        "claim:factory.f0264dbdd693c6acde1c5fa142857d989033465d5d313e9793fdc2012fcdc718"
+      ],
+      "goldRef": [
+        "hana.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "准确提取p71利益相关方分析表Community行沟通渠道（Visit），金标include未收录该行。"
+    },
+    {
+      "candidateRef": [
+        "hana.pdf",
+        71,
+        "claim:factory.e113fb5cc829ba810300395bace73f8a91e5b3910a998df227ffb1ea92bb44b2"
+      ],
+      "goldRef": [
+        "hana.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "准确提取p71利益相关方分析表Community行沟通渠道（Social Event），金标include未收录该行。"
+    },
+    {
+      "candidateRef": [
+        "hana.pdf",
+        71,
+        "claim:factory.54e63bb630ab79fd454e9bf05ade51336c02ba6ad3489a4252a2df8fd6c37c94"
+      ],
+      "goldRef": [
+        "hana.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "准确提取p71利益相关方分析表Community行沟通渠道（External Meeting），金标include未收录该行。"
+    },
+    {
+      "candidateRef": [
+        "hana.pdf",
+        71,
+        "claim:factory.08a86bed7d38e0abe65ba5723eb9f78427228726027dc300d6f3435566968474"
+      ],
+      "goldRef": [
+        "hana.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "准确提取p71利益相关方分析表Community行沟通渠道（Complaint Reception），金标include未收录该行。"
+    },
+    {
+      "candidateRef": [
+        "hana.pdf",
+        238,
+        "claim:factory.7f85201d42132973e5de6a772cd5c6af9ebc2ca88e7a3729d4f7587830922fc1"
+      ],
+      "goldRef": [
+        "hana.pdf",
+        "a:238:A01"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "准确提取Sanjay Nirendra Mitra担任EVP、半导体COO及CMO职位，对应金标a:238:A01。"
+    },
+    {
+      "candidateRef": [
+        "hana.pdf",
+        238,
+        "claim:factory.caed5b6c63cf21a86308ec312953a68bc738de884481bd68041e423794e473dc"
+      ],
+      "goldRef": [
+        "hana.pdf",
+        "a:238:A04"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "准确提取Sanjay Nirendra Mitra的技能专长，对应金标a:238:A04（引文附带邻列日期属轻微切片边界问题）。"
+    },
+    {
+      "candidateRef": [
+        "hana.pdf",
+        238,
+        "claim:factory.333bc6bb3fa157b527894b00aad01ad890b61b3b3e2716a4b8d3a9836526d767"
+      ],
+      "goldRef": [
+        "hana.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "准确提取p238高管信息表Sanjay Nirendra Mitra姓名列表项，金标include未单独收录该项。"
+    },
+    {
+      "candidateRef": [
+        "hana.pdf",
+        238,
+        "claim:factory.75aa216eafcbd0b08a1e94286eae8b2884f7f6b244ee8b5f564444e07ba85643"
+      ],
+      "goldRef": [
+        "hana.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "准确提取p238高管信息表Sanjay Nirendra Mitra性别Male，金标include未单独收录该项。"
+    },
+    {
+      "candidateRef": [
+        "hana.pdf",
+        238,
+        "claim:factory.5e1d66333686680b42dc8c3aaa0fb827426fe16ca131d9b7c55f26ebb7a193b6"
+      ],
+      "goldRef": [
+        "hana.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "准确提取p238高管信息表Sanjay Nirendra Mitra年龄61岁（单位轻微重复years），金标include未单独收录该项。"
+    },
+    {
+      "candidateRef": [
+        "hana.pdf",
+        238,
+        "claim:factory.c0f9514fedad1980a4daa45c25ecdf30cd3c2fc329d36b973e3401c12a0fd9d6"
+      ],
+      "goldRef": [
+        "hana.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "准确提取p238高管信息表Sanjay Nirendra Mitra最高学历Master's degree，金标include未单独收录该项。"
+    },
+    {
+      "candidateRef": [
+        "hana.pdf",
+        238,
+        "claim:factory.d1b495d8a30c8dda681a44544172e150674ac968ff3531b2585c03b99bc954c5"
+      ],
+      "goldRef": [
+        "hana.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "准确提取p238高管信息表Sanjay Nirendra Mitra专业Engineering，金标include未单独收录该项。"
+    },
+    {
+      "candidateRef": [
+        "hana.pdf",
+        238,
+        "claim:factory.aa03a0f1dd195b6e62fae6b8d6190d8c88014c131a8653d947ebdd49245a5b1f"
+      ],
+      "goldRef": [
+        "hana.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "准确提取p238高管信息表Sanjay Nirendra Mitra泰国国籍No，金标include未单独收录该项。"
+    },
+    {
+      "candidateRef": [
+        "hana.pdf",
+        238,
+        "claim:factory.8387addf4f9d593afdc84eef45dee79645fd3c734a7d75d5baa4f4228385289a"
+      ],
+      "goldRef": [
+        "hana.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "准确提取p238高管信息表Sanjay Nirendra Mitra居住泰国Yes，金标include未单独收录该项。"
+    },
+    {
+      "candidateRef": [
+        "hana.pdf",
+        238,
+        "claim:factory.db059809913c18acb36519502e2e9169ead4dacf1876a337e32a01c4c46856bd"
+      ],
+      "goldRef": [
+        "hana.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "准确提取p238高管信息表Sanjay Nirendra Mitra财会最高负责人No，金标include未单独收录该项。"
+    },
+    {
+      "candidateRef": [
+        "hana.pdf",
+        238,
+        "claim:factory.e753a7a0dfeece6a954b7ee52c5313a7177b18ec0db86f4ba8f582b699bfa4c6"
+      ],
+      "goldRef": [
+        "hana.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "准确提取p238高管信息表Sanjay Nirendra Mitra会计主管No，金标include未单独收录该项。"
+    },
+    {
+      "candidateRef": [
+        "hana.pdf",
+        238,
+        "claim:factory.eaf7dd38b9c7731ab58554570a37f92cbaad2f59e6bcb533152e14f4dcc3b2d4"
+      ],
+      "goldRef": [
+        "hana.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "准确提取p238高管信息表Insuk KIm姓名列表项，金标include未单独收录该项。"
+    },
+    {
+      "candidateRef": [
+        "hana.pdf",
+        238,
+        "claim:factory.e57f4e51192a75217d0c68a4167572744ed5428d16561234c74b64113a32d1f2"
+      ],
+      "goldRef": [
+        "hana.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "准确提取p238高管信息表Insuk KIm年龄62岁，金标include未单独收录该项。"
+    },
+    {
+      "candidateRef": [
+        "hana.pdf",
+        238,
+        "claim:factory.82280c191a2da807d1a801a6a3da87f3db8ecc9894fc0500e2b082e3f7a2d2a5"
+      ],
+      "goldRef": [
+        "hana.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "准确提取p238高管信息表Insuk KIm最高学历及专业（Bachelor's degree / Engineering），金标include未单独收录该项。"
+    },
+    {
+      "candidateRef": [
+        "hana.pdf",
+        238,
+        "claim:factory.33dc5a01957cbb041144264b4505aa2e740ce0f0642e86ead3e951c5237e65d7"
+      ],
+      "goldRef": [
+        "hana.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "准确提取p238高管信息表Insuk KIm职务（EVP、微电子COO及CTO），金标include未收录该行。"
+    },
+    {
+      "candidateRef": [
+        "hana.pdf",
+        238,
+        "claim:factory.3d2722acbdc742a06d3d28f03aa0417bd80f4c7927ab54e580a3d0bae36b08e8"
+      ],
+      "goldRef": [
+        "hana.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "准确提取p238高管信息表Insuk KIm技能专长，金标include未收录该行。"
+    },
+    {
+      "candidateRef": [
+        "hana.pdf",
+        238,
+        "claim:factory.9213fe7494833fdffabbfab88671f283808f481d7d831613bca771905621eacc"
+      ],
+      "goldRef": [
+        "hana.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "准确提取p238高管信息表Wichai Sukprasertkul年龄58岁，金标include未收录该行。"
+    },
+    {
+      "candidateRef": [
+        "hana.pdf",
+        238,
+        "claim:factory.c48a447e4c50c6ae51a8805644e9922bdcacfc7ce4b4aad85a08a609b9f7b1df"
+      ],
+      "goldRef": [
+        "hana.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "准确提取p238高管信息表Wichai Sukprasertkul最高学历Bachelor's degree，金标include未收录该行。"
+    },
+    {
+      "candidateRef": [
+        "hana.pdf",
+        172,
+        "claim:factory.0fb62ac8e1ff7861e4337c201176119c51bb851cc03b064cef263f8bddf852ce"
+      ],
+      "goldRef": [
+        "hana.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "准确提取p172财务比率表2023年Average payment period为40.60 days，金标include未收录该页。"
+    },
+    {
+      "candidateRef": [
+        "hana.pdf",
+        172,
+        "claim:factory.c818ec8700d9354d5207f867fb9a399052adca3f0773e4853c51b8c663713817"
+      ],
+      "goldRef": [
+        "hana.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "准确提取p172财务比率表2024年Average payment period为30.85 days，金标include未收录该页。"
+    },
+    {
+      "candidateRef": [
+        "hana.pdf",
+        172,
+        "claim:factory.cc96c692a452177e84409583c8c6bdda7c24a56ab700cbfc4400fd36c6592cf9"
+      ],
+      "goldRef": [
+        "hana.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "准确提取p172财务比率表2025年Average payment period为34.13 days，金标include未收录该页。"
+    },
+    {
+      "candidateRef": [
+        "hana.pdf",
+        172,
+        "claim:factory.c1c303933e587a8d662997b6d514c568ace73a3b8d6ec5d75c04b835b6647311"
+      ],
+      "goldRef": [
+        "hana.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "准确提取p172财务比率表2023年Average cash cycle为148.62 days，金标include未收录该页。"
+    },
+    {
+      "candidateRef": [
+        "hana.pdf",
+        172,
+        "claim:factory.ddcedf82b4e8ab5fcac00e130f2bd0fc0b721ce17cff8a75b488d5d9fa2a83e8"
+      ],
+      "goldRef": [
+        "hana.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "准确提取p172财务比率表2024年Average cash cycle为158.68 days，金标include未收录该页。"
+    },
+    {
+      "candidateRef": [
+        "hana.pdf",
+        172,
+        "claim:factory.c261e4357de2bb1478466425683b24ded189d483a6064ec5ce37cb3983245f22"
+      ],
+      "goldRef": [
+        "hana.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "准确提取p172财务比率表2025年Average cash cycle为161.04 days，金标include未收录该页。"
+    },
+    {
+      "candidateRef": [
+        "hana.pdf",
+        172,
+        "claim:factory.d892ce383f63a6e700f458449c135e666ecff4efdbf35adc21630d2e7ef95dbe"
+      ],
+      "goldRef": [
+        "hana.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "准确提取p172财务比率表2023年Gross profit margin为11.00%，金标include未收录该页。"
+    },
+    {
+      "candidateRef": [
+        "hana.pdf",
+        172,
+        "claim:factory.1b51ce48bb129dddec9c43bda1a3ca1538f8248de234e85bba8af459e0d307f8"
+      ],
+      "goldRef": [
+        "hana.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "准确提取p172财务比率表2024年Gross profit margin为9.00%，金标include未收录该页。"
+    },
+    {
+      "candidateRef": [
+        "hana.pdf",
+        172,
+        "claim:factory.5c7e5dea2598e33276145668d64f47dbf1c7a383293e37f771260f915a37a34b"
+      ],
+      "goldRef": [
+        "hana.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "准确提取p172财务比率表2025年Gross profit margin为8.00%，金标include未收录该页。"
+    },
+    {
+      "candidateRef": [
+        "hana.pdf",
+        172,
+        "claim:factory.0606cb45641cb72a236f998d3d1fb9d7ea59685a7d62f1a088f7463b1c95decb"
+      ],
+      "goldRef": [
+        "hana.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "准确提取p172财务比率表2023年Operating margin为5.00%，金标include未收录该页。"
+    },
+    {
+      "candidateRef": [
+        "hana.pdf",
+        172,
+        "claim:factory.b43f4664b636a94447e5d956d99c65f77077888ce8d9545229e2c81a7d379a96"
+      ],
+      "goldRef": [
+        "hana.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "准确提取p172财务比率表2023年Cash from operation to operating profit为2.41%，金标include未收录该页。"
+    },
+    {
+      "candidateRef": [
+        "hana.pdf",
+        172,
+        "claim:factory.f6e24dda8f34783097eab90f217c2a78df9b9909b19fedb976f883be7f2e09da"
+      ],
+      "goldRef": [
+        "hana.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "准确提取p172财务比率表2024年Cash from operation to operating profit为9.70%，金标include未收录该页。"
+    },
+    {
+      "candidateRef": [
+        "hana.pdf",
+        172,
+        "claim:factory.798203d5f295c78ee90bb6597e1c13769c1c7ee7ff4a06555ff70a5e8243fafe"
+      ],
+      "goldRef": [
+        "hana.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "准确提取p172财务比率表2023年ROE为6.00%，金标include未收录该页。"
+    },
+    {
+      "candidateRef": [
+        "hana.pdf",
+        172,
+        "claim:factory.c191e829ff4097d30560907ac8a0f7ae34ed79798f7744e151d577b5c473b3b3"
+      ],
+      "goldRef": [
+        "hana.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "准确提取p172财务比率表2024年ROE为-2.00%，负号与单位准确，金标include未收录该页。"
+    },
+    {
+      "candidateRef": [
+        "hana.pdf",
+        172,
+        "claim:factory.2e92685df87e082e1b808d1ded1cb3f78a21c2b07a509541ed948cae9f40d1a9"
+      ],
+      "goldRef": [
+        "hana.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "准确提取p172财务比率表2025年ROE为3.00%，金标include未收录该页。"
+    },
+    {
+      "candidateRef": [
+        "hana.pdf",
+        172,
+        "claim:factory.fbb8b1acfd0c693925dce29b5be6ed45a1395929a04995f3500679e3d8a665d4"
+      ],
+      "goldRef": [
+        "hana.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "准确提取p172财务比率表2023年Net Profit before Exceptional Margin为7.00%，金标include未收录该页。"
+    },
+    {
+      "candidateRef": [
+        "hana.pdf",
+        172,
+        "claim:factory.719245de4b7d21813574aeb891e5a2d1d70331855e706a55d26e319c6fd55044"
+      ],
+      "goldRef": [
+        "hana.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "准确提取p172财务比率表2024年Net Profit before Exceptional Margin为5.00%，金标include未收录该页。"
+    },
+    {
+      "candidateRef": [
+        "hana.pdf",
+        172,
+        "claim:factory.18533a57289c6669aad45f33792f8a3d80fdbb4039f9c500d60abbaf33024707"
+      ],
+      "goldRef": [
+        "hana.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "准确提取p172财务比率表2025年Net Profit before Exceptional Margin为4.00%，金标include未收录该页。"
+    },
+    {
+      "candidateRef": [
+        "hana.pdf",
+        172,
+        "claim:factory.b8361b78a74e7cd770bf48ff9d83ab93b3d8c7414e4e2968ae7e767f62d06091"
+      ],
+      "goldRef": [
+        "hana.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "准确提取p172财务比率表2023年Net Profit after Exceptional Margin为7.00%，金标include未收录该页。"
+    },
+    {
+      "candidateRef": [
+        "hana.pdf",
+        172,
+        "claim:factory.88eb863df47fd61b0bc46c14e63b2a1cbc5f72aa5f9e89c746ca2410f62de606"
+      ],
+      "goldRef": [
+        "hana.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "准确提取p172财务比率表2024年Net Profit after Exceptional Margin为-3.00%，负号与单位准确，金标include未收录该页。"
+    },
+    {
+      "candidateRef": [
+        "hana.pdf",
+        172,
+        "claim:factory.ad786c934ae192149523cd3196d70b660ecbea115a2e858baab717187f489a9c"
+      ],
+      "goldRef": [
+        "hana.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "准确提取p172财务比率表2025年Net Profit after Exceptional Margin为3.00%，金标include未收录该页。"
+    },
+    {
+      "candidateRef": [
+        "hana.pdf",
+        172,
+        "claim:factory.3b8c795d7c3bf1fc225563574d6f8cb4393828350280f19c2685fd529639d419"
+      ],
+      "goldRef": [
+        "hana.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "准确提取p172财务比率表2023年Total debts to total equity为0.20 times，金标include未收录该页。"
+    },
+    {
+      "candidateRef": [
+        "hana.pdf",
+        172,
+        "claim:factory.c43a1fd26c9728a704207007a730ba7860e2f856250740cc091f66abec7669aa"
+      ],
+      "goldRef": [
+        "hana.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "准确提取p172财务比率表2024年Total debts to total equity为0.20 times，金标include未收录该页。"
+    },
+    {
+      "candidateRef": [
+        "hana.pdf",
+        172,
+        "claim:factory.d2ffad742b08d8705dab52fc7108e864523637908e6c8e51dba5ebbe81fff915"
+      ],
+      "goldRef": [
+        "hana.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "准确提取p172财务比率表2025年Total debts to total equity为0.20 times，金标include未收录该页。"
+    },
+    {
+      "candidateRef": [
+        "hana.pdf",
+        172,
+        "claim:factory.f612c070bb0235bceb777eaea7a05f0f39fbfb7ed451ea5db7141f0c0b85f1b5"
+      ],
+      "goldRef": [
+        "hana.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "准确提取p172财务比率表2023年Interest coverage ratio为69.00 times，金标include未收录该页。"
+    },
+    {
+      "candidateRef": [
+        "hana.pdf",
+        172,
+        "claim:factory.ee124831888b4e36b30e9aab652ee53e07013e23106f213162d5dda986853810"
+      ],
+      "goldRef": [
+        "hana.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "准确提取p172财务比率表2024年Interest coverage ratio为20.00 times，金标include未收录该页。"
+    },
+    {
+      "candidateRef": [
+        "jcet.pdf",
+        55,
+        "claim:factory.a2f68ab0dd02257df41bd6f9efe4114f9b4e5d4c1803bec3eac5e399ee2fe41d"
+      ],
+      "goldRef": [
+        "jcet.pdf",
+        "b:55:A02"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "精确提取技术评估体系及三大核心领域，与原文及金标b:55:A02一致。"
+    },
+    {
+      "candidateRef": [
+        "jcet.pdf",
+        55,
+        "claim:factory.7d3ec332aef8b601a0655e3817f837c21baed6c735285f1a8f0e49782f35607e"
+      ],
+      "goldRef": [
+        "jcet.pdf",
+        "b:55:A03"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "精确提取行业先进技术情报收集方式，与原文及金标b:55:A03一致。"
+    },
+    {
+      "candidateRef": [
+        "jcet.pdf",
+        55,
+        "claim:factory.1a76f0a2ef3c72bcddc1fec1c435ec98aa827d380367e867d2771b0f3531319d"
+      ],
+      "goldRef": [
+        "jcet.pdf",
+        "b:55:A06"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "精确提取专利部门按月监测专利信息，与原文及金标b:55:A06一致。"
+    },
+    {
+      "candidateRef": [
+        "jcet.pdf",
+        55,
+        "claim:factory.b24280472d00276af7cad071597f76d5e65c066d2787047325aa09f9a9ec6415"
+      ],
+      "goldRef": [
+        "jcet.pdf",
+        "b:55:A07"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "精确提取专利部门按季分析专利申请授权、地域分布与技术布局，与原文及金标b:55:A07一致。"
+    },
+    {
+      "candidateRef": [
+        "jcet.pdf",
+        55,
+        "claim:factory.c5b1c960b2e286a18364b8e9581cdf12894c5a1384debfbfb81a5644ea8ea162"
+      ],
+      "goldRef": [
+        "jcet.pdf",
+        "b:55:A08"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "精确提取专利部门依据监测分析将研发与多领域市场趋势对齐，与原文及金标b:55:A08一致。"
+    },
+    {
+      "candidateRef": [
+        "jcet.pdf",
+        55,
+        "claim:factory.70e22adef1b89783f7154befb2a1cd126459fbe3d7707ed51f4cbdb15bb6f9e0"
+      ],
+      "goldRef": [
+        "jcet.pdf",
+        "a:55:A14"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "精确提取高密度集成电路封装技术国家工程实验室（国内首个），与原文及金标a:55:A14一致。"
+    },
+    {
+      "candidateRef": [
+        "jcet.pdf",
+        55,
+        "claim:factory.4aedfa5bcea5d24a11edaa48509f8f24e224836873638b398679f469e81bd104"
+      ],
+      "goldRef": [
+        "jcet.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "准确提取研发平台表第2行平台名称National Engineering Laboratory，金标未单独收录名称单元格。"
+    },
+    {
+      "candidateRef": [
+        "jcet.pdf",
+        55,
+        "claim:factory.88046cd99f6d195c8ca7f467b369a1880012e37151312efd9f18d04cd53ead5e"
+      ],
+      "goldRef": [
+        "jcet.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "准确提取研发平台表第4行江苏省工程技术研究中心名称，金标未单独收录名称单元格。"
+    },
+    {
+      "candidateRef": [
+        "jcet.pdf",
+        55,
+        "claim:factory.8462a26faedb56c96d9f68c619b7f0caf520066449993358d0657e98e9a723be"
+      ],
+      "goldRef": [
+        "jcet.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "准确提取江苏省工程技术研究中心批准部门（江苏省科技厅、财政厅），金标未收录该单元格。"
+    },
+    {
+      "candidateRef": [
+        "jcet.pdf",
+        55,
+        "claim:factory.c783d8cd935010aed1e2c29a5765ae365ab591f99457b7186c4b1ac44fa16442"
+      ],
+      "goldRef": [
+        "jcet.pdf",
+        "a:55:A22"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "准确提取江苏省工程技术研究中心定位与职能（含倒装芯片、中试等），对应金标a:55:A22。"
+    },
+    {
+      "candidateRef": [
+        "jcet.pdf",
+        55,
+        "claim:factory.023c9b73936b8b2228173bbf79fee3a2f56ca49a57a053119c7bd958ec76b6de"
+      ],
+      "goldRef": [
+        "jcet.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "准确提取研发平台表第5行CNAS认可检测实验室名称，金标未单独收录名称单元格。"
+    },
+    {
+      "candidateRef": [
+        "jcet.pdf",
+        55,
+        "claim:factory.a793155fbbc997875709c43925ead6000dfc6bdbd2ffc682599cd1a835bf5613"
+      ],
+      "goldRef": [
+        "jcet.pdf",
+        "a:55:A28"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "准确提取CNAS认可检测实验室批准/认可机构为中国合格评定国家认可委员会（CNAS），对应金标a:55:A28。"
+    },
+    {
+      "candidateRef": [
+        "jcet.pdf",
+        55,
+        "claim:factory.7e0304e095586f30eaf84607c3b92d93dea71d10eb8313f85aaa05b05b17e46d"
+      ],
+      "goldRef": [
+        "jcet.pdf",
+        "b:55:A24"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "准确提取CNAS检测实验室依据ISO/IEC 17025:2005开展可靠性及失效分析测试，对应金标b:55:A24。"
+    },
+    {
+      "candidateRef": [
+        "jcet.pdf",
+        43,
+        "claim:factory.bb9609100ce5fd491c2f184e834b227012af4184de880f349a72870543cc3ff9"
+      ],
+      "goldRef": [
+        "jcet.pdf",
+        "a:43:A16"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "准确提取星科金朋韩国光伏项目在建及预计2025年9月完工状态，对应金标a:43:A16。"
+    },
+    {
+      "candidateRef": [
+        "jcet.pdf",
+        43,
+        "claim:factory.fc8c665f16d55a6ff2b5bc86325c07cf961947bc5aaadf950e87839a072a1b64"
+      ],
+      "goldRef": [
+        "jcet.pdf",
+        "a:43:A29"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "准确提取星科金朋韩国光伏装机容量9.1 MW，对应金标a:43:A29。"
+    },
+    {
+      "candidateRef": [
+        "jcet.pdf",
+        43,
+        "claim:factory.857439aa983d5f0ac46583bc68ad57e2b387a28ef29a9dae456d8393a7708156"
+      ],
+      "goldRef": [
+        "jcet.pdf",
+        "a:43:A30"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "准确提取星科金朋韩国光伏年发电量1,231.7万kWh/年，对应金标a:43:A30。"
+    },
+    {
+      "candidateRef": [
+        "jcet.pdf",
+        43,
+        "claim:factory.6608fe277638b0158613e5bf3a4037a4ad9c6d67a48db1b6a0e046e5cf141534"
+      ],
+      "goldRef": [
+        "jcet.pdf",
+        "a:43:A31"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "准确提取星科金朋韩国光伏预计年减碳量5,665吨CO₂当量/年，对应金标a:43:A31。"
+    }
+  ]
+}

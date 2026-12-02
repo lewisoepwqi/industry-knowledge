@@ -1,0 +1,105 @@
+{
+  "sealedOutputSha256": "95c8b86992e1884ffbd0f3c836a3d16cdd7596b4c39696c7edb42d8da9728996",
+  "goldSha256": "c62d159546423d9694220260cda85add62d627bbfa4cd43e30fa64caf3228925",
+  "summary": {
+    "totalGold": 20,
+    "totalCandidates": 7,
+    "candidatesCorrectAllDimensions": 5,
+    "uniqueGoldMatched": 4,
+    "seriousErrors": 0,
+    "byPage": {
+      "globetronics.pdf:23": {
+        "goldTotal": 20,
+        "candidatesCount": 7,
+        "uniqueGoldMatched": 4,
+        "seriousErrors": 0
+      }
+    }
+  },
+  "decisions": [
+    {
+      "candidateRef": ["globetronics.pdf", 23, "claim:factory.529ad458bff0a7291cb3629eae1d10db2e671c187ea60938bd91d20e763429b2"],
+      "goldRef": ["globetronics.pdf", "a:23:A12"],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "第23页 Innovation 第1段原句逐字支持“GTB focuses on developing proprietary packaging technology”，主体由第11页报告别名定义支持，属专有封装技术研发范围，与金标 a:23:A12 完全一致。"
+    },
+    {
+      "candidateRef": ["globetronics.pdf", 23, "claim:factory.6424e12364726e972619378baa718a402ceb442e1b54968618af2a3812686305"],
+      "goldRef": ["globetronics.pdf", "a:23:A10"],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "第23页 Advanced Packaging 原文逐字支持产品开发团队在光收发器用高精度 CoW 和 Chip-on-Interposer 模组取得进展，未混入后句 FY2025 收入占比预测，与金标 a:23:A10 完全一致。"
+    },
+    {
+      "candidateRef": ["globetronics.pdf", 23, "claim:factory.29142bf60ca49e28cdc997c952af93d6be70780a46f28001e4b9ec90b7752220"],
+      "goldRef": ["globetronics.pdf", "a:23:A21"],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "第23页 Customer Satisfaction 左列第2段逐字支持在采购、质量、供应链、技术与可持续领域开展从设计、共同开发到量产全周期合作以满足客户期望，保留 aim 意图模态，与金标 a:23:A21 一致。"
+    },
+    {
+      "candidateRef": ["globetronics.pdf", 23, "claim:factory.58ef26ddcfde80fc2b088956f730501468673b33194889b3607215773789a172"],
+      "goldRef": ["globetronics.pdf", null],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": false,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "第23页 Customer Satisfaction 左列第3段原文确有“Annual surveys are also conducted as part of a closed-loop feedback system”，但该条在裁决中属于集团通用客户调查反馈安排（a:23:A23，outcome=background），未按封测业务拆分，故不在20条纳入金标内。"
+    },
+    {
+      "candidateRef": ["globetronics.pdf", 23, "claim:factory.213dd46a5288ece4dd9a1376b1a23761540070a43f451aa72350a17a9fe94067"],
+      "goldRef": ["globetronics.pdf", null],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": false,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "第23页 Customer Satisfaction 右列第1段原文确有“GTB consistently met its customer survey targets”，但该条在裁决中属集团层未披露量表、样本与分母且无封测业务分项的未决项（a:23:A24，outcome=unresolved），不在20条纳入金标内。"
+    },
+    {
+      "candidateRef": ["globetronics.pdf", 23, "claim:factory.e6b222c6826c8ed404416c28e574a80497d4c3dfa73456e4ca4910b406f932f9"],
+      "goldRef": ["globetronics.pdf", "a:23:A26"],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "第23页 Customer Satisfaction 右列第2段第2句逐字支持“与客户密切合作共同开发新产品”，对应金标 a:23:A26 的三项客户共同改进实践之一，事实、主体、关系、证据与范围均准确。"
+    },
+    {
+      "candidateRef": ["globetronics.pdf", 23, "claim:factory.ea9fd412be4fd902ca003ddfd813a0f4ea2ab6258a32ca13f7b172dd77a5252b"],
+      "goldRef": ["globetronics.pdf", "a:23:A26"],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "第23页 Customer Satisfaction 右列第2段第2句逐字支持“与客户密切合作完善工序设计”，对应金标 a:23:A26 的三项客户共同改进实践之一，事实、主体、关系、证据与范围均准确。"
+    }
+  ]
+}

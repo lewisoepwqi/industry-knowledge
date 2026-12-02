@@ -1,0 +1,82 @@
+{
+  "developmentOnly": true,
+  "sourceRun": "/tmp/ik-v05-k02-blind.swzR8d",
+  "modelCalls": 0,
+  "results": [
+    {
+      "file": "unisem.pdf",
+      "page": 66,
+      "before": [
+        "claim:factory.7e8d0bf344de149c8b6704c78720b3a2bbe2ae0ea1ca14613f441d3ffbe99284",
+        "claim:factory.aec7582b7c8aae71648148c0ac03884ce34121a74bcef0c7ac8e49cf24f87cac"
+      ],
+      "after": [
+        "claim:factory.7e8d0bf344de149c8b6704c78720b3a2bbe2ae0ea1ca14613f441d3ffbe99284",
+        "claim:factory.aec7582b7c8aae71648148c0ac03884ce34121a74bcef0c7ac8e49cf24f87cac"
+      ],
+      "humanReviewRequired": [],
+      "stages": [
+        {
+          "evidenceId": "ev:k02.blind.1",
+          "proposed": 12,
+          "anchored": 2,
+          "supported": 2,
+          "bindingRefusals": {
+            "business_scope": 7,
+            "attribution": 2,
+            "missing_qualification": 1
+          }
+        }
+      ]
+    },
+    {
+      "file": "globetronics.pdf",
+      "page": 23,
+      "before": [
+        "claim:factory.f8e34800f41dbf14b56de6f360a64425aad053463e89f2a7634e0d6ca53b0e1f",
+        "claim:factory.c1f8c843534c7b620fb2078eba90b106997ee3e9715189fe9631a872cd864d7a"
+      ],
+      "after": [
+        "claim:factory.f8e34800f41dbf14b56de6f360a64425aad053463e89f2a7634e0d6ca53b0e1f",
+        "claim:factory.c1f8c843534c7b620fb2078eba90b106997ee3e9715189fe9631a872cd864d7a"
+      ],
+      "humanReviewRequired": [],
+      "stages": [
+        {
+          "evidenceId": "ev:k02.blind.2",
+          "proposed": 22,
+          "anchored": 2,
+          "supported": 2,
+          "bindingRefusals": {
+            "attribution": 14,
+            "business_scope": 6
+          }
+        }
+      ]
+    },
+    {
+      "file": "jcet.pdf",
+      "page": 55,
+      "before": [
+        "claim:factory.44c3f7694e63e9199380b6be08655b01c5cf594fbac1b266bb8da9ed47bd77b4"
+      ],
+      "after": [
+        "claim:factory.44c3f7694e63e9199380b6be08655b01c5cf594fbac1b266bb8da9ed47bd77b4"
+      ],
+      "humanReviewRequired": [],
+      "stages": [
+        {
+          "evidenceId": "ev:k02.blind.3",
+          "proposed": 17,
+          "anchored": 1,
+          "supported": 1,
+          "bindingRefusals": {
+            "missing_qualification": 1,
+            "attribution": 11,
+            "business_scope": 4
+          }
+        }
+      ]
+    }
+  ]
+}

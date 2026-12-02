@@ -1,0 +1,41 @@
+{
+  "mode": "known_failure_regression",
+  "compiledSha256": "e480fb427b97f4b89fb00ef0209c7ff0007573b1ce0b5a497cbcd7f600fcabeb",
+  "goldCandidateSha256": "eb052ff91147396bcf0456921160eb02848bd63f6f5d0711d37817945635e05b",
+  "tableFacts": 20,
+  "matchedTableFacts": 20,
+  "missingTableFacts": [],
+  "unexpectedStatistics": [
+    [
+      "台湾ic封装产业(ic packaging industry)",
+      "2025",
+      "historical",
+      "NT$ billion",
+      "482.5"
+    ],
+    [
+      "台湾ic封装产业(ic packaging industry)",
+      "2025",
+      "historical",
+      "%",
+      "14"
+    ],
+    [
+      "台湾ic测试产业(ic testing industry)",
+      "2025",
+      "historical",
+      "NT$ billion",
+      "228.6"
+    ],
+    [
+      "台湾ic测试产业(ic testing industry)",
+      "2025",
+      "historical",
+      "%",
+      "14.2"
+    ]
+  ],
+  "nonStatisticalPowertechCandidates": 0,
+  "indieOutOfScopeCandidates": 0,
+  "modelCalls": 4
+}

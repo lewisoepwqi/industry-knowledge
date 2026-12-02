@@ -1,0 +1,110 @@
+{
+  "reviewKind": "independent_development_page_typed_recovery_review",
+  "blindAcceptance": false,
+  "inputSha256": {
+    "ik-k02-typed-recovery-fixed.json": "e072472a71b363a56f3ea82e7db0d498ba04c23cbaba4a46b187d841016b9316",
+    "gold-candidate.json": "c62d159546423d9694220260cda85add62d627bbfa4cd43e30fa64caf3228925",
+    "hana.pdf": "9eef1a59e1e02d734a454b329c59affd1cc8e3d1d1051229ab1f22b26438fb73",
+    "jcet.pdf": "05a5efce897dcf9fe71bc5463cd2bb527370760be09ea662af8574130b125be0"
+  },
+  "candidates": 5,
+  "correct": 5,
+  "uniquelyMatchedOldFacts": 5,
+  "seriousErrors": 0,
+  "scopeExpansions": 0,
+  "timeExpansions": 0,
+  "unsupportedOrganizationInferences": 0,
+  "sourceQuotesReopened": 14,
+  "countingNote": "Hana 每个标签只匹配一个岗位或专长候选。旧标签 a:238:A02/A03 的 COO 兼任限定在同一具名高管行可复核，候选职位槽各自恢复单个角色，同一人同一证据行支持并列。2025 是披露年，2022-04-29 仅保留于证据，未用作每岗任期。只涉及已见开发页。",
+  "entries": [
+    {
+      "file": "hana.pdf",
+      "physicalPage": 238,
+      "candidateId": "claim:factory.5c68c82a87c4782560f7c7b8f647f6a18b6589fcdba2a5e1f1ee0e1f25a1537c",
+      "goldRef": "a:238:A03",
+      "factCorrect": true,
+      "matchedOneOldLabel": true,
+      "scopeExpanded": false,
+      "timeExpanded": false,
+      "unsupportedOrganizationInference": false,
+      "seriousError": false,
+      "sourceQuoteReopen": {
+        "primary": 238,
+        "reportCover": 1,
+        "industryEvidence": 33
+      },
+      "reason": "人物、兼任和企业由同一高管行同时列示。候选岗位槽记录这一具名任职，COO限定在同一证据行及同次独立候选可复核。未另行断言两岗位间的组织或汇报关系。"
+    },
+    {
+      "file": "hana.pdf",
+      "physicalPage": 238,
+      "candidateId": "claim:factory.78ace8293b811f16398b8123c3c225c7e43d4b7be58fd88f9056807bfd2d26eb",
+      "goldRef": "a:238:A01",
+      "factCorrect": true,
+      "matchedOneOldLabel": true,
+      "scopeExpanded": false,
+      "timeExpanded": false,
+      "unsupportedOrganizationInference": false,
+      "seriousError": false,
+      "sourceQuoteReopen": {
+        "primary": 238,
+        "reportCover": 1,
+        "industryEvidence": 33
+      },
+      "reason": "保留 COO for Semiconductor 全称及对象 Hana。未扩大为全部业务或其他公司的首席运营官。"
+    },
+    {
+      "file": "hana.pdf",
+      "physicalPage": 238,
+      "candidateId": "claim:factory.7eab03d29c2f6e62ef75bfbb56f464f7251db9822b806217bd669ca1f85f4a62",
+      "goldRef": "a:238:A02",
+      "factCorrect": true,
+      "matchedOneOldLabel": true,
+      "scopeExpanded": false,
+      "timeExpanded": false,
+      "unsupportedOrganizationInference": false,
+      "seriousError": false,
+      "sourceQuoteReopen": {
+        "primary": 238,
+        "reportCover": 1,
+        "industryEvidence": 33
+      },
+      "reason": "人物、兼任和企业由同一高管行同时列示。候选岗位槽记录这一具名任职，COO限定在同一证据行及同次独立候选可复核。未另行断言两岗位间的组织或汇报关系。"
+    },
+    {
+      "file": "hana.pdf",
+      "physicalPage": 238,
+      "candidateId": "claim:factory.ca1fbcf4bf15cfce67b12bef1ab3f5ffae7d02dd1256e4a4ea4bf7b0681e2a1a",
+      "goldRef": "a:238:A04",
+      "factCorrect": true,
+      "matchedOneOldLabel": true,
+      "scopeExpanded": false,
+      "timeExpanded": false,
+      "unsupportedOrganizationInference": false,
+      "seriousError": false,
+      "sourceQuoteReopen": {
+        "primary": 238,
+        "reportCover": 1,
+        "industryEvidence": 33
+      },
+      "reason": "四项是同一人的个人专长。未作为职位要求、岗位技能标准或公司整体能力。"
+    },
+    {
+      "file": "jcet.pdf",
+      "physicalPage": 55,
+      "candidateId": "claim:factory.bf0ef200e0d895bc098f3eaf88a73bf50a2729759261d338d87ac739efcd302f",
+      "goldRef": "b:55:A14",
+      "factCorrect": true,
+      "matchedOneOldLabel": true,
+      "scopeExpanded": false,
+      "timeExpanded": false,
+      "unsupportedOrganizationInference": false,
+      "seriousError": false,
+      "sourceQuoteReopen": {
+        "primary": 55,
+        "issuerAndIndustry": 5
+      },
+      "reason": "两座主要研发中心的联合地域范围为中国和韩国。未推断每国各一座或集团仅有两座任何级别中心；未生造组织隶属、具体名称或设立时间。"
+    }
+  ]
+}

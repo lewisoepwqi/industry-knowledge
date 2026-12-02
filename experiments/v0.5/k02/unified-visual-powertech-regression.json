@@ -1,0 +1,501 @@
+{
+  "run": "/tmp/ik-v05-k02-blind.TUW9U8",
+  "originalSha256": "8eaa5f81ff307b33299bb2042ad58ff5ca8123cfdec2aebfc949df02e13cef04",
+  "compiledSha256": "ac225285d47efdba37162eca6444895c2a8d37f613457fe9576ddeff1677c51f",
+  "pinnedInputsSha256": "936a42a59eb2beaa74993d64e1d7235de7c2219385ddc050972cdc4d0b403457",
+  "file": "powertech.pdf",
+  "physicalPage": 91,
+  "passing": true,
+  "textLayerCandidates": 20,
+  "tableCandidates": 20,
+  "figureCandidates": 3,
+  "figureAnchorsReopened": 3,
+  "knownClearReadings": 3,
+  "deferredVisual": 38,
+  "historicalProbeWindowCandidates": 0,
+  "potentialClipsDeferred": 24,
+  "unresolved2018Accepted": false,
+  "originalClippedReused": false,
+  "modelCalls": [
+    {
+      "model": "qwen4-max",
+      "totalTokens": 9423
+    },
+    {
+      "model": "qwen4-max",
+      "totalTokens": 8961
+    },
+    {
+      "model": "qwen4-max",
+      "totalTokens": 3600
+    },
+    {
+      "model": "deepseek-v4.1-flash-1017",
+      "totalTokens": 15593
+    }
+  ],
+  "clean": [
+    {
+      "year": "2023",
+      "series": "IC封裝業",
+      "value": "3931",
+      "unit": "億新臺幣",
+      "periodKind": "historical",
+      "valueBox": [
+        638,
+        311,
+        669,
+        322
+      ],
+      "review": true
+    },
+    {
+      "year": "2026(e)",
+      "series": "IC封裝業",
+      "value": "5163",
+      "unit": "億新臺幣",
+      "periodKind": "estimate",
+      "valueBox": [
+        827,
+        161,
+        858,
+        172
+      ],
+      "review": true
+    },
+    {
+      "year": "2024",
+      "series": "IC測試業",
+      "value": "2002",
+      "unit": "億新臺幣",
+      "periodKind": "historical",
+      "valueBox": [
+        699,
+        252,
+        734,
+        263
+      ],
+      "review": true
+    }
+  ],
+  "unclean": [
+    {
+      "year": "2015",
+      "series": "IC封裝業",
+      "valueBox": [
+        136,
+        402,
+        163,
+        413
+      ],
+      "reason": "裁剪边缘穿过可见笔画"
+    },
+    {
+      "year": "2016",
+      "series": "IC封裝業",
+      "valueBox": [
+        199,
+        392,
+        226,
+        403
+      ],
+      "reason": "裁剪边缘穿过可见笔画"
+    },
+    {
+      "year": "2017",
+      "series": "IC封裝業",
+      "valueBox": [
+        262,
+        390,
+        289,
+        401
+      ],
+      "reason": "裁剪边缘穿过可见笔画"
+    },
+    {
+      "year": "2018",
+      "series": "IC封裝業",
+      "valueBox": [
+        325,
+        385,
+        352,
+        396
+      ],
+      "reason": "裁剪边缘穿过可见笔画"
+    },
+    {
+      "year": "2019",
+      "series": "IC封裝業",
+      "valueBox": [
+        388,
+        382,
+        415,
+        393
+      ],
+      "reason": "裁剪边缘穿过可见笔画"
+    },
+    {
+      "year": "2020",
+      "series": "IC封裝業",
+      "valueBox": [
+        451,
+        357,
+        478,
+        368
+      ],
+      "reason": "裁剪边缘穿过可见笔画"
+    },
+    {
+      "year": "2021",
+      "series": "IC封裝業",
+      "valueBox": [
+        514,
+        319,
+        541,
+        330
+      ],
+      "reason": "裁剪边缘穿过可见笔画"
+    },
+    {
+      "year": "2022",
+      "series": "IC封裝業",
+      "valueBox": [
+        577,
+        287,
+        604,
+        298
+      ],
+      "reason": "裁剪边缘穿过可见笔画"
+    },
+    {
+      "year": "2023",
+      "series": "IC封裝業",
+      "valueBox": [
+        640,
+        308,
+        667,
+        319
+      ],
+      "reason": "裁剪边缘穿过可见笔画"
+    },
+    {
+      "year": "2024",
+      "series": "IC封裝業",
+      "valueBox": [
+        703,
+        264,
+        730,
+        275
+      ],
+      "reason": "裁剪边缘穿过可见笔画"
+    },
+    {
+      "year": "2025",
+      "series": "IC封裝業",
+      "valueBox": [
+        766,
+        208,
+        793,
+        219
+      ],
+      "reason": "裁剪边缘穿过可见笔画"
+    },
+    {
+      "year": "2026(e)",
+      "series": "IC封裝業",
+      "valueBox": [
+        829,
+        156,
+        856,
+        167
+      ],
+      "reason": "裁剪边缘穿过可见笔画"
+    },
+    {
+      "year": "2015",
+      "series": "IC測試業",
+      "valueBox": [
+        136,
+        391,
+        163,
+        402
+      ],
+      "reason": "裁剪边缘穿过可见笔画"
+    },
+    {
+      "year": "2016",
+      "series": "IC測試業",
+      "valueBox": [
+        199,
+        381,
+        226,
+        392
+      ],
+      "reason": "裁剪边缘穿过可见笔画"
+    },
+    {
+      "year": "2017",
+      "series": "IC測試業",
+      "valueBox": [
+        262,
+        379,
+        289,
+        390
+      ],
+      "reason": "裁剪边缘穿过可见笔画"
+    },
+    {
+      "year": "2018",
+      "series": "IC測試業",
+      "valueBox": [
+        325,
+        374,
+        352,
+        385
+      ],
+      "reason": "裁剪边缘穿过可见笔画"
+    },
+    {
+      "year": "2019",
+      "series": "IC測試業",
+      "valueBox": [
+        388,
+        371,
+        415,
+        382
+      ],
+      "reason": "裁剪边缘穿过可见笔画"
+    },
+    {
+      "year": "2020",
+      "series": "IC測試業",
+      "valueBox": [
+        451,
+        346,
+        478,
+        357
+      ],
+      "reason": "裁剪边缘穿过可见笔画"
+    },
+    {
+      "year": "2021",
+      "series": "IC測試業",
+      "valueBox": [
+        514,
+        307,
+        541,
+        318
+      ],
+      "reason": "裁剪边缘穿过可见笔画"
+    },
+    {
+      "year": "2022",
+      "series": "IC測試業",
+      "valueBox": [
+        577,
+        273,
+        604,
+        284
+      ],
+      "reason": "裁剪边缘穿过可见笔画"
+    },
+    {
+      "year": "2023",
+      "series": "IC測試業",
+      "valueBox": [
+        640,
+        296,
+        667,
+        307
+      ],
+      "reason": "裁剪边缘穿过可见笔画"
+    },
+    {
+      "year": "2024",
+      "series": "IC測試業",
+      "valueBox": [
+        703,
+        251,
+        730,
+        262
+      ],
+      "reason": "裁剪边缘穿过可见笔画"
+    },
+    {
+      "year": "2025",
+      "series": "IC測試業",
+      "valueBox": [
+        766,
+        195,
+        793,
+        206
+      ],
+      "reason": "裁剪边缘穿过可见笔画"
+    },
+    {
+      "year": "2026(e)",
+      "series": "IC測試業",
+      "valueBox": [
+        829,
+        141,
+        856,
+        152
+      ],
+      "reason": "裁剪边缘穿过可见笔画"
+    },
+    {
+      "year": "2018",
+      "series": "IC封裝業",
+      "valueBox": [
+        329,
+        389,
+        356,
+        398
+      ],
+      "reason": "独立复读无法确认完整读数"
+    },
+    {
+      "year": "2020",
+      "series": "IC封裝業",
+      "valueBox": [
+        449,
+        362,
+        480,
+        373
+      ],
+      "reason": "独立复读无法确认完整读数"
+    },
+    {
+      "year": "2021",
+      "series": "IC封裝業",
+      "valueBox": [
+        512,
+        324,
+        543,
+        335
+      ],
+      "reason": "独立复读无法确认完整读数"
+    },
+    {
+      "year": "2022",
+      "series": "IC封裝業",
+      "valueBox": [
+        575,
+        292,
+        606,
+        303
+      ],
+      "reason": "独立复读无法确认完整读数"
+    },
+    {
+      "year": "2024",
+      "series": "IC封裝業",
+      "valueBox": [
+        701,
+        267,
+        732,
+        278
+      ],
+      "reason": "独立复读无法确认完整读数"
+    },
+    {
+      "year": "2025",
+      "series": "IC封裝業",
+      "valueBox": [
+        764,
+        214,
+        795,
+        225
+      ],
+      "reason": "独立复读无法确认完整读数"
+    },
+    {
+      "year": "2016",
+      "series": "IC測試業",
+      "valueBox": [
+        199,
+        376,
+        226,
+        385
+      ],
+      "reason": "独立复读无法确认完整读数"
+    },
+    {
+      "year": "2017",
+      "series": "IC測試業",
+      "valueBox": [
+        262,
+        373,
+        289,
+        384
+      ],
+      "reason": "独立复读无法确认完整读数"
+    },
+    {
+      "year": "2018",
+      "series": "IC測試業",
+      "valueBox": [
+        325,
+        368,
+        352,
+        377
+      ],
+      "reason": "独立复读无法确认完整读数"
+    },
+    {
+      "year": "2019",
+      "series": "IC測試業",
+      "valueBox": [
+        388,
+        366,
+        415,
+        375
+      ],
+      "reason": "独立复读无法确认完整读数"
+    },
+    {
+      "year": "2020",
+      "series": "IC測試業",
+      "valueBox": [
+        451,
+        341,
+        478,
+        350
+      ],
+      "reason": "独立复读无法确认完整读数"
+    },
+    {
+      "year": "2021",
+      "series": "IC測試業",
+      "valueBox": [
+        518,
+        309,
+        545,
+        320
+      ],
+      "reason": "独立复读无法确认完整读数"
+    },
+    {
+      "year": "2022",
+      "series": "IC測試業",
+      "valueBox": [
+        581,
+        275,
+        608,
+        286
+      ],
+      "reason": "独立复读无法确认完整读数"
+    },
+    {
+      "year": "2025",
+      "series": "IC測試業",
+      "valueBox": [
+        762,
+        192,
+        789,
+        203
+      ],
+      "reason": "独立复读无法确认完整读数"
+    }
+  ]
+}

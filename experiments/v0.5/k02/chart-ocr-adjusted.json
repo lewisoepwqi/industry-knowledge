@@ -1,0 +1,717 @@
+{
+  "imagePixels": [
+    977,
+    584
+  ],
+  "baselineY": 499,
+  "rows": [
+    {
+      "year": {
+        "box": [
+          124,
+          503,
+          172,
+          527
+        ],
+        "readings": [
+          {
+            "value": "2015",
+            "confidence": 94.972382
+          },
+          {
+            "value": "2015",
+            "confidence": 96.628372
+          }
+        ],
+        "value": "2015"
+      },
+      "green": {
+        "box": [
+          131,
+          393,
+          166,
+          403
+        ],
+        "readings": [
+          {
+            "value": "1",
+            "confidence": 0.0
+          },
+          {
+            "value": "1314",
+            "confidence": 57.148876
+          }
+        ],
+        "value": null
+      },
+      "yellow": {
+        "box": [
+          131,
+          399,
+          166,
+          419
+        ],
+        "readings": [
+          {
+            "value": "3,099",
+            "confidence": 91.394798
+          },
+          {
+            "value": "3,099",
+            "confidence": 63.141846
+          }
+        ],
+        "value": null
+      }
+    },
+    {
+      "year": {
+        "box": [
+          187,
+          503,
+          235,
+          527
+        ],
+        "readings": [
+          {
+            "value": "2016",
+            "confidence": 96.076797
+          },
+          {
+            "value": "2016",
+            "confidence": 96.148804
+          }
+        ],
+        "value": "2016"
+      },
+      "green": {
+        "box": [
+          194,
+          385,
+          229,
+          397
+        ],
+        "readings": [
+          {
+            "value": "1",
+            "confidence": 18.294487
+          },
+          {
+            "value": "1400",
+            "confidence": 82.833023
+          }
+        ],
+        "value": null
+      },
+      "yellow": {
+        "box": [
+          194,
+          392,
+          229,
+          411
+        ],
+        "readings": [
+          {
+            "value": "3,238",
+            "confidence": 65.342422
+          },
+          {
+            "value": "3,238",
+            "confidence": 96.164658
+          }
+        ],
+        "value": "3238"
+      }
+    },
+    {
+      "year": {
+        "box": [
+          249,
+          503,
+          297,
+          527
+        ],
+        "readings": [
+          {
+            "value": "2017",
+            "confidence": 93.876907
+          },
+          {
+            "value": "2017",
+            "confidence": 95.566521
+          }
+        ],
+        "value": "2017"
+      },
+      "green": {
+        "box": [
+          256,
+          384,
+          290,
+          396
+        ],
+        "readings": [
+          {
+            "value": "",
+            "confidence": -1
+          },
+          {
+            "value": "1440",
+            "confidence": 26.35437
+          }
+        ],
+        "value": null
+      },
+      "yellow": {
+        "box": [
+          256,
+          391,
+          290,
+          412
+        ],
+        "readings": [
+          {
+            "value": "3330",
+            "confidence": 43.594154
+          },
+          {
+            "value": "3,330",
+            "confidence": 78.111862
+          }
+        ],
+        "value": null
+      }
+    },
+    {
+      "year": {
+        "box": [
+          313,
+          503,
+          361,
+          527
+        ],
+        "readings": [
+          {
+            "value": "2018",
+            "confidence": 96.554993
+          },
+          {
+            "value": "2018",
+            "confidence": 96.747734
+          }
+        ],
+        "value": "2018"
+      },
+      "green": {
+        "box": [
+          321,
+          377,
+          354,
+          388
+        ],
+        "readings": [
+          {
+            "value": "",
+            "confidence": -1
+          },
+          {
+            "value": "1485",
+            "confidence": 82.587898
+          }
+        ],
+        "value": null
+      },
+      "yellow": {
+        "box": [
+          321,
+          384,
+          354,
+          405
+        ],
+        "readings": [
+          {
+            "value": "3,445",
+            "confidence": 82.886246
+          },
+          {
+            "value": "",
+            "confidence": -1
+          }
+        ],
+        "value": null
+      }
+    },
+    {
+      "year": {
+        "box": [
+          376,
+          503,
+          424,
+          527
+        ],
+        "readings": [
+          {
+            "value": "2019",
+            "confidence": 96.20166
+          },
+          {
+            "value": "2019",
+            "confidence": 96.675468
+          }
+        ],
+        "value": "2019"
+      },
+      "green": {
+        "box": [
+          382,
+          374,
+          418,
+          387
+        ],
+        "readings": [
+          {
+            "value": "",
+            "confidence": -1
+          },
+          {
+            "value": "15344",
+            "confidence": 72.892082
+          }
+        ],
+        "value": null
+      },
+      "yellow": {
+        "box": [
+          382,
+          382,
+          418,
+          403
+        ],
+        "readings": [
+          {
+            "value": "3,463",
+            "confidence": 55.64827
+          },
+          {
+            "value": "3463",
+            "confidence": 69.225639
+          }
+        ],
+        "value": null
+      }
+    },
+    {
+      "year": {
+        "box": [
+          439,
+          503,
+          487,
+          527
+        ],
+        "readings": [
+          {
+            "value": "2020",
+            "confidence": 96.716194
+          },
+          {
+            "value": "2020",
+            "confidence": 96.627686
+          }
+        ],
+        "value": "2020"
+      },
+      "green": {
+        "box": [
+          446,
+          349,
+          481,
+          361
+        ],
+        "readings": [
+          {
+            "value": "213",
+            "confidence": 31.261208
+          },
+          {
+            "value": "1715",
+            "confidence": 0.0
+          }
+        ],
+        "value": null
+      },
+      "yellow": {
+        "box": [
+          446,
+          357,
+          481,
+          366
+        ],
+        "readings": [
+          {
+            "value": "0",
+            "confidence": 0.0
+          },
+          {
+            "value": "",
+            "confidence": -1
+          }
+        ],
+        "value": null
+      }
+    },
+    {
+      "year": {
+        "box": [
+          503,
+          503,
+          551,
+          527
+        ],
+        "readings": [
+          {
+            "value": "2021",
+            "confidence": 94.440231
+          },
+          {
+            "value": "2021",
+            "confidence": 95.530266
+          }
+        ],
+        "value": "2021"
+      },
+      "green": {
+        "box": [
+          510,
+          309,
+          544,
+          323
+        ],
+        "readings": [
+          {
+            "value": "2",
+            "confidence": 0.0
+          },
+          {
+            "value": "2,030",
+            "confidence": 39.661133
+          }
+        ],
+        "value": null
+      },
+      "yellow": {
+        "box": [
+          510,
+          319,
+          544,
+          344
+        ],
+        "readings": [
+          {
+            "value": "",
+            "confidence": -1
+          },
+          {
+            "value": "4,354",
+            "confidence": 54.805332
+          }
+        ],
+        "value": null
+      }
+    },
+    {
+      "year": {
+        "box": [
+          564,
+          503,
+          612,
+          527
+        ],
+        "readings": [
+          {
+            "value": "2022",
+            "confidence": 95.888176
+          },
+          {
+            "value": "2022",
+            "confidence": 96.688721
+          }
+        ],
+        "value": "2022"
+      },
+      "green": {
+        "box": [
+          571,
+          274,
+          606,
+          289
+        ],
+        "readings": [
+          {
+            "value": "21500",
+            "confidence": 30.299728
+          },
+          {
+            "value": "2,187",
+            "confidence": 56.649254
+          }
+        ],
+        "value": null
+      },
+      "yellow": {
+        "box": [
+          571,
+          285,
+          606,
+          311
+        ],
+        "readings": [
+          {
+            "value": "4,660",
+            "confidence": 68.16568
+          },
+          {
+            "value": "4,660",
+            "confidence": 93.117966
+          }
+        ],
+        "value": "4660"
+      }
+    },
+    {
+      "year": {
+        "box": [
+          628,
+          503,
+          676,
+          527
+        ],
+        "readings": [
+          {
+            "value": "2023",
+            "confidence": 78.075325
+          },
+          {
+            "value": "2023",
+            "confidence": 96.527557
+          }
+        ],
+        "value": "2023"
+      },
+      "green": {
+        "box": [
+          634,
+          297,
+          670,
+          310
+        ],
+        "readings": [
+          {
+            "value": "2",
+            "confidence": 0.0
+          },
+          {
+            "value": "1,906",
+            "confidence": 0.0
+          }
+        ],
+        "value": null
+      },
+      "yellow": {
+        "box": [
+          634,
+          306,
+          670,
+          329
+        ],
+        "readings": [
+          {
+            "value": "3,931",
+            "confidence": 32.261513
+          },
+          {
+            "value": "3,931",
+            "confidence": 57.446701
+          }
+        ],
+        "value": null
+      }
+    },
+    {
+      "year": {
+        "box": [
+          691,
+          503,
+          739,
+          527
+        ],
+        "readings": [
+          {
+            "value": "2024",
+            "confidence": 96.391533
+          },
+          {
+            "value": "2024",
+            "confidence": 96.772499
+          }
+        ],
+        "value": "2024"
+      },
+      "green": {
+        "box": [
+          698,
+          252,
+          733,
+          266
+        ],
+        "readings": [
+          {
+            "value": "8",
+            "confidence": 0.0
+          },
+          {
+            "value": "2,002",
+            "confidence": 8.692795
+          }
+        ],
+        "value": null
+      },
+      "yellow": {
+        "box": [
+          698,
+          262,
+          733,
+          285
+        ],
+        "readings": [
+          {
+            "value": "4,233",
+            "confidence": 81.191681
+          },
+          {
+            "value": "4,233",
+            "confidence": 96.409401
+          }
+        ],
+        "value": "4233"
+      }
+    },
+    {
+      "year": {
+        "box": [
+          755,
+          503,
+          803,
+          527
+        ],
+        "readings": [
+          {
+            "value": "2025",
+            "confidence": 96.70826
+          },
+          {
+            "value": "2025",
+            "confidence": 95.931732
+          }
+        ],
+        "value": "2025"
+      },
+      "green": {
+        "box": [
+          761,
+          196,
+          797,
+          211
+        ],
+        "readings": [
+          {
+            "value": "236",
+            "confidence": 9.207573
+          },
+          {
+            "value": "2,286",
+            "confidence": 88.451988
+          }
+        ],
+        "value": null
+      },
+      "yellow": {
+        "box": [
+          761,
+          207,
+          797,
+          234
+        ],
+        "readings": [
+          {
+            "value": "4825",
+            "confidence": 62.87463
+          },
+          {
+            "value": "4,825",
+            "confidence": 81.10157
+          }
+        ],
+        "value": null
+      }
+    },
+    {
+      "year": {
+        "box": [
+          817,
+          503,
+          865,
+          527
+        ],
+        "readings": [
+          {
+            "value": "2026",
+            "confidence": 0.0
+          },
+          {
+            "value": "2026",
+            "confidence": 0.0
+          }
+        ],
+        "value": null
+      },
+      "green": {
+        "box": [
+          824,
+          141,
+          859,
+          156
+        ],
+        "readings": [
+          {
+            "value": "",
+            "confidence": -1
+          },
+          {
+            "value": "2,434",
+            "confidence": 0.0
+          }
+        ],
+        "value": null
+      },
+      "yellow": {
+        "box": [
+          824,
+          153,
+          859,
+          182
+        ],
+        "readings": [
+          {
+            "value": "5163",
+            "confidence": 37.218674
+          },
+          {
+            "value": "",
+            "confidence": -1
+          }
+        ],
+        "value": null
+      }
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "sealedOutputSha256": "6126f377bf164f0fb3f1bd4044f72f03d69c844406c9fb38050fc72447207807",
+  "goldSha256": "c62d159546423d9694220260cda85add62d627bbfa4cd43e30fa64caf3228925",
+  "summary": {
+    "goldTotal": 20,
+    "candidatesCount": 0,
+    "candidatesCorrectFact": 0,
+    "uniqueGoldMatchedByCandidates": 0,
+    "seriousErrors": 0,
+    "note": "extractDocumentProfile 未覆盖第11页1200字之后的GTB定义，且第23页part 0分段抽取触发DEADLINE_EXCEEDED，part 1其余12条提议因attribution(8)/business_scope(3)/quote_not_reopened(1)未通过绑定。"
+  },
+  "candidateDecisions": []
+}

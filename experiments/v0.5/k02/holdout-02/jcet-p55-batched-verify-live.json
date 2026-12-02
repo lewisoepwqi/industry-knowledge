@@ -1,0 +1,331 @@
+{
+  "developmentOnly": true,
+  "sourceRunDir": "/tmp/ik-v05-k02-blind.SknBg4",
+  "compiledOutputSha256": "4ba03082943289646fa55a8f92f328e38bea1b2fc1fad38beda07d0240889c12",
+  "elapsedMs": 341160,
+  "modelCalls": {
+    "total": 8,
+    "usageKnown": 8,
+    "usageUnknown": 0,
+    "knownTotalTokens": 50469
+  },
+  "results": [
+    {
+      "evidenceId": "ev:k02.blind.1",
+      "file": "jcet.pdf",
+      "page": 55,
+      "elapsedMs": 341160,
+      "stages": [
+        {
+          "evidenceId": "ev:k02.blind.1",
+          "eligibleDrafts": 0,
+          "proposed": 20,
+          "expanded": 22,
+          "anchored": 12,
+          "supported": 6,
+          "bindingRefusals": {
+            "business_scope": 7,
+            "attribution": 3
+          }
+        }
+      ],
+      "candidatesCount": 6,
+      "candidates": [
+        {
+          "id": "claim:factory.8068ba8b0fb2a46851cbc08bfac47957418761f8cdfe212542d6749e21d99d4e",
+          "statements": [
+            "The Patent Department monitors information concerning patents (monthly)"
+          ],
+          "scope": {
+            "reportedTime": null,
+            "enterpriseId": "ent:factory.d8150b2f5fb61a47e560746d7a8d22e377ef57aa9bf5db3700d043616c503879"
+          },
+          "anchors": [
+            {
+              "evidenceId": "ev:k02.blind.1",
+              "locator": {
+                "kind": "pdf",
+                "page": 55
+              },
+              "quote": "The Patent Department monitors information concerning patents monthly",
+              "rawHash": "sha256:05a5efce897dcf9fe71bc5463cd2bb527370760be09ea662af8574130b125be0",
+              "scopeAnchor": {
+                "locator": {
+                  "kind": "pdf",
+                  "page": 55
+                },
+                "quote": "JCET has established a technology evaluation system led by the Expert Committee, the Technical Marketing Department, and the\nPatent Department, with a focus on three core areas: product engineering, process engineering, and equipment engineering. The\nCompany works to collect information on globally advanced technologies within the industry by staying informed on the latest\ndomestic and international research fields, participating in industry exhibitions, and tracking new patent developments so as to\nevaluate the gap between its current technical capabilities and international benchmarks. In addition, the Company builds and\nmaintains strategic partnerships with leading battery manufacturers worldwide to keep up with technology trends in the market.\nThese insights gathered support the formulation of technology strategies as references and basis. The Patent Department monitors\ninformation concerning patents monthly and conducts quarterly analysis over updates on patent application and authorization,\ngeographic distribution, and technology layout according to the actual situation of the Company. Based on monitoring and analysis\nresults, the department aligns R&D efforts with market trends, considering the need for advanced packaging and testing technologies\nin multiple sectors such as consumer electronics, automotive electronics, industrial control, cloud computing, and data centers.\nAdditionally, we undertake introduction evaluation of new products, following the APQP process, to reinforce R&D quality control, and\naccelerate the realization of innovative products.",
+                "textHash": "sha256:eea5acd02ee78b1862326149507d295f8732071084e9d51ed1e0ea54899bb1b9",
+                "boxCentipoints": [
+                  7087,
+                  10259,
+                  52459,
+                  22120
+                ]
+              },
+              "textHash": "sha256:eea5acd02ee78b1862326149507d295f8732071084e9d51ed1e0ea54899bb1b9",
+              "boxCentipoints": [
+                7087,
+                10259,
+                52459,
+                22120
+              ]
+            }
+          ],
+          "humanReviewRequired": false,
+          "causalClaim": false
+        },
+        {
+          "id": "claim:factory.c56f6ef4c791364e4f44785d9eccf7514c581142591696dbcc0d2f9dadb3ae3a",
+          "statements": [
+            "The Patent Department conducts analysis over updates on patent application and authorization, geographic distribution, and technology layout (quarterly; according to the actual situation of the Company)"
+          ],
+          "scope": {
+            "reportedTime": null,
+            "enterpriseId": "ent:factory.d8150b2f5fb61a47e560746d7a8d22e377ef57aa9bf5db3700d043616c503879"
+          },
+          "anchors": [
+            {
+              "evidenceId": "ev:k02.blind.1",
+              "locator": {
+                "kind": "pdf",
+                "page": 55
+              },
+              "quote": "conducts quarterly analysis over updates on patent application and authorization, geographic distribution, and technology layout according to the actual situation of the Company",
+              "rawHash": "sha256:05a5efce897dcf9fe71bc5463cd2bb527370760be09ea662af8574130b125be0",
+              "scopeAnchor": {
+                "locator": {
+                  "kind": "pdf",
+                  "page": 55
+                },
+                "quote": "JCET has established a technology evaluation system led by the Expert Committee, the Technical Marketing Department, and the\nPatent Department, with a focus on three core areas: product engineering, process engineering, and equipment engineering. The\nCompany works to collect information on globally advanced technologies within the industry by staying informed on the latest\ndomestic and international research fields, participating in industry exhibitions, and tracking new patent developments so as to\nevaluate the gap between its current technical capabilities and international benchmarks. In addition, the Company builds and\nmaintains strategic partnerships with leading battery manufacturers worldwide to keep up with technology trends in the market.\nThese insights gathered support the formulation of technology strategies as references and basis. The Patent Department monitors\ninformation concerning patents monthly and conducts quarterly analysis over updates on patent application and authorization,\ngeographic distribution, and technology layout according to the actual situation of the Company. Based on monitoring and analysis\nresults, the department aligns R&D efforts with market trends, considering the need for advanced packaging and testing technologies\nin multiple sectors such as consumer electronics, automotive electronics, industrial control, cloud computing, and data centers.\nAdditionally, we undertake introduction evaluation of new products, following the APQP process, to reinforce R&D quality control, and\naccelerate the realization of innovative products.",
+                "textHash": "sha256:eea5acd02ee78b1862326149507d295f8732071084e9d51ed1e0ea54899bb1b9",
+                "boxCentipoints": [
+                  7087,
+                  10259,
+                  52459,
+                  22120
+                ]
+              },
+              "textHash": "sha256:eea5acd02ee78b1862326149507d295f8732071084e9d51ed1e0ea54899bb1b9",
+              "boxCentipoints": [
+                7087,
+                10259,
+                52459,
+                22120
+              ],
+              "attribution": {
+                "locator": {
+                  "kind": "pdf",
+                  "page": 55
+                },
+                "boxCentipoints": [
+                  7087,
+                  10259,
+                  52459,
+                  22120
+                ],
+                "text": "JCET has established a technology evaluation system led by the Expert Committee, the Technical Marketing Department, and the\nPatent Department, with a focus on three core areas: product engineering, process engineering, and equipment engineering. The\nCompany works to collect information on globally advanced technologies within the industry by staying informed on the latest\ndomestic and international research fields, participating in industry exhibitions, and tracking new patent developments so as to\nevaluate the gap between its current technical capabilities and international benchmarks. In addition, the Company builds and\nmaintains strategic partnerships with leading battery manufacturers worldwide to keep up with technology trends in the market.\nThese insights gathered support the formulation of technology strategies as references and basis. The Patent Department monitors\ninformation concerning patents monthly and conducts quarterly analysis over updates on patent application and authorization,\ngeographic distribution, and technology layout according to the actual situation of the Company. Based on monitoring and analysis\nresults, the department aligns R&D efforts with market trends, considering the need for advanced packaging and testing technologies\nin multiple sectors such as consumer electronics, automotive electronics, industrial control, cloud computing, and data centers.\nAdditionally, we undertake introduction evaluation of new products, following the APQP process, to reinforce R&D quality control, and\naccelerate the realization of innovative products.",
+                "textHash": "sha256:eea5acd02ee78b1862326149507d295f8732071084e9d51ed1e0ea54899bb1b9",
+                "quote": "benchmarks. In addition, the Company builds and maintains strategic partnerships with leading battery manufacturers worldwide to keep up with technology trends in the market. These insights gathered support the formulation of technology strategies as references and basis. The Patent Department monitors information concerning patents monthly and",
+                "kind": "same_block_antecedent"
+              }
+            }
+          ],
+          "humanReviewRequired": false,
+          "causalClaim": false
+        },
+        {
+          "id": "claim:factory.dd7979ecfb6ccc0459e53a5f64a360626b284c6270f890ce12f4d9e4a2a6c7b0",
+          "statements": [
+            "The Patent Department aligns R&D efforts with market trends (Based on monitoring and analysis results; considering the need for advanced packaging and testing technologies in multiple sectors such as consumer electronics, automotive electronics, industrial control, cloud computing, and data centers)"
+          ],
+          "scope": {
+            "reportedTime": null,
+            "enterpriseId": "ent:factory.d8150b2f5fb61a47e560746d7a8d22e377ef57aa9bf5db3700d043616c503879"
+          },
+          "anchors": [
+            {
+              "evidenceId": "ev:k02.blind.1",
+              "locator": {
+                "kind": "pdf",
+                "page": 55
+              },
+              "quote": "Based on monitoring and analysis results, the department aligns R&D efforts with market trends, considering the need for advanced packaging and testing technologies in multiple sectors such as consumer electronics, automotive electronics, industrial control, cloud computing, and data centers.",
+              "rawHash": "sha256:05a5efce897dcf9fe71bc5463cd2bb527370760be09ea662af8574130b125be0",
+              "scopeAnchor": {
+                "locator": {
+                  "kind": "pdf",
+                  "page": 55
+                },
+                "quote": "Based on monitoring and analysis results, the department aligns R&D efforts with market trends, considering the need for advanced packaging and testing technologies in multiple sectors such as consumer electronics, automotive electronics, industrial control, cloud computing, and data centers."
+              },
+              "textHash": "sha256:eea5acd02ee78b1862326149507d295f8732071084e9d51ed1e0ea54899bb1b9",
+              "boxCentipoints": [
+                7087,
+                10259,
+                52459,
+                22120
+              ],
+              "attribution": {
+                "locator": {
+                  "kind": "pdf",
+                  "page": 55
+                },
+                "boxCentipoints": [
+                  7087,
+                  10259,
+                  52459,
+                  22120
+                ],
+                "text": "JCET has established a technology evaluation system led by the Expert Committee, the Technical Marketing Department, and the\nPatent Department, with a focus on three core areas: product engineering, process engineering, and equipment engineering. The\nCompany works to collect information on globally advanced technologies within the industry by staying informed on the latest\ndomestic and international research fields, participating in industry exhibitions, and tracking new patent developments so as to\nevaluate the gap between its current technical capabilities and international benchmarks. In addition, the Company builds and\nmaintains strategic partnerships with leading battery manufacturers worldwide to keep up with technology trends in the market.\nThese insights gathered support the formulation of technology strategies as references and basis. The Patent Department monitors\ninformation concerning patents monthly and conducts quarterly analysis over updates on patent application and authorization,\ngeographic distribution, and technology layout according to the actual situation of the Company. Based on monitoring and analysis\nresults, the department aligns R&D efforts with market trends, considering the need for advanced packaging and testing technologies\nin multiple sectors such as consumer electronics, automotive electronics, industrial control, cloud computing, and data centers.\nAdditionally, we undertake introduction evaluation of new products, following the APQP process, to reinforce R&D quality control, and\naccelerate the realization of innovative products.",
+                "textHash": "sha256:eea5acd02ee78b1862326149507d295f8732071084e9d51ed1e0ea54899bb1b9",
+                "quote": "insights gathered support the formulation of technology strategies as references and basis. The Patent Department monitors information concerning patents monthly and conducts quarterly analysis over updates on patent application and authorization, geographic distribution, and technology layout according to the actual situation of the Company.",
+                "kind": "same_block_antecedent"
+              }
+            }
+          ],
+          "humanReviewRequired": false,
+          "causalClaim": false
+        },
+        {
+          "id": "claim:factory.fa51a5be5c5582b8486421f99d6402db57f55f08141eab5d9d70ceaa0842d21a",
+          "statements": [
+            "JCET Group has built a comprehensive R&D structure comprising one national engineering laboratory for high-density\nintegrated circuit packaging technology (the first of its kind in China) (Leveraging national and provincial-level innovation\nplatforms)"
+          ],
+          "scope": {
+            "reportedTime": null,
+            "enterpriseId": "ent:factory.d8150b2f5fb61a47e560746d7a8d22e377ef57aa9bf5db3700d043616c503879"
+          },
+          "anchors": [
+            {
+              "evidenceId": "ev:k02.blind.1",
+              "locator": {
+                "kind": "pdf",
+                "page": 55
+              },
+              "quote": "Leveraging national and provincial-level innovation\nplatforms, the Company has built a comprehensive R&D structure comprising one national engineering laboratory for high-density\nintegrated circuit packaging technology (the first of its kind in China), one postdoctoral research workstation, and three national-level\ninnovation platforms, including a state-certified enterprise technology center and a CNAS-accredited testing laboratory.",
+              "rawHash": "sha256:05a5efce897dcf9fe71bc5463cd2bb527370760be09ea662af8574130b125be0",
+              "scopeAnchor": {
+                "locator": {
+                  "kind": "pdf",
+                  "page": 55
+                },
+                "quote": "Leveraging national and provincial-level innovation\nplatforms, the Company has built a comprehensive R&D structure comprising one national engineering laboratory for high-density\nintegrated circuit packaging technology (the first of its kind in China), one postdoctoral research workstation, and three national-level\ninnovation platforms, including a state-certified enterprise technology center and a CNAS-accredited testing laboratory."
+              },
+              "textHash": "sha256:f58ad62c9e1886ede9bc5006c5f43b4e5ab9ccc95531a85e9bb83c10439240b2",
+              "boxCentipoints": [
+                7087,
+                33846,
+                52451,
+                41207
+              ],
+              "attribution": {
+                "quote": "2024 Environmental, Social, and Governance (ESG) Report                                                    About JCET\nAbout JCET\n           Company Profile\nJCET Group is a leading global provider of integrated circuit manufacturing and technology services, offering\na full range of one-stop chip manufacturing solutions to semiconductor customers worldwide, covering\nmicrosystem integration, design simulation, wafer probing, chip and device packaging, final testing, product\ncertification, and direct global shipment.\nJCET remains committed to its mission of “providing advanced and reliable integrated circuit back-end\nmanufacturing technology and services for a smarter world.” The Company offers a full suite of advanced and\ncomprehensive chip manufacturing technologies, including wafer-level packaging (WLP), 2.5D/3D packaging,",
+                "line": "JCET Group is a leading global provider of integrated circuit manufacturing and technology services, offering",
+                "fromColumn": 0,
+                "page": 5,
+                "shortName": "JCET",
+                "id": "operating-profile-p5",
+                "kind": "operating-profile",
+                "locator": {
+                  "kind": "pdf",
+                  "page": 5
+                }
+              }
+            }
+          ],
+          "humanReviewRequired": false,
+          "causalClaim": false
+        },
+        {
+          "id": "claim:factory.ee0a0a0dc3144d1151ef10ce7bbab501a93040cb67916bbf27faa9f46a6f9fe2",
+          "statements": [
+            "JCET Group has built a comprehensive R&D structure comprising three national-level\ninnovation platforms, including a state-certified enterprise technology center and a CNAS-accredited testing laboratory (Leveraging national and provincial-level innovation\nplatforms)"
+          ],
+          "scope": {
+            "reportedTime": null,
+            "enterpriseId": "ent:factory.d8150b2f5fb61a47e560746d7a8d22e377ef57aa9bf5db3700d043616c503879"
+          },
+          "anchors": [
+            {
+              "evidenceId": "ev:k02.blind.1",
+              "locator": {
+                "kind": "pdf",
+                "page": 55
+              },
+              "quote": "Leveraging national and provincial-level innovation\nplatforms, the Company has built a comprehensive R&D structure comprising one national engineering laboratory for high-density\nintegrated circuit packaging technology (the first of its kind in China), one postdoctoral research workstation, and three national-level\ninnovation platforms, including a state-certified enterprise technology center and a CNAS-accredited testing laboratory.",
+              "rawHash": "sha256:05a5efce897dcf9fe71bc5463cd2bb527370760be09ea662af8574130b125be0",
+              "scopeAnchor": {
+                "locator": {
+                  "kind": "pdf",
+                  "page": 55
+                },
+                "quote": "Leveraging national and provincial-level innovation\nplatforms, the Company has built a comprehensive R&D structure comprising one national engineering laboratory for high-density\nintegrated circuit packaging technology (the first of its kind in China), one postdoctoral research workstation, and three national-level\ninnovation platforms, including a state-certified enterprise technology center and a CNAS-accredited testing laboratory."
+              },
+              "textHash": "sha256:f58ad62c9e1886ede9bc5006c5f43b4e5ab9ccc95531a85e9bb83c10439240b2",
+              "boxCentipoints": [
+                7087,
+                33846,
+                52451,
+                41207
+              ],
+              "attribution": {
+                "quote": "2024 Environmental, Social, and Governance (ESG) Report                                                    About JCET\nAbout JCET\n           Company Profile\nJCET Group is a leading global provider of integrated circuit manufacturing and technology services, offering\na full range of one-stop chip manufacturing solutions to semiconductor customers worldwide, covering\nmicrosystem integration, design simulation, wafer probing, chip and device packaging, final testing, product\ncertification, and direct global shipment.\nJCET remains committed to its mission of “providing advanced and reliable integrated circuit back-end\nmanufacturing technology and services for a smarter world.” The Company offers a full suite of advanced and\ncomprehensive chip manufacturing technologies, including wafer-level packaging (WLP), 2.5D/3D packaging,",
+                "line": "JCET Group is a leading global provider of integrated circuit manufacturing and technology services, offering",
+                "fromColumn": 0,
+                "page": 5,
+                "shortName": "JCET",
+                "id": "operating-profile-p5",
+                "kind": "operating-profile",
+                "locator": {
+                  "kind": "pdf",
+                  "page": 5
+                }
+              }
+            }
+          ],
+          "humanReviewRequired": false,
+          "causalClaim": false
+        },
+        {
+          "id": "claim:factory.fcdfc142dbe1c16099766dc3b4ca90ee4d42610f264c2cb17e06c0f681f1deb5",
+          "statements": [
+            "The National Engineering Laboratory provides core and enabling technological support for the industrialization\nof advanced electronic packaging technologies, including high-density\nintegrated circuit packaging (jointly established with Shennan\nCircuits Co., Ltd., the Institute of Microelectronics of the Chinese Academy\nof Sciences, and the Shenzhen Institutes of Advanced Technology)"
+          ],
+          "scope": {
+            "reportedTime": null,
+            "enterpriseId": "ent:factory.d8150b2f5fb61a47e560746d7a8d22e377ef57aa9bf5db3700d043616c503879"
+          },
+          "anchors": [
+            {
+              "evidenceId": "ev:k02.blind.1",
+              "locator": {
+                "kind": "pdf",
+                "page": 55
+              },
+              "quote": "The National Engineering Laboratory, jointly established with Shennan\nCircuits Co., Ltd., the Institute of Microelectronics of the Chinese Academy\nof Sciences, and the Shenzhen Institutes of Advanced Technology,\nprovides core and enabling technological support for the industrialization\nof advanced electronic packaging technologies, including high-density\nintegrated circuit packaging.",
+              "rawHash": "sha256:05a5efce897dcf9fe71bc5463cd2bb527370760be09ea662af8574130b125be0",
+              "scopeAnchor": {
+                "locator": {
+                  "kind": "pdf",
+                  "page": 55
+                },
+                "quote": "The National Engineering Laboratory, jointly established with Shennan\nCircuits Co., Ltd., the Institute of Microelectronics of the Chinese Academy\nof Sciences, and the Shenzhen Institutes of Advanced Technology,\nprovides core and enabling technological support for the industrialization\nof advanced electronic packaging technologies, including high-density\nintegrated circuit packaging."
+              },
+              "textHash": "sha256:06979c80176587fa55bd208f7df78376a9d57735556dd89ff60bd92f5ed0a933",
+              "boxCentipoints": [
+                25949,
+                51194,
+                51432,
+                59052
+              ]
+            }
+          ],
+          "humanReviewRequired": false,
+          "causalClaim": false
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "sealedOutputSha256": "6b8f47a1faff711b1a9281ff78991ba216202a04349159033957c2ebaaa33873",
+  "goldSha256": "c62d159546423d9694220260cda85add62d627bbfa4cd43e30fa64caf3228925",
+  "documents": {
+    "unisem.pdf": {
+      "pages": [
+        152,
+        66,
+        223
+      ],
+      "candidateCount": 1,
+      "labelCount": 40,
+      "documentUpperBound": 1,
+      "pageErrors": [
+        {
+          "page": 223,
+          "error": {
+            "code": "DEADLINE_EXCEEDED",
+            "message": "调用超时"
+          }
+        }
+      ],
+      "figures": 0
+    },
+    "utac.pdf": {
+      "pages": [
+        70,
+        29,
+        40
+      ],
+      "candidateCount": 0,
+      "labelCount": 47,
+      "documentUpperBound": 0,
+      "pageErrors": [],
+      "figures": 0
+    },
+    "inari.pdf": {
+      "pages": [
+        231,
+        286,
+        180
+      ],
+      "candidateCount": 0,
+      "labelCount": 0,
+      "documentUpperBound": 0,
+      "pageErrors": [],
+      "figures": 0
+    },
+    "globetronics.pdf": {
+      "pages": [
+        23,
+        73,
+        96
+      ],
+      "candidateCount": 0,
+      "labelCount": 20,
+      "documentUpperBound": 0,
+      "pageErrors": [],
+      "figures": 0
+    },
+    "hana.pdf": {
+      "pages": [
+        71,
+        238,
+        172
+      ],
+      "candidateCount": 2,
+      "labelCount": 5,
+      "documentUpperBound": 2,
+      "pageErrors": [],
+      "figures": 0
+    },
+    "shinko.pdf": {
+      "pages": [
+        92,
+        20,
+        99
+      ],
+      "candidateCount": 0,
+      "labelCount": 1,
+      "documentUpperBound": 0,
+      "pageErrors": [],
+      "figures": 0
+    },
+    "jcet.pdf": {
+      "pages": [
+        7,
+        55,
+        43
+      ],
+      "candidateCount": 6,
+      "labelCount": 62,
+      "documentUpperBound": 6,
+      "pageErrors": [],
+      "figures": 0
+    },
+    "tonghsing.pdf": {
+      "pages": [
+        115
+      ],
+      "candidateCount": 3,
+      "labelCount": 0,
+      "documentUpperBound": 0,
+      "pageErrors": [],
+      "figures": 0
+    }
+  },
+  "upperRecallWithinDocument": {
+    "n": 9,
+    "N": 175,
+    "rate": 0.05142857142857143
+  },
+  "modelCalls": 35,
+  "modelCallsWithKnownTokens": 34,
+  "knownTokens": 420244
+}

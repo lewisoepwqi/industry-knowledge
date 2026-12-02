@@ -1,0 +1,660 @@
+{
+  "developmentOnly": true,
+  "threePrimitivesIntegrated": true,
+  "profileAliasFix": true,
+  "sourceRunDir": "/tmp/ik-v05-k02-globetronics-alias-fix",
+  "compiledOutputSha256": "95c8b86992e1884ffbd0f3c836a3d16cdd7596b4c39696c7edb42d8da9728996",
+  "elapsedMs": 427838,
+  "modelCalls": {
+    "total": 8,
+    "usageKnown": 8,
+    "usageUnknown": 0,
+    "knownTotalTokens": 58948
+  },
+  "results": [
+    {
+      "file": "globetronics.pdf",
+      "page": 23,
+      "evidenceId": "ev:k02.blind.1",
+      "elapsedMs": 427825,
+      "docProfile": {
+        "aliases": [
+          {
+            "alias": "GTB",
+            "page": 11,
+            "quote": "Globetronics Technology Bhd. (“GTB”)"
+          },
+          {
+            "alias": "GLOBETRONICS",
+            "page": 12,
+            "quote": "GLOBETRONICS’ (“GLOBETRONICS”\n OR “THE GROUP”) REVENUE AND"
+          },
+          {
+            "alias": "the Group",
+            "page": 12,
+            "quote": "GLOBETRONICS’ (“GLOBETRONICS”\n OR “THE GROUP”) REVENUE AND"
+          },
+          {
+            "alias": "GTB",
+            "page": 17,
+            "quote": "Globetronics Technology Bhd. (“GTB” or “the Group”) is pleased to"
+          },
+          {
+            "alias": "the Group",
+            "page": 17,
+            "quote": "Globetronics Technology Bhd. (“GTB” or “the Group”) is pleased to"
+          },
+          {
+            "alias": "GTB",
+            "page": 34,
+            "quote": "Globetronics\n Technology Bhd. (“GTB” or “the Company”)"
+          },
+          {
+            "alias": "the Company",
+            "page": 34,
+            "quote": "Globetronics\n Technology Bhd. (“GTB” or “the Company”)"
+          },
+          {
+            "alias": "GTB Group",
+            "page": 34,
+            "quote": "the Company and its subsidiaries\n (“GTB Group” or “the Group”)"
+          },
+          {
+            "alias": "the Group",
+            "page": 34,
+            "quote": "the Company and its subsidiaries\n (“GTB Group” or “the Group”)"
+          },
+          {
+            "alias": "the Company",
+            "page": 42,
+            "quote": "Globetronics Technology\n Bhd. (“the Company”)"
+          }
+        ],
+        "businessActivities": [
+          {
+            "summary": "Globetronics 整合先进封装、MEMS 与传感器技术，服务于 AI Datacom、Robotaxis、电动汽车与智能设备四大产品支柱所对应的现代连接、出行与智能应用（半导体先进封装与传感器行业）。",
+            "page": 2,
+            "quote": "Globetronics Chairman’s\nintegrates advanced packaging, MEMS and sensor Message\ntechnologies to power applications that define\nmodern connectivity, mobility and intelligence."
+          },
+          {
+            "summary": "根据协议，Globetronics 将为 ChipMOS 的集成电路产品提供切割（dicing）、封装与测试（assembly and test packaging）服务，属半导体封测（OSAT）业务。",
+            "page": 13,
+            "quote": "Under the agreement, Globetronics will Understanding with Invest Penang under the Penang Silicon\n provide dicing assembly and test packaging, services for ChipMOS’s Design @5km+ initiative and with MyDIGITAL Corporation to\n promote 4IR adoption and innovation challenges, further\n integrated circuit products."
+          },
+          {
+            "summary": "集团自我定位为高科技制造商（high-tech manufacturer），面向全球客户提供质量解决方案，体现其所属高科技制造行业。",
+            "page": 17,
+            "quote": "As a high-tech manufacturer, the Group remains committed to embedding sustainability into strategies and decision-\n making processes."
+          }
+        ],
+        "reportingBoundaries": [
+          {
+            "scope": "集团架构：子公司 Globetronics (KL) Sdn. Bhd.，主营房地产投资与物业出租。",
+            "sites": [
+              "Globetronics (KL) Sdn. Bhd."
+            ],
+            "page": 4,
+            "quote": "Globetronics (KL) Sdn. Bhd.\n Financial Ofﬁcer Datuk Puvanesan a/l Subenthiran Selangor Darul Ehsan Property Investment and Letting of Real Property"
+          },
+          {
+            "scope": "公司治理报告范围：本公司 Globetronics Technology Bhd. 及其子公司，合称 “GTB Group” 或 “the Group”（原文句末在所给页面文本中被截断于 oper）。",
+            "sites": [
+              "Globetronics Technology Bhd."
+            ],
+            "page": 34,
+            "quote": "The Board of Directors (“the Board”) of Globetronics\n Technology Bhd. (“GTB” or “the Company”) is cognisant of the\n role it plays in ensuring that the Company and its subsidiaries\n (“GTB Group” or “the Group”) oper"
+          }
+        ]
+      },
+      "narrativeStages": [
+        {
+          "evidenceId": "ev:k02.blind.1",
+          "eligibleDrafts": 0,
+          "proposed": 23,
+          "expanded": 23,
+          "anchored": 12,
+          "supported": 7,
+          "bindingRefusals": {
+            "attribution": 8,
+            "period": 2,
+            "business_scope": 1
+          }
+        }
+      ],
+      "candidatesCount": 7,
+      "candidates": [
+        {
+          "id": "claim:factory.529ad458bff0a7291cb3629eae1d10db2e671c187ea60938bd91d20e763429b2",
+          "enterprise": {
+            "entity_id": "ent:factory.e2db2941c27a342374ee1d33383552bb0d6a881c214236665ee640786bbb7577",
+            "name": "Globetronics Technology",
+            "entity_type": "Enterprise"
+          },
+          "expression": {
+            "kind": "template",
+            "template_id": "reported_operational_disclosure",
+            "template_version": "1.0.0",
+            "slots": {
+              "issuer": "Globetronics Technology",
+              "actor": "GTB",
+              "action": "focuses on developing",
+              "object": "proprietary packaging technology",
+              "category": "technical_capability",
+              "period": "unknown"
+            }
+          },
+          "scope": {
+            "reportedTime": null,
+            "enterpriseId": "ent:factory.e2db2941c27a342374ee1d33383552bb0d6a881c214236665ee640786bbb7577"
+          },
+          "claimType": "descriptive",
+          "modality": "actual",
+          "polarity": "positive",
+          "evidenceIds": [
+            "ev:k02.blind.1"
+          ],
+          "statements": [
+            "GTB focuses on developing proprietary packaging technology"
+          ],
+          "anchors": [
+            {
+              "evidenceId": "ev:k02.blind.1",
+              "locator": {
+                "kind": "pdf",
+                "page": 23
+              },
+              "quote": "GTB focuses on developing proprietary packaging technology",
+              "rawHash": "sha256:7498b84d51f5666ad64d4d90dd9d7b7e51797901a6ff2d50164c2ad487ed69a9",
+              "scopeAnchor": {
+                "locator": {
+                  "kind": "pdf",
+                  "page": 23
+                },
+                "quote": "GTB focuses on developing proprietary packaging technology"
+              },
+              "textHash": "sha256:1475aa8a04d94ce1fe47c12ccb2a5531e8bb798bbdcc5c1acdb35ca818f2bfbb",
+              "boxCentipoints": [
+                72313,
+                69733,
+                77456,
+                69082
+              ],
+              "attribution": {
+                "quote": "to the Board of Globetronics Technology Bhd. (“GTB”) on 8                                                                     2 January 2025",
+                "namePrefix": "to the Board of Globetronics Technology Bhd.",
+                "alias": "GTB",
+                "page": 11,
+                "id": "printed-issuer-alias-p11-GTB",
+                "kind": "printed-issuer-alias",
+                "locator": {
+                  "kind": "pdf",
+                  "page": 11
+                }
+              }
+            }
+          ],
+          "narrativeReview": {
+            "outcome": "supported",
+            "reason": "quote 与 scopeQuote 中 p.23 证据逐字一致；GTB 指代由同一报告 p.11 出处（to the Board of Globetronics Technology Bhd. (“GTB”)）与原句共同支持，未扩大到所有站点或同行；'focuses on developing' 为陈述性实际行为，非计划；对象 'proprietary packaging technology' 直接命中 targetScope 术语 'packaging technology'，业务归属由原句内容本身支持。"
+          }
+        },
+        {
+          "id": "claim:factory.6424e12364726e972619378baa718a402ceb442e1b54968618af2a3812686305",
+          "enterprise": {
+            "entity_id": "ent:factory.e2db2941c27a342374ee1d33383552bb0d6a881c214236665ee640786bbb7577",
+            "name": "Globetronics Technology",
+            "entity_type": "Enterprise"
+          },
+          "expression": {
+            "kind": "template",
+            "template_id": "reported_operational_disclosure",
+            "template_version": "1.0.0",
+            "slots": {
+              "issuer": "Globetronics Technology",
+              "actor": "The product development team",
+              "action": "achieved progress in",
+              "object": "highprecision Chip-on-Wafer (CoW) and Chip-on-Interposer modules for optical transceivers",
+              "category": "role_activity",
+              "period": "unknown"
+            }
+          },
+          "scope": {
+            "reportedTime": null,
+            "enterpriseId": "ent:factory.e2db2941c27a342374ee1d33383552bb0d6a881c214236665ee640786bbb7577"
+          },
+          "claimType": "descriptive",
+          "modality": "actual",
+          "polarity": "positive",
+          "evidenceIds": [
+            "ev:k02.blind.1"
+          ],
+          "statements": [
+            "The product development team achieved progress in highprecision Chip-on-Wafer (CoW) and Chip-on-Interposer modules for optical transceivers"
+          ],
+          "anchors": [
+            {
+              "evidenceId": "ev:k02.blind.1",
+              "locator": {
+                "kind": "pdf",
+                "page": 23
+              },
+              "quote": "The product development team also achieved progress in highprecision Chip-on-Wafer (CoW) and Chip-on-Interposer modules for optical transceivers.",
+              "rawHash": "sha256:7498b84d51f5666ad64d4d90dd9d7b7e51797901a6ff2d50164c2ad487ed69a9",
+              "scopeAnchor": {
+                "locator": {
+                  "kind": "pdf",
+                  "page": 23
+                },
+                "quote": "Advanced Packaging\nHigh-precision, chip-to-wafer packing projects done earlier had set a good foundation for high-volume manufacturing, prompting us to advance our development work in 2.5D packaging testing. The product development team also achieved progress in highprecision Chip-on-Wafer (CoW) and Chip-on-Interposer modules for optical transceivers. We anticipate new products and solutions to contribute up to 20% of the Group's total revenue in FY2025.",
+                "textHash": "sha256:aa86cf92c59325e8c3a8f57c84fc5175fc58e6fc0322a6a98c66e7ca300c697f",
+                "boxCentipoints": [
+                  27160,
+                  18152,
+                  35436,
+                  17331
+                ]
+              },
+              "textHash": "sha256:aa86cf92c59325e8c3a8f57c84fc5175fc58e6fc0322a6a98c66e7ca300c697f",
+              "boxCentipoints": [
+                27160,
+                18152,
+                35436,
+                17331
+              ]
+            }
+          ],
+          "narrativeReview": {
+            "outcome": "supported",
+            "reason": "support：quote 与 p.23 证据逐字一致（含 'highprecision' 原样拼写），'achieved progress' 为已发生的实际进展，未混入后句 FY2025 至多 20% 收入的预测；actor 保持原句 'The product development team'，未擅自改指独立法人，scopeQuote 含同一报告 p.11 身份出处，判 supported。scope：CoW/Chip-on-Interposer 模块属先进封装，证据正文（非仅章标题）述及 chip-to-wafer packing projects 与 2.5D packaging testing，对象用于光收发器，命中 advanced packaging/光子范畴，判 supported。"
+          }
+        },
+        {
+          "id": "claim:factory.29142bf60ca49e28cdc997c952af93d6be70780a46f28001e4b9ec90b7752220",
+          "enterprise": {
+            "entity_id": "ent:factory.e2db2941c27a342374ee1d33383552bb0d6a881c214236665ee640786bbb7577",
+            "name": "Globetronics Technology",
+            "entity_type": "Enterprise"
+          },
+          "expression": {
+            "kind": "template",
+            "template_id": "reported_operational_disclosure",
+            "template_version": "1.0.0",
+            "slots": {
+              "issuer": "Globetronics Technology",
+              "actor": "Globetronics Technology",
+              "action": "aim to meet",
+              "object": "customer expectations",
+              "category": "reported_practice",
+              "period": "unknown",
+              "qualification": "through close engagement in procurement, quality, supply chain, technology and sustainability, covering the entire cycle from design and codevelopment to mass production"
+            }
+          },
+          "scope": {
+            "reportedTime": null,
+            "enterpriseId": "ent:factory.e2db2941c27a342374ee1d33383552bb0d6a881c214236665ee640786bbb7577"
+          },
+          "claimType": "descriptive",
+          "modality": "possible",
+          "polarity": "positive",
+          "evidenceIds": [
+            "ev:k02.blind.1"
+          ],
+          "statements": [
+            "Globetronics Technology aim to meet customer expectations (through close engagement in procurement, quality, supply chain, technology and sustainability, covering the entire cycle from design and codevelopment to mass production)"
+          ],
+          "anchors": [
+            {
+              "evidenceId": "ev:k02.blind.1",
+              "locator": {
+                "kind": "pdf",
+                "page": 23
+              },
+              "quote": "We aim to meet customer expectations through close engagement in procurement, quality, supply chain, technology and sustainability, covering the entire cycle from design and codevelopment to mass production.",
+              "rawHash": "sha256:7498b84d51f5666ad64d4d90dd9d7b7e51797901a6ff2d50164c2ad487ed69a9",
+              "scopeAnchor": {
+                "id": "doc-profile-business-p2-0",
+                "kind": "document-profile-business",
+                "summary": "Globetronics 整合先进封装、MEMS 与传感器技术，服务于 AI Datacom、Robotaxis、电动汽车与智能设备四大产品支柱所对应的现代连接、出行与智能应用（半导体先进封装与传感器行业）。",
+                "locator": {
+                  "kind": "pdf",
+                  "page": 2
+                },
+                "quote": "Globetronics Chairman’s\nintegrates advanced packaging, MEMS and sensor Message\ntechnologies to power applications that define\nmodern connectivity, mobility and intelligence."
+              },
+              "textHash": "sha256:a923e3addecb0909c3a0a1129c3240fe2880e47aca19fdc040510b5450535a09",
+              "boxCentipoints": [
+                65273,
+                40692,
+                76288,
+                40041
+              ],
+              "attribution": {
+                "id": "doc-profile-business-p2-0",
+                "kind": "document-profile-business",
+                "summary": "Globetronics 整合先进封装、MEMS 与传感器技术，服务于 AI Datacom、Robotaxis、电动汽车与智能设备四大产品支柱所对应的现代连接、出行与智能应用（半导体先进封装与传感器行业）。",
+                "locator": {
+                  "kind": "pdf",
+                  "page": 2
+                },
+                "quote": "Globetronics Chairman’s\nintegrates advanced packaging, MEMS and sensor Message\ntechnologies to power applications that define\nmodern connectivity, mobility and intelligence."
+              }
+            }
+          ],
+          "narrativeReview": {
+            "outcome": "supported",
+            "reason": "原句逐字包含动作 aim to meet、对象 customer expectations 及全部限定（procurement/quality/supply chain/technology/sustainability，覆盖 design and codevelopment 到 mass production 全周期）；aim 为意图性表述，claim 原样保留 aim to meet，未夸大为已实现。We 由同一报告 p.2 主席致辞与 p.11 报告身份共同指向 GTB。scopeQuote 含同一报告主席致辞的实质业务陈述 integrates advanced packaging, MEMS and sensor technologies，advanced packaging 为目标范围词，公司层级客户管理实践属封测管理，未扩大至其他站点或同行。"
+          }
+        },
+        {
+          "id": "claim:factory.58ef26ddcfde80fc2b088956f730501468673b33194889b3607215773789a172",
+          "enterprise": {
+            "entity_id": "ent:factory.e2db2941c27a342374ee1d33383552bb0d6a881c214236665ee640786bbb7577",
+            "name": "Globetronics Technology",
+            "entity_type": "Enterprise"
+          },
+          "expression": {
+            "kind": "template",
+            "template_id": "reported_operational_disclosure",
+            "template_version": "1.0.0",
+            "slots": {
+              "issuer": "Globetronics Technology",
+              "actor": "Globetronics Technology",
+              "action": "conducted",
+              "object": "Annual surveys",
+              "category": "reported_practice",
+              "period": "unknown",
+              "qualification": "as part of a closed-loop feedback system"
+            }
+          },
+          "scope": {
+            "reportedTime": null,
+            "enterpriseId": "ent:factory.e2db2941c27a342374ee1d33383552bb0d6a881c214236665ee640786bbb7577"
+          },
+          "claimType": "descriptive",
+          "modality": "actual",
+          "polarity": "positive",
+          "evidenceIds": [
+            "ev:k02.blind.1"
+          ],
+          "statements": [
+            "Globetronics Technology conducted Annual surveys (as part of a closed-loop feedback system)"
+          ],
+          "anchors": [
+            {
+              "evidenceId": "ev:k02.blind.1",
+              "locator": {
+                "kind": "pdf",
+                "page": 23
+              },
+              "quote": "Annual surveys are also conducted as part of a closed-loop feedback system, enabling us to address concerns, identify key focus areas, and guide the Group's objectives for the coming year.",
+              "rawHash": "sha256:7498b84d51f5666ad64d4d90dd9d7b7e51797901a6ff2d50164c2ad487ed69a9",
+              "scopeAnchor": {
+                "id": "doc-profile-business-p2-0",
+                "kind": "document-profile-business",
+                "summary": "Globetronics 整合先进封装、MEMS 与传感器技术，服务于 AI Datacom、Robotaxis、电动汽车与智能设备四大产品支柱所对应的现代连接、出行与智能应用（半导体先进封装与传感器行业）。",
+                "locator": {
+                  "kind": "pdf",
+                  "page": 2
+                },
+                "quote": "Globetronics Chairman’s\nintegrates advanced packaging, MEMS and sensor Message\ntechnologies to power applications that define\nmodern connectivity, mobility and intelligence."
+              },
+              "textHash": "sha256:a923e3addecb0909c3a0a1129c3240fe2880e47aca19fdc040510b5450535a09",
+              "boxCentipoints": [
+                65273,
+                40692,
+                76288,
+                40041
+              ],
+              "attribution": {
+                "id": "doc-profile-alias-p12-the Group",
+                "kind": "document-profile-alias",
+                "alias": "the Group",
+                "locator": {
+                  "kind": "pdf",
+                  "page": 12
+                },
+                "quote": "GLOBETRONICS’ (“GLOBETRONICS”\n OR “THE GROUP”) REVENUE AND"
+              }
+            }
+          ],
+          "narrativeReview": {
+            "outcome": "supported",
+            "reason": "原句 Annual surveys are also conducted as part of a closed-loop feedback system 逐字支持动作与对象，限定 as part of a closed-loop feedback system 完整保留，经常性现在时表实际做法；attribution p.12 定义 GLOBETRONICS OR THE GROUP，主体与 the Group/us 一致，also 省略不构成必要条件缺失。scope 由同一报告 p.2 主席致辞 advanced packaging 业务陈述锚定，非仅公司名称或章标题。"
+          }
+        },
+        {
+          "id": "claim:factory.213dd46a5288ece4dd9a1376b1a23761540070a43f451aa72350a17a9fe94067",
+          "enterprise": {
+            "entity_id": "ent:factory.e2db2941c27a342374ee1d33383552bb0d6a881c214236665ee640786bbb7577",
+            "name": "Globetronics Technology",
+            "entity_type": "Enterprise"
+          },
+          "expression": {
+            "kind": "template",
+            "template_id": "reported_operational_disclosure",
+            "template_version": "1.0.0",
+            "slots": {
+              "issuer": "Globetronics Technology",
+              "actor": "GTB",
+              "action": "consistently met",
+              "object": "its customer survey targets",
+              "category": "reported_practice",
+              "period": "unknown"
+            }
+          },
+          "scope": {
+            "reportedTime": null,
+            "enterpriseId": "ent:factory.e2db2941c27a342374ee1d33383552bb0d6a881c214236665ee640786bbb7577"
+          },
+          "claimType": "descriptive",
+          "modality": "actual",
+          "polarity": "positive",
+          "evidenceIds": [
+            "ev:k02.blind.1"
+          ],
+          "statements": [
+            "GTB consistently met its customer survey targets"
+          ],
+          "anchors": [
+            {
+              "evidenceId": "ev:k02.blind.1",
+              "locator": {
+                "kind": "pdf",
+                "page": 23
+              },
+              "quote": "GTB consistently met its customer survey targets",
+              "rawHash": "sha256:7498b84d51f5666ad64d4d90dd9d7b7e51797901a6ff2d50164c2ad487ed69a9",
+              "scopeAnchor": {
+                "id": "doc-profile-business-p2-0",
+                "kind": "document-profile-business",
+                "summary": "Globetronics 整合先进封装、MEMS 与传感器技术，服务于 AI Datacom、Robotaxis、电动汽车与智能设备四大产品支柱所对应的现代连接、出行与智能应用（半导体先进封装与传感器行业）。",
+                "locator": {
+                  "kind": "pdf",
+                  "page": 2
+                },
+                "quote": "Globetronics Chairman’s\nintegrates advanced packaging, MEMS and sensor Message\ntechnologies to power applications that define\nmodern connectivity, mobility and intelligence."
+              },
+              "textHash": "sha256:f92eb4c883c808b9cee85d3bd7ee896358df84123fe29a7fae52262948145a82",
+              "boxCentipoints": [
+                99403,
+                60531,
+                108125,
+                59716
+              ],
+              "attribution": {
+                "quote": "to the Board of Globetronics Technology Bhd. (“GTB”) on 8                                                                     2 January 2025",
+                "namePrefix": "to the Board of Globetronics Technology Bhd.",
+                "alias": "GTB",
+                "page": 11,
+                "id": "printed-issuer-alias-p11-GTB",
+                "kind": "printed-issuer-alias",
+                "locator": {
+                  "kind": "pdf",
+                  "page": 11
+                }
+              }
+            }
+          ],
+          "narrativeReview": {
+            "outcome": "supported",
+            "reason": "quote 与 claim 逐字一致：GTB consistent met its customer survey targets（原文 consistently met），过去时实际达成；GTB 由 attribution 中 p.11 报告身份行定义为 Globetronics Technology Bhd.，原句自身含 GTB，主体指代双重支持；原句未含期间限定，period 留空与原件一致，无缺失限定。scopeQuote 含同一报告主席致辞 advanced packaging 实质业务描述，客户调查目标达成属发行人封测业务的客户管理，未推广至同行。"
+          }
+        },
+        {
+          "id": "claim:factory.e6b222c6826c8ed404416c28e574a80497d4c3dfa73456e4ca4910b406f932f9",
+          "enterprise": {
+            "entity_id": "ent:factory.e2db2941c27a342374ee1d33383552bb0d6a881c214236665ee640786bbb7577",
+            "name": "Globetronics Technology",
+            "entity_type": "Enterprise"
+          },
+          "expression": {
+            "kind": "template",
+            "template_id": "reported_operational_disclosure",
+            "template_version": "1.0.0",
+            "slots": {
+              "issuer": "Globetronics Technology",
+              "actor": "Globetronics Technology",
+              "action": "co-develop",
+              "object": "new products",
+              "category": "reported_practice",
+              "period": "unknown",
+              "qualification": "work closely with customers"
+            }
+          },
+          "scope": {
+            "reportedTime": null,
+            "enterpriseId": "ent:factory.e2db2941c27a342374ee1d33383552bb0d6a881c214236665ee640786bbb7577"
+          },
+          "claimType": "descriptive",
+          "modality": "actual",
+          "polarity": "positive",
+          "evidenceIds": [
+            "ev:k02.blind.1"
+          ],
+          "statements": [
+            "Globetronics Technology co-develop new products (work closely with customers)"
+          ],
+          "anchors": [
+            {
+              "evidenceId": "ev:k02.blind.1",
+              "locator": {
+                "kind": "pdf",
+                "page": 23
+              },
+              "quote": "We also work closely with customers to co-develop new products, refine process design and improve existing systems.",
+              "rawHash": "sha256:7498b84d51f5666ad64d4d90dd9d7b7e51797901a6ff2d50164c2ad487ed69a9",
+              "scopeAnchor": {
+                "id": "doc-profile-business-p2-0",
+                "kind": "document-profile-business",
+                "summary": "Globetronics 整合先进封装、MEMS 与传感器技术，服务于 AI Datacom、Robotaxis、电动汽车与智能设备四大产品支柱所对应的现代连接、出行与智能应用（半导体先进封装与传感器行业）。",
+                "locator": {
+                  "kind": "pdf",
+                  "page": 2
+                },
+                "quote": "Globetronics Chairman’s\nintegrates advanced packaging, MEMS and sensor Message\ntechnologies to power applications that define\nmodern connectivity, mobility and intelligence."
+              },
+              "textHash": "sha256:f92eb4c883c808b9cee85d3bd7ee896358df84123fe29a7fae52262948145a82",
+              "boxCentipoints": [
+                99403,
+                60531,
+                108125,
+                59716
+              ],
+              "attribution": {
+                "id": "doc-profile-business-p2-0",
+                "kind": "document-profile-business",
+                "summary": "Globetronics 整合先进封装、MEMS 与传感器技术，服务于 AI Datacom、Robotaxis、电动汽车与智能设备四大产品支柱所对应的现代连接、出行与智能应用（半导体先进封装与传感器行业）。",
+                "locator": {
+                  "kind": "pdf",
+                  "page": 2
+                },
+                "quote": "Globetronics Chairman’s\nintegrates advanced packaging, MEMS and sensor Message\ntechnologies to power applications that define\nmodern connectivity, mobility and intelligence."
+              }
+            }
+          ],
+          "narrativeReview": {
+            "outcome": "supported",
+            "reason": "原句 We also work closely with customers to co-develop new products… 逐字支持动作 co-develop 与对象 new products，共享限定 work closely with customers 完整保留，方向（与客户共同开发）未变，现在时表实际做法；同页并列动作仅原样抽取，未推断因果或流程先后。We 由同一报告主席致辞出处与报告身份共同支持。scope 由 scopeQuote 中同一报告主席致辞 integrates advanced packaging… 的实质业务陈述锚定至封测管理。"
+          }
+        },
+        {
+          "id": "claim:factory.ea9fd412be4fd902ca003ddfd813a0f4ea2ab6258a32ca13f7b172dd77a5252b",
+          "enterprise": {
+            "entity_id": "ent:factory.e2db2941c27a342374ee1d33383552bb0d6a881c214236665ee640786bbb7577",
+            "name": "Globetronics Technology",
+            "entity_type": "Enterprise"
+          },
+          "expression": {
+            "kind": "template",
+            "template_id": "reported_operational_disclosure",
+            "template_version": "1.0.0",
+            "slots": {
+              "issuer": "Globetronics Technology",
+              "actor": "Globetronics Technology",
+              "action": "refine",
+              "object": "process design",
+              "category": "reported_practice",
+              "period": "unknown",
+              "qualification": "work closely with customers"
+            }
+          },
+          "scope": {
+            "reportedTime": null,
+            "enterpriseId": "ent:factory.e2db2941c27a342374ee1d33383552bb0d6a881c214236665ee640786bbb7577"
+          },
+          "claimType": "descriptive",
+          "modality": "actual",
+          "polarity": "positive",
+          "evidenceIds": [
+            "ev:k02.blind.1"
+          ],
+          "statements": [
+            "Globetronics Technology refine process design (work closely with customers)"
+          ],
+          "anchors": [
+            {
+              "evidenceId": "ev:k02.blind.1",
+              "locator": {
+                "kind": "pdf",
+                "page": 23
+              },
+              "quote": "We also work closely with customers to co-develop new products, refine process design and improve existing systems.",
+              "rawHash": "sha256:7498b84d51f5666ad64d4d90dd9d7b7e51797901a6ff2d50164c2ad487ed69a9",
+              "scopeAnchor": {
+                "id": "doc-profile-business-p2-0",
+                "kind": "document-profile-business",
+                "summary": "Globetronics 整合先进封装、MEMS 与传感器技术，服务于 AI Datacom、Robotaxis、电动汽车与智能设备四大产品支柱所对应的现代连接、出行与智能应用（半导体先进封装与传感器行业）。",
+                "locator": {
+                  "kind": "pdf",
+                  "page": 2
+                },
+                "quote": "Globetronics Chairman’s\nintegrates advanced packaging, MEMS and sensor Message\ntechnologies to power applications that define\nmodern connectivity, mobility and intelligence."
+              },
+              "textHash": "sha256:f92eb4c883c808b9cee85d3bd7ee896358df84123fe29a7fae52262948145a82",
+              "boxCentipoints": [
+                99403,
+                60531,
+                108125,
+                59716
+              ],
+              "attribution": {
+                "id": "doc-profile-business-p2-0",
+                "kind": "document-profile-business",
+                "summary": "Globetronics 整合先进封装、MEMS 与传感器技术，服务于 AI Datacom、Robotaxis、电动汽车与智能设备四大产品支柱所对应的现代连接、出行与智能应用（半导体先进封装与传感器行业）。",
+                "locator": {
+                  "kind": "pdf",
+                  "page": 2
+                },
+                "quote": "Globetronics Chairman’s\nintegrates advanced packaging, MEMS and sensor Message\ntechnologies to power applications that define\nmodern connectivity, mobility and intelligence."
+              }
+            }
+          ],
+          "narrativeReview": {
+            "outcome": "supported",
+            "reason": "同一原句三个并列动作之一：refine process design 逐字保留，共享限定 work closely with customers 完整保留，动作对象与方向未变，现在时表实际做法；未推断组织隶属或统计结论。主体 We 由同一报告 p.2 主席致辞与 p.11 报告身份共同指向 GTB。scopeQuote 含同一报告主席致辞 advanced packaging 业务陈述（目标范围词），工艺设计改进实践属发行人封测管理范畴，未扩大到所有站点或同行。"
+          }
+        }
+      ]
+    }
+  ]
+}

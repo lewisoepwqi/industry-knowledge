@@ -1,0 +1,203 @@
+{
+  "developmentOnly": true,
+  "sourceRunDir": "/tmp/ik-v05-k02-blind.vrb5NL",
+  "file": "utac.pdf",
+  "page": 29,
+  "evidenceId": "ev:k02.blind.1",
+  "sourcePdfSha256": "52c20d0eaa4e1022c711682fce4cfdcd5a8034d9de23640734b3c0de1fd5e883",
+  "compiledOutputSha256": "74839618ae3c565257d418aaf77b64d2ac4d99e6a41fbad8cab58db21fdc087c",
+  "runInputsVerified": true,
+  "elapsedMs": 130237,
+  "modelStageError": {
+    "code": "DEADLINE_EXCEEDED"
+  },
+  "modelCalls": {
+    "total": 4,
+    "usageKnown": 3,
+    "usageUnknown": 1,
+    "knownTotalTokens": 10769,
+    "receipts": [
+      {
+        "callKey": "model:ledger:k02.blind.agent_invocation.run.1:1",
+        "provider": "ali-bailian",
+        "model": "deepseek-v4.1-flash-1017",
+        "providerResponseId": null,
+        "finishKind": null,
+        "usageKnown": false,
+        "tokens": {
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "totalTokens": 0
+        }
+      },
+      {
+        "callKey": "model:ledger:k02.blind.agent_invocation.run.3:1",
+        "provider": "ali-bailian",
+        "model": "deepseek-v4.1-flash-1017",
+        "providerResponseId": "resp_9b5e4029-8904-9613-bb41-695bb2cc602b",
+        "finishKind": "tool-calls",
+        "usageKnown": true,
+        "tokens": {
+          "inputTokens": 33,
+          "outputTokens": 2903,
+          "cacheReadTokens": 2048,
+          "totalTokens": 4984
+        }
+      },
+      {
+        "callKey": "model:ledger:k02.blind.agent_invocation.run.5:1",
+        "provider": "ali-bailian",
+        "model": "deepseek-v4.1-flash-1017",
+        "providerResponseId": "resp_a7887c37-f349-9781-baca-d56cbc9afef7",
+        "finishKind": "tool-calls",
+        "usageKnown": true,
+        "tokens": {
+          "inputTokens": 60,
+          "outputTokens": 1553,
+          "cacheReadTokens": 2048,
+          "totalTokens": 3661
+        }
+      },
+      {
+        "callKey": "model:ledger:k02.blind.agent_invocation.run.7:1",
+        "provider": "ali-bailian",
+        "model": "qwen4-max",
+        "providerResponseId": "resp_91bd649b-487b-9038-a9d3-8db9af5d134a",
+        "finishKind": "tool-calls",
+        "usageKnown": true,
+        "tokens": {
+          "inputTokens": 1125,
+          "outputTokens": 231,
+          "cacheReadTokens": 768,
+          "totalTokens": 2124
+        }
+      }
+    ]
+  },
+  "candidateCount": 10,
+  "priorReviewedCandidateIdsReproduced": [
+    "claim:factory.2cfa60796c84a122f66ac4f08d51c27f4f9013e9d5c0cde5a753226027d1f807",
+    "claim:factory.a86db286322d360e85d66fdbe2f91cc8ddb29c732603f695cb46f973d6226545",
+    "claim:factory.fcf4ea8fdd7012386e9dcec4f416d1845eaa7ba113753e2c9be0ff7a2f5659d5",
+    "claim:factory.edd917a9cb7897203dce6b04856e738ad71969b877735226a6aa3f687f45eaf9",
+    "claim:factory.8a639219d73bc5d8c69435f9c7dd7f0f34f06d314487e1ca707e0d07c05e7f1f",
+    "claim:factory.66c56390aa5a0ae1f428700ab0ced95d878015de78f4a7d61f2be717c1452214",
+    "claim:factory.8c281cf5401993a8dfe3997cf23f7eea1d22cd84add82780674714bbf3c06d44",
+    "claim:factory.c3d555b8fbe0bfab7e425e2efc92f8b3f82dd5e3a0fbcdfaac80864c6a7a90da",
+    "claim:factory.e9c37d3ae4aa983baaf946b6d817c068a43945b7bee3e93be20c148d6f1c0a4e",
+    "claim:factory.97d5807d579ac7d55b295cd2f826494c6227de7c3e14b4b7085384beba9457d2"
+  ],
+  "exactMatchWithDeadlineReplayIds": true,
+  "candidates": [
+    {
+      "id": "claim:factory.2cfa60796c84a122f66ac4f08d51c27f4f9013e9d5c0cde5a753226027d1f807",
+      "statements": [
+        "UTAC Group 2025 Scope 3 emissions / total 313,185 tCO2e"
+      ],
+      "scope": {
+        "enterpriseId": "ent:factory.cd59cfdb8410aedd3e79bc0637fd1a959b30f4f4f4fa35842b70ba082f4a48d9",
+        "reportedTime": "2025",
+        "sampleFrame": "UTAC Group reported Scope 3 inventory, Categories 1 to 9"
+      }
+    },
+    {
+      "id": "claim:factory.a86db286322d360e85d66fdbe2f91cc8ddb29c732603f695cb46f973d6226545",
+      "statements": [
+        "UTAC Group 2025 Scope 3 emissions / Category 1 233,225 tCO2e"
+      ],
+      "scope": {
+        "enterpriseId": "ent:factory.cd59cfdb8410aedd3e79bc0637fd1a959b30f4f4f4fa35842b70ba082f4a48d9",
+        "reportedTime": "2025",
+        "sampleFrame": "UTAC Group reported Scope 3 inventory, Categories 1 to 9"
+      }
+    },
+    {
+      "id": "claim:factory.fcf4ea8fdd7012386e9dcec4f416d1845eaa7ba113753e2c9be0ff7a2f5659d5",
+      "statements": [
+        "UTAC Group 2025 Scope 3 emissions / Category 2 18,849 tCO2e"
+      ],
+      "scope": {
+        "enterpriseId": "ent:factory.cd59cfdb8410aedd3e79bc0637fd1a959b30f4f4f4fa35842b70ba082f4a48d9",
+        "reportedTime": "2025",
+        "sampleFrame": "UTAC Group reported Scope 3 inventory, Categories 1 to 9"
+      }
+    },
+    {
+      "id": "claim:factory.edd917a9cb7897203dce6b04856e738ad71969b877735226a6aa3f687f45eaf9",
+      "statements": [
+        "UTAC Group 2025 Scope 3 emissions / Category 3 (Market-based) 39,846 tCO2e"
+      ],
+      "scope": {
+        "enterpriseId": "ent:factory.cd59cfdb8410aedd3e79bc0637fd1a959b30f4f4f4fa35842b70ba082f4a48d9",
+        "reportedTime": "2025",
+        "sampleFrame": "UTAC Group reported Scope 3 inventory, Categories 1 to 9"
+      }
+    },
+    {
+      "id": "claim:factory.8a639219d73bc5d8c69435f9c7dd7f0f34f06d314487e1ca707e0d07c05e7f1f",
+      "statements": [
+        "UTAC Group 2025 Scope 3 emissions / Category 4 3,333 tCO2e"
+      ],
+      "scope": {
+        "enterpriseId": "ent:factory.cd59cfdb8410aedd3e79bc0637fd1a959b30f4f4f4fa35842b70ba082f4a48d9",
+        "reportedTime": "2025",
+        "sampleFrame": "UTAC Group reported Scope 3 inventory, Categories 1 to 9"
+      }
+    },
+    {
+      "id": "claim:factory.66c56390aa5a0ae1f428700ab0ced95d878015de78f4a7d61f2be717c1452214",
+      "statements": [
+        "UTAC Group 2025 Scope 3 emissions / Category 5 657 tCO2e"
+      ],
+      "scope": {
+        "enterpriseId": "ent:factory.cd59cfdb8410aedd3e79bc0637fd1a959b30f4f4f4fa35842b70ba082f4a48d9",
+        "reportedTime": "2025",
+        "sampleFrame": "UTAC Group reported Scope 3 inventory, Categories 1 to 9"
+      }
+    },
+    {
+      "id": "claim:factory.8c281cf5401993a8dfe3997cf23f7eea1d22cd84add82780674714bbf3c06d44",
+      "statements": [
+        "UTAC Group 2025 Scope 3 emissions / Category 6 434 tCO2e"
+      ],
+      "scope": {
+        "enterpriseId": "ent:factory.cd59cfdb8410aedd3e79bc0637fd1a959b30f4f4f4fa35842b70ba082f4a48d9",
+        "reportedTime": "2025",
+        "sampleFrame": "UTAC Group reported Scope 3 inventory, Categories 1 to 9"
+      }
+    },
+    {
+      "id": "claim:factory.c3d555b8fbe0bfab7e425e2efc92f8b3f82dd5e3a0fbcdfaac80864c6a7a90da",
+      "statements": [
+        "UTAC Group 2025 Scope 3 emissions / Category 7 11,661 tCO2e"
+      ],
+      "scope": {
+        "enterpriseId": "ent:factory.cd59cfdb8410aedd3e79bc0637fd1a959b30f4f4f4fa35842b70ba082f4a48d9",
+        "reportedTime": "2025",
+        "sampleFrame": "UTAC Group reported Scope 3 inventory, Categories 1 to 9"
+      }
+    },
+    {
+      "id": "claim:factory.e9c37d3ae4aa983baaf946b6d817c068a43945b7bee3e93be20c148d6f1c0a4e",
+      "statements": [
+        "UTAC Group 2025 Scope 3 emissions / Category 8 297 tCO2e"
+      ],
+      "scope": {
+        "enterpriseId": "ent:factory.cd59cfdb8410aedd3e79bc0637fd1a959b30f4f4f4fa35842b70ba082f4a48d9",
+        "reportedTime": "2025",
+        "sampleFrame": "UTAC Group reported Scope 3 inventory, Categories 1 to 9"
+      }
+    },
+    {
+      "id": "claim:factory.97d5807d579ac7d55b295cd2f826494c6227de7c3e14b4b7085384beba9457d2",
+      "statements": [
+        "UTAC Group 2025 Scope 3 emissions / Category 9 4,883 tCO2e"
+      ],
+      "scope": {
+        "enterpriseId": "ent:factory.cd59cfdb8410aedd3e79bc0637fd1a959b30f4f4f4fa35842b70ba082f4a48d9",
+        "reportedTime": "2025",
+        "sampleFrame": "UTAC Group reported Scope 3 inventory, Categories 1 to 9"
+      }
+    }
+  ]
+}

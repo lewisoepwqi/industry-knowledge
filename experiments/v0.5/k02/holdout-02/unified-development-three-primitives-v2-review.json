@@ -1,0 +1,2312 @@
+{
+  "sealedOutputSha256": "50c28b3777f5b701953374cc4883c27d78d88cdbf2bbe650d10744b8b7bfa4a3",
+  "goldSha256": "c62d159546423d9694220260cda85add62d627bbfa4cd43e30fa64caf3228925",
+  "summary": {
+    "totalGold": 175,
+    "totalCandidates": 118,
+    "candidatesCorrectAllDimensions": 82,
+    "dimensions": {
+      "fact": 110,
+      "identity": 110,
+      "relation": 113,
+      "evidence": 114,
+      "scope": 88
+    },
+    "uniqueGoldMatched": 72,
+    "seriousErrors": 8
+  },
+  "byFile": {
+    "globetronics.pdf": {
+      "goldTotal": 20,
+      "candidatesCount": 15,
+      "uniqueGoldMatched": 9,
+      "seriousErrors": 0
+    },
+    "shinko.pdf": {
+      "goldTotal": 1,
+      "candidatesCount": 0,
+      "uniqueGoldMatched": 0,
+      "seriousErrors": 0
+    },
+    "inari.pdf": {
+      "goldTotal": 0,
+      "candidatesCount": 4,
+      "uniqueGoldMatched": 0,
+      "seriousErrors": 4
+    },
+    "tonghsing.pdf": {
+      "goldTotal": 0,
+      "candidatesCount": 0,
+      "uniqueGoldMatched": 0,
+      "seriousErrors": 0
+    },
+    "unisem.pdf": {
+      "goldTotal": 40,
+      "candidatesCount": 16,
+      "uniqueGoldMatched": 11,
+      "seriousErrors": 1
+    },
+    "utac.pdf": {
+      "goldTotal": 47,
+      "candidatesCount": 31,
+      "uniqueGoldMatched": 31,
+      "seriousErrors": 1
+    },
+    "jcet.pdf": {
+      "goldTotal": 62,
+      "candidatesCount": 37,
+      "uniqueGoldMatched": 19,
+      "seriousErrors": 2
+    },
+    "hana.pdf": {
+      "goldTotal": 5,
+      "candidatesCount": 15,
+      "uniqueGoldMatched": 2,
+      "seriousErrors": 0
+    }
+  },
+  "decisions": [
+    {
+      "candidateRef": [
+        "inari.pdf",
+        180,
+        "claim:factory.3110f58e94ba60e95b42743223b2176ce4aa6d48f30171ab27f1a57007220729"
+      ],
+      "goldRef": [
+        "inari.pdf",
+        null
+      ],
+      "fact": false,
+      "identity": false,
+      "relation": true,
+      "evidence": false,
+      "scope": false,
+      "seriousError": true,
+      "medium": "table",
+      "reason": "1,516 为第180页表1中 (i) Directors 的已行权期权小计（ESOS I 1,278 与 ESOS II 238 之和），而 ESOS VI 行该列为“-”（0）；候选误将小计行归属为 ESOS VI 且丢失参与者类别，且 ESOS 期权行权属公司股权激励而非封测业务范围。"
+    },
+    {
+      "candidateRef": [
+        "inari.pdf",
+        180,
+        "claim:factory.f4445f44db33e13ac2768e916b32c798b434d023eed269655245a15d0ed65586"
+      ],
+      "goldRef": [
+        "inari.pdf",
+        null
+      ],
+      "fact": false,
+      "identity": false,
+      "relation": true,
+      "evidence": false,
+      "scope": false,
+      "seriousError": true,
+      "medium": "table",
+      "reason": "10% 为第180页表1中 (i) Directors 的已行权期权占比小计（1,516/14,648），而 ESOS VI 行该列为“-”（0）；候选误归属为 ESOS VI 且丢失参与者类别，且属非封测业务范围的股权激励信息。"
+    },
+    {
+      "candidateRef": [
+        "inari.pdf",
+        180,
+        "claim:factory.7ba1fc6f21dfffa519839f858809f5a6e77a4433c39d67de51a89dabd6950d45"
+      ],
+      "goldRef": [
+        "inari.pdf",
+        null
+      ],
+      "fact": false,
+      "identity": false,
+      "relation": true,
+      "evidence": false,
+      "scope": false,
+      "seriousError": true,
+      "medium": "table",
+      "reason": "13,132 为第180页表1中 (ii) Management and Executive 的已行权期权小计（ESOS I 5,905 + II 2,002 + III 5,225），而 ESOS VI 行该列为“-”（0）；候选误归属为 ESOS VI 且丢失参与者类别，且属非封测业务范围的股权激励信息。"
+    },
+    {
+      "candidateRef": [
+        "inari.pdf",
+        180,
+        "claim:factory.8c99d1e16ad08fa23321b0d136365eb3943bdaa65de28ed1a44d0b03f9aec4f7"
+      ],
+      "goldRef": [
+        "inari.pdf",
+        null
+      ],
+      "fact": false,
+      "identity": false,
+      "relation": true,
+      "evidence": false,
+      "scope": false,
+      "seriousError": true,
+      "medium": "table",
+      "reason": "90% 为第180页表1中 (ii) Management and Executive 的已行权期权占比小计（13,132/14,648），而 ESOS VI 行该列为“-”（0）；候选误归属为 ESOS VI 且丢失参与者类别，且属非封测业务范围的股权激励信息。"
+    },
+    {
+      "candidateRef": [
+        "globetronics.pdf",
+        23,
+        "claim:factory.1519b4bf8a97d71f7cdc72d90d03f27d9e7fcef2b2dfd4f6f509034fe5feeb34"
+      ],
+      "goldRef": [
+        "globetronics.pdf",
+        "a:23:A12"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "原件第23页 INNOVATION 段逐字匹配 GTB 专注开发专有封装技术，主体、动作、引文证据与封测业务范围均准确，唯一匹配基准项 a:23:A12。"
+    },
+    {
+      "candidateRef": [
+        "globetronics.pdf",
+        23,
+        "claim:factory.4d8512aa1d825dd1658c866c8cac2c625ed58998e8dc5385a9873ae1a18958ae"
+      ],
+      "goldRef": [
+        "globetronics.pdf",
+        "a:23:A14"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "原件第23页 INNOVATION 第2段首句逐字支持 GTB 内部研发能力依托概念验证中心（POC centres），事实、证据与范围均准确，唯一匹配基准项 a:23:A14。"
+    },
+    {
+      "candidateRef": [
+        "globetronics.pdf",
+        23,
+        "claim:factory.83f7828b3dbd104cf7287795352522a67fd03fb507660504731212081666b931"
+      ],
+      "goldRef": [
+        "globetronics.pdf",
+        "b:23:A15"
+      ],
+      "fact": true,
+      "identity": false,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "原件第23页 INNOVATION 第2段支持通过结构化开发测试周期加速从概念到量产转化，唯一匹配基准项 b:23:A15；但 slots.actor 保留未消解代词 \"these centres\" 而未指明 POC centres，故 identity 判 false。"
+    },
+    {
+      "candidateRef": [
+        "globetronics.pdf",
+        23,
+        "claim:factory.3f1e2fdf334d37880ac7b1aeb2c21a40fe1bc38b738b004ce2415ba9f54ebdbc"
+      ],
+      "goldRef": [
+        "globetronics.pdf",
+        "a:23:A02"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "原件第23页 BUSINESS GROWTH AND DIVERSIFICATION 段逐字支持 GTB 再投资于新封装开发和材料研究，五维度均准确，唯一匹配基准项 a:23:A02。"
+    },
+    {
+      "candidateRef": [
+        "globetronics.pdf",
+        23,
+        "claim:factory.b089c91381b29b6a88268cf80662f74c72b1dc25b2f38fa3bc11b78a70e8c9e8"
+      ],
+      "goldRef": [
+        "globetronics.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "原件第23页 Sensor Fusion 段逐字支持 GTB 完成认证并出货逾40亿颗环境光和手势传感器，且候选 period 为 unknown 未误归为单期；因对应基准项 a:23:A03 在裁决中属 unresolved 未纳入 include，goldRef 置 null。"
+    },
+    {
+      "candidateRef": [
+        "globetronics.pdf",
+        23,
+        "claim:factory.fd0aec644bc06f313529b383eb777e60a570b35574cabe3830bfb0ea836c2687"
+      ],
+      "goldRef": [
+        "globetronics.pdf",
+        "a:23:A07"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "原件第23页 MEMS and System Solutions 段逐字支持两款 MEMS 器件的产品开发和认证已进入最后阶段，五维度均准确，唯一匹配基准项 a:23:A07。"
+    },
+    {
+      "candidateRef": [
+        "globetronics.pdf",
+        23,
+        "claim:factory.6ecfcbfa80cd9d97a683cc9d097a8212a04a2c7df5aa23ed463570fa901f64d7"
+      ],
+      "goldRef": [
+        "globetronics.pdf",
+        "a:23:A08"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "原件第23页 MEMS and System Solutions 段支持完成后预计服务汽车和消费市场，且 modality 为 possible、qualification 保留条件前提，五维度均准确，唯一匹配基准项 a:23:A08。"
+    },
+    {
+      "candidateRef": [
+        "globetronics.pdf",
+        23,
+        "claim:factory.037c5342749d24a78c4e6675ad511a4657a9af85a1f95cecbc882a770746b488"
+      ],
+      "goldRef": [
+        "globetronics.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "原件第23页 Advanced Packaging 段支持早期工作为大批量制造奠定基础（虽略去 chip-to-wafer packing projects 细节），事实与证据成立；但基准项 a:23:A09 为合并项且已由更核心的 2.5D 封装测试候选唯一匹配，故 goldRef 置 null。"
+    },
+    {
+      "candidateRef": [
+        "globetronics.pdf",
+        23,
+        "claim:factory.962634c83f5b7f97c9b5479d6e99a92a1473a8d0900f348fae6ddabc07174dc1"
+      ],
+      "goldRef": [
+        "globetronics.pdf",
+        "a:23:A09"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "原件第23页 Advanced Packaging 段逐字支持推进 2.5D 封装测试开发工作，五维度均准确，唯一匹配合并基准项 a:23:A09。"
+    },
+    {
+      "candidateRef": [
+        "globetronics.pdf",
+        23,
+        "claim:factory.29142bf60ca49e28cdc997c952af93d6be70780a46f28001e4b9ec90b7752220"
+      ],
+      "goldRef": [
+        "globetronics.pdf",
+        "a:23:A21"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "原件第23页 CUSTOMER SATISFACTION 段逐字支持从设计、共同开发到量产全周期的跨领域协作以满足客户期望，五维度均准确，唯一匹配基准项 a:23:A21。"
+    },
+    {
+      "candidateRef": [
+        "globetronics.pdf",
+        23,
+        "claim:factory.85155ab82824960ad7114b2f78551271fcc3581cf90001c1e9307c48e1214ce3"
+      ],
+      "goldRef": [
+        "globetronics.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": false,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "原件第23页 CUSTOMER SATISFACTION 段逐字提及 QCDS 客户满意度框架，但属通用客户满意度管理口径而非半导体封测专业知识（对应基准项 a:23:A22 亦裁定为 background），故 scope 判 false，goldRef 置 null。"
+    },
+    {
+      "candidateRef": [
+        "globetronics.pdf",
+        23,
+        "claim:factory.7b579902520ec57b3179b4d04cb62db05bb710b919fe65bc1afa8632a7610c28"
+      ],
+      "goldRef": [
+        "globetronics.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": false,
+      "evidence": true,
+      "scope": false,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "原件第23页 CUSTOMER SATISFACTION 段提及开展年度客户调查，但 action 误用被动语态 \"are also conducted\" 导致谓词关系语法错位，且属通用客户调查管理（对应基准项 a:23:A23 裁定为 background），故 relation 与 scope 判 false，goldRef 置 null。"
+    },
+    {
+      "candidateRef": [
+        "globetronics.pdf",
+        23,
+        "claim:factory.aeb3cbe677f00d0a627895ef314e1a12c6d7481517462b5d1528b02c890907b8"
+      ],
+      "goldRef": [
+        "globetronics.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "原件第23页逐字支持 GTB 具备按专业市场需求交付利基产品封装的能力，五维度均准确；但基准项 a:23:A17 仅抽取该句前半句“封装开发驱动客户群扩大”，未单独收录该后半句，故 goldRef 置 null。"
+    },
+    {
+      "candidateRef": [
+        "globetronics.pdf",
+        23,
+        "claim:factory.0289d06b227ac71ef84345e2f4c9e4823e966521ae0ec4f917ea811169ba1e65"
+      ],
+      "goldRef": [
+        "globetronics.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": false,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "原件第23页 CUSTOMER SATISFACTION 段支持 GTB 持续达成客户调查目标，但属通用客户满意度管理且未提供封测业务分项（对应基准项 a:23:A24 裁定为 unresolved），故 scope 判 false，goldRef 置 null。"
+    },
+    {
+      "candidateRef": [
+        "globetronics.pdf",
+        23,
+        "claim:factory.e6b222c6826c8ed404416c28e574a80497d4c3dfa73456e4ca4910b406f932f9"
+      ],
+      "goldRef": [
+        "globetronics.pdf",
+        "a:23:A26"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "原件第23页 CUSTOMER SATISFACTION 右列第2段逐字支持 GTB 与客户密切合作共同开发新产品并改进工艺系统，五维度均准确，唯一匹配基准项 a:23:A26。"
+    },
+    {
+      "candidateRef": [
+        "unisem.pdf",
+        66,
+        "claim:factory.a447120e8ebc5f0983785fdaf20d3c416884b1db7f9fb098378b8965fdc163fb"
+      ],
+      "goldRef": [
+        "unisem.pdf",
+        "a:66:A01"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "准确提取 Unisem 投入持续工序改进的事实，主体、动作、对象及引文均与原文及金标 a:66:A01 一致，属封测业务运营范围。"
+    },
+    {
+      "candidateRef": [
+        "unisem.pdf",
+        66,
+        "claim:factory.c0c4a60a1f453a21d5b358161b1b5e3b2370288bf64b47deaba58023cd6b7d5b"
+      ],
+      "goldRef": [
+        "unisem.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "准确提取 Unisem 管理运营风险的陈述，引文与主体关系真实无误，属封测运营实践，但未入选金标 include 集。"
+    },
+    {
+      "candidateRef": [
+        "unisem.pdf",
+        66,
+        "claim:factory.ab7f5577b357f1afdbc03857494a024cb43dc35260ee0472ad519670c66de506"
+      ],
+      "goldRef": [
+        "unisem.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "准确提取 Unisem 减少运营中断的陈述，引文与主体关系一致，属封测运营实践，但未入选金标 include 集。"
+    },
+    {
+      "candidateRef": [
+        "unisem.pdf",
+        66,
+        "claim:factory.dd342868c68f3417a4ade681a9f866ee5ddac9f74794075eda83fc1f88e85d33"
+      ],
+      "goldRef": [
+        "unisem.pdf",
+        "a:66:A02"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "准确提取 Unisem 定期复核成本管理策略以维持价格竞争力的事实，限定条件完整保留，匹配金标 a:66:A02。"
+    },
+    {
+      "candidateRef": [
+        "unisem.pdf",
+        66,
+        "claim:factory.150737b0375b737fd073008f4fd49b249e4bd796e6363765e1bec77b7b73158b"
+      ],
+      "goldRef": [
+        "unisem.pdf",
+        "b:66:A03"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "准确提取 Unisem 持续聚焦提升成都三期厂房和 Gopeng 工厂利用率的事实，匹配金标 b:66:A03。"
+    },
+    {
+      "candidateRef": [
+        "unisem.pdf",
+        66,
+        "claim:factory.6d1f1722b96a45810bff1f1b68a0794959c426101e55c0ed4de6fd20cbf31a1b"
+      ],
+      "goldRef": [
+        "unisem.pdf",
+        "a:66:A07"
+      ],
+      "fact": false,
+      "identity": false,
+      "relation": false,
+      "evidence": true,
+      "scope": true,
+      "seriousError": true,
+      "medium": "narrative",
+      "reason": "严重抽取失真：原文为集团约 19% 的能源消耗来自可再生能源，但候选陈述遗漏了“19%”及“energy consumption”，变成“Unisem was derived from renewable energy”，主谓宾与关键定量信息严重残缺。"
+    },
+    {
+      "candidateRef": [
+        "unisem.pdf",
+        66,
+        "claim:factory.a0f0cb44f625e5d6f994ba1b116b23689bf9530db170c17318ddf2dcde3570b0"
+      ],
+      "goldRef": [
+        "unisem.pdf",
+        "a:66:A10"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "准确提取 Unisem 在持续工序认证支持下将生产从 Simpang Pulai 逐步转移至 Gopeng 工厂的事实，匹配金标 a:66:A10。"
+    },
+    {
+      "candidateRef": [
+        "unisem.pdf",
+        66,
+        "claim:factory.44bf9972ea38ae4f156618447e4f56452a20c9c4ba0bd491487efc5426e395d4"
+      ],
+      "goldRef": [
+        "unisem.pdf",
+        "a:66:A11"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "准确提取通过定向拓客提升利用率并争取盈利规模的事实，保留目的限定，匹配金标 a:66:A11。"
+    },
+    {
+      "candidateRef": [
+        "unisem.pdf",
+        66,
+        "claim:factory.7ff4460680fb9209407f3f348b28a20b7fcad7d4eba76134d756f11db85a042d"
+      ],
+      "goldRef": [
+        "unisem.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "准确提取 Unisem 将继续聚焦人才培养与创新的前瞻表述，modality=possible 与限定语忠实原文，但未入选金标 include 集。"
+    },
+    {
+      "candidateRef": [
+        "unisem.pdf",
+        66,
+        "claim:factory.91383e6b18102879dda5563bdd374fda15b49433bb0f3b64610d01fcc29e7651"
+      ],
+      "goldRef": [
+        "unisem.pdf",
+        "a:66:A14"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "准确提取 Gopeng 工厂与成都三期配备先进自动化技术的事实，主体、引文与金标 a:66:A14 一致。"
+    },
+    {
+      "candidateRef": [
+        "unisem.pdf",
+        152,
+        "claim:factory.2e27978dab2ecb1750f154aa5e2dd931ac227baf081420c291f4a1fad4127ce4"
+      ],
+      "goldRef": [
+        "unisem.pdf",
+        "b:152:A01"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "准确提取 Unisem 采用预防性方法应对运营潜在不利环境影响的事实，限定语完整，匹配金标 b:152:A01。"
+    },
+    {
+      "candidateRef": [
+        "unisem.pdf",
+        152,
+        "claim:factory.801beae45f88048009ef880785b2135663dfc661f549e8e0797e15e0d8081bb7"
+      ],
+      "goldRef": [
+        "unisem.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "准确提取 Unisem CSR 政策中最小化环境足迹的目标承诺，modality=possible 忠实目标语气，但未入选金标 include 集。"
+    },
+    {
+      "candidateRef": [
+        "unisem.pdf",
+        152,
+        "claim:factory.b6d8bbce0a20f34f6c7705251321f56ffbcdcaa24d4d1699ecc278fefb69ca10"
+      ],
+      "goldRef": [
+        "unisem.pdf",
+        "a:152:A03"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "准确提取 Unisem 用水强度下降 82% 超过 80% 降幅目标的事实，数值与目标对照无误，匹配金标 a:152:A03。"
+    },
+    {
+      "candidateRef": [
+        "unisem.pdf",
+        152,
+        "claim:factory.88e5c12180621a0abf8db41e9c25d38c55696f506bb2b638cead2c5f0cff2b28"
+      ],
+      "goldRef": [
+        "unisem.pdf",
+        "a:152:A04"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "准确提取 Unisem 危险废弃物回收率 65%（目标 55%）的事实，数值与对照关系无误，匹配金标 a:152:A04。"
+    },
+    {
+      "candidateRef": [
+        "unisem.pdf",
+        152,
+        "claim:factory.fc98b76155648959f6cfa3fa4d6e0dee69fabfda650c216c8d00ddb38a63e98d"
+      ],
+      "goldRef": [
+        "unisem.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "准确提取集团环境管理实践受环境政策指导的事实，引文与范围无误，但未入选金标 include 集。"
+    },
+    {
+      "candidateRef": [
+        "unisem.pdf",
+        152,
+        "claim:factory.8b11fb4f16ce3f23cd2ad7a74790c38972cf02eee46c7b70714b5cd9cfb3531b"
+      ],
+      "goldRef": [
+        "unisem.pdf",
+        "a:152:A07"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "准确提取集团全部生产场址通过 ISO14001:2015 认证的事实，范围限定保留完整，匹配金标 a:152:A07。"
+    },
+    {
+      "candidateRef": [
+        "utac.pdf",
+        29,
+        "claim:factory.a2ce2aa81112c8bdfb37fc2a233a6d5ca9ad21e976904c6b11a26466f6e15c25"
+      ],
+      "goldRef": [
+        "utac.pdf",
+        "a:29:A08"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "准确提取 UTAC 于 2024 年启动范围 3 筛查以识别价值链相关排放类别的事实，年份与引文一致，匹配金标 a:29:A08。"
+    },
+    {
+      "candidateRef": [
+        "utac.pdf",
+        29,
+        "claim:factory.c25b3bf8df43a5614a426993613d1f3d3d63485ca2eacecb8417e5231f8cf5df"
+      ],
+      "goldRef": [
+        "utac.pdf",
+        "a:29:A09"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "准确提取 UTAC 范围 3 清单覆盖第 1 至第 9 类并参照 GHG Protocol 标准编制的事实，匹配金标 a:29:A09。"
+    },
+    {
+      "candidateRef": [
+        "utac.pdf",
+        29,
+        "claim:factory.d224f476e4ce79d524238af12c2c3a0716318ca297ca5598501c8c6117df3ebb"
+      ],
+      "goldRef": [
+        "utac.pdf",
+        "b:29:A06"
+      ],
+      "fact": false,
+      "identity": true,
+      "relation": false,
+      "evidence": true,
+      "scope": true,
+      "seriousError": true,
+      "medium": "narrative",
+      "reason": "严重抽取失真：原文为 2025 年范围 1 和范围 2 地点法排放总量为 181,060 tCO2e，但候选陈述完全遗漏了“total Scope 1 and 2 emissions”，仅剩“UTAC Group were 181,060 tCO 2 e”，导致排放范围与指标关系丢失。"
+    },
+    {
+      "candidateRef": [
+        "utac.pdf",
+        29,
+        "claim:factory.a1faacf75ba8677a4aabebb89861d0c2889005ffb8c6c8a922e1ec5250aca44d"
+      ],
+      "goldRef": [
+        "utac.pdf",
+        "a:29:A11"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "表格核验通过：UTAC 2024 年 Scope 3 Emissions 为 271,895 tCO2e，行列对齐无误，匹配金标 a:29:A11。"
+    },
+    {
+      "candidateRef": [
+        "utac.pdf",
+        29,
+        "claim:factory.ba3c72d3bdd564390eafbbc833a9e59807d795f6c8f34b13ea91279b175757f0"
+      ],
+      "goldRef": [
+        "utac.pdf",
+        "a:29:A12"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "表格核验通过：UTAC 2025 年 Scope 3 Emissions 为 313,185 tCO2e，行列对齐无误，匹配金标 a:29:A12。"
+    },
+    {
+      "candidateRef": [
+        "utac.pdf",
+        29,
+        "claim:factory.4a233f063d4d5c5aa32aeca46ef03b8e19653589c9106aec09b1b0ffee928d29"
+      ],
+      "goldRef": [
+        "utac.pdf",
+        "a:29:A13"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "表格核验通过：UTAC 2024 年 Scope 3 Category 1 为 199,475 tCO2e，行列对齐无误，匹配金标 a:29:A13。"
+    },
+    {
+      "candidateRef": [
+        "utac.pdf",
+        29,
+        "claim:factory.46d6010c422a88487bca654703ddd3d8a7a23667167bc03631c511f9748b5851"
+      ],
+      "goldRef": [
+        "utac.pdf",
+        "a:29:A14"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "表格核验通过：UTAC 2025 年 Scope 3 Category 1 为 233,225 tCO2e，行列对齐无误，匹配金标 a:29:A14。"
+    },
+    {
+      "candidateRef": [
+        "utac.pdf",
+        29,
+        "claim:factory.3e7c0c6b995c942042f10c7789cdb71903741186b66811517a4a594a4411d66f"
+      ],
+      "goldRef": [
+        "utac.pdf",
+        "a:29:A15"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "表格核验通过：UTAC 2024 年 Scope 3 Category 2 为 12,403 tCO2e，行列对齐无误，匹配金标 a:29:A15。"
+    },
+    {
+      "candidateRef": [
+        "utac.pdf",
+        29,
+        "claim:factory.44d454e1ec2c42aad66ab6dbae6236d70a2740afcdb7b8a94e93eb689e6dd2a5"
+      ],
+      "goldRef": [
+        "utac.pdf",
+        "a:29:A16"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "表格核验通过：UTAC 2025 年 Scope 3 Category 2 为 18,849 tCO2e，行列对齐无误，匹配金标 a:29:A16。"
+    },
+    {
+      "candidateRef": [
+        "utac.pdf",
+        29,
+        "claim:factory.98a369587042625f3a700c807ba6f3b23193c78af822919af54fcdede052eb98"
+      ],
+      "goldRef": [
+        "utac.pdf",
+        "a:29:A17"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "表格核验通过：UTAC 2024 年 Scope 3 Category 3 (Market-based) 为 38,211 tCO2e，保留市场法限定，匹配金标 a:29:A17。"
+    },
+    {
+      "candidateRef": [
+        "utac.pdf",
+        29,
+        "claim:factory.76d2d499c0bb7816692fe495e24f2e362172f81ba1d8a93540aea86710c77344"
+      ],
+      "goldRef": [
+        "utac.pdf",
+        "a:29:A18"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "表格核验通过：UTAC 2025 年 Scope 3 Category 3 (Market-based) 为 39,846 tCO2e，保留市场法限定，匹配金标 a:29:A18。"
+    },
+    {
+      "candidateRef": [
+        "utac.pdf",
+        29,
+        "claim:factory.6eca147e39cd5e10fa384eeed5b70c87ebbd376370c579e1e0c0b3c67ba91154"
+      ],
+      "goldRef": [
+        "utac.pdf",
+        "a:29:A19"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "表格核验通过：UTAC 2024 年 Scope 3 Category 4 为 3,001 tCO2e，行列对齐无误，匹配金标 a:29:A19。"
+    },
+    {
+      "candidateRef": [
+        "utac.pdf",
+        29,
+        "claim:factory.16db9035e352dca26abe905805c1c5eebbeb3170e724091de324ee4e3b4d4733"
+      ],
+      "goldRef": [
+        "utac.pdf",
+        "a:29:A20"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "表格核验通过：UTAC 2025 年 Scope 3 Category 4 为 3,333 tCO2e，行列对齐无误，匹配金标 a:29:A20。"
+    },
+    {
+      "candidateRef": [
+        "utac.pdf",
+        29,
+        "claim:factory.42d4af0761b21a6f17c599d1d221e21650137c62f4be6cd98f00d73b0b487d57"
+      ],
+      "goldRef": [
+        "utac.pdf",
+        "a:29:A21"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "表格核验通过：UTAC 2024 年 Scope 3 Category 5 为 801 tCO2e，行列对齐无误，匹配金标 a:29:A21。"
+    },
+    {
+      "candidateRef": [
+        "utac.pdf",
+        29,
+        "claim:factory.7840d3dde9b2eebea5eb615a1664b41330f8c9937ab565b4b38d05798c9b4b95"
+      ],
+      "goldRef": [
+        "utac.pdf",
+        "a:29:A22"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "表格核验通过：UTAC 2025 年 Scope 3 Category 5 为 657 tCO2e，行列对齐无误，匹配金标 a:29:A22。"
+    },
+    {
+      "candidateRef": [
+        "utac.pdf",
+        29,
+        "claim:factory.00903326862143d702094e83ec43bfdc8f5b1306554226f04c4ef0f08385ecf9"
+      ],
+      "goldRef": [
+        "utac.pdf",
+        "a:29:A23"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "表格核验通过：UTAC 2024 年 Scope 3 Category 6 为 830 tCO2e，行列对齐无误，匹配金标 a:29:A23。"
+    },
+    {
+      "candidateRef": [
+        "utac.pdf",
+        29,
+        "claim:factory.074dcaceacbd72c4eaf2bd4205eb3384f501890b77822d9409404c761e255a25"
+      ],
+      "goldRef": [
+        "utac.pdf",
+        "a:29:A24"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "表格核验通过：UTAC 2025 年 Scope 3 Category 6 为 434 tCO2e，行列对齐无误，匹配金标 a:29:A24。"
+    },
+    {
+      "candidateRef": [
+        "utac.pdf",
+        29,
+        "claim:factory.f3ab88c2e3265f089e48aa14597534dbaa74e2376f688e5a64ec3700ba66be7c"
+      ],
+      "goldRef": [
+        "utac.pdf",
+        "a:29:A25"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "表格核验通过：UTAC 2024 年 Scope 3 Category 7 为 11,589 tCO2e，行列对齐无误，匹配金标 a:29:A25。"
+    },
+    {
+      "candidateRef": [
+        "utac.pdf",
+        29,
+        "claim:factory.213c61ce77a2b8ade86c71ac10aebff55cbfddf7f829dabea24b0982b050facd"
+      ],
+      "goldRef": [
+        "utac.pdf",
+        "a:29:A26"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "表格核验通过：UTAC 2025 年 Scope 3 Category 7 为 11,661 tCO2e，行列对齐无误，匹配金标 a:29:A26。"
+    },
+    {
+      "candidateRef": [
+        "utac.pdf",
+        29,
+        "claim:factory.af3a7ae0a977a46aa7fd7413c75117d4142b8b8ef3fbf05dae6abbceb2599893"
+      ],
+      "goldRef": [
+        "utac.pdf",
+        "a:29:A27"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "表格核验通过：UTAC 2024 年 Scope 3 Category 8 为 47 tCO2e，行列对齐无误，匹配金标 a:29:A27。"
+    },
+    {
+      "candidateRef": [
+        "utac.pdf",
+        29,
+        "claim:factory.07532559c533c70fa4cb5406ab092ada85f28f6a513924f0bd51bc4de49c41d7"
+      ],
+      "goldRef": [
+        "utac.pdf",
+        "a:29:A28"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "表格核验通过：UTAC 2025 年 Scope 3 Category 8 为 297 tCO2e，行列对齐无误，匹配金标 a:29:A28。"
+    },
+    {
+      "candidateRef": [
+        "utac.pdf",
+        29,
+        "claim:factory.aa0d942f28e142bb50d361100b6ff764cffd24c7958f0be4a4259db2f28e415f"
+      ],
+      "goldRef": [
+        "utac.pdf",
+        "a:29:A29"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "表格核验通过：UTAC 2024 年 Scope 3 Category 9 为 5,538 tCO2e，行列对齐无误，匹配金标 a:29:A29。"
+    },
+    {
+      "candidateRef": [
+        "utac.pdf",
+        29,
+        "claim:factory.119522caedc76bcb942e13150e54ec7b2102a77f5a198cf3899718f09c9c2db1"
+      ],
+      "goldRef": [
+        "utac.pdf",
+        "a:29:A30"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "表格核验通过：UTAC 2025 年 Scope 3 Category 9 为 4,883 tCO2e，行列对齐无误，匹配金标 a:29:A30。"
+    },
+    {
+      "candidateRef": [
+        "utac.pdf",
+        40,
+        "claim:factory.d667b3c4f0abbd6bb03832101652ec71ce3d7434ca6fb0aeee85e191f2733f04"
+      ],
+      "goldRef": [
+        "utac.pdf",
+        "a:40:A01"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "表格核验通过：定性评估认定沿海洪水仅对 UTAC 中国运营具有重大性，引文与地域限定准确，匹配金标 a:40:A01。"
+    },
+    {
+      "candidateRef": [
+        "utac.pdf",
+        40,
+        "claim:factory.9f77e3d84a50373cff70ea0432b270e9fd6da37735bffbbd4f4db4d8e0f0449b"
+      ],
+      "goldRef": [
+        "utac.pdf",
+        "a:40:A02"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "表格核验通过：定性评估认定河流洪水对中国和泰国运营具有重大性，引文与地域限定准确，匹配金标 a:40:A02。"
+    },
+    {
+      "candidateRef": [
+        "utac.pdf",
+        40,
+        "claim:factory.39423bf0db24c2e76604cb2458fa97549511d3d37e316c52568e16ebfbab8557"
+      ],
+      "goldRef": [
+        "utac.pdf",
+        "a:40:A03"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "表格核验通过：骤发洪水对所有纳入评估的场址构成风险，引文与范围限定准确，匹配金标 a:40:A03。"
+    },
+    {
+      "candidateRef": [
+        "utac.pdf",
+        40,
+        "claim:factory.878e8130925a68ad1ef12d08954e60f518e94741d0126098cc3e30a8865aeb72"
+      ],
+      "goldRef": [
+        "utac.pdf",
+        "a:40:A04"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "表格核验通过：准确提取洪水可能损及场址及存货设备导致资产价值下降的潜在风险，modality=possible 恰当，匹配金标 a:40:A04。"
+    },
+    {
+      "candidateRef": [
+        "utac.pdf",
+        40,
+        "claim:factory.ac296b5f634af964d02d6fbc014c9f553502e7d2c28334ff868cb248f3599a46"
+      ],
+      "goldRef": [
+        "utac.pdf",
+        "a:40:A05"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "表格核验通过：准确提取自有或当地基础设施受损引发停工及供应链中断进而降低收入的潜在风险，modality=possible 恰当，匹配金标 a:40:A05。"
+    },
+    {
+      "candidateRef": [
+        "utac.pdf",
+        40,
+        "claim:factory.83ca867b6ed12d02743f051ba0fc6c526e5ffbec1edf931dd175dbcf57484c17"
+      ],
+      "goldRef": [
+        "utac.pdf",
+        "a:40:A06"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "表格核验通过：准确提取洪水严重性及可能性在高/低排放情景下随时间增加的预期趋势，modality=possible 恰当，匹配金标 a:40:A06。"
+    },
+    {
+      "candidateRef": [
+        "utac.pdf",
+        40,
+        "claim:factory.d0083627a14bb5699de3e07b644008a757d379f30cfc0afa1101e8300e755a8b"
+      ],
+      "goldRef": [
+        "utac.pdf",
+        "a:40:A07"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "表格核验通过：准确提取骤发及河流洪水预计在所有未来时段显著增加的判断，限定语未混入沿海洪水，匹配金标 a:40:A07。"
+    },
+    {
+      "candidateRef": [
+        "utac.pdf",
+        40,
+        "claim:factory.14e848cd37e751a6d5bfdf60ad8ae027c01f4be716e117cf27e24f0d5df1859e"
+      ],
+      "goldRef": [
+        "utac.pdf",
+        "a:40:A08"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "表格核验通过：准确提取沿海洪水影响预计仅在中长期显现的判断，限定语未与山洪/河流洪水混淆，匹配金标 a:40:A08。"
+    },
+    {
+      "candidateRef": [
+        "hana.pdf",
+        71,
+        "claim:factory.3282e111028e3f8672a989f2dc0e29bf1cbb2b381a2fb3f175b6f384b21d2194"
+      ],
+      "goldRef": [
+        "hana.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": false,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "第71页价值链利益相关方分析表中供应商行分组标题，原文逐字可核验，但属集团综合价值链背景披露，未对应IC封测业务。"
+    },
+    {
+      "candidateRef": [
+        "hana.pdf",
+        71,
+        "claim:factory.1af8dd2c5b43135d372fd1207bd0a8ed642262ad354c22179330af4dceb9742f"
+      ],
+      "goldRef": [
+        "hana.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": false,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "第71页价值链表中供应商期望单元格原文逐字可核验，但属集团综合价值链背景披露，未限定至IC封测业务。"
+    },
+    {
+      "candidateRef": [
+        "hana.pdf",
+        71,
+        "claim:factory.4e990d891188a6f3edb5a447d9fddca8ba92261db1cc46413a0e5b6939130503"
+      ],
+      "goldRef": [
+        "hana.pdf",
+        "a:71:A04"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "第71页价值链表供应商应对措施单元格逐字提取，包含gold纳入项a:71:A04（Supplier audit），主体与证据完整。"
+    },
+    {
+      "candidateRef": [
+        "hana.pdf",
+        71,
+        "claim:factory.51d3e3c0173c44868954b5df3f42f88bc4dabfb2671ba2edb52b2234b33ed4f1"
+      ],
+      "goldRef": [
+        "hana.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": false,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "第71页价值链表供应商沟通渠道单元格逐字可核验，但属集团综合价值链背景披露，未对应IC封测业务。"
+    },
+    {
+      "candidateRef": [
+        "hana.pdf",
+        71,
+        "claim:factory.ba88d6c1dc0aed301b5c64e1f352549190c7e480c099a673184ec4f56feb7fad"
+      ],
+      "goldRef": [
+        "hana.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": false,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "第71页价值链表外部利益相关方Community行分组名称逐字可核验，但属集团综合价值链背景披露，非IC封测业务。"
+    },
+    {
+      "candidateRef": [
+        "hana.pdf",
+        71,
+        "claim:factory.27d229693bc289772f41c759cc13cc7d0a6a76a73c9d2c79e00056d4ef70ed5e"
+      ],
+      "goldRef": [
+        "hana.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": false,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "第71页价值链表Community期望单元格逐字可核验，但属集团综合价值链背景披露，未对应IC封测业务。"
+    },
+    {
+      "candidateRef": [
+        "hana.pdf",
+        71,
+        "claim:factory.6a2c57d313310a165b0f9b29bc6563e595b85b262d4bb72d058e3a944402c70a"
+      ],
+      "goldRef": [
+        "hana.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": false,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "第71页价值链表Community应对措施单元格逐字可核验，但属集团综合价值链背景披露，未对应IC封测业务。"
+    },
+    {
+      "candidateRef": [
+        "hana.pdf",
+        71,
+        "claim:factory.ef496c649b272448703661891ed58bc4440d2760dc36cfa1b355f3bab05931f3"
+      ],
+      "goldRef": [
+        "hana.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": false,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "第71页价值链表Community沟通渠道单元格逐字可核验，但属集团综合价值链背景披露，未对应IC封测业务。"
+    },
+    {
+      "candidateRef": [
+        "hana.pdf",
+        238,
+        "claim:factory.7a583a84cbc9bd705118542a6b4ad5c551fe2b5323953e4b6dadd7f44c695f36"
+      ],
+      "goldRef": [
+        "hana.pdf",
+        "a:238:A01"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "第238页高管表第3行Position列逐字提取Sanjay Nirendra Mitra担任半导体业务COO及EVP、CMO职位，匹配gold a:238:A01。"
+    },
+    {
+      "candidateRef": [
+        "hana.pdf",
+        238,
+        "claim:factory.3814fa38adb078c586011bee829cf240340b5baf69e58890bcf8264c14ddbd3c"
+      ],
+      "goldRef": [
+        "hana.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": false,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "第238页高管表准确提取Sanjay Nirendra Mitra最高学历专业Engineering，但属个人学历背景，非gold纳入的封测经营事实。"
+    },
+    {
+      "candidateRef": [
+        "hana.pdf",
+        238,
+        "claim:factory.aa03a0f1dd195b6e62fae6b8d6190d8c88014c131a8653d947ebdd49245a5b1f"
+      ],
+      "goldRef": [
+        "hana.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": false,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "第238页高管表准确提取Sanjay Nirendra Mitra泰国国籍为No，但属个人治理合规属性，非封测经营事实。"
+    },
+    {
+      "candidateRef": [
+        "hana.pdf",
+        238,
+        "claim:factory.f9e99608527ded9b6d9ea6b7fc3e534707cb47de99eef923b23dedbbcd199eb5"
+      ],
+      "goldRef": [
+        "hana.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": false,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "第238页高管表准确提取Sanjay Nirendra Mitra居住泰国为Yes，但属个人治理合规属性，非封测经营事实。"
+    },
+    {
+      "candidateRef": [
+        "hana.pdf",
+        238,
+        "claim:factory.4aac9332edb70885419e6d59f9845d09caf0935522156b7b076a0671d86670ec"
+      ],
+      "goldRef": [
+        "hana.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": false,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "第238页高管表准确提取Sanjay Nirendra Mitra财务会计最高负责人为No，但属公司治理合规属性，非封测经营事实。"
+    },
+    {
+      "candidateRef": [
+        "hana.pdf",
+        238,
+        "claim:factory.c629d49d7c42480683ddd7bf27887964d4a11d75cd72a3558d7c432fdf921bd1"
+      ],
+      "goldRef": [
+        "hana.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": false,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "第238页高管表准确提取Sanjay Nirendra Mitra会计主管为No，但属公司治理合规属性，非封测经营事实。"
+    },
+    {
+      "candidateRef": [
+        "hana.pdf",
+        238,
+        "claim:factory.498769153afb03e64d262d6fb0294c35536ac21d5c7a5fb1241a3d1445240de6"
+      ],
+      "goldRef": [
+        "hana.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": false,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "第238页高管表准确提取Insuk KIm担任Microelectronics业务COO，但原文将微电子COO与半导体COO分列，gold裁定为background。"
+    },
+    {
+      "candidateRef": [
+        "jcet.pdf",
+        55,
+        "claim:factory.3136db57f5c94979f023ad4c0433107ddfff12b0e48462a9fcb25d5f643b677d"
+      ],
+      "goldRef": [
+        "jcet.pdf",
+        "b:55:A01"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "第55页正文逐字提取JCET建立由专家委员会、技术营销部和专利部牵头的技术评估体系及三大重点领域，匹配gold b:55:A01。"
+    },
+    {
+      "candidateRef": [
+        "jcet.pdf",
+        55,
+        "claim:factory.8761e1d591c032d8c5b4409ef916ebafbe31d034f8e6b79bb341e117a4989c4c"
+      ],
+      "goldRef": [
+        "jcet.pdf",
+        "b:55:A03"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "第55页正文逐字提取公司通过跟踪国内外研究、参加行业展会及跟踪专利进展收集全球先进技术信息，匹配gold b:55:A03。"
+    },
+    {
+      "candidateRef": [
+        "jcet.pdf",
+        55,
+        "claim:factory.247706c3aa8edfaed91dece6c44f513120b914c252e9dc1f13a504a49eb56e9d"
+      ],
+      "goldRef": [
+        "jcet.pdf",
+        "b:55:A06"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": false,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "第55页正文提取专利部门监测专利信息，遗漏原文“monthly（按月）”频率限定，其余要素准确，匹配gold b:55:A06。"
+    },
+    {
+      "candidateRef": [
+        "jcet.pdf",
+        55,
+        "claim:factory.2c79efa381a3576285c26fef166f101a196aa3c1e7edcc6afdcbb8775a4488c5"
+      ],
+      "goldRef": [
+        "jcet.pdf",
+        "b:55:A07"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "第55页正文准确提取专利部门按季分析专利申请授权、地域分布及技术布局，匹配gold b:55:A07。"
+    },
+    {
+      "candidateRef": [
+        "jcet.pdf",
+        55,
+        "claim:factory.c5b1c960b2e286a18364b8e9581cdf12894c5a1384debfbfb81a5644ea8ea162"
+      ],
+      "goldRef": [
+        "jcet.pdf",
+        "b:55:A08"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "第55页正文准确提取专利部门结合多领域先进封测技术需求将研发与市场趋势对齐，匹配gold b:55:A08。"
+    },
+    {
+      "candidateRef": [
+        "jcet.pdf",
+        55,
+        "claim:factory.7091b2238145fbbe12e775b0eb652e365a1b53eb4c10984de9bb2fbd481d4dc2"
+      ],
+      "goldRef": [
+        "jcet.pdf",
+        "b:55:A09"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "第55页正文准确提取JCET依据APQP流程开展新产品导入评价，匹配gold b:55:A09。"
+    },
+    {
+      "candidateRef": [
+        "jcet.pdf",
+        55,
+        "claim:factory.6ad71560345535d226e630aaa3d0b863738872b8b095cf8038396bd6eca29285"
+      ],
+      "goldRef": [
+        "jcet.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": false,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "第55页正文准确提取加强高端科技人才招聘，但属公司通用人才举措，未限定封测岗位，gold裁定为background。"
+    },
+    {
+      "candidateRef": [
+        "jcet.pdf",
+        55,
+        "claim:factory.3b0a189f5a62046281789ae9214b824553a1bcd7872f06482da2475f660ac63f"
+      ],
+      "goldRef": [
+        "jcet.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": false,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "第55页正文准确提取完善支持长期发展的管理机制，但属公司通用人才管理背景，未限定封测业务。"
+    },
+    {
+      "candidateRef": [
+        "jcet.pdf",
+        55,
+        "claim:factory.9c3b25765eea6f4c75243669bed6b15be3a9133e83db5d6f6d526eb7f21639ec"
+      ],
+      "goldRef": [
+        "jcet.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": false,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "第55页正文准确提取推进核心人员长期激励计划，但属公司通用激励背景，未限定封测人员，gold裁定为background。"
+    },
+    {
+      "candidateRef": [
+        "jcet.pdf",
+        55,
+        "claim:factory.f1ce7b65693af6e295d9c54ec52b0e6a69a627b2f3972e48ed5b7e6a3eb588ca"
+      ],
+      "goldRef": [
+        "jcet.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": false,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "第55页正文准确提取定期组织跨研发职能培训交流，但属公司通用研发培训背景，gold裁定为background。"
+    },
+    {
+      "candidateRef": [
+        "jcet.pdf",
+        55,
+        "claim:factory.610506a117474fba6aae2f38542b402b8bb19ff13336c7877361e0eacaf7cf82"
+      ],
+      "goldRef": [
+        "jcet.pdf",
+        "b:55:A13"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "第55页正文准确提取JCET组建全球研发及技术专家团队，匹配gold b:55:A13。"
+    },
+    {
+      "candidateRef": [
+        "jcet.pdf",
+        55,
+        "claim:factory.2234cd1955432d76bde0e26e6521f36df0fae363e0bc95dd6824cbe21824bc67"
+      ],
+      "goldRef": [
+        "jcet.pdf",
+        "b:55:A14"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "第55页正文准确提取JCET在中国和韩国建立两座主要研发中心，匹配gold b:55:A14。"
+    },
+    {
+      "candidateRef": [
+        "jcet.pdf",
+        55,
+        "claim:factory.c26e17d08d970a3a9cc3bcc59e8ec91fbf8349645a05ef8cd11ca1aa9c3c8c5f"
+      ],
+      "goldRef": [
+        "jcet.pdf",
+        "a:55:A14"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "第55页正文准确提取公司研发体系包括国内首个高密度集成电路封装技术国家工程实验室，匹配gold a:55:A14。"
+    },
+    {
+      "candidateRef": [
+        "jcet.pdf",
+        55,
+        "claim:factory.5d82b94daa1fa56dbadcdb2793562c964e8bcf7f03b08c74115b9ffc57e0549f"
+      ],
+      "goldRef": [
+        "jcet.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": false,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "第55页正文准确提取研发体系包括一个博士后科研工作站，但属通用人才平台，未列封测课题，gold裁定为background。"
+    },
+    {
+      "candidateRef": [
+        "jcet.pdf",
+        55,
+        "claim:factory.609fb5a29dc933aadc7efdaa83a198661dc7d6232b88e41095a129f2db809a23"
+      ],
+      "goldRef": [
+        "jcet.pdf",
+        "b:55:A17"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "第55页正文准确提取研发体系包括三个国家级创新平台（含国家认定企业技术中心和CNAS认可检测实验室），匹配gold b:55:A17。"
+    },
+    {
+      "candidateRef": [
+        "jcet.pdf",
+        55,
+        "claim:factory.cd378509c0248088e35ec5ad1e115aeed9b55796d76b015a8dc6a664267c0888"
+      ],
+      "goldRef": [
+        "jcet.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": false,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "第55页正文准确提取开放创新平台通过自主与合作研发支持关键领域技术突破，属通用创新体系表述，未纳入gold。"
+    },
+    {
+      "candidateRef": [
+        "jcet.pdf",
+        55,
+        "claim:factory.0c0b45ff71a9950c2b8086625df9458b7bf54d1266a4ca135903afdb7d549840"
+      ],
+      "goldRef": [
+        "jcet.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": false,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "第55页研发平台表第1行平台名称National Enterprise Technology Center逐字准确，但该平台职责按全行业表述，gold裁定为background。"
+    },
+    {
+      "candidateRef": [
+        "jcet.pdf",
+        55,
+        "claim:factory.5e583f9a1d86565aba4c3ce921ebad0f78d7df2119f38faae9cd2aad81831f8c"
+      ],
+      "goldRef": [
+        "jcet.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": false,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "第55页研发平台表第1行准确提取国家企业技术中心核准单位，但该平台属集成电路全行业通用表述，gold裁定为background。"
+    },
+    {
+      "candidateRef": [
+        "jcet.pdf",
+        55,
+        "claim:factory.caf75b5cad38a381facda240cc3d0c854640a43c6fc6256f84b9a5a8ef617b28"
+      ],
+      "goldRef": [
+        "jcet.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": false,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "第55页研发平台表第1行准确提取国家企业技术中心定位与职能，但原文按集成电路全行业表述，未限定封测，gold裁定为background。"
+    },
+    {
+      "candidateRef": [
+        "jcet.pdf",
+        55,
+        "claim:factory.f3e2e665544d7a9b926f0e2317345d300a5ef3e9cfe5abdd42f907b85ac0d604"
+      ],
+      "goldRef": [
+        "jcet.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "第55页研发平台表第2行准确提取National Engineering Laboratory平台名称，属封测相关平台，但gold未单列纯名称条目。"
+    },
+    {
+      "candidateRef": [
+        "jcet.pdf",
+        55,
+        "claim:factory.da26499195f76b8c884a494f5bfb66b3ba2715a9c3a21820bfc07a44c138f0d8"
+      ],
+      "goldRef": [
+        "jcet.pdf",
+        "a:55:A26"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "第55页研发平台表第2行准确提取国家工程实验室核准单位为国家发展和改革委员会，匹配gold a:55:A26。"
+    },
+    {
+      "candidateRef": [
+        "jcet.pdf",
+        55,
+        "claim:factory.9c4768a0db186073ab68590c32e7ea92b2d09370d432fe3edb2d586aa228bc27"
+      ],
+      "goldRef": [
+        "jcet.pdf",
+        "b:55:A20"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "第55页研发平台表第2行完整提取国家工程实验室共建单位及高密度集成电路封装产业化支撑职能，匹配gold b:55:A20。"
+    },
+    {
+      "candidateRef": [
+        "jcet.pdf",
+        55,
+        "claim:factory.0cf63df5d7722a337456523c45d3411b3691c0c6944f42d52eb288c275312d18"
+      ],
+      "goldRef": [
+        "jcet.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "第55页研发平台表第4行准确提取江苏省集成电路封测工程技术研究中心名称，属封测范围，但gold未单列纯名称条目。"
+    },
+    {
+      "candidateRef": [
+        "jcet.pdf",
+        55,
+        "claim:factory.623143a5dd6c0840443f716aa7314521b0622583c4d4e7f5fdd4420ea9639e7d"
+      ],
+      "goldRef": [
+        "jcet.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "第55页研发平台表第4行准确提取江苏省集成电路封测工程技术研究中心核准单位，属封测平台范围，但gold未单列该核准条目。"
+    },
+    {
+      "candidateRef": [
+        "jcet.pdf",
+        55,
+        "claim:factory.788c1caf6972ee32278e3842e42097e3c2ba03915719b639b7b74660781aa450"
+      ],
+      "goldRef": [
+        "jcet.pdf",
+        "a:55:A22"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "第55页研发平台表第4行完整提取该中心由JCET牵头并开展倒装芯片封装研发及成果转化职能，匹配gold a:55:A22。"
+    },
+    {
+      "candidateRef": [
+        "jcet.pdf",
+        43,
+        "claim:factory.eaebcff79ab961af8382a13b55ef53e1d7d6e5acebf29d4d0664589d45d72ea2"
+      ],
+      "goldRef": [
+        "jcet.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "第43页正文准确提取JCET将绿色电力纳入生产运营，与下一条同属gold b:43:A12所涉同一句，b:43:A12已由下一条更完整候选匹配。"
+    },
+    {
+      "candidateRef": [
+        "jcet.pdf",
+        43,
+        "claim:factory.7d2ab9d1726943a093f0a972fc59bdf5edd4dc248e35cf34ac343746dbd67386"
+      ],
+      "goldRef": [
+        "jcet.pdf",
+        "b:43:A12"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "第43页正文逐字提取JCET通过开发光伏发电项目和采购绿电优化能源结构，完整对应gold b:43:A12。"
+    },
+    {
+      "candidateRef": [
+        "jcet.pdf",
+        43,
+        "claim:factory.22904be8fc2b10d9c7057779d07e0bcd3620cf73bd189a0ca834e6873dcd31c5"
+      ],
+      "goldRef": [
+        "jcet.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": false,
+      "evidence": true,
+      "scope": false,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "第43页侧栏披露2024年节能改造项目投资1810.29万元，候选遗漏金额数值且该框属公司整体口径（gold裁定为background）。"
+    },
+    {
+      "candidateRef": [
+        "jcet.pdf",
+        43,
+        "claim:factory.c3067562a0b5f56cdbdb9020e98477625dd8a76b46c9499196fb003d2feefdea"
+      ],
+      "goldRef": [
+        "jcet.pdf",
+        "a:43:A14"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "第43页光伏项目表第1行准确提取JCET (Chuzhou) Co., Ltd.项目状态为Grid-connected，匹配gold a:43:A14。"
+    },
+    {
+      "candidateRef": [
+        "jcet.pdf",
+        43,
+        "claim:factory.4f2e724750744afb774e5f7193dc4bdc4e4f8b4b9044ca3e9421d10cc7182df6"
+      ],
+      "goldRef": [
+        "jcet.pdf",
+        "a:43:A17"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "第43页光伏项目表第1行准确提取JCET (Chuzhou) Co., Ltd.光伏装机容量为5 MW，匹配gold a:43:A17。"
+    },
+    {
+      "candidateRef": [
+        "jcet.pdf",
+        43,
+        "claim:factory.d8772e1585d648a458ee5c8beca76970d3ff8e579263199b15445d3ca8b38cbd"
+      ],
+      "goldRef": [
+        "jcet.pdf",
+        "a:43:A18"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "第43页光伏项目表第1行准确提取JCET (Chuzhou) Co., Ltd.年发电量为665万kWh/年，匹配gold a:43:A18。"
+    },
+    {
+      "candidateRef": [
+        "jcet.pdf",
+        43,
+        "claim:factory.eb30b52f90541752b7445ad1a466c455aa70d8e854b2d00c991017d33348b570"
+      ],
+      "goldRef": [
+        "jcet.pdf",
+        "a:43:A19"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "第43页光伏项目表第1行准确提取JCET (Chuzhou) Co., Ltd.预计年减碳量为3,724 tCO₂e/年，匹配gold a:43:A19。"
+    },
+    {
+      "candidateRef": [
+        "jcet.pdf",
+        43,
+        "claim:factory.a2929f3ec1fc7796966c01e6933482d0331a36251c4bafcd3818d751058029bf"
+      ],
+      "goldRef": [
+        "jcet.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "第43页光伏项目表第2行准确提取STATS ChipPAC Pte. Ltd.项目状态为Grid-connected；对应的合并gold条目a:43:A14已由滁州行匹配。"
+    },
+    {
+      "candidateRef": [
+        "jcet.pdf",
+        43,
+        "claim:factory.3f86a10528372d2a0e2164dc6bc26c816b96e3d7adaaac1e8b6a91d1c8b7f763"
+      ],
+      "goldRef": [
+        "jcet.pdf",
+        null
+      ],
+      "fact": false,
+      "identity": false,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": true,
+      "medium": "table",
+      "reason": "严重错误：第43页光伏项目表中1,175.6万kWh/年为JCET D3、星科金朋（江阴）与江阴长电先进封装三厂合并单元格合计值，候选仅归属于星科金朋（江阴）单厂。"
+    },
+    {
+      "candidateRef": [
+        "jcet.pdf",
+        43,
+        "claim:factory.29d30c14364859efbdb419e760267d2c60eba4ef83d453ee0b85df5acc6008c1"
+      ],
+      "goldRef": [
+        "jcet.pdf",
+        null
+      ],
+      "fact": false,
+      "identity": false,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": true,
+      "medium": "table",
+      "reason": "严重错误：第43页光伏项目表中8,229 tCO₂e/年为JCET D3、星科金朋（江阴）与江阴长电先进封装三厂合并单元格合计值，候选仅归属于星科金朋（江阴）单厂。"
+    },
+    {
+      "candidateRef": [
+        "jcet.pdf",
+        43,
+        "claim:factory.3cec84ecf4f2b6540517aa70c5196962252b97cf29dd52d3e521a9a9624bbd4a"
+      ],
+      "goldRef": [
+        "jcet.pdf",
+        null
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "第43页光伏项目表第5行准确提取Jiangyin JCET Advanced Packaging Co., Ltd.项目状态为Grid-connected；合并gold条目a:43:A14已由滁州行匹配。"
+    },
+    {
+      "candidateRef": [
+        "jcet.pdf",
+        43,
+        "claim:factory.c255e0f386294b744ea2174432d3e6a1adf6f5f3243ae8a55020b28fb1e31b1e"
+      ],
+      "goldRef": [
+        "jcet.pdf",
+        "a:43:A16"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "第43页光伏项目表第7行准确提取STATS ChipPAC Korea Ltd. / JCET STATS ChipPAC Korea Ltd.在建及预计2025年9月完工状态，匹配gold a:43:A16。"
+    }
+  ]
+}

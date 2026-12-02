@@ -3,7 +3,7 @@
 本目录是 `spec/industry-knowledge-complete-v0.2/` 的**实施级补齐**：后者保留为语义与决策基线（不可改），本目录负责把其中的逻辑契约转成**可机检**的 schema、registry、状态机、事务与测试规格。
 
 - 状态：**v1.1（Q1–Q12 已裁决，本期范围可冻结；四项能力仍未验证，见 `design-review-p1.1.md` §4）**。
-- 版本：schema `1.0.0`（含 P1.1 增量）；migration `user_version=7`（001..007；003 补 `runs.resume_target_state`，004 补 `budget_ledger_v2` 的 `call_key` 与 run/unit 两层超发触发器，005 补门禁级 `gate_results.gate_verdict`，006 补 `gate_results` 绑定列与 `patches.policy_hash`，007 补 `receipts.run_id` 与 `release_lifecycle_changes`）；predicate registry `1.2.0`；CQ registry `1.2.0`（ADR-0010/OCP-001：realized_via/implemented_by 转 active，落地 Q2；该变更无 DDL 改动）。
+- 版本：schema `1.0.0`（含 P1.1 增量）；migration `user_version=7`（001..007；003 补 `runs.resume_target_state`，004 补 `budget_ledger_v2` 的 `call_key` 与 run/unit 两层超发触发器，005 补门禁级 `gate_results.gate_verdict`，006 补 `gate_results` 绑定列与 `patches.policy_hash`，007 补 `receipts.run_id` 与 `release_lifecycle_changes`）；predicate registry `1.3.0`；CQ registry `1.2.0`（ADR-0010/OCP-001：realized_via/implemented_by 转 active，落地 Q2；该变更无 DDL 改动）。
 - 本轮新增：`inference.schema.json`、`ontology/template-registry.json`、`contracts/release-model.md`、`migrations/002_p1_1_revisions.sql`、`tests/L0-p1.1.md`、`tools/verify-spec.mjs`。
 - 决策基线：PD01–PD06、D01–D08 未被修改；被细化的 ED 见 ADR-0002/0004/0005/0006/0007/0008。
 
@@ -132,6 +132,10 @@ node --input-type=module -e '
 1. 任何对 `schemas/`、`ontology/`、`state-machines.md` 的修改都必须附：受影响 release 的兼容性说明（`contracts/versioning-and-artifacts.md` §1）、`user_version` 是否递增、需要重验的测试 ID。
 2. 新增谓词/类型：必须走 `OntologyChangeProposal`（`design-review.md` §7 已登记），由人工批准后 `registry_version + 1`。
 3. 破坏性变更（删字段/改语义）：需要 ADR + 用户确认；不得由 Agent 独立提交。
+### Registry 1.3.0 兼容性
+
+既有的 has_statistical_value 扩展到 OrganizationUnit，逆向投影同步。分部统计保存分部身份、原文表行、单位、期间和分母。新建 Workspace 使用 1.3.0。既有 Workspace 与 Release 按记录的 1.2.0 解释，编译拒绝其 OrganizationUnit 统计候选。本次无 DDL 改动，user_version 维持 7。重验 pred-inverse-closure、pred-no-wildcard-domain、pred-statistical-available、L0-ONT-2 和 Factory 分部统计的归属与版本回归。
+
 ## 7. 已知缺口（P1 内部待办，不阻塞 L0，但必须在 P2 前关闭或登记）
 
 来源：`spec-build` 实现 L0/fixture 时发现的 schema 与契约不一致（已复核）。
@@ -147,3 +151,21 @@ node --input-type=module -e '
 | G-7 | migration 含 `publish_guard` 等实现支撑表（41 张表 > 原 05 §10 表组） | 与 v0.2 表组清单不一致 | 视为实现细节，已在 `001_init.sql` 表→schema 映射注释中标注；`migrations/README.md` 为权威 |
 
 另：`tests/L0-schema-evidence.md` §7 列出的 4 项未验证已由 `spec-build` 的实测补齐（文件型库 WAL/busy_timeout、patch/release/research 实例校验、固定校验器版本与 `FormatChecker`）。
+
+模板登记表 1.1.0 增加供应商评估、培训课程、技术事件及披露归因等受约束表达，既有 management_pattern 保持原版本与语义。P01 校验显式模板版本、必填槽、列枚举和站点范围。这是候选阶段的增量表达，无 DDL 变更，user_version 仍为 7。重验 template-registry、L0-ONT-1、P01 模板形状及 Factory 报告边界和展望模态。
+
+模板登记表 1.2.0 增加具名职务的报告列示，证据锚点分别覆盖原始职务行、同文档身份简介和业务说明。既有模板语义和版本不变。没有 DDL 改动，user_version 维持 7。重验 template-registry、L0-ONT-1 和 Factory 跨页职位、范围及非个体薪酬测试。
+
+模板登记表 1.3.0 增加生产治理披露、供应商要求和培训实践三种结构表达。保留原文主体、用途、报告范围和时态，规范要求仍须人工审核。既有模板版本和 DDL 保持原样，user_version 维持 7。重验 template-registry、L0-ONT-1 及 Factory 主体、范围、披露模态的回归。
+
+模板登记表 1.4.0 增加发行人光伏项目表的指标表达，保留单站点、共同覆盖范围和表内合计。统计的报告年度标识出处。已有模板版本与 SQLite DDL 无变动，`user_version=7`。重验模板登记、Factory 站点范围负例与原件表格坐标复开。
+
+模板登记表 1.5.0 增加发行人定性风险评估表达，保留报告归属、风险类型、明确地点及原文所述情景与时段。已有模板、谓词版本及 DDL 没有变更。重验模板登记和 Factory 评估边界、错年及未获支持的时间映射。
+
+模板登记表 1.6.0 增加原文绑定的运营披露表达，覆盖作业事件、管理实践、技术能力和岗位活动。主体、动作与对象须来自同一段连续原文，另行复核语义和范围。旧模板、谓词版本及 DDL 保持兼容。重验叙述编译的引文、时点与范围负例。
+
+模板登记表 1.7.0 增加发行人培训事项、实绩与目标对照两种表达。原文适用范围、专项范围和相对指标基期必须分别绑定，政策要求与权利仍走原有人审路径。旧模板、谓词及 DDL 沿用原版。重验培训左右栏、专项报告范围、水耗复核及指标基期。
+
+模板登记表 1.8.0 增加经业务范围核查的圈层图标签关系。截图、原页和范围文字沿同一快照绑定，保留发布前视觉复核。没有变更谓词或 DDL。重验模板登记、跨页范围负例、原图及范围文字复开。
+
+模板登记表 1.9.0 为运营披露增加可选母体限定，用于将明确计数组件拆分为独立事实。1.10.0 新增同一高管表中的具名个人专长。1.11.0 为运营披露增加可选 qualification，保存原句明示的条件或归因；归因仍须人工审核。关系证据区分角色、个人专长与组织归属，保留旧模板及谓词版本，未改 DDL。重验组织方向、具名高管列和同范围冲突回放。

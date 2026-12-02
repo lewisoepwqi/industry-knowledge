@@ -1,0 +1,161 @@
+{
+  "mode": "offline_fixed_model_output_replay",
+  "networkCalls": 0,
+  "replaySha256": "c56e261d928c6d444ac4bd0b0edd097e9a8904f6ca18daf1017bdc54da0a0b30",
+  "inputSha256": "f6137c8bf4874836d4420e3fbee654320c18a1d50b84fccd48cbe31e4c15aa9d",
+  "priorRunCompiledSha256": "64c50054b00ddd2426b09c2c2d9c4859cbb832f9c2b46912517a23f91db84789",
+  "sampledPages": 21,
+  "labeledTargetFacts": 183,
+  "candidates": 129,
+  "maxPossibleMatches": 127,
+  "maxPossibleRecall": 0.6939890710382514,
+  "audit": [
+    {
+      "file": "ase.pdf",
+      "page": 37,
+      "candidateCount": 0,
+      "labeledCount": 0,
+      "reused": "blank_model_output_after_failure"
+    },
+    {
+      "file": "ase.pdf",
+      "page": 2,
+      "candidateCount": 0,
+      "labeledCount": 0,
+      "reused": "fixed_model_output"
+    },
+    {
+      "file": "ase.pdf",
+      "page": 21,
+      "candidateCount": 0,
+      "labeledCount": 0,
+      "reused": "fixed_model_output"
+    },
+    {
+      "file": "chipmos.pdf",
+      "page": 28,
+      "candidateCount": 0,
+      "labeledCount": 5,
+      "reused": "fixed_model_output"
+    },
+    {
+      "file": "kulicke.pdf",
+      "page": 18,
+      "candidateCount": 0,
+      "labeledCount": 4,
+      "reused": "fixed_model_output"
+    },
+    {
+      "file": "kulicke.pdf",
+      "page": 4,
+      "candidateCount": 8,
+      "labeledCount": 18,
+      "reused": "fixed_model_output"
+    },
+    {
+      "file": "kulicke.pdf",
+      "page": 44,
+      "candidateCount": 26,
+      "labeledCount": 34,
+      "reused": "fixed_model_output"
+    },
+    {
+      "file": "teradyne.pdf",
+      "page": 45,
+      "candidateCount": 2,
+      "labeledCount": 3,
+      "reused": "fixed_model_output"
+    },
+    {
+      "file": "teradyne.pdf",
+      "page": 49,
+      "candidateCount": 0,
+      "labeledCount": 0,
+      "reused": "fixed_model_output"
+    },
+    {
+      "file": "teradyne.pdf",
+      "page": 63,
+      "candidateCount": 18,
+      "labeledCount": 23,
+      "reused": "fixed_model_output"
+    },
+    {
+      "file": "indie.pdf",
+      "page": 49,
+      "candidateCount": 0,
+      "labeledCount": 0,
+      "reused": "fixed_model_output"
+    },
+    {
+      "file": "indie.pdf",
+      "page": 115,
+      "candidateCount": 0,
+      "labeledCount": 0,
+      "reused": "fixed_model_output"
+    },
+    {
+      "file": "indie.pdf",
+      "page": 91,
+      "candidateCount": 0,
+      "labeledCount": 0,
+      "reused": "fixed_model_output"
+    },
+    {
+      "file": "sigurd.pdf",
+      "page": 26,
+      "candidateCount": 0,
+      "labeledCount": 0,
+      "reused": "fixed_model_output"
+    },
+    {
+      "file": "sigurd.pdf",
+      "page": 49,
+      "candidateCount": 0,
+      "labeledCount": 0,
+      "reused": "blank_model_output_after_failure"
+    },
+    {
+      "file": "powertech.pdf",
+      "page": 91,
+      "candidateCount": 20,
+      "labeledCount": 33,
+      "reused": "fixed_model_output"
+    },
+    {
+      "file": "powertech.pdf",
+      "page": 48,
+      "candidateCount": 0,
+      "labeledCount": 6,
+      "reused": "fixed_model_output"
+    },
+    {
+      "file": "powertech.pdf",
+      "page": 85,
+      "candidateCount": 0,
+      "labeledCount": 0,
+      "reused": "blank_model_output_after_failure"
+    },
+    {
+      "file": "mpi.pdf",
+      "page": 37,
+      "candidateCount": 49,
+      "labeledCount": 47,
+      "reused": "fixed_model_output"
+    },
+    {
+      "file": "mpi.pdf",
+      "page": 130,
+      "candidateCount": 0,
+      "labeledCount": 0,
+      "reused": "fixed_model_output"
+    },
+    {
+      "file": "mpi.pdf",
+      "page": 55,
+      "candidateCount": 6,
+      "labeledCount": 10,
+      "reused": "fixed_model_output"
+    }
+  ]
+}

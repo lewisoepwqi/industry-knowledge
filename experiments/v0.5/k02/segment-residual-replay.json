@@ -1,0 +1,52 @@
+{
+  "mode": "same_output_residual_scope_replay",
+  "fromRun": "/tmp/ik-v05-k02-blind.iTS9SE",
+  "registryVersion": "1.3.0",
+  "before": {
+    "candidates": 8,
+    "segmentStatistics": 4,
+    "residualCandidates": 2
+  },
+  "after": {
+    "candidates": 6,
+    "segmentStatistics": 3,
+    "residualCandidates": 0
+  },
+  "rejected": [
+    {
+      "evidenceId": "ev:k02.blind.1",
+      "statement": "Kulicke & Soffa Industries 在 FY2025 设有 All Others 类别（其余经营分部归集，净收入 21,671 千美元）。",
+      "reason": "混合剩余报告组不能认作单一组织单元"
+    },
+    {
+      "evidenceId": "ev:k02.blind.1",
+      "statement": "FY2025 All Others 类别净收入为 21,671 千美元。",
+      "reason": "混合剩余报告组不能认作单一组织单元"
+    },
+    {
+      "evidenceId": "ev:k02.blind.1",
+      "statement": "FY2025 All Others 净收入占集团合并净收入（654,081 千美元）的 3.3%。",
+      "reason": "混合剩余报告组不能认作单一组织单元"
+    },
+    {
+      "evidenceId": "ev:k02.blind.1",
+      "statement": "FY2024 All Others 类别净收入为 29,688 千美元。",
+      "reason": "混合剩余报告组不能认作单一组织单元"
+    },
+    {
+      "evidenceId": "ev:k02.blind.1",
+      "statement": "FY2024 All Others 净收入占集团合并净收入（706,232 千美元）的 4.1%。",
+      "reason": "混合剩余报告组不能认作单一组织单元"
+    },
+    {
+      "evidenceId": "ev:k02.blind.1",
+      "statement": "FY2025 较 FY2024，All Others 净收入减少 8,017 千美元。",
+      "reason": "混合剩余报告组不能认作单一组织单元"
+    },
+    {
+      "evidenceId": "ev:k02.blind.1",
+      "statement": "FY2025 较 FY2024，All Others 净收入同比下降 27.0%。",
+      "reason": "混合剩余报告组不能认作单一组织单元"
+    }
+  ]
+}

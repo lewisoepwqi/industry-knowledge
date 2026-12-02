@@ -113,8 +113,8 @@ const HASH0 = 'sha256:' + '0'.repeat(64)
 export function bootstrapGenesis(db, opts) {
   const {
     workspaceId, taskId, runId, specRevision = 1, now,
-    spec = {}, workspaceName = 'workspace',
-    ontologyVersion = '1.0.0', predicateRegistryVersion = '1.2.0', policyVersion = 'policy:default',
+    spec = {}, workspaceName = 'workspace', modelConfig = {},
+    ontologyVersion = '1.0.0', predicateRegistryVersion = '1.3.0', policyVersion = 'policy:default',
   } = opts
   if (!workspaceId || !taskId || !runId || !now) throw new Error('bootstrapGenesis: workspaceId/taskId/runId/now 必填')
   const GR = 'release:genesis', GP = 'patch:genesis'
@@ -127,8 +127,8 @@ export function bootstrapGenesis(db, opts) {
       .run(taskId, workspaceId, spec.original_request ?? 'genesis', spec.decision_context_json ?? '{}', spec.trigger_type ?? 'demand', GR, now, now)
     db.prepare(`INSERT INTO research_specs(task_id,spec_revision,workspace_id,trigger_type,original_request,decision_context_json,target_scope_json,knowledge_domains_json,questions_json,eligibility_json,source_policy_id,budget_json,review_policy_id,output_requirements_json,base_release_id,created_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`)
       .run(taskId, specRevision, workspaceId, spec.trigger_type ?? 'demand', spec.original_request ?? 'genesis', spec.decision_context_json ?? '{}', spec.target_scope_json ?? '{}', spec.knowledge_domains_json ?? '[]', spec.questions_json ?? '[]', spec.eligibility_json ?? '{}', spec.source_policy_id ?? 'policy:default', spec.budget_json ?? '{}', spec.review_policy_id ?? 'policy:default', spec.output_requirements_json ?? '[]', GR, now)
-    db.prepare(`INSERT INTO runs(run_id,workspace_id,task_id,spec_revision,base_release_id,started_at) VALUES(?,?,?,?,?,?)`)
-      .run(runId, workspaceId, taskId, specRevision, GR, now)
+    db.prepare(`INSERT INTO runs(run_id,workspace_id,task_id,spec_revision,base_release_id,model_config_json,started_at) VALUES(?,?,?,?,?,?,?)`)
+      .run(runId, workspaceId, taskId, specRevision, GR, JSON.stringify(modelConfig), now)
     db.prepare(`INSERT INTO patches(patch_id,workspace_id,run_id,base_release_id,ontology_version,predicate_registry_version,policy_version,created_at,content_hash) VALUES(?,?,?,?,?,?,?,?,?)`)
       .run(GP, workspaceId, runId, GR, ontologyVersion, predicateRegistryVersion, policyVersion, now, HASH0)
     db.prepare(`INSERT INTO releases(release_id,workspace_id,seq,published_at,patch_id,committed_operation_ids_json,closure_refs_json,ontology_version,predicate_registry_version,policy_version,manifest_hash,created_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)`)

@@ -1,0 +1,158 @@
+{
+  "mode": "same_input_development_regression",
+  "labels": 183,
+  "labels_by_format": {
+    "table": 110,
+    "other": 60,
+    "chart": 13
+  },
+  "labels_with_decimal_or_percent_object": 73,
+  "baseline": {
+    "completedPages": 21,
+    "errorPages": 3,
+    "candidates": 20,
+    "deferred": 178,
+    "maxPossibleMatches": 11,
+    "maxPossibleRecall": 0.060109289617486336,
+    "modelCalls": 23,
+    "modelCallsWithKnownTokenCount": 21,
+    "knownTokenTotal": 123354,
+    "candidates_on_pages_without_target_labels": 7,
+    "labeled_facts_on_success_pages_without_candidates": 100,
+    "labeled_facts_on_error_pages": 0
+  },
+  "regression": {
+    "completedPages": 21,
+    "errorPages": 1,
+    "candidates": 31,
+    "deferred": 88,
+    "maxPossibleMatches": 31,
+    "maxPossibleRecall": 0.16939890710382513,
+    "modelCalls": 25,
+    "modelCallsWithKnownTokenCount": 25,
+    "knownTokenTotal": 153186,
+    "candidates_on_pages_without_target_labels": 0,
+    "labeled_facts_on_success_pages_without_candidates": 124,
+    "labeled_facts_on_error_pages": 0
+  },
+  "statistical_candidates": 27,
+  "statistical_candidates_with_value_and_basis_anchors": 27,
+  "highest_count_shortfalls": [
+    {
+      "file": "mpi.pdf",
+      "page": 37,
+      "target": 47,
+      "candidates": 0,
+      "error": null,
+      "target_by_format": {
+        "table": 44,
+        "other": 3
+      },
+      "minimum_misses_by_count": 47
+    },
+    {
+      "file": "kulicke.pdf",
+      "page": 44,
+      "target": 34,
+      "candidates": 0,
+      "error": null,
+      "target_by_format": {
+        "table": 24,
+        "other": 10
+      },
+      "minimum_misses_by_count": 34
+    },
+    {
+      "file": "kulicke.pdf",
+      "page": 4,
+      "target": 18,
+      "candidates": 0,
+      "error": null,
+      "target_by_format": {
+        "other": 18
+      },
+      "minimum_misses_by_count": 18
+    },
+    {
+      "file": "teradyne.pdf",
+      "page": 63,
+      "target": 23,
+      "candidates": 10,
+      "error": null,
+      "target_by_format": {
+        "table": 11,
+        "other": 12
+      },
+      "minimum_misses_by_count": 13
+    },
+    {
+      "file": "powertech.pdf",
+      "page": 91,
+      "target": 33,
+      "candidates": 20,
+      "error": null,
+      "target_by_format": {
+        "table": 20,
+        "chart": 13
+      },
+      "minimum_misses_by_count": 13
+    },
+    {
+      "file": "mpi.pdf",
+      "page": 55,
+      "target": 10,
+      "candidates": 0,
+      "error": null,
+      "target_by_format": {
+        "other": 4,
+        "table": 6
+      },
+      "minimum_misses_by_count": 10
+    },
+    {
+      "file": "powertech.pdf",
+      "page": 48,
+      "target": 6,
+      "candidates": 0,
+      "error": null,
+      "target_by_format": {
+        "other": 6
+      },
+      "minimum_misses_by_count": 6
+    },
+    {
+      "file": "chipmos.pdf",
+      "page": 28,
+      "target": 5,
+      "candidates": 0,
+      "error": null,
+      "target_by_format": {
+        "table": 5
+      },
+      "minimum_misses_by_count": 5
+    },
+    {
+      "file": "kulicke.pdf",
+      "page": 18,
+      "target": 4,
+      "candidates": 0,
+      "error": null,
+      "target_by_format": {
+        "other": 4
+      },
+      "minimum_misses_by_count": 4
+    },
+    {
+      "file": "teradyne.pdf",
+      "page": 45,
+      "target": 3,
+      "candidates": 1,
+      "error": null,
+      "target_by_format": {
+        "other": 3
+      },
+      "minimum_misses_by_count": 2
+    }
+  ],
+  "precision_status": "not_semantically_scored"
+}

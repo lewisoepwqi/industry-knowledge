@@ -1,0 +1,69 @@
+{
+  "mode": "known_cross_page_failure_regression",
+  "compiledSha256": "fa8138934a872db8e31f5692bd7897d764dde5352c706c21eb9eb2a6c4be8e23",
+  "blindPagesSha256": "1a973c68a65418938f6c6568abcdb43bcd8346fc0114cf94a8559174025a2e5a",
+  "pages": [
+    {
+      "file": "kulicke.pdf",
+      "page": 4,
+      "labelCount": 18,
+      "previousCandidates": 0,
+      "candidates": 0,
+      "deferred": 15,
+      "error": null,
+      "verifiedBridges": 0,
+      "bridgePages": []
+    },
+    {
+      "file": "kulicke.pdf",
+      "page": 44,
+      "labelCount": 34,
+      "previousCandidates": 0,
+      "candidates": 0,
+      "deferred": 0,
+      "error": {
+        "code": "DEADLINE_EXCEEDED",
+        "message": "调用超时"
+      },
+      "verifiedBridges": 0,
+      "bridgePages": []
+    },
+    {
+      "file": "indie.pdf",
+      "page": 91,
+      "labelCount": 0,
+      "previousCandidates": 0,
+      "candidates": 0,
+      "deferred": 7,
+      "error": null,
+      "verifiedBridges": 0,
+      "bridgePages": []
+    },
+    {
+      "file": "powertech.pdf",
+      "page": 91,
+      "labelCount": 33,
+      "previousCandidates": 20,
+      "candidates": 22,
+      "deferred": 13,
+      "error": null,
+      "verifiedBridges": 0,
+      "bridgePages": []
+    },
+    {
+      "file": "mpi.pdf",
+      "page": 37,
+      "labelCount": 47,
+      "previousCandidates": 0,
+      "candidates": 0,
+      "deferred": 0,
+      "error": {
+        "code": "DEADLINE_EXCEEDED",
+        "message": "调用超时"
+      },
+      "verifiedBridges": 0,
+      "bridgePages": []
+    }
+  ],
+  "modelCalls": 6
+}

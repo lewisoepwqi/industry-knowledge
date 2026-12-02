@@ -1,0 +1,60 @@
+{
+  "status": "adjudicated_candidate_needs_signoff",
+  "initial_fact_rows": 606,
+  "groups": 412,
+  "outcomes": {
+    "background": 218,
+    "include": 183,
+    "unresolved": 2,
+    "invalid": 9
+  },
+  "by_file": {
+    "chipmos.pdf": {
+      "background": 16,
+      "include": 5,
+      "unresolved": 1
+    },
+    "kulicke.pdf": {
+      "include": 56,
+      "background": 33,
+      "invalid": 3
+    },
+    "mpi.pdf": {
+      "include": 57,
+      "invalid": 6,
+      "background": 13
+    },
+    "powertech.pdf": {
+      "include": 39,
+      "background": 38,
+      "unresolved": 1
+    },
+    "teradyne.pdf": {
+      "include": 26,
+      "background": 5
+    },
+    "ase.pdf": {
+      "background": 12
+    },
+    "sigurd.pdf": {
+      "background": 56
+    },
+    "indie.pdf": {
+      "background": 45
+    }
+  },
+  "inputs": {
+    "ase.pdf.jsonl": "c1e866b049c3045847501323437dc3dad2d26674937ae26d26546b03456355f1",
+    "chipmos.pdf.jsonl": "5bae008ae963346b35cb28ba19db448cb85e2aa2f8451c9fcf4400db60e0fdc3",
+    "indie.pdf.jsonl": "082765e919210adf51b393736024370b9701ef7ac5053b41ccb2fd87abf032f4",
+    "kulicke.pdf.jsonl": "6dbbe6e495c0c345110b79375119cc7d10166164562460204dcf5e8532a9bcaf",
+    "mpi.pdf.jsonl": "53f820fb235b31a21cebaff42d4c123b6fd8a3e7eef9a87e2bcc154df1a59761",
+    "powertech.pdf.jsonl": "2bdc89a08971bed74a8b8de55269c8b8c5eb4a49729ca0df454713e209ffd75a",
+    "sigurd.pdf.jsonl": "a0766449e7a8424a182b9f49c69c8fe80a2d406e1930bd067f4d8cf50c539de0",
+    "teradyne.pdf.jsonl": "42061a7f4a1aa90e7e221f0ba41a09801404ca3b89fba42626de4481e031af8c",
+    "east.json": "fcc6bc642f66502d254b676f5ea5c33f8cb48d3b220b7847a2f1d4943651cc48",
+    "central.json": "31d2f3eecefa0eb33137f9ea69c8e03f4b485c8e2664bd613f1d163758a7d721",
+    "other.json": "9a44fc879afab9d4ce7dd26aaa316c36fb7e1da251975db99456721c4359a6e1"
+  },
+  "candidate_sha256": "eb052ff91147396bcf0456921160eb02848bd63f6f5d0711d37817945635e05b"
+}

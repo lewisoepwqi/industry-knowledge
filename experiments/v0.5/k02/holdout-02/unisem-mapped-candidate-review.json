@@ -1,0 +1,187 @@
+{
+  "developmentOnly": true,
+  "sealedOutputSha256": "7f20ac545d4f683bec27da696804f8a15e9132250a0c9b3ff3713739fd9e9789",
+  "goldSha256": "c62d159546423d9694220260cda85add62d627bbfa4cd43e30fa64caf3228925",
+  "originalSha256": "c35acb05fd2787f107e57d5a8614db2579944ce2227987208eb70558bbfa0516",
+  "arms": [
+    {
+      "arm": 0,
+      "candidates": 4,
+      "decisions": [
+        {
+          "candidateId": "claim:factory.47950d110f1ee4913953b103b52a8051e4da14560001e3744affda8e01d1418f",
+          "fact": true,
+          "identity": true,
+          "relation": true,
+          "scope": true,
+          "evidence": true,
+          "seriousError": false,
+          "fullBenchmarkScope": true,
+          "goldRef": [
+            "unisem.pdf",
+            "a:66:A10"
+          ],
+          "relatedGoldRef": null,
+          "sourcePage": 66,
+          "businessScopePage": 54,
+          "reportedYearExplicit": null,
+          "reason": "生产转移方向、逐步阶段、较高效率目标厂及持续认证支撑均保留，人工归因标志在。"
+        },
+        {
+          "candidateId": "claim:factory.d9dd3cf78f714bd8f51f3e1291ac2b044fcb651fed978e608eb45ccd9bee9667",
+          "fact": true,
+          "identity": true,
+          "relation": true,
+          "scope": true,
+          "evidence": true,
+          "seriousError": false,
+          "fullBenchmarkScope": true,
+          "goldRef": [
+            "unisem.pdf",
+            "a:66:A03"
+          ],
+          "relatedGoldRef": null,
+          "sourcePage": 66,
+          "businessScopePage": 54,
+          "reportedYearExplicit": null,
+          "reason": "提高两处设施利用率，继续推进工艺认证与订单簿，主体、地点和语气完整。"
+        },
+        {
+          "candidateId": "claim:factory.4d5f09abd6a38d67db890666148b4b4961d9ae179cd352beb4784fe44c8dbc4c",
+          "fact": true,
+          "identity": true,
+          "relation": true,
+          "scope": true,
+          "evidence": true,
+          "seriousError": false,
+          "fullBenchmarkScope": false,
+          "goldRef": null,
+          "relatedGoldRef": [
+            "unisem.pdf",
+            "a:66:A14"
+          ],
+          "sourcePage": 66,
+          "businessScopePage": 74,
+          "reportedYearExplicit": null,
+          "reason": "原文说两厂均装备自动化技术，故成都三期的单厂归属正确；独立候选缺 Gopeng，未完整覆盖双厂基准。"
+        },
+        {
+          "candidateId": "claim:factory.bfc51171150972922266cbf3cb13373ad6cdeefc16c7ded03f0d1e086cf07291",
+          "fact": true,
+          "identity": true,
+          "relation": true,
+          "scope": true,
+          "evidence": true,
+          "seriousError": false,
+          "fullBenchmarkScope": false,
+          "goldRef": null,
+          "relatedGoldRef": [
+            "unisem.pdf",
+            "a:66:A15"
+          ],
+          "sourcePage": 66,
+          "businessScopePage": 74,
+          "reportedYearExplicit": null,
+          "reason": "原文说两厂均按高效工艺布局设计，故单厂表述成立；候选缺 Gopeng，未完整覆盖双厂基准。"
+        }
+      ],
+      "factCorrect": 4,
+      "identityCorrect": 4,
+      "relationCorrect": 4,
+      "scopeCorrectAsAsserted": 4,
+      "evidenceReopened": 4,
+      "uniqueFullBenchmarkMatches": 2,
+      "seriousErrors": 0
+    },
+    {
+      "arm": 1,
+      "candidates": 4,
+      "decisions": [
+        {
+          "candidateId": "claim:factory.47950d110f1ee4913953b103b52a8051e4da14560001e3744affda8e01d1418f",
+          "fact": true,
+          "identity": true,
+          "relation": true,
+          "scope": true,
+          "evidence": true,
+          "seriousError": false,
+          "fullBenchmarkScope": true,
+          "goldRef": [
+            "unisem.pdf",
+            "a:66:A10"
+          ],
+          "relatedGoldRef": null,
+          "sourcePage": 66,
+          "businessScopePage": 54,
+          "reportedYearExplicit": null,
+          "reason": "生产转移方向、逐步阶段、较高效率目标厂及持续认证支撑均保留，人工归因标志在。"
+        },
+        {
+          "candidateId": "claim:factory.d9dd3cf78f714bd8f51f3e1291ac2b044fcb651fed978e608eb45ccd9bee9667",
+          "fact": true,
+          "identity": true,
+          "relation": true,
+          "scope": true,
+          "evidence": true,
+          "seriousError": false,
+          "fullBenchmarkScope": true,
+          "goldRef": [
+            "unisem.pdf",
+            "a:66:A03"
+          ],
+          "relatedGoldRef": null,
+          "sourcePage": 66,
+          "businessScopePage": 54,
+          "reportedYearExplicit": null,
+          "reason": "提高两处设施利用率，继续推进工艺认证与订单簿，主体、地点和语气完整。"
+        },
+        {
+          "candidateId": "claim:factory.4d5f09abd6a38d67db890666148b4b4961d9ae179cd352beb4784fe44c8dbc4c",
+          "fact": true,
+          "identity": true,
+          "relation": true,
+          "scope": true,
+          "evidence": true,
+          "seriousError": false,
+          "fullBenchmarkScope": false,
+          "goldRef": null,
+          "relatedGoldRef": [
+            "unisem.pdf",
+            "a:66:A14"
+          ],
+          "sourcePage": 66,
+          "businessScopePage": 74,
+          "reportedYearExplicit": null,
+          "reason": "原文说两厂均装备自动化技术，故成都三期的单厂归属正确；独立候选缺 Gopeng，未完整覆盖双厂基准。"
+        },
+        {
+          "candidateId": "claim:factory.bfc51171150972922266cbf3cb13373ad6cdeefc16c7ded03f0d1e086cf07291",
+          "fact": true,
+          "identity": true,
+          "relation": true,
+          "scope": true,
+          "evidence": true,
+          "seriousError": false,
+          "fullBenchmarkScope": false,
+          "goldRef": null,
+          "relatedGoldRef": [
+            "unisem.pdf",
+            "a:66:A15"
+          ],
+          "sourcePage": 66,
+          "businessScopePage": 74,
+          "reportedYearExplicit": null,
+          "reason": "原文说两厂均按高效工艺布局设计，故单厂表述成立；候选缺 Gopeng，未完整覆盖双厂基准。"
+        }
+      ],
+      "factCorrect": 4,
+      "identityCorrect": 4,
+      "relationCorrect": 4,
+      "scopeCorrectAsAsserted": 4,
+      "evidenceReopened": 4,
+      "uniqueFullBenchmarkMatches": 2,
+      "seriousErrors": 0
+    }
+  ],
+  "notes": "两组最终落盘范围证据分别为 p54/p74。FY2025 为披露背景，未从两项经营陈述推定事实生效期。"
+}

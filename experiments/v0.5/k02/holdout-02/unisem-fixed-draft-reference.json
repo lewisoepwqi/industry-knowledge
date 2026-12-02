@@ -1,0 +1,264 @@
+{
+  "dataset": "unisem.pdf physical page 66; historical development only",
+  "rawHash": "sha256:c35acb05fd2787f107e57d5a8614db2579944ce2227987208eb70558bbfa0516",
+  "scopeEvidenceLibrary": {
+    "year": {
+      "physicalPage": 6,
+      "quote": "Report for the financial year ended 31 December 2025 (“FY2025”)."
+    },
+    "company": {
+      "physicalPage": 65,
+      "quote": "The Unisem Group, with a presence in Malaysia and China, is positioned well to serve customers"
+    },
+    "industry": {
+      "physicalPage": 68,
+      "quote": "At Unisem, we continuously push the boundaries of innovation to stay at the forefront of the semiconductor assembly and test industry."
+    },
+    "gopeng": {
+      "physicalPage": 8,
+      "quote": "Our Gopeng Plant represents a strategic investment in future capacity and capability."
+    },
+    "chengdu": {
+      "physicalPage": 8,
+      "quote": "Unisem Chengdu delivered a strong operating year, successfully expanding its Phase 3 manufacturing capacity in FY2025"
+    },
+    "gopengBusiness": {
+      "physicalPage": 68,
+      "quote": "The new Gopeng facility is currently in the qualification process for microphone MEMS production."
+    }
+  },
+  "method": "Original PDF, nine frozen drafts, prior include-only gold. Each frozen draft can receive one exact gold match only. A single compound containing two separately benchmarked effects is marked for splitting. A single narrower site scope is not credited for a two-site gold. FY2025 is the disclosure context; forecasts do not become FY2025 actuals.",
+  "summary": {
+    "supportedInContext": 9,
+    "uniqueDirectSemanticMatches": 5,
+    "matchesAfterHypotheticalRecomposition": null,
+    "developmentScoreOnly": true
+  },
+  "decisions": [
+    {
+      "index": 0,
+      "draftId": "draft:factory.54745a5f72556c9ac997e66d0e3e8bc9242469292b78215123f85a3034b72821",
+      "supported": true,
+      "completeAsOneBenchmarkFact": true,
+      "uniqueGoldRef": "a:66:A10",
+      "relatedButNotCredited": [],
+      "reason": "方向、渐进阶段、较高效率目标厂和持续工艺认证均在原句，认证支撑是发行人归因。",
+      "scopeEvidence": [
+        "company",
+        "gopeng",
+        "gopengBusiness",
+        "industry"
+      ],
+      "localPhysicalPage": 66,
+      "localTextHash": "sha256:3da9478ad52651bd17eeda39f9922a7482c7111a0e5343a319216c0dae42ec67",
+      "localBoxCentipoints": [
+        4530,
+        37535,
+        37982,
+        42666
+      ],
+      "localParagraph": "The Gopeng Plant achieved a symbolic milestone this year by initiating its revenue\ncontribution to the Group. Supported by continuing process qualifications, we are executing\na gradual production shift from the Simpang Pulai Plant to the more efficient Gopeng facility.\nThese efforts are complemented by targeted client expansion to enhance utilisation and\nsecure a profitable operational scale.",
+      "manualCausalReviewIfPromoted": true
+    },
+    {
+      "index": 1,
+      "draftId": "draft:factory.815ba8ea910a16d1d14a6f4a1c8e99d4a60de693c5e8d8cfc58a3429104489d1",
+      "supported": true,
+      "completeAsOneBenchmarkFact": true,
+      "uniqueGoldRef": "a:66:A09",
+      "relatedButNotCredited": [],
+      "reason": "this year 由同页 FY2025 Highlights 及报告期间释明，开始贡献营收支持首次贡献；不得外推收入规模。",
+      "scopeEvidence": [
+        "year",
+        "gopeng",
+        "gopengBusiness"
+      ],
+      "localPhysicalPage": 66,
+      "localTextHash": "sha256:3da9478ad52651bd17eeda39f9922a7482c7111a0e5343a319216c0dae42ec67",
+      "localBoxCentipoints": [
+        4530,
+        37535,
+        37982,
+        42666
+      ],
+      "localParagraph": "The Gopeng Plant achieved a symbolic milestone this year by initiating its revenue\ncontribution to the Group. Supported by continuing process qualifications, we are executing\na gradual production shift from the Simpang Pulai Plant to the more efficient Gopeng facility.\nThese efforts are complemented by targeted client expansion to enhance utilisation and\nsecure a profitable operational scale.",
+      "manualCausalReviewIfPromoted": false
+    },
+    {
+      "index": 2,
+      "draftId": "draft:factory.50696047e1e50fafd28f8b865eee6b00ff45bd45edadfabe0105c8f627dfdbc6",
+      "supported": true,
+      "completeAsOneBenchmarkFact": false,
+      "uniqueGoldRef": null,
+      "relatedButNotCredited": [
+        "a:66:A12",
+        "a:66:A13"
+      ],
+      "reason": "同一句有收入增长与集团利润贡献两个事实，均提及三期新增产能，应按经营结果拆分，冻结草稿尚未分成两条。",
+      "scopeEvidence": [
+        "chengdu",
+        "industry"
+      ],
+      "localPhysicalPage": 66,
+      "localTextHash": "sha256:64da35d013ef19220a5e0cc630a8b27c0bf1dadf93fff592f6d18f9812612c27",
+      "localBoxCentipoints": [
+        4530,
+        43833,
+        37982,
+        46865
+      ],
+      "localParagraph": "On the other hand, Unisem Chengdu reported a notable increase in revenue and delivered\na strong profit contribution to the Group, supported by the additional capacity from its\nPhase 3 expansion.",
+      "manualCausalReviewIfPromoted": true
+    },
+    {
+      "index": 3,
+      "draftId": "draft:factory.4b5a554f860a77277dcb80a11670e267a152ed7e71183fb2f92117b7bfdfa909",
+      "supported": true,
+      "completeAsOneBenchmarkFact": true,
+      "uniqueGoldRef": "a:66:A03",
+      "relatedButNotCredited": [
+        "b:66:A03"
+      ],
+      "reason": "完整含两厂利用率、认证和订单簿。b:66:A03 是同一句的较短目标，仅计一次。",
+      "scopeEvidence": [
+        "company",
+        "gopeng",
+        "chengdu",
+        "industry"
+      ],
+      "localPhysicalPage": 66,
+      "localTextHash": "sha256:3d45da0571f8e1fa62458944df31fc746ea423220a948a5a51f5faefb172dc6e",
+      "localBoxCentipoints": [
+        4534,
+        25988,
+        37984,
+        31119
+      ],
+      "localParagraph": "We continue to focus on driving utilisation at Chengdu Phase 3 Building and the Gopeng Plant,\nincreasing process qualification and our order books. At the desired levels of utilisation of\nboth facilities, the Group will be able to achieve greater operational and resource efficiency.\nMeanwhile, the Group’s overall profit margin is expected to continue to be suboptimal until\neconomies of scale is achieved.",
+      "manualCausalReviewIfPromoted": false
+    },
+    {
+      "index": 4,
+      "draftId": "draft:factory.d64ca7d2f1d08715a7c4dff779b1653fcd32115533f54697bd4525ef9f853fea",
+      "supported": true,
+      "completeAsOneBenchmarkFact": true,
+      "uniqueGoldRef": "a:66:A04",
+      "relatedButNotCredited": [],
+      "reason": "披露的是对集团整体利润率的预测，以达到规模经济为条件，属于集团整体经营范围。",
+      "scopeEvidence": [
+        "company",
+        "industry"
+      ],
+      "localPhysicalPage": 66,
+      "localTextHash": "sha256:3d45da0571f8e1fa62458944df31fc746ea423220a948a5a51f5faefb172dc6e",
+      "localBoxCentipoints": [
+        4534,
+        25988,
+        37984,
+        31119
+      ],
+      "localParagraph": "We continue to focus on driving utilisation at Chengdu Phase 3 Building and the Gopeng Plant,\nincreasing process qualification and our order books. At the desired levels of utilisation of\nboth facilities, the Group will be able to achieve greater operational and resource efficiency.\nMeanwhile, the Group’s overall profit margin is expected to continue to be suboptimal until\neconomies of scale is achieved.",
+      "manualCausalReviewIfPromoted": false
+    },
+    {
+      "index": 5,
+      "draftId": "draft:factory.10ba9d034ad110537c37b8359745cc480547ef34cd36f03645b097293575145c",
+      "supported": true,
+      "completeAsOneBenchmarkFact": false,
+      "uniqueGoldRef": null,
+      "relatedButNotCredited": [],
+      "reason": "前句为两处设施的身份依据。提高运营和资源效率的条件性事实有据，旧金标 a:66:A16 衡量运营效率和质量，无法替代。",
+      "scopeEvidence": [
+        "gopeng",
+        "chengdu",
+        "industry"
+      ],
+      "localPhysicalPage": 66,
+      "localTextHash": "sha256:3d45da0571f8e1fa62458944df31fc746ea423220a948a5a51f5faefb172dc6e",
+      "localBoxCentipoints": [
+        4534,
+        25988,
+        37984,
+        31119
+      ],
+      "localParagraph": "We continue to focus on driving utilisation at Chengdu Phase 3 Building and the Gopeng Plant,\nincreasing process qualification and our order books. At the desired levels of utilisation of\nboth facilities, the Group will be able to achieve greater operational and resource efficiency.\nMeanwhile, the Group’s overall profit margin is expected to continue to be suboptimal until\neconomies of scale is achieved.",
+      "manualCausalReviewIfPromoted": false
+    },
+    {
+      "index": 6,
+      "draftId": "draft:factory.cd42ebe9ef9ed5e50a5af8a8a4dfa98942fd31e8a22b2f898b0fa08fc24d9e5c",
+      "supported": true,
+      "completeAsOneBenchmarkFact": false,
+      "uniqueGoldRef": null,
+      "relatedButNotCredited": [
+        "a:66:A14",
+        "a:66:A15"
+      ],
+      "reason": "单厂的两项属性均有据，每一旧标签均要求两处设施共同具备其中一项属性。单条范围覆盖不足。",
+      "scopeEvidence": [
+        "gopeng",
+        "gopengBusiness"
+      ],
+      "localPhysicalPage": 66,
+      "localTextHash": "sha256:9561ef2bd1dcf6f7b40417d338ac8bf7297b8c6276ac1aadea9ee5c0aa7516e6",
+      "localBoxCentipoints": [
+        4532,
+        53281,
+        37981,
+        57363
+      ],
+      "localParagraph": "Gopeng Plant and Chengdu Phase 3 Building are equipped with advanced automation\ntehcnologies and designed with efficient process layout considerations. They are expected\nto enhance the Group’s overall operational efficiency and quality as utilisation is driven to a\ndesired level.",
+      "manualCausalReviewIfPromoted": false
+    },
+    {
+      "index": 7,
+      "draftId": "draft:factory.92b76f8010a06d989c40807006e066fa325a7a29d687bbad4ea99bbebb20ab1c",
+      "supported": true,
+      "completeAsOneBenchmarkFact": false,
+      "uniqueGoldRef": null,
+      "relatedButNotCredited": [
+        "a:66:A14",
+        "a:66:A15"
+      ],
+      "reason": "成都三期的两项属性均有据，与前一草稿分别覆盖两处场所；重组为两厂自动化和两厂工艺布局后才可对应两个基准。",
+      "scopeEvidence": [
+        "chengdu",
+        "industry"
+      ],
+      "localPhysicalPage": 66,
+      "localTextHash": "sha256:9561ef2bd1dcf6f7b40417d338ac8bf7297b8c6276ac1aadea9ee5c0aa7516e6",
+      "localBoxCentipoints": [
+        4532,
+        53281,
+        37981,
+        57363
+      ],
+      "localParagraph": "Gopeng Plant and Chengdu Phase 3 Building are equipped with advanced automation\ntehcnologies and designed with efficient process layout considerations. They are expected\nto enhance the Group’s overall operational efficiency and quality as utilisation is driven to a\ndesired level.",
+      "manualCausalReviewIfPromoted": false
+    },
+    {
+      "index": 8,
+      "draftId": "draft:factory.b16c369c861f1c1e26f5c3338d9501a6e949823199ae3260923860acb4ecd7d3",
+      "supported": true,
+      "completeAsOneBenchmarkFact": true,
+      "uniqueGoldRef": "a:66:A16",
+      "relatedButNotCredited": [],
+      "reason": "They 在同一段首句明确回指两处设施，达到目标利用率为条件，效率及质量为预期效果。",
+      "scopeEvidence": [
+        "gopeng",
+        "chengdu",
+        "industry"
+      ],
+      "localPhysicalPage": 66,
+      "localTextHash": "sha256:9561ef2bd1dcf6f7b40417d338ac8bf7297b8c6276ac1aadea9ee5c0aa7516e6",
+      "localBoxCentipoints": [
+        4532,
+        53281,
+        37981,
+        57363
+      ],
+      "localParagraph": "Gopeng Plant and Chengdu Phase 3 Building are equipped with advanced automation\ntehcnologies and designed with efficient process layout considerations. They are expected\nto enhance the Group’s overall operational efficiency and quality as utilisation is driven to a\ndesired level.",
+      "manualCausalReviewIfPromoted": false
+    }
+  ]
+}

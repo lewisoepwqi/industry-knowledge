@@ -1,0 +1,118 @@
+[
+  {
+    "file": "amkor.pdf",
+    "sha256": "b64c0157a272ce6f2edd9b8ba5fa259eceddc187310f3ef0f3eff524ad7980ab",
+    "pages": [
+      {
+        "stratum": "image-bearing",
+        "physicalPage": 17
+      }
+    ]
+  },
+  {
+    "file": "advantest.pdf",
+    "sha256": "cbfd10db2afdebe407e85ddbfb35f9416a367367e1a4d0b113f95206e038ec7f",
+    "pages": [
+      {
+        "stratum": "image-bearing",
+        "physicalPage": 38
+      }
+    ]
+  },
+  {
+    "file": "besi.pdf",
+    "sha256": "a73f438f8b67a985b7a83bef305ef04f19e6aadd866e3ce5dc5d14114df0901f",
+    "pages": [
+      {
+        "stratum": "image-bearing",
+        "physicalPage": 8
+      },
+      {
+        "stratum": "narrative",
+        "physicalPage": 65
+      },
+      {
+        "stratum": "table-bearing",
+        "physicalPage": 43
+      }
+    ]
+  },
+  {
+    "file": "chipbond.pdf",
+    "sha256": "16c3ea32244f9bbf9a3ef71b2fb7c3077c486e4c891ca35fb3096d606a999d7c",
+    "pages": [
+      {
+        "stratum": "image-bearing",
+        "physicalPage": 19
+      }
+    ]
+  },
+  {
+    "file": "cohu.pdf",
+    "sha256": "30c7b1e67da900f51c9761b72617b3613b370e98e8658575953372ead5effe99",
+    "pages": [
+      {
+        "stratum": "image-bearing",
+        "physicalPage": 44
+      },
+      {
+        "stratum": "narrative",
+        "physicalPage": 61
+      }
+    ]
+  },
+  {
+    "file": "formfactor.pdf",
+    "sha256": "982b09f251b8d29d2b1458a0c9340cd02550aeef34cee51bd11de5c7f5bf24a4",
+    "pages": [
+      {
+        "stratum": "image-bearing",
+        "physicalPage": 3
+      },
+      {
+        "stratum": "narrative",
+        "physicalPage": 23
+      },
+      {
+        "stratum": "table-bearing",
+        "physicalPage": 41
+      }
+    ]
+  },
+  {
+    "file": "kyec.pdf",
+    "sha256": "d480192f034ec6ebe597f8369992c0a60629ff82dba043aaa996fe03badd13e6",
+    "pages": [
+      {
+        "stratum": "image-bearing",
+        "physicalPage": 141
+      },
+      {
+        "stratum": "narrative",
+        "physicalPage": 139
+      },
+      {
+        "stratum": "table-bearing",
+        "physicalPage": 152
+      }
+    ]
+  },
+  {
+    "file": "technoprobe.pdf",
+    "sha256": "6a1f84ac5dc917ff444393e70502e3c86b478641a6313731af8cb93f570e0cc6",
+    "pages": [
+      {
+        "stratum": "image-bearing",
+        "physicalPage": 242
+      },
+      {
+        "stratum": "narrative",
+        "physicalPage": 126
+      },
+      {
+        "stratum": "table-bearing",
+        "physicalPage": 203
+      }
+    ]
+  }
+]

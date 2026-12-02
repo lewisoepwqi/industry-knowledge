@@ -1,0 +1,590 @@
+{
+  "developmentOnly": true,
+  "sourceRunDir": "/tmp/ik-v05-k02-blind.8aH5Q8",
+  "compiledOutputSha256": "3fa18494253c650b8ee8fcb001a925a1e749fef33e83b30a820970933b25145c",
+  "originalsSha256": {
+    "unisem.pdf": "c35acb05fd2787f107e57d5a8614db2579944ce2227987208eb70558bbfa0516",
+    "jcet.pdf": "05a5efce897dcf9fe71bc5463cd2bb527370760be09ea662af8574130b125be0"
+  },
+  "elapsedMs": 478119,
+  "modelCalls": {
+    "total": 18,
+    "usageKnown": 17,
+    "usageUnknown": 1,
+    "knownTotalTokens": 100675
+  },
+  "invalidSchemaRootCause": "extraction schema unconditionally includes draftIndex even when localDrafts is empty (drafts=0); model populated draftIndex from texts index, failing schemaValidate (!!localDrafts[row.draftIndex]) in whole unisem p66, sections unisem p66 call 1, and sections jcet p55 call 3.",
+  "results": [
+    {
+      "evidenceId": "ev:k02.blind.1",
+      "arm": "whole",
+      "file": "unisem.pdf",
+      "page": 66,
+      "elapsedMs": 118039,
+      "calls": [
+        {
+          "index": 0,
+          "blocks": 14,
+          "error": "INVALID_SCHEMA"
+        }
+      ],
+      "proposalsCount": 0,
+      "candidatesCount": 0,
+      "stage": {
+        "evidenceId": "ev:k02.blind.1",
+        "eligibleDrafts": 0,
+        "proposed": 0,
+        "expanded": 0,
+        "anchored": 0,
+        "supported": 0,
+        "bindingRefusals": {}
+      },
+      "proposals": [],
+      "candidates": []
+    },
+    {
+      "evidenceId": "ev:k02.blind.2",
+      "arm": "whole",
+      "file": "jcet.pdf",
+      "page": 55,
+      "elapsedMs": 100080,
+      "calls": [
+        {
+          "index": 0,
+          "blocks": 22,
+          "error": "DEADLINE_EXCEEDED"
+        }
+      ],
+      "proposalsCount": 0,
+      "candidatesCount": 0,
+      "stage": {
+        "evidenceId": "ev:k02.blind.2",
+        "eligibleDrafts": 0,
+        "proposed": 0,
+        "expanded": 0,
+        "anchored": 0,
+        "supported": 0,
+        "bindingRefusals": {}
+      },
+      "proposals": [],
+      "candidates": []
+    },
+    {
+      "evidenceId": "ev:k02.blind.3",
+      "arm": "sections",
+      "file": "unisem.pdf",
+      "page": 66,
+      "elapsedMs": 157251,
+      "calls": [
+        {
+          "index": 0,
+          "blocks": 8,
+          "count": 8
+        },
+        {
+          "index": 1,
+          "blocks": 4,
+          "error": "INVALID_SCHEMA"
+        },
+        {
+          "index": 2,
+          "blocks": 2,
+          "count": 0
+        }
+      ],
+      "proposalsCount": 8,
+      "candidatesCount": 2,
+      "stage": {
+        "evidenceId": "ev:k02.blind.3",
+        "eligibleDrafts": 0,
+        "proposed": 8,
+        "expanded": 8,
+        "anchored": 2,
+        "supported": 2,
+        "bindingRefusals": {
+          "business_scope": 4,
+          "missing_qualification": 2
+        }
+      },
+      "proposals": [
+        {
+          "category": "reported_practice",
+          "actor": "Unisem",
+          "action": "relentlessly pursues",
+          "object": "operational excellence",
+          "modality": "actual",
+          "quote": "Unisem relentlessly pursues operational excellence, invests in continuous process improvement, manages operational risks, and reduces operational interruptions.",
+          "period": ""
+        },
+        {
+          "category": "reported_practice",
+          "actor": "Unisem",
+          "action": "invests in",
+          "object": "continuous process improvement",
+          "modality": "actual",
+          "quote": "Unisem relentlessly pursues operational excellence, invests in continuous process improvement, manages operational risks, and reduces operational interruptions.",
+          "period": ""
+        },
+        {
+          "category": "reported_practice",
+          "actor": "Unisem",
+          "action": "manages",
+          "object": "operational risks",
+          "modality": "actual",
+          "quote": "Unisem relentlessly pursues operational excellence, invests in continuous process improvement, manages operational risks, and reduces operational interruptions.",
+          "period": ""
+        },
+        {
+          "category": "reported_practice",
+          "actor": "Unisem",
+          "action": "reduces",
+          "object": "operational interruptions",
+          "modality": "actual",
+          "quote": "Unisem relentlessly pursues operational excellence, invests in continuous process improvement, manages operational risks, and reduces operational interruptions.",
+          "period": ""
+        },
+        {
+          "category": "reported_practice",
+          "actor": "Unisem",
+          "action": "regularly review",
+          "object": "our cost management strategies",
+          "modality": "actual",
+          "qualification": "to maintain price competitiveness",
+          "quote": "We also regularly review our cost management strategies to maintain price competitiveness.",
+          "period": ""
+        },
+        {
+          "category": "reported_practice",
+          "actor": "Unisem",
+          "action": "continue to focus on",
+          "object": "driving utilisation at Chengdu Phase 3 Building and the Gopeng Plant, increasing process qualification and our order books",
+          "modality": "actual",
+          "quote": "We continue to focus on driving utilisation at Chengdu Phase 3 Building and the Gopeng Plant, increasing process qualification and our order books.",
+          "period": ""
+        },
+        {
+          "category": "operation_event",
+          "actor": "Unisem",
+          "action": "are executing",
+          "object": "a gradual production shift from the Simpang Pulai Plant to the more efficient Gopeng facility",
+          "modality": "actual",
+          "qualification": "supported by continuing process qualifications",
+          "quote": "Supported by continuing process qualifications, we are executing a gradual production shift from the Simpang Pulai Plant to the more efficient Gopeng facility.",
+          "period": ""
+        },
+        {
+          "category": "technical_capability",
+          "actor": "Unisem",
+          "action": "installed",
+          "object": "PV power generation systems",
+          "modality": "actual",
+          "qualification": "installed at Gopeng Plant; mainly generate the renewable energy consumed by the Group",
+          "quote": "PV power generation systems installed at Gopeng Plant",
+          "period": ""
+        }
+      ],
+      "candidates": [
+        {
+          "id": "claim:factory.7e8d0bf344de149c8b6704c78720b3a2bbe2ae0ea1ca14613f441d3ffbe99284",
+          "statements": [
+            "Unisem invests in continuous process improvement"
+          ],
+          "scope": {
+            "reportedTime": null,
+            "enterpriseId": "ent:factory.66d58299e7353ff6eb85ca42f682bf14fe1687c6658b0a3a271a77e83f7a031f"
+          },
+          "anchors": [
+            {
+              "evidenceId": "ev:k02.blind.3",
+              "locator": {
+                "kind": "pdf",
+                "page": 66
+              },
+              "quote": "Unisem relentlessly pursues operational excellence, invests in continuous process improvement, manages operational risks, and reduces operational interruptions.",
+              "rawHash": "sha256:c35acb05fd2787f107e57d5a8614db2579944ce2227987208eb70558bbfa0516",
+              "scopeAnchor": {
+                "issuerText": "Unisem",
+                "quote": "    FC                                                                                       Unisem provides semiconductor assembly\n               Mainly equity and funds generated from investments and operations,\n               complemented with credit facilities.                                             and test services and offers turnkey\n•    RM1,759 million cost of sales and operating expenses                                       solutions and an integrated suite of\n•    Available cash and cash equivalent of RM239 million and unutilised credit banking             packaging and test services.\n     facilities of RM451 million\n•    Total shareholders’ equity of RM2.1 billion",
+                "line": "Unisem provides semiconductor assembly",
+                "fromColumn": 93,
+                "page": 54,
+                "id": "operating-profile-p54",
+                "kind": "operating-profile",
+                "locator": {
+                  "kind": "pdf",
+                  "page": 54
+                }
+              },
+              "textHash": "sha256:83bf6489e592e132e15b4f100dbbfdc4352176f675ecf94d5ba75b495bd0dc38",
+              "boxCentipoints": [
+                4535,
+                21788,
+                37985,
+                24820
+              ]
+            }
+          ],
+          "humanReviewRequired": false,
+          "causalClaim": false
+        },
+        {
+          "id": "claim:factory.b8cf1dc67b2ede355357bb34ebaba013b0c7156b32ab13c091f6d170568a01bd",
+          "statements": [
+            "Unisem continue to focus on driving utilisation at Chengdu Phase 3 Building and the Gopeng Plant, increasing process qualification and our order books"
+          ],
+          "scope": {
+            "reportedTime": null,
+            "enterpriseId": "ent:factory.66d58299e7353ff6eb85ca42f682bf14fe1687c6658b0a3a271a77e83f7a031f"
+          },
+          "anchors": [
+            {
+              "evidenceId": "ev:k02.blind.3",
+              "locator": {
+                "kind": "pdf",
+                "page": 66
+              },
+              "quote": "We continue to focus on driving utilisation at Chengdu Phase 3 Building and the Gopeng Plant, increasing process qualification and our order books.",
+              "rawHash": "sha256:c35acb05fd2787f107e57d5a8614db2579944ce2227987208eb70558bbfa0516",
+              "scopeAnchor": {
+                "issuerText": "Unisem",
+                "quote": "    FC                                                                                       Unisem provides semiconductor assembly\n               Mainly equity and funds generated from investments and operations,\n               complemented with credit facilities.                                             and test services and offers turnkey\n•    RM1,759 million cost of sales and operating expenses                                       solutions and an integrated suite of\n•    Available cash and cash equivalent of RM239 million and unutilised credit banking             packaging and test services.\n     facilities of RM451 million\n•    Total shareholders’ equity of RM2.1 billion",
+                "line": "Unisem provides semiconductor assembly",
+                "fromColumn": 93,
+                "page": 54,
+                "id": "operating-profile-p54",
+                "kind": "operating-profile",
+                "locator": {
+                  "kind": "pdf",
+                  "page": 54
+                }
+              },
+              "textHash": "sha256:3d45da0571f8e1fa62458944df31fc746ea423220a948a5a51f5faefb172dc6e",
+              "boxCentipoints": [
+                4534,
+                25988,
+                37984,
+                31119
+              ],
+              "attribution": {
+                "issuerText": "Unisem",
+                "quote": "    FC                                                                                       Unisem provides semiconductor assembly\n               Mainly equity and funds generated from investments and operations,\n               complemented with credit facilities.                                             and test services and offers turnkey\n•    RM1,759 million cost of sales and operating expenses                                       solutions and an integrated suite of\n•    Available cash and cash equivalent of RM239 million and unutilised credit banking             packaging and test services.\n     facilities of RM451 million\n•    Total shareholders’ equity of RM2.1 billion",
+                "line": "Unisem provides semiconductor assembly",
+                "fromColumn": 93,
+                "page": 54,
+                "id": "operating-profile-p54",
+                "kind": "operating-profile",
+                "locator": {
+                  "kind": "pdf",
+                  "page": 54
+                }
+              }
+            }
+          ],
+          "humanReviewRequired": false,
+          "causalClaim": false
+        }
+      ]
+    },
+    {
+      "evidenceId": "ev:k02.blind.4",
+      "arm": "sections",
+      "file": "jcet.pdf",
+      "page": 55,
+      "elapsedMs": 377973,
+      "calls": [
+        {
+          "index": 0,
+          "blocks": 5,
+          "count": 6
+        },
+        {
+          "index": 1,
+          "blocks": 2,
+          "count": 5
+        },
+        {
+          "index": 2,
+          "blocks": 6,
+          "count": 5
+        },
+        {
+          "index": 3,
+          "blocks": 5,
+          "error": "INVALID_SCHEMA"
+        },
+        {
+          "index": 4,
+          "blocks": 4,
+          "count": 4
+        }
+      ],
+      "proposalsCount": 20,
+      "candidatesCount": 1,
+      "stage": {
+        "evidenceId": "ev:k02.blind.4",
+        "eligibleDrafts": 0,
+        "proposed": 20,
+        "expanded": 20,
+        "anchored": 3,
+        "supported": 1,
+        "bindingRefusals": {
+          "missing_qualification": 7,
+          "attribution": 1,
+          "business_scope": 8,
+          "quote_not_reopened": 1
+        }
+      },
+      "proposals": [
+        {
+          "category": "reported_practice",
+          "actor": "JCET",
+          "action": "has established",
+          "object": "a technology evaluation system",
+          "modality": "actual",
+          "qualification": "led by the Expert Committee, the Technical Marketing Department, and the Patent Department, with a focus on three core areas: product engineering, process engineering, and equipment engineering",
+          "quote": "JCET has established a technology evaluation system led by the Expert Committee, the Technical Marketing Department, and the\nPatent Department, with a focus on three core areas: product engineering, process engineering, and equipment engineering.",
+          "period": ""
+        },
+        {
+          "category": "reported_practice",
+          "actor": "JCET Group",
+          "action": "works to collect",
+          "object": "information on globally advanced technologies within the industry",
+          "modality": "actual",
+          "qualification": "by staying informed on the latest domestic and international research fields, participating in industry exhibitions, and tracking new patent developments",
+          "quote": "The\nCompany works to collect information on globally advanced technologies within the industry by staying informed on the latest\ndomestic and international research fields, participating in industry exhibitions, and tracking new patent developments so as to\nevaluate the gap between its current technical capabilities and international benchmarks.",
+          "period": ""
+        },
+        {
+          "category": "role_activity",
+          "actor": "The Patent Department",
+          "action": "monitors",
+          "object": "information concerning patents",
+          "modality": "actual",
+          "qualification": "monthly",
+          "quote": "The Patent Department monitors\ninformation concerning patents monthly and conducts quarterly analysis over updates on patent application and authorization,\ngeographic distribution, and technology layout according to the actual situation of the Company.",
+          "period": ""
+        },
+        {
+          "category": "role_activity",
+          "actor": "The Patent Department",
+          "action": "conducts",
+          "object": "quarterly analysis over updates on patent application and authorization,\ngeographic distribution, and technology layout",
+          "modality": "actual",
+          "qualification": "according to the actual situation of the Company",
+          "quote": "The Patent Department monitors\ninformation concerning patents monthly and conducts quarterly analysis over updates on patent application and authorization,\ngeographic distribution, and technology layout according to the actual situation of the Company.",
+          "period": ""
+        },
+        {
+          "category": "role_activity",
+          "actor": "The Patent Department",
+          "action": "aligns",
+          "object": "R&D efforts with market trends",
+          "modality": "actual",
+          "qualification": "considering the need for advanced packaging and testing technologies in multiple sectors such as consumer electronics, automotive electronics, industrial control, cloud computing, and data centers",
+          "quote": "Based on monitoring and analysis\nresults, the department aligns R&D efforts with market trends, considering the need for advanced packaging and testing technologies\nin multiple sectors such as consumer electronics, automotive electronics, industrial control, cloud computing, and data centers.",
+          "period": ""
+        },
+        {
+          "category": "reported_practice",
+          "actor": "JCET Group",
+          "action": "undertake",
+          "object": "introduction evaluation of new products",
+          "modality": "actual",
+          "qualification": "following the APQP process",
+          "quote": "Additionally, we undertake introduction evaluation of new products, following the APQP process, to reinforce R&D quality control, and\naccelerate the realization of innovative products.",
+          "period": ""
+        },
+        {
+          "category": "reported_practice",
+          "actor": "JCET",
+          "action": "continues to strengthen the recruitment",
+          "object": "high-end scientific and technological talent",
+          "modality": "actual",
+          "quote": "JCET continues to strengthen the recruitment of high-end scientific and technological talent",
+          "period": ""
+        },
+        {
+          "category": "reported_practice",
+          "actor": "JCET",
+          "action": "improving",
+          "object": "management mechanisms",
+          "modality": "actual",
+          "qualification": "that support their long-term development",
+          "quote": "JCET continues to strengthen the recruitment of high-end scientific and technological talent, while improving management\nmechanisms that support their long-term development.",
+          "period": ""
+        },
+        {
+          "category": "reported_practice",
+          "actor": "The Company",
+          "action": "steadily advances",
+          "object": "long-term incentive programs for core personnel",
+          "modality": "actual",
+          "quote": "The Company steadily advances long-term incentive programs for core\npersonnel",
+          "period": ""
+        },
+        {
+          "category": "reported_practice",
+          "actor": "The Company",
+          "action": "regularly organizes",
+          "object": "training and exchange activities across various R&D functions",
+          "modality": "actual",
+          "quote": "The Company steadily advances long-term incentive programs for core\npersonnel and regularly organizes training and exchange activities across various R&D functions.",
+          "period": ""
+        },
+        {
+          "category": "reported_practice",
+          "actor": "JCET",
+          "action": "has built",
+          "object": "a global R&D and technical expert team",
+          "modality": "actual",
+          "quote": "JCET has built\na global R&D and technical expert team distinguished by strong professional competence, extensive industry experience, and a high\nlevel of innovation capability.",
+          "period": ""
+        },
+        {
+          "category": "operation_event",
+          "actor": "JCET",
+          "action": "has established",
+          "object": "two major R&D centers in China and the Republic of Korea",
+          "modality": "actual",
+          "quote": "JCET has established two major R&D centers in China and the Republic of Korea.",
+          "period": ""
+        },
+        {
+          "category": "operation_event",
+          "actor": "JCET Group",
+          "action": "has built",
+          "object": "a comprehensive R&D structure",
+          "modality": "actual",
+          "quote": "Leveraging national and provincial-level innovation\nplatforms, the Company has built a comprehensive R&D structure comprising one national engineering laboratory for high-density\nintegrated circuit packaging technology (the first of its kind in China), one postdoctoral research workstation, and three national-level\ninnovation platforms, including a state-certified enterprise technology center and a CNAS-accredited testing laboratory.",
+          "period": "",
+          "qualification": "comprising one national engineering laboratory for high-density integrated circuit packaging technology (the first of its kind in China), one postdoctoral research workstation, and three national-level innovation platforms, including a state-certified enterprise technology center and a CNAS-accredited testing laboratory; leveraging national and provincial-level innovation platforms"
+        },
+        {
+          "category": "reported_practice",
+          "actor": "JCET",
+          "action": "continues to transform",
+          "object": "its technological achievements into new quality productive forces",
+          "modality": "actual",
+          "quote": "JCET continues to transform its technological achievements into new quality productive forces,\ncontributing consistently to the high-quality development of the industry.",
+          "period": ""
+        },
+        {
+          "category": "role_activity",
+          "actor": "the platform",
+          "action": "conducts",
+          "object": "research on market trends and technological developments",
+          "modality": "actual",
+          "quote": "Guided by the principle of \"rooted in engineering and industrial needs,\nand oriented toward industrial applications,\" the platform conducts in-\ndepth research on market trends and technological developments.",
+          "period": "",
+          "qualification": "in-depth; guided by the principle of \"rooted in engineering and industrial needs, and oriented toward industrial applications\""
+        },
+        {
+          "category": "role_activity",
+          "actor": "the platform",
+          "action": "carries out",
+          "object": "extensive studies on common key technologies and application-related challenges across the sector",
+          "modality": "actual",
+          "quote": "It targets the upgrading needs of China's integrated circuit industry and carries out extensive studies on common key technologies and application-related challenges across the sector.",
+          "period": "",
+          "qualification": "targets the upgrading needs of China's integrated circuit industry"
+        },
+        {
+          "category": "technical_capability",
+          "actor": "JCET",
+          "action": "is dedicated to the development of",
+          "object": "flip chip\nJiangsu Provincial Department packaging technologies",
+          "modality": "actual",
+          "quote": "Led by JCET, this engineering R&D platform for integrated circuit\npackaging and testing is dedicated to the development of flip chip\nJiangsu Provincial Department packaging technologies, encompassing engineering research, pilot testing,\nof Science and Technology, and integrated technical services.",
+          "period": "",
+          "qualification": "保留 is dedicated to 限定；quote 按原文连续复制，含同页侧栏穿插文字（Jiangsu Provincial Department / of Science and Technology）"
+        },
+        {
+          "category": "role_activity",
+          "actor": "The platform",
+          "action": "plays a key role in",
+          "object": "promoting the transformation and diffusion of technological achievements",
+          "modality": "actual",
+          "quote": "The platform also plays a key role in\nand Department of Finance of promoting the transformation and diffusion of technological achievements,",
+          "period": "",
+          "qualification": "主体为同一文本块前文明确的 engineering R&D platform for integrated circuit packaging and testing；quote 含侧栏穿插文字 and Department of Finance of"
+        },
+        {
+          "category": "reported_practice",
+          "actor": "This platform",
+          "action": "adopts",
+          "object": "scientific technology and management approaches pursuant to the General Requirements for the Competence of Testing and Calibration Laboratories (ISO/IEC 17025:2005)",
+          "modality": "actual",
+          "quote": "This platform adopts scientific technology and management approaches\npursuant to the General Requirements for the Competence of Testing and\nCalibration Laboratories (ISO/IEC 17025:2005), to conduct testing related to\nreliability and failure analysis for our products.",
+          "period": "",
+          "qualification": "ISO/IEC 17025:2005 为标准编号，非时点，period 留空"
+        },
+        {
+          "category": "technical_capability",
+          "actor": "This platform",
+          "action": "conduct",
+          "object": "testing related to\nreliability and failure analysis for our products",
+          "modality": "actual",
+          "quote": "to conduct testing related to\nreliability and failure analysis for our products.",
+          "period": "",
+          "qualification": "为实验室依据 ISO/IEC 17025:2005 开展的可靠性与失效分析测试作业描述"
+        }
+      ],
+      "candidates": [
+        {
+          "id": "claim:factory.22bbf7afba49a992012833c1a99d49d78a3fc8b269451118482adf061f6fd530",
+          "statements": [
+            "The Patent Department aligns R&D efforts with market trends (considering the need for advanced packaging and testing technologies in multiple sectors such as consumer electronics, automotive electronics, industrial control, cloud computing, and data centers)"
+          ],
+          "scope": {
+            "reportedTime": null,
+            "enterpriseId": "ent:factory.d8150b2f5fb61a47e560746d7a8d22e377ef57aa9bf5db3700d043616c503879"
+          },
+          "anchors": [
+            {
+              "evidenceId": "ev:k02.blind.4",
+              "locator": {
+                "kind": "pdf",
+                "page": 55
+              },
+              "quote": "Based on monitoring and analysis\nresults, the department aligns R&D efforts with market trends, considering the need for advanced packaging and testing technologies\nin multiple sectors such as consumer electronics, automotive electronics, industrial control, cloud computing, and data centers.",
+              "rawHash": "sha256:05a5efce897dcf9fe71bc5463cd2bb527370760be09ea662af8574130b125be0",
+              "scopeAnchor": {
+                "locator": {
+                  "kind": "pdf",
+                  "page": 55
+                },
+                "quote": "Based on monitoring and analysis\nresults, the department aligns R&D efforts with market trends, considering the need for advanced packaging and testing technologies\nin multiple sectors such as consumer electronics, automotive electronics, industrial control, cloud computing, and data centers."
+              },
+              "textHash": "sha256:eea5acd02ee78b1862326149507d295f8732071084e9d51ed1e0ea54899bb1b9",
+              "boxCentipoints": [
+                7087,
+                10259,
+                52459,
+                22120
+              ],
+              "attribution": {
+                "locator": {
+                  "kind": "pdf",
+                  "page": 55
+                },
+                "boxCentipoints": [
+                  7087,
+                  10259,
+                  52459,
+                  22120
+                ],
+                "text": "JCET has established a technology evaluation system led by the Expert Committee, the Technical Marketing Department, and the\nPatent Department, with a focus on three core areas: product engineering, process engineering, and equipment engineering. The\nCompany works to collect information on globally advanced technologies within the industry by staying informed on the latest\ndomestic and international research fields, participating in industry exhibitions, and tracking new patent developments so as to\nevaluate the gap between its current technical capabilities and international benchmarks. In addition, the Company builds and\nmaintains strategic partnerships with leading battery manufacturers worldwide to keep up with technology trends in the market.\nThese insights gathered support the formulation of technology strategies as references and basis. The Patent Department monitors\ninformation concerning patents monthly and conducts quarterly analysis over updates on patent application and authorization,\ngeographic distribution, and technology layout according to the actual situation of the Company. Based on monitoring and analysis\nresults, the department aligns R&D efforts with market trends, considering the need for advanced packaging and testing technologies\nin multiple sectors such as consumer electronics, automotive electronics, industrial control, cloud computing, and data centers.\nAdditionally, we undertake introduction evaluation of new products, following the APQP process, to reinforce R&D quality control, and\naccelerate the realization of innovative products.",
+                "textHash": "sha256:eea5acd02ee78b1862326149507d295f8732071084e9d51ed1e0ea54899bb1b9",
+                "quote": "insights gathered support the formulation of technology strategies as references and basis. The Patent Department monitors information concerning patents monthly and conducts quarterly analysis over updates on patent application and authorization, geographic distribution, and technology layout according to the actual situation of the Company.",
+                "kind": "same_block_antecedent"
+              }
+            }
+          ],
+          "humanReviewRequired": false,
+          "causalClaim": false
+        }
+      ]
+    }
+  ]
+}

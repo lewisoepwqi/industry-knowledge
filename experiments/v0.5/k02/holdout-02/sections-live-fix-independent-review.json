@@ -1,0 +1,186 @@
+{
+  "sealedOutputSha256": "b160dea40e6f6e2e5b9b64d457edb2ddaf592eed68374b42e1861fcc56c578c6",
+  "goldSha256": "c62d159546423d9694220260cda85add62d627bbfa4cd43e30fa64caf3228925",
+  "summary": {
+    "unisem.pdf": {
+      "page": 66,
+      "goldTotal": 26,
+      "proposalsCount": 16,
+      "proposalsSupportedBySource": 16,
+      "uniqueGoldCoveredByProposals": 10,
+      "candidatesCount": 6,
+      "candidatesCorrectFact": 6,
+      "uniqueGoldMatchedByCandidates": 5,
+      "seriousErrors": 0
+    },
+    "jcet.pdf": {
+      "page": 55,
+      "goldTotal": 21,
+      "proposalsCount": 24,
+      "proposalsSupportedBySource": 24,
+      "uniqueGoldCoveredByProposals": 18,
+      "candidatesCount": 0,
+      "candidatesCorrectFact": 0,
+      "uniqueGoldMatchedByCandidates": 0,
+      "seriousErrors": 0,
+      "note": "verify阶段出现DEADLINE_EXCEEDED，未产出最终candidates。"
+    }
+  },
+  "candidateDecisions": [
+    {
+      "candidateRef": [
+        "unisem.pdf",
+        66,
+        "claim:factory.911a85a21a9735fdeff816113b37586f78330da35577f7560d6b44279b33d565"
+      ],
+      "goldRef": [
+        "unisem.pdf",
+        "a:66:A02"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "事实陈述、主体归属（Unisem）、复核成本管理策略以维持价格竞争力的关系、第66页原句引文复开以及第54页运营口径范围锚定均准确，与a:66:A02唯一匹配。"
+    },
+    {
+      "candidateRef": [
+        "unisem.pdf",
+        66,
+        "claim:factory.fc8d01bcceda971aaac7e08e3f8f823e7892a1288773396fadb7565b1efc99f3"
+      ],
+      "goldRef": null,
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "本身事实为真且第66页引文与第54页主体范围锚定有效，但仅抽取了‘increasing process qualification’，遗漏了a:66:A03中提升成都三期与Gopeng工厂利用率及增加订单的核心关系与场址范围，故不计入goldRef。"
+    },
+    {
+      "candidateRef": [
+        "unisem.pdf",
+        66,
+        "claim:factory.a7eb5d7b6c46e597d1e79ba52219c4899a65fd4aa7e14e2fe04ef6da92b8a38d"
+      ],
+      "goldRef": [
+        "unisem.pdf",
+        "a:66:A10"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "准确陈述在持续工序认证支持下将生产从Simpang Pulai工厂逐步转移至更高效率的Gopeng工厂，主体、关系、第66页原句引文及第54页主体范围锚定均正确，与a:66:A10唯一匹配。"
+    },
+    {
+      "candidateRef": [
+        "unisem.pdf",
+        66,
+        "claim:factory.91383e6b18102879dda5563bdd374fda15b49433bb0f3b64610d01fcc29e7651"
+      ],
+      "goldRef": [
+        "unisem.pdf",
+        "a:66:A14"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "准确陈述Gopeng工厂与成都三期配备先进自动化技术（保留原文拼写tehcnologies），第66页引文及第74页两处新建工厂范围锚定准确，与a:66:A14唯一匹配。"
+    },
+    {
+      "candidateRef": [
+        "unisem.pdf",
+        66,
+        "claim:factory.33d845ecdf3ac2446e327ceddba5f10978cfa2f2246a86fc0b360d0081455242"
+      ],
+      "goldRef": [
+        "unisem.pdf",
+        "a:66:A15"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "准确陈述Gopeng工厂与成都三期设计考虑高效工艺布局，第66页引文及第74页两处新建工厂范围锚定准确，与a:66:A15唯一匹配。"
+    },
+    {
+      "candidateRef": [
+        "unisem.pdf",
+        66,
+        "claim:factory.e64131258b672da2a7ff59eae811486a0e3531d08a974f13170df7f9d0e854d3"
+      ],
+      "goldRef": [
+        "unisem.pdf",
+        "b:66:A18"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "准确陈述集团视情况通过集团风险管理流程评估和管理所列中长期运营效率风险因素，第66页双句引文复开及第54页集团范围锚定准确，与b:66:A18唯一匹配。"
+    }
+  ],
+  "proposalSummary": {
+    "unisem.pdf": {
+      "page": 66,
+      "proposalsSupportedBySource": 16,
+      "uniqueGoldCoveredByProposals": 10,
+      "coveredGoldRefs": [
+        "a:66:A01",
+        "a:66:A02",
+        "b:66:A03",
+        "a:66:A09",
+        "a:66:A10",
+        "a:66:A14",
+        "a:66:A15",
+        "a:66:A17",
+        "b:66:A18",
+        "a:66:A18"
+      ]
+    },
+    "jcet.pdf": {
+      "page": 55,
+      "proposalsSupportedBySource": 24,
+      "uniqueGoldCoveredByProposals": 18,
+      "coveredGoldRefs": [
+        "b:55:A01",
+        "b:55:A02",
+        "b:55:A03",
+        "b:55:A06",
+        "b:55:A07",
+        "b:55:A08",
+        "b:55:A09",
+        "b:55:A13",
+        "b:55:A14",
+        "a:55:A14",
+        "b:55:A17",
+        "b:55:A19",
+        "b:55:A20",
+        "a:55:A22",
+        "a:55:A23",
+        "b:55:A24",
+        "b:55:A25",
+        "b:55:A26"
+      ]
+    }
+  }
+}

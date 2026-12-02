@@ -1,0 +1,36 @@
+{
+  "status": "adjudicated_candidate_needs_signoff",
+  "candidate_path": "/tmp/ik-k02-holdout-03-review.O7xC4M/gold-candidate.json",
+  "candidate_sha256": "3208389f63f517af10603865aaa39e4561f1d8021970931f3b7800549810f27e",
+  "sample_sha256": "ce02db1f6a87abf74f85c7e0e4af1e248b6d952a5ea72bb0ee470d936caabd1e",
+  "source_documents": 8,
+  "sampled_pages": 17,
+  "labels_before_reconciliation": 552,
+  "groups": 316,
+  "outcomes": {
+    "include": 268,
+    "background": 40,
+    "unresolved": 1,
+    "invalid": 7
+  },
+  "compiled_pages": 0,
+  "inputs": {
+    "amkor.pdf.jsonl": "a4b46cf48bccab8f98c350a5a55b4eb11b1985bebc85b276a52c68f485d5c595",
+    "besi.pdf.jsonl": "511f51e8be6a34fb845cd62125a8f3bf18e237ebb92af89d0f806d266082816a",
+    "chipbond.pdf.jsonl": "9a51e8095611da95220f84fc8343e7fbe7fafcd8e7da868eee25a75c670f90b2",
+    "cohu.pdf.jsonl": "43bc433387a2f216e213c3d6f18008a969823e1be8d2ae3082ff18a47efa7757",
+    "formfactor.pdf.jsonl": "74d79d03a353eab9f8c8f6f73dbb0a952ae22844c17e251c6c736ebd5398620e",
+    "kyec.pdf.jsonl": "79828530b66eaf80a936a28c4e0e072dbee2246cb3982eb3f92cec604b5349c3",
+    "technoprobe.pdf.jsonl": "880ea4e253f2e50931d418f3b0dff6b1c7a643686a2708b1438621af22831642",
+    "adjudicate-east.json": "316c996422ed29a843852cb4ebe00c797742e8f375f1a7b740e64c26ffc0f505",
+    "adjudicate-other.json": "88fa332d6fb12cce70e822b8701c13ddcacd81c06896cf653758cce7a818ff91"
+  },
+  "media_path": "/tmp/ik-k02-holdout-03-review.O7xC4M/label-media.json",
+  "media_sha256": "981373494189fa31049019d87e174d4ee5340389b5bf4a16ed05430912bf1d99",
+  "by_medium": {
+    "narrative": 115,
+    "figure": 20,
+    "table": 133
+  },
+  "minimum_recall_hits_at_existing_threshold": 215
+}

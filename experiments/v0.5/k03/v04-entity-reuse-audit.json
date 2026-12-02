@@ -1,0 +1,66 @@
+{
+  "developmentOnly": true,
+  "annotation": {
+    "fromReleaseId": "release:workspacereferencev04.r2",
+    "toReleaseId": "release:workspacereferencev04.r3",
+    "expectedReuse": [
+      {
+        "claimId": "claim:reference-v04.qipai-planning-department-2026",
+        "claimRevision": 1,
+        "role": "subject",
+        "entityId": "ent:qipai",
+        "basisRevision": 1
+      },
+      {
+        "claimId": "claim:reference-v04.qipai-planning-department-2026",
+        "claimRevision": 1,
+        "role": "object",
+        "entityId": "unit:qipai.planning",
+        "basisRevision": 1
+      }
+    ]
+  },
+  "observed": {
+    "workspaceId": "workspace:reference-v04",
+    "fromReleaseId": "release:workspacereferencev04.r2",
+    "toReleaseId": "release:workspacereferencev04.r3",
+    "correctReuse": {
+      "correct": 2,
+      "total": 2
+    },
+    "falseReuse": {
+      "incorrect": 0,
+      "total": 2
+    },
+    "correct": [
+      {
+        "claimId": "claim:reference-v04.qipai-planning-department-2026",
+        "claimRevision": 1,
+        "role": "subject",
+        "entityId": "ent:qipai",
+        "basisRevision": 1,
+        "revision": 1
+      },
+      {
+        "claimId": "claim:reference-v04.qipai-planning-department-2026",
+        "claimRevision": 1,
+        "role": "object",
+        "entityId": "unit:qipai.planning",
+        "basisRevision": 1,
+        "revision": 1
+      }
+    ],
+    "incorrect": [],
+    "missed": []
+  },
+  "crossCompanyNegative": {
+    "correctReuse": {
+      "correct": 1,
+      "total": 2
+    },
+    "falseReuse": {
+      "incorrect": 1,
+      "total": 2
+    }
+  }
+}

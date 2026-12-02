@@ -1,0 +1,51 @@
+{
+  "developmentOnly": true,
+  "sourceRun": "/tmp/ik-v05-k02-blind.OhurDU",
+  "modelCalls": 0,
+  "results": [
+    {
+      "file": "globetronics.pdf",
+      "page": 23,
+      "before": [
+        "claim:factory.bf549eeb2e2932f87b3654b90af00f70d89d49e1e86748854db93333a831a9c6"
+      ],
+      "after": [],
+      "humanReviewRequired": [],
+      "stages": [
+        {
+          "evidenceId": "ev:k02.blind.1",
+          "proposed": 6,
+          "anchored": 0,
+          "supported": 0
+        }
+      ]
+    },
+    {
+      "file": "jcet.pdf",
+      "page": 55,
+      "before": [
+        "claim:factory.0397ea30784688d9b9e2567b996a6a901f5326742fb9354672cc6d43328793b0",
+        "claim:factory.224a32a9b47da8bf90258c4f4dfed9fa0058760ac1daf05b12ccbb9dc8ca0dc9",
+        "claim:factory.857c84de78a07c95de47c8493c9c7850879b8583da58ba9f3ac9cbf510822381",
+        "claim:factory.818506d26c90781e6477216985f82cfdceac12c86552f8a8ef625c3f43e07cc1",
+        "claim:factory.d14ee4a9318a134030009e283fd319cc4491fc20c74af8e7767f65a402b6cf0e"
+      ],
+      "after": [
+        "claim:factory.224a32a9b47da8bf90258c4f4dfed9fa0058760ac1daf05b12ccbb9dc8ca0dc9",
+        "claim:factory.857c84de78a07c95de47c8493c9c7850879b8583da58ba9f3ac9cbf510822381",
+        "claim:factory.818506d26c90781e6477216985f82cfdceac12c86552f8a8ef625c3f43e07cc1"
+      ],
+      "humanReviewRequired": [
+        "claim:factory.818506d26c90781e6477216985f82cfdceac12c86552f8a8ef625c3f43e07cc1"
+      ],
+      "stages": [
+        {
+          "evidenceId": "ev:k02.blind.2",
+          "proposed": 10,
+          "anchored": 3,
+          "supported": 3
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "developmentOnly": true,
+  "liveRun": "/tmp/ik-v05-k02-blind.J2VVv3",
+  "model": {
+    "provider": "ali-bailian",
+    "model": "deepseek-v4.1-flash-1017"
+  },
+  "elapsedMs": 170071,
+  "compiledSha256": "fa203375d48920e0a227ebcfab7728af2ff772ef54215a46eb407da99179fb7f",
+  "summaries": [
+    {
+      "file": "unisem.pdf",
+      "page": 152,
+      "liveCandidateCount": 13,
+      "modelStageError": {
+        "code": "DEADLINE_EXCEEDED"
+      },
+      "correctedCandidates": 13,
+      "sourceQuotesReopenedAfterCorrections": 43,
+      "humanReviewFlagged": 3
+    },
+    {
+      "file": "utac.pdf",
+      "page": 70,
+      "liveCandidateCount": 9,
+      "modelStageError": null,
+      "correctedCandidates": 9,
+      "sourceQuotesReopenedAfterCorrections": 27,
+      "humanReviewFlagged": 2
+    }
+  ],
+  "matchedLabelsAfterCorrections": 22,
+  "seriousErrors": 0,
+  "independentReview": "reported-panels-independent-review.json",
+  "partialVerifierReplay": {
+    "developmentOnly": true,
+    "controlledCompilerError": "DEADLINE_EXCEEDED",
+    "deterministicCandidates": 13,
+    "independentVerifierInvoked": true,
+    "decisions": 13,
+    "controlledVerifierOutcomes": "insufficient",
+    "cacheReused": true,
+    "newReleases": 0
+  }
+}

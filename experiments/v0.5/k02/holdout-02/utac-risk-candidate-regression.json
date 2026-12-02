@@ -1,0 +1,23 @@
+{
+  "developmentOnly": true,
+  "file": "utac.pdf",
+  "physicalPage": 40,
+  "run": "/tmp/ik-v05-k02-blind.YNHGIS",
+  "automaticEvidencePages": [
+    40,
+    37,
+    8
+  ],
+  "compiledSha256": "9ce411a4d0afb1c05e816167dba94ab5b2f05c3646e56eff87bf7319cc1a68e1",
+  "elapsedMs": 158893,
+  "model": {
+    "provider": "ali-bailian",
+    "model": "deepseek-v4.1-flash-1017"
+  },
+  "candidateCount": 6,
+  "verifiedExactAnchors": 18,
+  "directIndependentReview": "utac-risk-independent-review.json",
+  "matchedLabels": 6,
+  "pageLabels": 8,
+  "seriousErrors": 0
+}

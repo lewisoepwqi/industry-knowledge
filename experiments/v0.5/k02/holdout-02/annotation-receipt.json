@@ -1,0 +1,39 @@
+{
+  "a": {
+    "pages": 22,
+    "facts": 225,
+    "statuses": {
+      "事实": 225,
+      "无目标事实": 8
+    },
+    "sha256": "8681b137f1a190d67dfe7970873c1981c02ea293f47f2f29ccbd033caba4f5a4",
+    "per_document": {
+      "unisem.pdf": 39,
+      "utac.pdf": 49,
+      "globetronics.pdf": 27,
+      "hana.pdf": 24,
+      "shinko.pdf": 11,
+      "jcet.pdf": 71,
+      "tonghsing.pdf": 4
+    }
+  },
+  "b": {
+    "pages": 22,
+    "facts": 237,
+    "statuses": {
+      "事实": 237,
+      "无目标事实": 5
+    },
+    "sha256": "c8c84f833c061f2c8917d1e022a07563894fb6064f31efb49911e60d5fc6bcb2",
+    "per_document": {
+      "unisem.pdf": 43,
+      "utac.pdf": 47,
+      "inari.pdf": 4,
+      "globetronics.pdf": 31,
+      "hana.pdf": 24,
+      "shinko.pdf": 12,
+      "jcet.pdf": 73,
+      "tonghsing.pdf": 3
+    }
+  }
+}

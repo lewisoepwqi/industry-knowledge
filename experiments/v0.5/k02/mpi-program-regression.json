@@ -1,0 +1,12 @@
+{
+  "compiledSha256": "9d9e08c5e35f8cf8bf70be3d1796d3aaee2f124bba87599a01da8940a36b25e0",
+  "goldCandidateSha256": "eb052ff91147396bcf0456921160eb02848bd63f6f5d0711d37817945635e05b",
+  "sourcePage": 37,
+  "candidates": 47,
+  "structuralCandidatesReopened": 47,
+  "goldLabels": 47,
+  "matchedStructuredFacts": 47,
+  "unmatchedGold": [],
+  "normative": 12,
+  "modelStageError": null
+}

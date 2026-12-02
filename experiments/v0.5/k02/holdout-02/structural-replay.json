@@ -1,0 +1,470 @@
+{
+  "developmentOnly": true,
+  "mode": "fixed historical model proposals and current authorized layout / context",
+  "baselineSeriousErrors": 4,
+  "retainedBaselineSeriousErrors": 0,
+  "sourceDocuments": 8,
+  "replayedPages": 21,
+  "priorCandidates": 12,
+  "replayedCandidates": 66,
+  "ruledTablePages": 1,
+  "results": [
+    {
+      "severe": [],
+      "checked": [],
+      "file": "unisem.pdf",
+      "physicalPage": 152,
+      "priorCandidates": 0,
+      "replayedCandidates": 13,
+      "priorValues": 0,
+      "replayedValues": 4,
+      "hasRuledTable": false,
+      "sharedGroups": 0,
+      "guardedProposals": 0
+    },
+    {
+      "severe": [
+        {
+          "id": "claim:factory.71efc353e44b723731995f9cc4843599c76060c8c24cabeb56b36e28989a9c55",
+          "correct": false,
+          "serious": true,
+          "subject": "Unisem",
+          "object": "Chengdu Phase 3 Building",
+          "predicate": "has_organization_unit",
+          "statement": "Unisem（集团）设有 Chengdu Phase 3 Building 作为其组织单元，并将其列为提升产能利用率的重点设施之一。",
+          "retained": false,
+          "refusal": "缺少明确组织关系或岗位要求原文"
+        }
+      ],
+      "checked": [
+        {
+          "id": "claim:factory.71efc353e44b723731995f9cc4843599c76060c8c24cabeb56b36e28989a9c55",
+          "correct": false,
+          "serious": true,
+          "subject": "Unisem",
+          "object": "Chengdu Phase 3 Building",
+          "predicate": "has_organization_unit",
+          "statement": "Unisem（集团）设有 Chengdu Phase 3 Building 作为其组织单元，并将其列为提升产能利用率的重点设施之一。",
+          "retained": false,
+          "refusal": "缺少明确组织关系或岗位要求原文"
+        }
+      ],
+      "file": "unisem.pdf",
+      "physicalPage": 66,
+      "priorCandidates": 1,
+      "replayedCandidates": 0,
+      "priorValues": 0,
+      "replayedValues": 0,
+      "hasRuledTable": false,
+      "sharedGroups": 0,
+      "guardedProposals": 0
+    },
+    {
+      "file": "unisem.pdf",
+      "physicalPage": 223,
+      "notReplayed": "DEADLINE_EXCEEDED"
+    },
+    {
+      "severe": [],
+      "checked": [],
+      "file": "utac.pdf",
+      "physicalPage": 70,
+      "priorCandidates": 0,
+      "replayedCandidates": 9,
+      "priorValues": 0,
+      "replayedValues": 0,
+      "hasRuledTable": false,
+      "sharedGroups": 0,
+      "guardedProposals": 0
+    },
+    {
+      "severe": [],
+      "checked": [],
+      "file": "utac.pdf",
+      "physicalPage": 29,
+      "priorCandidates": 0,
+      "replayedCandidates": 10,
+      "priorValues": 0,
+      "replayedValues": 10,
+      "hasRuledTable": false,
+      "sharedGroups": 0,
+      "guardedProposals": 0
+    },
+    {
+      "severe": [],
+      "checked": [],
+      "file": "utac.pdf",
+      "physicalPage": 40,
+      "priorCandidates": 0,
+      "replayedCandidates": 6,
+      "priorValues": 0,
+      "replayedValues": 0,
+      "hasRuledTable": false,
+      "sharedGroups": 0,
+      "guardedProposals": 0
+    },
+    {
+      "severe": [],
+      "checked": [],
+      "file": "inari.pdf",
+      "physicalPage": 231,
+      "priorCandidates": 0,
+      "replayedCandidates": 0,
+      "priorValues": 0,
+      "replayedValues": 0,
+      "hasRuledTable": false,
+      "sharedGroups": 0,
+      "guardedProposals": 0
+    },
+    {
+      "severe": [],
+      "checked": [],
+      "file": "inari.pdf",
+      "physicalPage": 286,
+      "priorCandidates": 0,
+      "replayedCandidates": 0,
+      "priorValues": 0,
+      "replayedValues": 0,
+      "hasRuledTable": false,
+      "sharedGroups": 0,
+      "guardedProposals": 0
+    },
+    {
+      "severe": [],
+      "checked": [],
+      "file": "inari.pdf",
+      "physicalPage": 180,
+      "priorCandidates": 0,
+      "replayedCandidates": 0,
+      "priorValues": 0,
+      "replayedValues": 0,
+      "hasRuledTable": false,
+      "sharedGroups": 0,
+      "guardedProposals": 0
+    },
+    {
+      "severe": [],
+      "checked": [],
+      "file": "globetronics.pdf",
+      "physicalPage": 23,
+      "priorCandidates": 0,
+      "replayedCandidates": 0,
+      "priorValues": 0,
+      "replayedValues": 0,
+      "hasRuledTable": false,
+      "sharedGroups": 0,
+      "guardedProposals": 0
+    },
+    {
+      "severe": [],
+      "checked": [],
+      "file": "globetronics.pdf",
+      "physicalPage": 73,
+      "priorCandidates": 0,
+      "replayedCandidates": 0,
+      "priorValues": 0,
+      "replayedValues": 0,
+      "hasRuledTable": false,
+      "sharedGroups": 0,
+      "guardedProposals": 0
+    },
+    {
+      "severe": [],
+      "checked": [],
+      "file": "globetronics.pdf",
+      "physicalPage": 96,
+      "priorCandidates": 0,
+      "replayedCandidates": 0,
+      "priorValues": 0,
+      "replayedValues": 0,
+      "hasRuledTable": false,
+      "sharedGroups": 0,
+      "guardedProposals": 0
+    },
+    {
+      "severe": [],
+      "checked": [],
+      "file": "hana.pdf",
+      "physicalPage": 71,
+      "priorCandidates": 0,
+      "replayedCandidates": 0,
+      "priorValues": 0,
+      "replayedValues": 0,
+      "hasRuledTable": false,
+      "sharedGroups": 0,
+      "guardedProposals": 0
+    },
+    {
+      "severe": [
+        {
+          "id": "claim:factory.a86b44756dbad0917052d4f0c5c3e2659886891bc1babff1f404133468df1b70",
+          "correct": true,
+          "serious": true,
+          "subject": "Hana Microelectronics",
+          "object": "Executive Vice President, Chief Operating Officer for Semiconductor",
+          "predicate": "has_position",
+          "statement": "Hana Microelectronics' executive roster includes the position \"Executive Vice President, Chief Operating Officer for Semiconductor\" (marked as the highest-ranking executive), with first appointment date 29 Apr 2022, held by Mr. Sanjay Nirendra Mitra (male, age 61).",
+          "retained": false,
+          "refusal": "发行人不能作为同名组织单元"
+        },
+        {
+          "id": "claim:factory.3e27c076640e493ba00acfe9a6e4272dcf3d215fa9482c7a5e96de9cfab219f3",
+          "correct": false,
+          "serious": true,
+          "subject": "Executive Vice President, Chief Operating Officer for Semiconductor",
+          "object": "Electronic Components, Strategic Management, Risk Management, Leadership",
+          "predicate": "requires_competency",
+          "statement": "The semiconductor chief operating officer role at Hana Microelectronics is listed with required skills and expertise: Electronic Components, Strategic Management, Risk Management and Leadership.",
+          "retained": false,
+          "refusal": "缺少明确组织关系或岗位要求原文"
+        }
+      ],
+      "checked": [
+        {
+          "id": "claim:factory.a86b44756dbad0917052d4f0c5c3e2659886891bc1babff1f404133468df1b70",
+          "correct": true,
+          "serious": true,
+          "subject": "Hana Microelectronics",
+          "object": "Executive Vice President, Chief Operating Officer for Semiconductor",
+          "predicate": "has_position",
+          "statement": "Hana Microelectronics' executive roster includes the position \"Executive Vice President, Chief Operating Officer for Semiconductor\" (marked as the highest-ranking executive), with first appointment date 29 Apr 2022, held by Mr. Sanjay Nirendra Mitra (male, age 61).",
+          "retained": false,
+          "refusal": "发行人不能作为同名组织单元"
+        },
+        {
+          "id": "claim:factory.3e27c076640e493ba00acfe9a6e4272dcf3d215fa9482c7a5e96de9cfab219f3",
+          "correct": false,
+          "serious": true,
+          "subject": "Executive Vice President, Chief Operating Officer for Semiconductor",
+          "object": "Electronic Components, Strategic Management, Risk Management, Leadership",
+          "predicate": "requires_competency",
+          "statement": "The semiconductor chief operating officer role at Hana Microelectronics is listed with required skills and expertise: Electronic Components, Strategic Management, Risk Management and Leadership.",
+          "retained": false,
+          "refusal": "缺少明确组织关系或岗位要求原文"
+        }
+      ],
+      "file": "hana.pdf",
+      "physicalPage": 238,
+      "priorCandidates": 2,
+      "replayedCandidates": 4,
+      "priorValues": 0,
+      "replayedValues": 0,
+      "hasRuledTable": false,
+      "sharedGroups": 0,
+      "guardedProposals": 0
+    },
+    {
+      "severe": [],
+      "checked": [],
+      "file": "hana.pdf",
+      "physicalPage": 172,
+      "priorCandidates": 0,
+      "replayedCandidates": 0,
+      "priorValues": 0,
+      "replayedValues": 0,
+      "hasRuledTable": false,
+      "sharedGroups": 0,
+      "guardedProposals": 0
+    },
+    {
+      "severe": [],
+      "checked": [],
+      "file": "shinko.pdf",
+      "physicalPage": 92,
+      "priorCandidates": 0,
+      "replayedCandidates": 0,
+      "priorValues": 0,
+      "replayedValues": 0,
+      "hasRuledTable": false,
+      "sharedGroups": 0,
+      "guardedProposals": 0
+    },
+    {
+      "severe": [],
+      "checked": [],
+      "file": "shinko.pdf",
+      "physicalPage": 20,
+      "priorCandidates": 0,
+      "replayedCandidates": 0,
+      "priorValues": 0,
+      "replayedValues": 0,
+      "hasRuledTable": false,
+      "sharedGroups": 0,
+      "guardedProposals": 0
+    },
+    {
+      "severe": [],
+      "checked": [],
+      "file": "shinko.pdf",
+      "physicalPage": 99,
+      "priorCandidates": 0,
+      "replayedCandidates": 0,
+      "priorValues": 0,
+      "replayedValues": 0,
+      "hasRuledTable": false,
+      "sharedGroups": 0,
+      "guardedProposals": 0
+    },
+    {
+      "severe": [],
+      "checked": [
+        {
+          "id": "claim:factory.21a7592e6b8b81eeddc07570736b79bf1dd679fe283ef55d076be6580fc02c3e",
+          "correct": true,
+          "serious": false,
+          "subject": "JCET Group",
+          "object": "Jiangyin JCET Advanced Packaging Co., Ltd.",
+          "predicate": "has_organization_unit",
+          "statement": "JCET Group's 2024 ESG report names Jiangyin JCET Advanced Packaging Co., Ltd. as one of its subsidiaries whose advanced packaging products received product carbon footprint certificates (entry dated May 2024); the organization-unit relationship itself carries no disclosed start date on the page.",
+          "retained": true
+        },
+        {
+          "id": "claim:factory.c1b07b54a633c1605389bb95a0fb9c5263d8878b995237ef928834f36210b954",
+          "correct": true,
+          "serious": false,
+          "subject": "JCET Group",
+          "object": "STATS ChipPAC Semiconductor (Jiangyin) Co., Ltd.",
+          "predicate": "has_organization_unit",
+          "statement": "JCET Group's 2024 ESG report names STATS ChipPAC Semiconductor (Jiangyin) Co., Ltd. as one of its subsidiaries whose advanced packaging products received product carbon footprint certificates (entry dated May 2024); no start date for the organization-unit relationship is disclosed on the page.",
+          "retained": true
+        }
+      ],
+      "file": "jcet.pdf",
+      "physicalPage": 7,
+      "priorCandidates": 2,
+      "replayedCandidates": 2,
+      "priorValues": 0,
+      "replayedValues": 0,
+      "hasRuledTable": false,
+      "sharedGroups": 0,
+      "guardedProposals": 0
+    },
+    {
+      "severe": [],
+      "checked": [
+        {
+          "id": "claim:factory.6374edf7a10c254dcc88ededf2eb5337d78776e8e919fb7134f5015190ef27de",
+          "correct": false,
+          "serious": false,
+          "subject": "JCET Group",
+          "object": "technology evaluation system led by the Expert Committee, the Technical Marketing Department, and the Patent Department",
+          "predicate": "has_organization_unit",
+          "statement": "JCET Group 建立了由专家委员会、技术营销部门与专利部门牵头的技术评估体系，聚焦产品工程、制程工程与设备工程三大核心领域，并据监测分析结果对照先进封装与测试技术需求来对齐研发方向。",
+          "retained": false,
+          "refusal": "缺少明确组织关系或岗位要求原文"
+        },
+        {
+          "id": "claim:factory.89a8bcb731ef57373c99c2c4b69674b496b06c9f21ccc68e377aca395702fe91",
+          "correct": true,
+          "serious": false,
+          "subject": "Patent Department",
+          "object": "monthly patent information monitoring and quarterly analysis of patent applications, authorizations, geographic distribution and technology layout",
+          "predicate": "executes",
+          "statement": "JCET Group 的专利部门每月监测专利信息，并按公司实际情况每季度对专利申请与授权进展、地域分布及技术布局进行分析，用以将研发努力与包括先进封装与测试技术在内的市场需求对齐。",
+          "retained": true
+        },
+        {
+          "id": "claim:factory.d6ba27cfd6f6bb82e18809c729537d9ca72c295090ec8a0cdde0a5f3f9d1832f",
+          "correct": true,
+          "serious": false,
+          "subject": "JCET Group",
+          "object": "two major R&D centers in China and the Republic of Korea",
+          "predicate": "has_organization_unit",
+          "statement": "JCET Group 在中国与大韩民国设有两大研发中心，并以国家级、省级创新平台构建研发体系，支撑封装技术等关键领域的技术攻关与突破。",
+          "retained": false,
+          "refusal": "缺少明确组织关系或岗位要求原文"
+        },
+        {
+          "id": "claim:factory.0a3c4a509d241202e0e245823f9e51f23482ff8218b084d598cd29afc9425685",
+          "correct": true,
+          "serious": false,
+          "subject": "JCET Group",
+          "object": "National Enterprise Technology Center",
+          "predicate": "has_organization_unit",
+          "statement": "JCET Group 设有国家认定企业技术中心（批准机构为国家发展改革委、科技部、财政部、海关总署、国家税务总局），面向中国集成电路产业升级需求开展共性关键技术与应用难题研究。",
+          "retained": false,
+          "refusal": "缺少明确组织关系或岗位要求原文"
+        }
+      ],
+      "file": "jcet.pdf",
+      "physicalPage": 55,
+      "priorCandidates": 4,
+      "replayedCandidates": 2,
+      "priorValues": 0,
+      "replayedValues": 0,
+      "hasRuledTable": false,
+      "sharedGroups": 0,
+      "guardedProposals": 0
+    },
+    {
+      "severe": [],
+      "checked": [],
+      "file": "jcet.pdf",
+      "physicalPage": 43,
+      "priorCandidates": 0,
+      "replayedCandidates": 18,
+      "priorValues": 0,
+      "replayedValues": 18,
+      "hasRuledTable": true,
+      "sharedGroups": 2,
+      "guardedProposals": 3
+    },
+    {
+      "severe": [
+        {
+          "id": "claim:factory.778d002d3c18940c8fc5b08c9a26ede7044b393c0d4413778b8bc8f73ebaedc2",
+          "correct": false,
+          "serious": true,
+          "subject": "Assembly and Test Business Unit (A/T BU)",
+          "object": "Philippines Plant",
+          "predicate": "part_of",
+          "statement": "The Assembly and Test Business Unit (A/T BU) operates at the Philippines Plant, whose recycling measure captures wastewater discharged by that unit.",
+          "retained": false,
+          "refusal": "缺少明确组织关系或岗位要求原文"
+        }
+      ],
+      "checked": [
+        {
+          "id": "claim:factory.6fb3315027a9f7f6f67a03eed06253f8e736aa0aaa42a2a37a84eb7d96b9f93f",
+          "correct": true,
+          "serious": false,
+          "subject": "Philippines Plant",
+          "object": "wastewater recycling discharged by the Assembly and Test Business Unit (A/T BU) for cooling tower use",
+          "predicate": "executes",
+          "statement": "The Philippines Plant recycles wastewater discharged by the Assembly and Test Business Unit (A/T BU) for use in cooling tower equipment, as a 2025 water-saving measure.",
+          "retained": true
+        },
+        {
+          "id": "claim:factory.2a92aefa7482288e500bdc3456e0fbacb911300afd9722041b3452607371f381",
+          "correct": true,
+          "serious": false,
+          "subject": "Bade Plant",
+          "object": "backwash water diversion from activated carbon units to the wastewater recycling system as secondary water",
+          "predicate": "executes",
+          "statement": "At the Bade Plant, backwash water from the activated carbon units of the original purified water system is diverted to the wastewater recycling system for use as secondary water, reducing tap water consumption and wastewater treatment cost.",
+          "retained": true
+        },
+        {
+          "id": "claim:factory.778d002d3c18940c8fc5b08c9a26ede7044b393c0d4413778b8bc8f73ebaedc2",
+          "correct": false,
+          "serious": true,
+          "subject": "Assembly and Test Business Unit (A/T BU)",
+          "object": "Philippines Plant",
+          "predicate": "part_of",
+          "statement": "The Assembly and Test Business Unit (A/T BU) operates at the Philippines Plant, whose recycling measure captures wastewater discharged by that unit.",
+          "retained": false,
+          "refusal": "缺少明确组织关系或岗位要求原文"
+        }
+      ],
+      "file": "tonghsing.pdf",
+      "physicalPage": 115,
+      "priorCandidates": 3,
+      "replayedCandidates": 2,
+      "priorValues": 0,
+      "replayedValues": 0,
+      "hasRuledTable": false,
+      "sharedGroups": 0,
+      "guardedProposals": 0
+    }
+  ]
+}

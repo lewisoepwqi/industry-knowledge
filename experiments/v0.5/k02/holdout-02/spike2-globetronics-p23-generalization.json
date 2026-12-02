@@ -1,0 +1,83 @@
+{
+  "developmentOnly": true,
+  "zeroSpecializationValidation": true,
+  "sourceRunDir": "/tmp/ik-v05-k02-blind.O99ATN",
+  "compiledOutputSha256": "bd0edb8850e7574537da7f55edbbd7a85a6eed1bf1fc7e3e74385346159b4364",
+  "elapsedMs": 278360,
+  "modelCalls": {
+    "total": 4,
+    "usageKnown": 3,
+    "usageUnknown": 1,
+    "knownTotalTokens": 23694
+  },
+  "results": [
+    {
+      "evidenceId": "ev:k02.blind.1",
+      "file": "globetronics.pdf",
+      "page": 23,
+      "elapsedMs": 278360,
+      "docProfile": {
+        "aliases": [
+          {
+            "alias": "GLOBETRONICS",
+            "page": 3,
+            "quote": "FOUNDED IN 1991 BY 2 AMBITIOUS ENTREPRENEURS, GLOBETRONICS HAS GROWN RAPIDLY OVER THE LAST 20 YEARS FROM ONE HUMBLE 20,000 SQ.FT. RENTED FACILITY TO TEN BUILDINGS COVERING MORE THAN 600,000 SQ.FT., WITH OVER 2,500 EMPLOYEES."
+          },
+          {
+            "alias": "GTRONIC",
+            "page": 3,
+            "quote": "GLOBETRONICS WAS LISTED ON THE KUALA LUMPUR STOCK EXCHANGE (KLSE 7022 GTRONIC) ON 3 NOVEMBER 1997."
+          },
+          {
+            "alias": "GLOBETRONICS TECHNOLOGY BHD.",
+            "page": 45,
+            "quote": "The Directors of GLOBETRONICS TECHNOLOGY BHD. have pleasure in submitting their report"
+          }
+        ],
+        "businessActivities": [
+          {
+            "summary": "可持续发展声明开篇以公司主语（the Group）自述行业属性：集团为高科技制造商（high-tech manufacturer），并将可持续性嵌入战略与决策。该句在所给物理页17（印刷页30–31）摘录中于“decision-”处截断，引文按原文连续保留；这是摘录中唯一含公司主语的行业/业务属性句。",
+            "page": 17,
+            "quote": "As a high-tech manufacturer, the Group remains committed to embedding sustainability into strategies and decision-"
+          },
+          {
+            "summary": "执行主席致辞的行业背景句：将截至2025年6月30日的十八个月财务期间（“FPE 2025”）描述为全球半导体行业的又一次动态转变，佐证发行人所处行业为半导体行业。注意：该句主语为财务期间/行业环境而非公司本身，仅作为行业归属的辅助证据。",
+            "page": 12,
+            "quote": "THE EIGHTEEN-MONTH FINANCIAL PERIOD ENDED 30 JUNE 2025 (“FPE 2025”) PROVED TO BE ANOTHER DYNAMIC SHIFT FOR THE GLOBAL SEMICONDUCTOR INDUSTRY."
+          }
+        ],
+        "reportingBoundaries": [
+          {
+            "scope": "董事报告界定的报告范围：Globetronics Technology Bhd. 的集团（the Group）与公司（the Company）经审计财务报表，涵盖2024年1月1日至2025年6月30日财务期间。所给摘录（含物理页4集团架构图、物理页76–77附注）正文均被截断，未出现列名子公司、厂区或地区的原文句，故 sites 为空，不作推测。",
+            "sites": [],
+            "page": 45,
+            "quote": "The Directors of GLOBETRONICS TECHNOLOGY BHD. have pleasure in submitting their report and the audited financial statements of the Group and of the Company for the financial period 1 January 2024 to 30 June 2025."
+          }
+        ]
+      },
+      "stages": [
+        {
+          "evidenceId": "ev:k02.blind.1",
+          "phase": "propose",
+          "part": 0,
+          "error": "DEADLINE_EXCEEDED"
+        },
+        {
+          "evidenceId": "ev:k02.blind.1",
+          "eligibleDrafts": 0,
+          "proposed": 12,
+          "expanded": 12,
+          "anchored": 0,
+          "supported": 0,
+          "bindingRefusals": {
+            "business_scope": 3,
+            "attribution": 8,
+            "quote_not_reopened": 1
+          }
+        }
+      ],
+      "candidatesCount": 0,
+      "candidates": []
+    }
+  ]
+}

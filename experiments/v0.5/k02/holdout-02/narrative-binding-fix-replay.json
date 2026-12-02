@@ -1,0 +1,89 @@
+{
+  "deterministicBindingReplayOnly": true,
+  "networkCalls": 0,
+  "sourceComparisonFile": "experiments/v0.5/k02/holdout-02/whole-vs-sections-comparison.json",
+  "results": [
+    {
+      "file": "unisem.pdf",
+      "page": 66,
+      "before": {
+        "proposed": 8,
+        "anchored": 2,
+        "bindingRefusals": {
+          "business_scope": 4,
+          "missing_qualification": 2
+        },
+        "goldCoveredByKeptCandidates": [
+          "a:66:A01",
+          "a:66:A03",
+          "b:66:A03"
+        ]
+      },
+      "after": {
+        "proposed": 8,
+        "anchored": 4,
+        "bindingRefusals": {
+          "business_scope": 3,
+          "missing_qualification": 1
+        },
+        "boundStatements": [
+          "Unisem invests in continuous process improvement",
+          "Unisem regularly review our cost management strategies (to maintain price competitiveness)",
+          "Unisem continue to focus on driving utilisation at Chengdu Phase 3 Building and the Gopeng Plant, increasing process qualification and our order books",
+          "Unisem are executing a gradual production shift from the Simpang Pulai Plant to the more efficient Gopeng facility (supported by continuing process qualifications)"
+        ],
+        "goldCoveredByBoundProposals": [
+          "a:66:A01",
+          "a:66:A02",
+          "a:66:A03",
+          "b:66:A03",
+          "a:66:A10"
+        ]
+      }
+    },
+    {
+      "file": "jcet.pdf",
+      "page": 55,
+      "before": {
+        "proposed": 20,
+        "anchored": 3,
+        "bindingRefusals": {
+          "missing_qualification": 7,
+          "attribution": 1,
+          "business_scope": 8,
+          "quote_not_reopened": 1
+        },
+        "goldCoveredByKeptCandidates": [
+          "b:55:A08"
+        ]
+      },
+      "after": {
+        "proposed": 20,
+        "anchored": 7,
+        "bindingRefusals": {
+          "business_scope": 6,
+          "attribution": 1,
+          "missing_qualification": 5,
+          "quote_not_reopened": 1
+        },
+        "boundStatements": [
+          "The Patent Department monitors information concerning patents (monthly)",
+          "The Patent Department conducts quarterly analysis over updates on patent application and authorization,\ngeographic distribution, and technology layout (according to the actual situation of the Company)",
+          "The Patent Department aligns R&D efforts with market trends (considering the need for advanced packaging and testing technologies in multiple sectors such as consumer electronics, automotive electronics, industrial control, cloud computing, and data centers)",
+          "JCET Group undertake introduction evaluation of new products (following the APQP process)",
+          "The Company steadily advances long-term incentive programs for core personnel",
+          "The Company regularly organizes training and exchange activities across various R&D functions",
+          "JCET Group has built a comprehensive R&D structure (comprising one national engineering laboratory for high-density integrated circuit packaging technology (the first of its kind in China), one postdoctoral research workstation, and three national-level innovation platforms, including a state-certified enterprise technology center and a CNAS-accredited testing laboratory; leveraging national and provincial-level innovation platforms)"
+        ],
+        "goldCoveredByBoundProposals": [
+          "b:55:A06",
+          "b:55:A07",
+          "b:55:A08",
+          "b:55:A09",
+          "a:55:A14",
+          "b:55:A17"
+        ]
+      }
+    }
+  ]
+}

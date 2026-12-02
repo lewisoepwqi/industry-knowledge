@@ -1,0 +1,163 @@
+{
+  "sealedOutputSha256": "2ccded9cbd9761195ec6880522de27de37ea707cf066a49f946f5cb65cb2d3f7",
+  "goldSha256": "c62d159546423d9694220260cda85add62d627bbfa4cd43e30fa64caf3228925",
+  "summary": {
+    "utac.pdf": {
+      "candidatesCount": 5,
+      "candidatesCorrectFact": 5,
+      "uniqueGoldMatchedByCandidates": 5,
+      "seriousErrors": 0
+    },
+    "jcet.pdf": {
+      "candidatesCount": 3,
+      "candidatesCorrectFact": 3,
+      "uniqueGoldMatchedByCandidates": 0,
+      "seriousErrors": 0
+    }
+  },
+  "candidateDecisions": [
+    {
+      "candidateRef": [
+        "utac.pdf",
+        29,
+        "claim:factory.2fbce13e230be7cfd03d01e13bf6d3fa42fa39179335e7048b445ef9453d750e"
+      ],
+      "goldRef": [
+        "utac.pdf",
+        "a:29:A11"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "UTAC p29 Scope 3 表格中 Scope 3 Emissions 行 2024 列披露值为 271,895，表头单位为 tCO2e；陈述、主体、关系、页码锚点及年份口径均准确，与 gold a:29:A11 一致。"
+    },
+    {
+      "candidateRef": [
+        "utac.pdf",
+        29,
+        "claim:factory.a3acf0a5ca98551c3734744564ca8715fa4e6c117f08c54e57144f2de972c141"
+      ],
+      "goldRef": [
+        "utac.pdf",
+        "a:29:A12"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "UTAC p29 Scope 3 表格中 Scope 3 Emissions 行 2025 列披露值为 313,185，表头单位为 tCO2e；陈述、主体、关系、页码锚点及年份口径均准确，与 gold a:29:A12 一致。"
+    },
+    {
+      "candidateRef": [
+        "utac.pdf",
+        29,
+        "claim:factory.3e011811c7da17da7009f8184e20a5ba6b6cbdbdb99a5a1b6537f70c5eb242da"
+      ],
+      "goldRef": [
+        "utac.pdf",
+        "a:29:A13"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "UTAC p29 Scope 3 表格中 Category 1 行 2024 列披露值为 199,475，表头单位为 tCO2e；陈述、主体、关系、页码锚点及年份口径均准确，与 gold a:29:A13 一致。"
+    },
+    {
+      "candidateRef": [
+        "utac.pdf",
+        29,
+        "claim:factory.e1b0112d9fdc0017b69c076e1a21ed58dc7967e38fd44ff156d85e28246cea80"
+      ],
+      "goldRef": [
+        "utac.pdf",
+        "a:29:A14"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "UTAC p29 Scope 3 表格中 Category 1 行 2025 列披露值为 233,225，表头单位为 tCO2e；陈述、主体、关系、页码锚点及年份口径均准确，与 gold a:29:A14 一致。"
+    },
+    {
+      "candidateRef": [
+        "utac.pdf",
+        29,
+        "claim:factory.b9777248891011006028779ce12a3ccd70b68450d66d8e7b98b205052422f282"
+      ],
+      "goldRef": [
+        "utac.pdf",
+        "a:29:A15"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "UTAC p29 Scope 3 表格中 Category 2 行 2024 列披露值为 12,403，表头单位为 tCO2e；陈述、主体、关系、页码锚点及年份口径均准确，与 gold a:29:A15 一致。"
+    },
+    {
+      "candidateRef": [
+        "jcet.pdf",
+        55,
+        "claim:factory.70f0cd819a177ed42b162ebcdafa9d49859ec6f7d30426ebd1ee27af6362fb76"
+      ],
+      "goldRef": null,
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "JCET p55 R&D Platforms 表第 2 行第 0 列确为 National Engineering Laboratory，表内事实、主体归属及页码锚点均成立；但未对应 gold 条目，goldRef 为 null。"
+    },
+    {
+      "candidateRef": [
+        "jcet.pdf",
+        55,
+        "claim:factory.8691ba107cb700eed7e9e7d5f7f85b75334b40db3ed96afedeeed219739074c8"
+      ],
+      "goldRef": null,
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "JCET p55 R&D Platforms 表第 4 行第 0 列确为 Jiangsu Provincial Engineering Technology Research Center for Integrated Circuit Packaging and Testing (JCET)，事实与锚点成立；gold 未单列仅含名称条目，goldRef 为 null。"
+    },
+    {
+      "candidateRef": [
+        "jcet.pdf",
+        55,
+        "claim:factory.2093127f02efe414bc453741e66787a381b17eb7b5fc5a9516b7076d601fa2fc"
+      ],
+      "goldRef": null,
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "JCET p55 R&D Platforms 表第 4 行 Approval Authorities 列确为 Jiangsu Provincial Department of Science and Technology, and Department of Finance of Jiangsu Province，事实、主体、关系、锚点及范围均准确；gold 未收录该行核准机构，goldRef 为 null。"
+    }
+  ]
+}

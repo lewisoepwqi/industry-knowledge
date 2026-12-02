@@ -1,0 +1,110 @@
+{
+  "workspaceId": "workspace:reference-v04",
+  "fromReleaseId": "release:workspacereferencev04.r2",
+  "toReleaseId": "release:workspacereferencev04.r3",
+  "steppedReleases": [
+    "release:workspacereferencev04.r3"
+  ],
+  "totals": {
+    "claimCountBefore": 2,
+    "claimCountAfter": 3
+  },
+  "changes": {
+    "claims": {
+      "added": [
+        {
+          "id": "claim:reference-v04.qipai-planning-department-2026",
+          "revision": 1,
+          "since_release": "release:workspacereferencev04.r3",
+          "lifecycle_status": "published"
+        }
+      ],
+      "revised": [],
+      "removed": [],
+      "lifecycle": []
+    },
+    "entities": {
+      "added": [],
+      "revised": [],
+      "removed": []
+    },
+    "evidence": {
+      "added": [
+        {
+          "kind": "evidence",
+          "id": "ev:draft:2f7bb03b66612ed10f74656fdc242636960510206218333b6682fa63ade91e86",
+          "revision": 0,
+          "state": "published",
+          "since_release": "release:workspacereferencev04.r3"
+        }
+      ],
+      "revised": [],
+      "removed": []
+    },
+    "snapshots": {
+      "added": [
+        {
+          "kind": "snapshot",
+          "id": "snap:2d8be24c-02f7-45da-9a00-4075299c85e6",
+          "revision": 0,
+          "state": "published",
+          "since_release": "release:workspacereferencev04.r3"
+        }
+      ],
+      "revised": [],
+      "removed": []
+    },
+    "bindings": {
+      "added": [
+        {
+          "kind": "binding",
+          "id": "binding:reference-v04.qipai-planning-department-2026",
+          "revision": 1,
+          "state": "published",
+          "since_release": "release:workspacereferencev04.r3"
+        }
+      ],
+      "revised": [],
+      "removed": []
+    },
+    "scopes": {
+      "added": [
+        {
+          "kind": "scope",
+          "id": "scope:reference-v04.qipai-planning-department-2026",
+          "revision": 0,
+          "state": "published",
+          "since_release": "release:workspacereferencev04.r3"
+        }
+      ],
+      "revised": [],
+      "removed": []
+    },
+    "inferences": {
+      "added": [],
+      "revised": [],
+      "removed": []
+    }
+  },
+  "reusedEntityReferences": [
+    {
+      "claimId": "claim:reference-v04.qipai-planning-department-2026",
+      "claimRevision": 1,
+      "role": "subject",
+      "entityId": "ent:qipai",
+      "basisRevision": 1,
+      "revision": 1
+    },
+    {
+      "claimId": "claim:reference-v04.qipai-planning-department-2026",
+      "claimRevision": 1,
+      "role": "object",
+      "entityId": "unit:qipai.planning",
+      "basisRevision": 1,
+      "revision": 1
+    }
+  ],
+  "supplementation": [],
+  "disputes": [],
+  "unchanged": false
+}

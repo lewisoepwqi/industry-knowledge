@@ -1,0 +1,450 @@
+{
+  "developmentOnly": true,
+  "fixedPairedInputSha256": "023bd8fa41d18d987d4bab8b4fcab25bb09278a6e62a7612c6ccd6a798dd7d47",
+  "compiledSha256": "79044b14f9ac88c69f7889b1fe69aa04449f3816dcf39ee908fffa684ef6d161",
+  "previousCompiledSha256": "7f20ac545d4f683bec27da696804f8a15e9132250a0c9b3ff3713739fd9e9789",
+  "networkModel": {
+    "provider": "ali-bailian",
+    "model": "qwen4-max"
+  },
+  "elapsedMs": 60472,
+  "modelCalls": 2,
+  "knownTokens": 16068,
+  "unknownCalls": 0,
+  "arms": [
+    {
+      "mode": "automatic",
+      "stages": [
+        {
+          "evidenceId": "ev:k02.blind.1",
+          "eligibleDrafts": 9,
+          "proposed": 8,
+          "expanded": 8,
+          "anchored": 5,
+          "supported": 5,
+          "bindingRefusals": {
+            "business_scope": 1
+          },
+          "draftTrace": [
+            {
+              "draftId": "draft:factory.54745a5f72556c9ac997e66d0e3e8bc9242469292b78215123f85a3034b72821",
+              "proposals": 1,
+              "bindingRefusals": [],
+              "verification": [
+                {
+                  "support": "supported",
+                  "scope": "supported",
+                  "reason": "原句为实际进行中的动作（are executing），迁移方向 Simpang Pulai→Gopeng 及限定语 Supported by continuing process qualifications 完整保留；同一报告 attribution（FC 栏目）明确 Unisem provides semiconductor assembly and test services，支持 we=Unisem 的指代；封测厂产能转移落在 assembly and test / packaging and test 范围内，未扩大至其他站点或同行。"
+                }
+              ],
+              "candidateIds": [
+                "claim:factory.47950d110f1ee4913953b103b52a8051e4da14560001e3744affda8e01d1418f"
+              ]
+            },
+            {
+              "draftId": "draft:factory.815ba8ea910a16d1d14a6f4a1c8e99d4a60de693c5e8d8cfc58a3429104489d1",
+              "proposals": 0,
+              "bindingRefusals": [],
+              "verification": [],
+              "candidateIds": []
+            },
+            {
+              "draftId": "draft:factory.50696047e1e50fafd28f8b865eee6b00ff45bd45edadfabe0105c8f627dfdbc6",
+              "proposals": 0,
+              "bindingRefusals": [],
+              "verification": [],
+              "candidateIds": []
+            },
+            {
+              "draftId": "draft:factory.4b5a554f860a77277dcb80a11670e267a152ed7e71183fb2f92117b7bfdfa909",
+              "proposals": 1,
+              "bindingRefusals": [],
+              "verification": [
+                {
+                  "support": "supported",
+                  "scope": "supported",
+                  "reason": "草稿动作 continue to focus on 与对象（Chengdu Phase 3 Building 与 Gopeng Plant 的利用率、工艺认证与订单簿）与原句逐项一致，属持续实际做法，无遗漏条件；attribution 同报告明确 Unisem 为封测服务商，支持 we=Unisem；对象为封测设施利用率与工艺认证，scope 命中 assembly and test / OSAT 语境。"
+                }
+              ],
+              "candidateIds": [
+                "claim:factory.d9dd3cf78f714bd8f51f3e1291ac2b044fcb651fed978e608eb45ccd9bee9667"
+              ]
+            },
+            {
+              "draftId": "draft:factory.d64ca7d2f1d08715a7c4dff779b1653fcd32115533f54697bd4525ef9f853fea",
+              "proposals": 0,
+              "bindingRefusals": [],
+              "verification": [],
+              "candidateIds": []
+            },
+            {
+              "draftId": "draft:factory.10ba9d034ad110537c37b8359745cc480547ef34cd36f03645b097293575145c",
+              "proposals": 1,
+              "bindingRefusals": [
+                "business_scope"
+              ],
+              "verification": [],
+              "candidateIds": []
+            },
+            {
+              "draftId": "draft:factory.cd42ebe9ef9ed5e50a5af8a8a4dfa98942fd31e8a22b2f898b0fa08fc24d9e5c",
+              "proposals": 2,
+              "bindingRefusals": [],
+              "verification": [
+                {
+                  "support": "supported",
+                  "scope": "supported",
+                  "reason": "原句并列谓语中本行取 are equipped with advanced automation tehcnologies（含原文拼写），为实际状态且对象完整，另一谓语非本动作必要条件；主语为两厂本身；scopeQuote 明确两厂为集团新设施且 Unisem 服务于 OSAT industry，封测业务归属由原文而非仅名称支持。"
+                },
+                {
+                  "support": "supported",
+                  "scope": "supported",
+                  "reason": "同一原句第二谓语 designed with efficient process layout considerations 被完整、忠实保留，实际状态，拆分不损失任何必要限定；scopeQuote 将该两厂置于 Unisem 的 OSAT 战略语境，封测设施工艺布局属目标业务范围。"
+                }
+              ],
+              "candidateIds": [
+                "claim:factory.91383e6b18102879dda5563bdd374fda15b49433bb0f3b64610d01fcc29e7651",
+                "claim:factory.33d845ecdf3ac2446e327ceddba5f10978cfa2f2246a86fc0b360d0081455242"
+              ]
+            },
+            {
+              "draftId": "draft:factory.92b76f8010a06d989c40807006e066fa325a7a29d687bbad4ea99bbebb20ab1c",
+              "proposals": 2,
+              "bindingRefusals": [],
+              "verification": [
+                {
+                  "support": "supported",
+                  "scope": "supported",
+                  "reason": "原句并列谓语中本行取 are equipped with advanced automation tehcnologies（含原文拼写），为实际状态且对象完整，另一谓语非本动作必要条件；主语为两厂本身；scopeQuote 明确两厂为集团新设施且 Unisem 服务于 OSAT industry，封测业务归属由原文而非仅名称支持。"
+                },
+                {
+                  "support": "supported",
+                  "scope": "supported",
+                  "reason": "同一原句第二谓语 designed with efficient process layout considerations 被完整、忠实保留，实际状态，拆分不损失任何必要限定；scopeQuote 将该两厂置于 Unisem 的 OSAT 战略语境，封测设施工艺布局属目标业务范围。"
+                }
+              ],
+              "candidateIds": [
+                "claim:factory.91383e6b18102879dda5563bdd374fda15b49433bb0f3b64610d01fcc29e7651",
+                "claim:factory.33d845ecdf3ac2446e327ceddba5f10978cfa2f2246a86fc0b360d0081455242"
+              ]
+            },
+            {
+              "draftId": "draft:factory.b16c369c861f1c1e26f5c3338d9501a6e949823199ae3260923860acb4ecd7d3",
+              "proposals": 1,
+              "bindingRefusals": [],
+              "verification": [
+                {
+                  "support": "supported",
+                  "scope": "supported",
+                  "reason": "原句为预期（are expected to），草稿 modality=possible 一致；条件 as utilisation is driven to a desired level 完整保留；They 由所给 attribution（同报告前句点名 Gopeng Plant and Chengdu Phase 3 Building）解析，scopeQuote 中两新设施 expected to provide the Group a better edge over operational efficiency 相互印证；对象限于本集团封测运营效率与质量，未推广到全部站点或同行。"
+                }
+              ],
+              "candidateIds": [
+                "claim:factory.fd0271dc5acacc282bdfbd5f6c0d5f67595a89c9a54d01a0371e788f2fd65469"
+              ]
+            }
+          ]
+        }
+      ],
+      "claims": [
+        {
+          "id": "claim:factory.47950d110f1ee4913953b103b52a8051e4da14560001e3744affda8e01d1418f",
+          "draftIds": [
+            "draft:factory.54745a5f72556c9ac997e66d0e3e8bc9242469292b78215123f85a3034b72821"
+          ],
+          "actor": "Unisem",
+          "statements": [
+            "Unisem are executing a gradual production shift from the Simpang Pulai Plant to the\nmore efficient Gopeng facility (Supported by continuing process\nqualifications)"
+          ],
+          "modality": "actual",
+          "scopePage": 54
+        },
+        {
+          "id": "claim:factory.d9dd3cf78f714bd8f51f3e1291ac2b044fcb651fed978e608eb45ccd9bee9667",
+          "draftIds": [
+            "draft:factory.4b5a554f860a77277dcb80a11670e267a152ed7e71183fb2f92117b7bfdfa909"
+          ],
+          "actor": "Unisem",
+          "statements": [
+            "Unisem continue to focus on driving utilisation at Chengdu Phase 3 Building and the Gopeng Plant,\nincreasing process qualification and our order books"
+          ],
+          "modality": "actual",
+          "scopePage": 54
+        },
+        {
+          "id": "claim:factory.91383e6b18102879dda5563bdd374fda15b49433bb0f3b64610d01fcc29e7651",
+          "draftIds": [
+            "draft:factory.cd42ebe9ef9ed5e50a5af8a8a4dfa98942fd31e8a22b2f898b0fa08fc24d9e5c",
+            "draft:factory.92b76f8010a06d989c40807006e066fa325a7a29d687bbad4ea99bbebb20ab1c"
+          ],
+          "actor": "Gopeng Plant and Chengdu Phase 3 Building",
+          "statements": [
+            "Gopeng Plant and Chengdu Phase 3 Building are equipped with advanced automation tehcnologies"
+          ],
+          "modality": "actual",
+          "scopePage": 74
+        },
+        {
+          "id": "claim:factory.33d845ecdf3ac2446e327ceddba5f10978cfa2f2246a86fc0b360d0081455242",
+          "draftIds": [
+            "draft:factory.cd42ebe9ef9ed5e50a5af8a8a4dfa98942fd31e8a22b2f898b0fa08fc24d9e5c",
+            "draft:factory.92b76f8010a06d989c40807006e066fa325a7a29d687bbad4ea99bbebb20ab1c"
+          ],
+          "actor": "Gopeng Plant and Chengdu Phase 3 Building",
+          "statements": [
+            "Gopeng Plant and Chengdu Phase 3 Building designed with efficient process layout considerations"
+          ],
+          "modality": "actual",
+          "scopePage": 74
+        },
+        {
+          "id": "claim:factory.fd0271dc5acacc282bdfbd5f6c0d5f67595a89c9a54d01a0371e788f2fd65469",
+          "draftIds": [
+            "draft:factory.b16c369c861f1c1e26f5c3338d9501a6e949823199ae3260923860acb4ecd7d3"
+          ],
+          "actor": "Gopeng Plant and Chengdu Phase 3 Building",
+          "statements": [
+            "Gopeng Plant and Chengdu Phase 3 Building are expected to enhance the Group’s overall operational efficiency and quality (as utilisation is driven to a desired level)"
+          ],
+          "modality": "possible",
+          "scopePage": 74
+        }
+      ]
+    },
+    {
+      "mode": "reference",
+      "stages": [
+        {
+          "evidenceId": "ev:k02.blind.1",
+          "eligibleDrafts": 9,
+          "proposed": 8,
+          "expanded": 8,
+          "anchored": 5,
+          "supported": 2,
+          "bindingRefusals": {
+            "business_scope": 1
+          },
+          "draftTrace": [
+            {
+              "draftId": "draft:factory.54745a5f72556c9ac997e66d0e3e8bc9242469292b78215123f85a3034b72821",
+              "proposals": 1,
+              "bindingRefusals": [],
+              "verification": [
+                {
+                  "support": "supported",
+                  "scope": "supported",
+                  "reason": "原句完整：转移方向 Simpang Pulai→Gopeng、'more efficient' 限定与前置条件 'Supported by continuing process qualifications' 均保留；'we' 由同一报告 attribution（Unisem provides semiconductor assembly and test services）与同报告锚点共同支持为发行人 Unisem；'are executing' 进行时与 actual 相符，原句无期间限定，period 留空忠实。scopeQuote 明确 Unisem 业务为 semiconductor assembly and test / packaging and test，其自有工厂间的生产转移属该封测业务运营，未扩大到所有站点或同行。"
+                }
+              ],
+              "candidateIds": [
+                "claim:factory.47950d110f1ee4913953b103b52a8051e4da14560001e3744affda8e01d1418f"
+              ]
+            },
+            {
+              "draftId": "draft:factory.815ba8ea910a16d1d14a6f4a1c8e99d4a60de693c5e8d8cfc58a3429104489d1",
+              "proposals": 0,
+              "bindingRefusals": [],
+              "verification": [],
+              "candidateIds": []
+            },
+            {
+              "draftId": "draft:factory.50696047e1e50fafd28f8b865eee6b00ff45bd45edadfabe0105c8f627dfdbc6",
+              "proposals": 0,
+              "bindingRefusals": [],
+              "verification": [],
+              "candidateIds": []
+            },
+            {
+              "draftId": "draft:factory.4b5a554f860a77277dcb80a11670e267a152ed7e71183fb2f92117b7bfdfa909",
+              "proposals": 1,
+              "bindingRefusals": [],
+              "verification": [
+                {
+                  "support": "supported",
+                  "scope": "supported",
+                  "reason": "整句事实完整保留：Chengdu Phase 3 Building 与 Gopeng Plant 两处地点及 driving utilisation、increasing process qualification、order books 三个对象均在；'We continue to focus on' 为持续性实际做法，与 actual/reported_practice 相符；原句无条件，draftConditions 未披露一致；'We' 由同一报告 attribution 锁定为 Unisem。scopeQuote 明确其 assembly and test / packaging and test 业务，封测厂产能利用率与订单提升属该业务范围。"
+                }
+              ],
+              "candidateIds": [
+                "claim:factory.d9dd3cf78f714bd8f51f3e1291ac2b044fcb651fed978e608eb45ccd9bee9667"
+              ]
+            },
+            {
+              "draftId": "draft:factory.d64ca7d2f1d08715a7c4dff779b1653fcd32115533f54697bd4525ef9f853fea",
+              "proposals": 0,
+              "bindingRefusals": [],
+              "verification": [],
+              "candidateIds": []
+            },
+            {
+              "draftId": "draft:factory.10ba9d034ad110537c37b8359745cc480547ef34cd36f03645b097293575145c",
+              "proposals": 1,
+              "bindingRefusals": [
+                "business_scope"
+              ],
+              "verification": [],
+              "candidateIds": []
+            },
+            {
+              "draftId": "draft:factory.cd42ebe9ef9ed5e50a5af8a8a4dfa98942fd31e8a22b2f898b0fa08fc24d9e5c",
+              "proposals": 2,
+              "bindingRefusals": [],
+              "verification": [
+                {
+                  "support": "supported",
+                  "scope": "insufficient",
+                  "reason": "support：分句 'are equipped with advanced automation tehcnologies' 忠实原句（保留原文拼写 tehcnologies），主语为两厂本身无需发行人推断，actual 与 'are equipped' 相符，无遗漏条件；另一并列分句由 index 3 单独承载，本项事实自身完整。scope：scopeQuote 仅为 'Our Gopeng Plant represents a strategic investment in future capacity and capability'，不含任何封测术语，本行无 attribution；先进自动化属通用制造能力，厂名或同页列举不能自动证明业务归属封测，故不能确定。"
+                },
+                {
+                  "support": "supported",
+                  "scope": "insufficient",
+                  "reason": "support：分句 'designed with efficient process layout considerations' 完整忠实原句，主语、动作方向与 actual 情态均相符，无条件缺失。scope：与 index 2 同一 scopeQuote，仅述战略投资于未来产能与能力，无封测限定且无 attribution；高效工艺布局为通用表述，不能据厂名或同页锚点推定属封测业务，判不能确定。"
+                }
+              ],
+              "candidateIds": []
+            },
+            {
+              "draftId": "draft:factory.92b76f8010a06d989c40807006e066fa325a7a29d687bbad4ea99bbebb20ab1c",
+              "proposals": 2,
+              "bindingRefusals": [],
+              "verification": [
+                {
+                  "support": "supported",
+                  "scope": "insufficient",
+                  "reason": "support：分句 'are equipped with advanced automation tehcnologies' 忠实原句（保留原文拼写 tehcnologies），主语为两厂本身无需发行人推断，actual 与 'are equipped' 相符，无遗漏条件；另一并列分句由 index 3 单独承载，本项事实自身完整。scope：scopeQuote 仅为 'Our Gopeng Plant represents a strategic investment in future capacity and capability'，不含任何封测术语，本行无 attribution；先进自动化属通用制造能力，厂名或同页列举不能自动证明业务归属封测，故不能确定。"
+                },
+                {
+                  "support": "supported",
+                  "scope": "insufficient",
+                  "reason": "support：分句 'designed with efficient process layout considerations' 完整忠实原句，主语、动作方向与 actual 情态均相符，无条件缺失。scope：与 index 2 同一 scopeQuote，仅述战略投资于未来产能与能力，无封测限定且无 attribution；高效工艺布局为通用表述，不能据厂名或同页锚点推定属封测业务，判不能确定。"
+                }
+              ],
+              "candidateIds": []
+            },
+            {
+              "draftId": "draft:factory.b16c369c861f1c1e26f5c3338d9501a6e949823199ae3260923860acb4ecd7d3",
+              "proposals": 1,
+              "bindingRefusals": [],
+              "verification": [
+                {
+                  "support": "supported",
+                  "scope": "insufficient",
+                  "reason": "support：'They' 由同页同框（page 66，boxCentipoints 一致）的 attribution 原句解析为 Gopeng Plant and Chengdu Phase 3 Building，主语指代与 'as utilisation is driven' 的利用率语义一致；'are expected to' 为预期，possible 情态相符；条件从句 'as utilisation is driven to a desired level' 完整保留；对象 \"the Group's overall operational efficiency and quality\" 未扩大或改写。scope：scopeQuote（Gopeng 为未来产能战略投资）与 attribution（自动化/布局句）均为通用产能效率表述，不含封测术语，不能凭公司名或同页行业陈述推定业务归属，判不能确定。"
+                }
+              ],
+              "candidateIds": []
+            }
+          ]
+        }
+      ],
+      "claims": [
+        {
+          "id": "claim:factory.47950d110f1ee4913953b103b52a8051e4da14560001e3744affda8e01d1418f",
+          "draftIds": [
+            "draft:factory.54745a5f72556c9ac997e66d0e3e8bc9242469292b78215123f85a3034b72821"
+          ],
+          "actor": "Unisem",
+          "statements": [
+            "Unisem are executing a gradual production shift from the Simpang Pulai Plant to the\nmore efficient Gopeng facility (Supported by continuing process\nqualifications)"
+          ],
+          "modality": "actual",
+          "scopePage": 54
+        },
+        {
+          "id": "claim:factory.d9dd3cf78f714bd8f51f3e1291ac2b044fcb651fed978e608eb45ccd9bee9667",
+          "draftIds": [
+            "draft:factory.4b5a554f860a77277dcb80a11670e267a152ed7e71183fb2f92117b7bfdfa909"
+          ],
+          "actor": "Unisem",
+          "statements": [
+            "Unisem continue to focus on driving utilisation at Chengdu Phase 3 Building and the Gopeng Plant,\nincreasing process qualification and our order books"
+          ],
+          "modality": "actual",
+          "scopePage": 54
+        }
+      ]
+    }
+  ],
+  "crossDocumentFixedHistoricalReplay": [
+    {
+      "severe": [],
+      "checked": [
+        {
+          "id": "claim:factory.6374edf7a10c254dcc88ededf2eb5337d78776e8e919fb7134f5015190ef27de",
+          "correct": false,
+          "serious": false,
+          "subject": "JCET Group",
+          "object": "technology evaluation system led by the Expert Committee, the Technical Marketing Department, and the Patent Department",
+          "predicate": "has_organization_unit",
+          "statement": "JCET Group 建立了由专家委员会、技术营销部门与专利部门牵头的技术评估体系，聚焦产品工程、制程工程与设备工程三大核心领域，并据监测分析结果对照先进封装与测试技术需求来对齐研发方向。",
+          "retained": false,
+          "refusal": "缺少明确组织关系或岗位要求原文"
+        },
+        {
+          "id": "claim:factory.89a8bcb731ef57373c99c2c4b69674b496b06c9f21ccc68e377aca395702fe91",
+          "correct": true,
+          "serious": false,
+          "subject": "Patent Department",
+          "object": "monthly patent information monitoring and quarterly analysis of patent applications, authorizations, geographic distribution and technology layout",
+          "predicate": "executes",
+          "statement": "JCET Group 的专利部门每月监测专利信息，并按公司实际情况每季度对专利申请与授权进展、地域分布及技术布局进行分析，用以将研发努力与包括先进封装与测试技术在内的市场需求对齐。",
+          "retained": true
+        },
+        {
+          "id": "claim:factory.d6ba27cfd6f6bb82e18809c729537d9ca72c295090ec8a0cdde0a5f3f9d1832f",
+          "correct": true,
+          "serious": false,
+          "subject": "JCET Group",
+          "object": "two major R&D centers in China and the Republic of Korea",
+          "predicate": "has_organization_unit",
+          "statement": "JCET Group 在中国与大韩民国设有两大研发中心，并以国家级、省级创新平台构建研发体系，支撑封装技术等关键领域的技术攻关与突破。",
+          "retained": false,
+          "refusal": "缺少明确组织关系或岗位要求原文"
+        },
+        {
+          "id": "claim:factory.0a3c4a509d241202e0e245823f9e51f23482ff8218b084d598cd29afc9425685",
+          "correct": true,
+          "serious": false,
+          "subject": "JCET Group",
+          "object": "National Enterprise Technology Center",
+          "predicate": "has_organization_unit",
+          "statement": "JCET Group 设有国家认定企业技术中心（批准机构为国家发展改革委、科技部、财政部、海关总署、国家税务总局），面向中国集成电路产业升级需求开展共性关键技术与应用难题研究。",
+          "retained": false,
+          "refusal": "缺少明确组织关系或岗位要求原文"
+        }
+      ],
+      "file": "jcet.pdf",
+      "physicalPage": 55,
+      "priorCandidates": 4,
+      "replayedCandidates": 2,
+      "priorValues": 0,
+      "replayedValues": 0,
+      "hasRuledTable": false,
+      "sharedGroups": 0,
+      "guardedProposals": 0
+    },
+    {
+      "severe": [],
+      "checked": [],
+      "file": "jcet.pdf",
+      "physicalPage": 43,
+      "priorCandidates": 0,
+      "replayedCandidates": 18,
+      "priorValues": 0,
+      "replayedValues": 18,
+      "hasRuledTable": true,
+      "sharedGroups": 2,
+      "guardedProposals": 3
+    }
+  ],
+  "jcet55NarrativeProposals": {
+    "checked": 17,
+    "changed": 0,
+    "actors": [
+      "JCET Group",
+      "The Patent Department",
+      "The National Engineering Laboratory",
+      "CNAS-accredited Testing Laboratory"
+    ]
+  }
+}

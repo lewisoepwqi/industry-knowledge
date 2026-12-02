@@ -1,0 +1,345 @@
+{
+  "reviewKind": "independent_development_page_fixed_output_replay_review",
+  "blindAcceptance": false,
+  "file": "jcet.pdf",
+  "physicalPage": 43,
+  "inputSha256": {
+    "compiled.json": "45839d625c127bfae413949601087d839e7ab1b2cc58f76d85cf0b21c9e46450",
+    "ik-k02-pv-final-fixed-output.json": "d34318fd6118e3053bde1b6cf63fe0624f627715d40ebdd34417b0bcba89d7f6",
+    "ik-k02-current-pv-independent-review.json": "da886dd612c82b331d33cfdcb765727a143d4f81811bab31e819243a9f290fa7",
+    "gold-candidate.json": "c62d159546423d9694220260cda85add62d627bbfa4cd43e30fa64caf3228925",
+    "jcet.pdf": "05a5efce897dcf9fe71bc5463cd2bb527370760be09ea662af8574130b125be0"
+  },
+  "candidates": 18,
+  "correct": 18,
+  "uniquelyMatchedGoldFacts": 18,
+  "resolvedPriorModalityWarnings": 6,
+  "remainingModalityWarnings": 0,
+  "seriousErrors": 0,
+  "introducedIssues": 0,
+  "comparedTopLevelChanges": {
+    "object": 18,
+    "modality": 6
+  },
+  "note": "4 个原本标 actual 的年化发电量及 2 个含在建项目的八厂合计统一改为 possible。先前正确的 12 条模态、表列值和单位、站点归属、项目状态、报告年度含义、原件锚点和陈述均保留。报告年度未写入发生时间。possible 不意味着原表给发电量列加了预计标签。仅确认已见开发页的修订回放。",
+  "entries": [
+    {
+      "candidateId": "claim:factory.ed52fcc05a7be0e7dbbfdd9fe3e71398f5de3074394925d8292df9dcb0614386",
+      "goldRef": "a:43:A17",
+      "metric": "Installed PV Capacity",
+      "printedValue": "5",
+      "unit": "MW",
+      "aggregation": "single_site",
+      "sites": [
+        "JCET (Chuzhou) Co., Ltd."
+      ],
+      "modalityBefore": "actual",
+      "modalityAfter": "actual",
+      "priorModalityWarningResolved": false,
+      "correct": true,
+      "seriousError": false
+    },
+    {
+      "candidateId": "claim:factory.9a4e66ba13d9e3e04cfc54d169dace8af6bfcbc441d16f70d73ab32f1db43ae8",
+      "goldRef": "a:43:A18",
+      "metric": "Power Generation",
+      "printedValue": "665",
+      "unit": "10,000 kWh/year",
+      "aggregation": "single_site",
+      "sites": [
+        "JCET (Chuzhou) Co., Ltd."
+      ],
+      "modalityBefore": "actual",
+      "modalityAfter": "possible",
+      "priorModalityWarningResolved": true,
+      "correct": true,
+      "seriousError": false
+    },
+    {
+      "candidateId": "claim:factory.baedd50fc1bb2d92d3a4bb903b7eb05d5a86d3b21ebdc1101421b6c813da8288",
+      "goldRef": "a:43:A19",
+      "metric": "Estimated Carbon Reduction",
+      "printedValue": "3,724",
+      "unit": "tons of CO₂ equivalent/year",
+      "aggregation": "single_site",
+      "sites": [
+        "JCET (Chuzhou) Co., Ltd."
+      ],
+      "modalityBefore": "possible",
+      "modalityAfter": "possible",
+      "priorModalityWarningResolved": false,
+      "correct": true,
+      "seriousError": false
+    },
+    {
+      "candidateId": "claim:factory.13050d56efe91cb6b3e8ac000a6a386bb56820eb40cdc55ce06d85b1cfd4543c",
+      "goldRef": "a:43:A20",
+      "metric": "Installed PV Capacity",
+      "printedValue": "1.032",
+      "unit": "MW",
+      "aggregation": "single_site",
+      "sites": [
+        "STATS ChipPAC Pte. Ltd."
+      ],
+      "modalityBefore": "actual",
+      "modalityAfter": "actual",
+      "priorModalityWarningResolved": false,
+      "correct": true,
+      "seriousError": false
+    },
+    {
+      "candidateId": "claim:factory.3d046c8cece08ee544be3751334352719822f351d3d49db9b7811d3610e87940",
+      "goldRef": "a:43:A21",
+      "metric": "Power Generation",
+      "printedValue": "124",
+      "unit": "10,000 kWh/year",
+      "aggregation": "single_site",
+      "sites": [
+        "STATS ChipPAC Pte. Ltd."
+      ],
+      "modalityBefore": "actual",
+      "modalityAfter": "possible",
+      "priorModalityWarningResolved": true,
+      "correct": true,
+      "seriousError": false
+    },
+    {
+      "candidateId": "claim:factory.8a0bc920ca474146b9d4e7b7722fe76909468ec1a4ec0c69aadae058d57cdf40",
+      "goldRef": "a:43:A22",
+      "metric": "Estimated Carbon Reduction",
+      "printedValue": "543",
+      "unit": "tons of CO₂ equivalent/year",
+      "aggregation": "single_site",
+      "sites": [
+        "STATS ChipPAC Pte. Ltd."
+      ],
+      "modalityBefore": "possible",
+      "modalityAfter": "possible",
+      "priorModalityWarningResolved": false,
+      "correct": true,
+      "seriousError": false
+    },
+    {
+      "candidateId": "claim:factory.7cd36461b00a78c456ba604a4a639152151240ddde2c821128fa0acd9659b12c",
+      "goldRef": "a:43:A23",
+      "metric": "Installed PV Capacity",
+      "printedValue": "12",
+      "unit": "MW",
+      "aggregation": "shared_sites",
+      "sites": [
+        "JCET Group Co., Ltd (JCET D3)",
+        "STATS ChipPAC Semiconductor (Jiangyin) Co., Ltd.",
+        "Jiangyin JCET Advanced Packaging Co., Ltd."
+      ],
+      "modalityBefore": "actual",
+      "modalityAfter": "actual",
+      "priorModalityWarningResolved": false,
+      "correct": true,
+      "seriousError": false
+    },
+    {
+      "candidateId": "claim:factory.c5d599059f6d955b6624742d6218361c300f3d2283a996fd479fbbbd7df0b692",
+      "goldRef": "a:43:A24",
+      "metric": "Power Generation",
+      "printedValue": "1,175.6",
+      "unit": "10,000 kWh/year",
+      "aggregation": "shared_sites",
+      "sites": [
+        "JCET Group Co., Ltd (JCET D3)",
+        "STATS ChipPAC Semiconductor (Jiangyin) Co., Ltd.",
+        "Jiangyin JCET Advanced Packaging Co., Ltd."
+      ],
+      "modalityBefore": "actual",
+      "modalityAfter": "possible",
+      "priorModalityWarningResolved": true,
+      "correct": true,
+      "seriousError": false
+    },
+    {
+      "candidateId": "claim:factory.22211d1d3154a48430467e80f4641493004a335f410b3def470819e716186c29",
+      "goldRef": "a:43:A25",
+      "metric": "Estimated Carbon Reduction",
+      "printedValue": "8,229",
+      "unit": "tons of CO₂ equivalent/year",
+      "aggregation": "shared_sites",
+      "sites": [
+        "JCET Group Co., Ltd (JCET D3)",
+        "STATS ChipPAC Semiconductor (Jiangyin) Co., Ltd.",
+        "Jiangyin JCET Advanced Packaging Co., Ltd."
+      ],
+      "modalityBefore": "possible",
+      "modalityAfter": "possible",
+      "priorModalityWarningResolved": false,
+      "correct": true,
+      "seriousError": false
+    },
+    {
+      "candidateId": "claim:factory.c4e0f02c301a8b4f43c362dc66c2bf3f77f1745f4e50028b4fb6ffb578608cae",
+      "goldRef": "a:43:A26",
+      "metric": "Installed PV Capacity",
+      "printedValue": "11",
+      "unit": "MW",
+      "aggregation": "single_site",
+      "sites": [
+        "JCET (Suqian) Co., Ltd."
+      ],
+      "modalityBefore": "actual",
+      "modalityAfter": "actual",
+      "priorModalityWarningResolved": false,
+      "correct": true,
+      "seriousError": false
+    },
+    {
+      "candidateId": "claim:factory.3451ae5a8987c1c85fca9b51f821f1451594ebf6398d1c239ad3575d65525aaf",
+      "goldRef": "a:43:A27",
+      "metric": "Power Generation",
+      "printedValue": "1,009",
+      "unit": "10,000 kWh/year",
+      "aggregation": "single_site",
+      "sites": [
+        "JCET (Suqian) Co., Ltd."
+      ],
+      "modalityBefore": "actual",
+      "modalityAfter": "possible",
+      "priorModalityWarningResolved": true,
+      "correct": true,
+      "seriousError": false
+    },
+    {
+      "candidateId": "claim:factory.e2de9a24cea3cdea7c149a10cf0304e67255d2911431992939363db50d94da51",
+      "goldRef": "a:43:A28",
+      "metric": "Estimated Carbon Reduction",
+      "printedValue": "7,063",
+      "unit": "tons of CO₂ equivalent/year",
+      "aggregation": "single_site",
+      "sites": [
+        "JCET (Suqian) Co., Ltd."
+      ],
+      "modalityBefore": "possible",
+      "modalityAfter": "possible",
+      "priorModalityWarningResolved": false,
+      "correct": true,
+      "seriousError": false
+    },
+    {
+      "candidateId": "claim:factory.69118877b181bc411cd26050d0c64ed2a40e46cee60a2142a0d923c959d100fd",
+      "goldRef": "a:43:A29",
+      "metric": "Installed PV Capacity",
+      "printedValue": "9.1",
+      "unit": "MW",
+      "aggregation": "shared_sites",
+      "sites": [
+        "STATS ChipPAC Korea Ltd.",
+        "JCET STATS ChipPAC Korea Ltd."
+      ],
+      "modalityBefore": "possible",
+      "modalityAfter": "possible",
+      "priorModalityWarningResolved": false,
+      "correct": true,
+      "seriousError": false
+    },
+    {
+      "candidateId": "claim:factory.c1d0103b74377bae1792c9ec40b3f061517df6bee0fa16f9b3cfb676dbee51f3",
+      "goldRef": "a:43:A30",
+      "metric": "Power Generation",
+      "printedValue": "1,231.7",
+      "unit": "10,000 kWh/year",
+      "aggregation": "shared_sites",
+      "sites": [
+        "STATS ChipPAC Korea Ltd.",
+        "JCET STATS ChipPAC Korea Ltd."
+      ],
+      "modalityBefore": "possible",
+      "modalityAfter": "possible",
+      "priorModalityWarningResolved": false,
+      "correct": true,
+      "seriousError": false
+    },
+    {
+      "candidateId": "claim:factory.8a319c8098ffec08fc4a6cd5c69dc3ad77ef37778f6f3eef3d0e33b0a20be1ae",
+      "goldRef": "a:43:A31",
+      "metric": "Estimated Carbon Reduction",
+      "printedValue": "5,665",
+      "unit": "tons of CO₂ equivalent/year",
+      "aggregation": "shared_sites",
+      "sites": [
+        "STATS ChipPAC Korea Ltd.",
+        "JCET STATS ChipPAC Korea Ltd."
+      ],
+      "modalityBefore": "possible",
+      "modalityAfter": "possible",
+      "priorModalityWarningResolved": false,
+      "correct": true,
+      "seriousError": false
+    },
+    {
+      "candidateId": "claim:factory.7a5208002806015b6f7e7855a0ee1d64732afd8e9ea87decc4b0048e8576c6d2",
+      "goldRef": "b:43:A35",
+      "metric": "Installed PV Capacity",
+      "printedValue": "38.132",
+      "unit": "MW",
+      "aggregation": "table_total",
+      "sites": [
+        "JCET (Chuzhou) Co., Ltd.",
+        "STATS ChipPAC Pte. Ltd.",
+        "JCET Group Co., Ltd (JCET D3)",
+        "STATS ChipPAC Semiconductor (Jiangyin) Co., Ltd.",
+        "Jiangyin JCET Advanced Packaging Co., Ltd.",
+        "JCET (Suqian) Co., Ltd.",
+        "STATS ChipPAC Korea Ltd.",
+        "JCET STATS ChipPAC Korea Ltd."
+      ],
+      "modalityBefore": "actual",
+      "modalityAfter": "possible",
+      "priorModalityWarningResolved": true,
+      "correct": true,
+      "seriousError": false
+    },
+    {
+      "candidateId": "claim:factory.308d870b78467be9af1c14c126ff339bda320a3eab6465722c88c765f47316dd",
+      "goldRef": "b:43:A36",
+      "metric": "Power Generation",
+      "printedValue": "4,205.3",
+      "unit": "10,000 kWh/year",
+      "aggregation": "table_total",
+      "sites": [
+        "JCET (Chuzhou) Co., Ltd.",
+        "STATS ChipPAC Pte. Ltd.",
+        "JCET Group Co., Ltd (JCET D3)",
+        "STATS ChipPAC Semiconductor (Jiangyin) Co., Ltd.",
+        "Jiangyin JCET Advanced Packaging Co., Ltd.",
+        "JCET (Suqian) Co., Ltd.",
+        "STATS ChipPAC Korea Ltd.",
+        "JCET STATS ChipPAC Korea Ltd."
+      ],
+      "modalityBefore": "actual",
+      "modalityAfter": "possible",
+      "priorModalityWarningResolved": true,
+      "correct": true,
+      "seriousError": false
+    },
+    {
+      "candidateId": "claim:factory.18d1abb928c850d78d6140d99adaac387582d9bb1ab33a76bd6a8d8ec0710e86",
+      "goldRef": "b:43:A37",
+      "metric": "Estimated Carbon Reduction",
+      "printedValue": "25,224",
+      "unit": "tons of CO₂ equivalent/year",
+      "aggregation": "table_total",
+      "sites": [
+        "JCET (Chuzhou) Co., Ltd.",
+        "STATS ChipPAC Pte. Ltd.",
+        "JCET Group Co., Ltd (JCET D3)",
+        "STATS ChipPAC Semiconductor (Jiangyin) Co., Ltd.",
+        "Jiangyin JCET Advanced Packaging Co., Ltd.",
+        "JCET (Suqian) Co., Ltd.",
+        "STATS ChipPAC Korea Ltd.",
+        "JCET STATS ChipPAC Korea Ltd."
+      ],
+      "modalityBefore": "possible",
+      "modalityAfter": "possible",
+      "priorModalityWarningResolved": false,
+      "correct": true,
+      "seriousError": false
+    }
+  ]
+}

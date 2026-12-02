@@ -1,3 +1,4 @@
+import { randomUUID } from 'node:crypto'
 // src/plugin/index.mjs — DSH 行业管理知识引擎正式插件入口
 //
 // 权威：docs/adr/0001-plugin-form-and-layering.md + docs/adr/0003-role-isolation-via-spawn-and-preset.md
@@ -11,6 +12,10 @@ import { openQueryStore, openStore } from '../core/store.mjs'
 import { createArtifactStore } from '../core/artifact-store.mjs'
 import { createImporter } from '../providers/importer.mjs'
 import { createBudgetLedger } from '../core/budget.mjs'
+import { runFactoryCompiler } from '../core/factory-compile-entry.mjs'
+import { screenFactoryPassages } from '../core/factory-screen.mjs'
+import { discoverFactoryEvidence } from '../core/factory-discovery.mjs'
+import { planFactoryRun } from '../core/factory-plan.mjs'
 import { createResearchEntry } from '../core/research-entry.mjs'
 import { createModelBudget } from '../providers/model-budget.mjs'
 import { createAgentExecutor } from '../providers/agent-executor.mjs'
@@ -43,6 +48,18 @@ export function apply(ctx, config = {}) {
 
   const modelBudget = mode === 'host' && config.research ? createModelBudget() : null
   if (modelBudget) ctx.on('llm/stream', modelBudget.stream)
+  let discoveryWeb = null
+  let attachments = null
+  if (mode === 'host' && config.research?.workflow === 'factory') {
+    ctx.inject(['attachments'], scoped => {
+      attachments = scoped.attachments
+      scoped.on('dispose', () => { attachments = null })
+    })
+    ctx.inject(['web'], scoped => {
+      discoveryWeb = scoped.web
+      scoped.on('dispose', () => { discoveryWeb = null })
+    })
+  }
   let openedStore = null
   const getDb = () => {
     if (!dbPath) throw err('WORKSPACE_NOT_CONFIGURED', '插件未配置 dbPath（只读查询需指向已初始化的 SQLite 库）')
@@ -136,12 +153,12 @@ export function apply(ctx, config = {}) {
 
   const registerIndustryKnowledge = () => registerDisposer(ctx.tools.register({
     name: 'industry_knowledge',
-    description: 'Search published industry knowledge, trace a claim, inspect gaps, import an approved source, or execute an approved research draft.',
+    description: 'Search published industry knowledge, trace a claim, inspect gaps, import an approved source, plan and discover evidence for a factory run, or execute an approved research draft.',
     parameters: {
       type: 'object',
       required: ['action'],
       properties: {
-        action: { type: 'string', enum: ['search', 'trace', 'gaps', 'import', 'research'] },
+        action: { type: 'string', enum: ['search', 'trace', 'gaps', 'import', 'research', 'plan', 'discover', 'compile'] },
         query: { type: 'string' },
         claimId: { type: 'string' },
         sourceId: { type: 'string' },
@@ -154,7 +171,7 @@ export function apply(ctx, config = {}) {
       render: (_args, value) => [{ type: 'text', text: JSON.stringify(value) }],
     },
     async execute(args, exec) {
-      if (args.action === 'research' || args.action === 'import') {
+      if (['research', 'import', 'plan', 'discover', 'compile'].includes(args.action)) {
         const pilot = config.research
         const parent = exec?.agent
         if (!pilot?.runId || !pilot.workspaceDir || !pilot.sessionId ||
@@ -175,6 +192,35 @@ export function apply(ctx, config = {}) {
           }
           const budget = createBudgetLedger({ db, workspaceId })
           const executor = createAgentExecutor({ subagents: ctx.subagents, db, workspaceId, runId: pilot.runId, budget, modelBudget })
+          if (args.action === 'compile') {
+            if (pilot.workflow !== 'factory') throw err('UNAUTHORIZED', '编译仅开放给知识工厂运行')
+            const model = pilot.visualModel
+            if (model && !attachments) throw err('PROVIDER_UNAVAILABLE', '视觉附件服务尚未就绪')
+            const visualParent = model && await ctx.agents.create({
+              sessionId: parent.id + '-ik-visual-' + randomUUID(), agentOptions: model,
+            })
+            try {
+              return await runFactoryCompiler({ workspace, executor, parent, signal: exec.signal, targetScope: pilot.compileScope,
+                groundedNarratives: pilot.groundedNarratives === true,
+                segmentedExtraction: pilot.segmentedExtraction === true,
+                visual: visualParent && { model, diagramRelations: pilot.diagramRelations === true, parent: visualParent.agent, saveImage: options => attachments.saveImage(options) } })
+            } finally {
+              await visualParent?.dispose()
+            }
+          }
+          if (args.action === 'plan' || args.action === 'discover') {
+            if (pilot.workflow !== 'factory') throw err('UNAUTHORIZED', '规划仅开放给知识工厂运行')
+            const plan = await planFactoryRun({ ...workspace, executor, parent, signal: exec.signal })
+            if (args.action === 'plan') return plan
+            return await discoverFactoryEvidence({ workspace, plan, policy: pilot.discovery, budget, signal: exec.signal,
+              screen: options => screenFactoryPassages({ ...options, executor, parent, signal: exec.signal }),
+              searchTransport: async ({ query }) => {
+                if (!discoveryWeb) throw err('PROVIDER_UNAVAILABLE', '研究搜索服务尚未就绪')
+                const result = await discoveryWeb.search({ query, maxResults: 10 }, exec.signal)
+                return result.sources.map(({ url, title }) => ({ url, title }))
+              },
+            })
+          }
           const research = createResearchEntry({ ...workspace, executor, referenceWorkflow: pilot.workflow === 'reference' })
           return await research.execute({ parent, signal: exec.signal })
         } finally {

@@ -161,28 +161,32 @@ export function createImporter({
       throw err('UNAUTHORIZED', '试点证据导入需要允许引用的公开来源')
     }
     const snapshot = importFile(source)
-    const expectedKind = snapshot.parsed.mime === 'application/pdf' ? 'pdf'
-      : snapshot.parsed.mime === 'text/html' ? 'html' : 'text'
-    const verified = verifyQuote(snapshot.parsed, locator, quote)
-    if (locator?.kind !== expectedKind || !verified.matched || snapshot.requiresVisualReview) {
-      throw err('QUOTE_UNVERIFIED', '引文与原件定位未验证')
-    }
-    const { snapshotId, rawHash, parsedHash } = snapshot
-    const locatorJson = JSON.stringify(locator)
-    const quoteHash = verified.normalizedQuoteHash
-    const existing = db.prepare(`SELECT evidence_id,status FROM evidence WHERE workspace_id=? AND research_run_id=?
-      AND snapshot_id=? AND locator_json=? AND quote_hash=? ORDER BY evidence_id LIMIT 1`)
-      .get(workspaceId, runId, snapshotId, locatorJson, quoteHash)
-    const evidenceId = existing?.evidence_id ?? 'ev:draft:' +
-      sha256(JSON.stringify([workspaceId, runId, snapshotId, locatorJson, quoteHash])).slice(7)
-    if (!existing) {
-      db.prepare(`INSERT OR IGNORE INTO evidence(evidence_id,workspace_id,snapshot_id,locator_kind,locator_json,quote_hash,
-        original_text,extraction_method,research_run_id,status,created_at) VALUES(?,?,?,?,?,?,?,?,?,?,?)`)
-        .run(evidenceId, workspaceId, snapshotId, expectedKind, locatorJson, quoteHash,
-          quote, 'text_extraction', runId, 'candidate', clock())
-    }
-    return { snapshotId, evidenceId, locator, rawHash, parsedHash, quoteHash, status: existing?.status ?? 'candidate' }
+    return recordLocatedEvidence({ db, workspaceId, runId, snapshot, locator, quote, clock })
   }
 
   return { importFile, importEvidence }
+}
+
+export function recordLocatedEvidence({ db, workspaceId, runId, snapshot, locator, quote, clock = () => new Date().toISOString() }) {
+  const expectedKind = snapshot.parsed.mime === 'application/pdf' ? 'pdf'
+    : snapshot.parsed.mime === 'text/html' ? 'html' : 'text'
+  const verified = verifyQuote(snapshot.parsed, locator, quote)
+  if (locator?.kind !== expectedKind || !verified.matched || snapshot.requiresVisualReview) {
+    throw err('QUOTE_UNVERIFIED', '引文与原件定位未验证')
+  }
+  const { snapshotId, rawHash, parsedHash } = snapshot
+  const locatorJson = JSON.stringify(locator)
+  const quoteHash = verified.normalizedQuoteHash
+  const existing = db.prepare(`SELECT evidence_id,status FROM evidence WHERE workspace_id=? AND research_run_id=?
+    AND snapshot_id=? AND locator_json=? AND quote_hash=? ORDER BY evidence_id LIMIT 1`)
+    .get(workspaceId, runId, snapshotId, locatorJson, quoteHash)
+  const evidenceId = existing?.evidence_id ?? 'ev:draft:' +
+    sha256(JSON.stringify([workspaceId, runId, snapshotId, locatorJson, quoteHash])).slice(7)
+  if (!existing) {
+    db.prepare(`INSERT OR IGNORE INTO evidence(evidence_id,workspace_id,snapshot_id,locator_kind,locator_json,quote_hash,
+      original_text,extraction_method,research_run_id,status,created_at) VALUES(?,?,?,?,?,?,?,?,?,?,?)`)
+      .run(evidenceId, workspaceId, snapshotId, expectedKind, locatorJson, quoteHash,
+        quote, 'text_extraction', runId, 'candidate', clock())
+  }
+  return { snapshotId, evidenceId, locator, rawHash, parsedHash, quoteHash, status: existing?.status ?? 'candidate' }
 }

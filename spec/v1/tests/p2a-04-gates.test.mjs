@@ -223,3 +223,17 @@ function okRest() {
     claimRevision: 2, reviewedClaimRevision: 2, closureAvailable: true,
   }
 }
+test('P01 模板按版本核验必填槽、列枚举和站点范围', () => {
+  const registry = { templates: [{ template_id: 'supplier_assessment_item', version: '1.0.0',
+    slots: { focus: { required: true, type: 'string' },
+      column: { required: true, type: 'string', enum: ['Key items', 'Performance indicators'] },
+      report_sites: { required: true, type: 'array', items: 'string', minItems: 1 } } }] }
+  const valid = { kind: 'template', template_id: 'supplier_assessment_item', template_version: '1.0.0',
+    slots: { focus: 'Ethics', column: 'Key items', report_sites: ['Carsem M'] } }
+  assert.equal(checkTemplateRegistered(valid, registry).ok, true)
+  assert.equal(checkTemplateRegistered({ ...valid, template_version: '2.0.0' }, registry).reasonCode, 'unregistered_template')
+  for (const slots of [{ ...valid.slots, column: 'Results' }, { ...valid.slots, report_sites: [] },
+    { focus: 'Ethics', column: 'Key items' }, { ...valid.slots, supplierPassed: true }]) {
+    assert.equal(checkTemplateRegistered({ ...valid, slots }, registry).reasonCode, 'invalid_template_slots')
+  }
+})

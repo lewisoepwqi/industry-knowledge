@@ -1,0 +1,379 @@
+{
+  "experiment": "UTAC physical page 29, known-source regression",
+  "pdfSha256": "52c20d0eaa4e1022c711682fce4cfdcd5a8034d9de23640734b3c0de1fd5e883",
+  "fixedPriorProposalReplay": {
+    "admitted2025Cells": 10,
+    "total2025Cells": 10,
+    "rows": [
+      {
+        "metric": "Scope 3 emissions / total",
+        "value": "313185",
+        "year": "2025",
+        "unit": "tCO2e",
+        "reopenedEvidencePages": [
+          29,
+          3,
+          8
+        ]
+      },
+      {
+        "metric": "Scope 3 emissions / Category 1",
+        "value": "233225",
+        "year": "2025",
+        "unit": "tCO2e",
+        "reopenedEvidencePages": [
+          29,
+          3,
+          8
+        ]
+      },
+      {
+        "metric": "Scope 3 emissions / Category 2",
+        "value": "18849",
+        "year": "2025",
+        "unit": "tCO2e",
+        "reopenedEvidencePages": [
+          29,
+          3,
+          8
+        ]
+      },
+      {
+        "metric": "Scope 3 emissions / Category 3 (Market-based)",
+        "value": "39846",
+        "year": "2025",
+        "unit": "tCO2e",
+        "reopenedEvidencePages": [
+          29,
+          3,
+          8
+        ]
+      },
+      {
+        "metric": "Scope 3 emissions / Category 4",
+        "value": "3333",
+        "year": "2025",
+        "unit": "tCO2e",
+        "reopenedEvidencePages": [
+          29,
+          3,
+          8
+        ]
+      },
+      {
+        "metric": "Scope 3 emissions / Category 5",
+        "value": "657",
+        "year": "2025",
+        "unit": "tCO2e",
+        "reopenedEvidencePages": [
+          29,
+          3,
+          8
+        ]
+      },
+      {
+        "metric": "Scope 3 emissions / Category 6",
+        "value": "434",
+        "year": "2025",
+        "unit": "tCO2e",
+        "reopenedEvidencePages": [
+          29,
+          3,
+          8
+        ]
+      },
+      {
+        "metric": "Scope 3 emissions / Category 7",
+        "value": "11661",
+        "year": "2025",
+        "unit": "tCO2e",
+        "reopenedEvidencePages": [
+          29,
+          3,
+          8
+        ]
+      },
+      {
+        "metric": "Scope 3 emissions / Category 8",
+        "value": "297",
+        "year": "2025",
+        "unit": "tCO2e",
+        "reopenedEvidencePages": [
+          29,
+          3,
+          8
+        ]
+      },
+      {
+        "metric": "Scope 3 emissions / Category 9",
+        "value": "4883",
+        "year": "2025",
+        "unit": "tCO2e",
+        "reopenedEvidencePages": [
+          29,
+          3,
+          8
+        ]
+      }
+    ],
+    "narrowDiscoveryQuoteReopened": true
+  },
+  "liveModelOutputReplay": {
+    "run": "/tmp/ik-v05-k02-blind.g98geK",
+    "admitted2025Cells": 10,
+    "total2025Cells": 10,
+    "rows": [
+      {
+        "metric": "Scope 3 emissions / total",
+        "value": "313185",
+        "year": "2025",
+        "unit": "tCO2e",
+        "reopenedEvidencePages": [
+          29,
+          3,
+          8
+        ]
+      },
+      {
+        "metric": "Scope 3 emissions / Category 1",
+        "value": "233225",
+        "year": "2025",
+        "unit": "tCO2e",
+        "reopenedEvidencePages": [
+          29,
+          3,
+          8
+        ]
+      },
+      {
+        "metric": "Scope 3 emissions / Category 2",
+        "value": "18849",
+        "year": "2025",
+        "unit": "tCO2e",
+        "reopenedEvidencePages": [
+          29,
+          3,
+          8
+        ]
+      },
+      {
+        "metric": "Scope 3 emissions / Category 3 (Market-based)",
+        "value": "39846",
+        "year": "2025",
+        "unit": "tCO2e",
+        "reopenedEvidencePages": [
+          29,
+          3,
+          8
+        ]
+      },
+      {
+        "metric": "Scope 3 emissions / Category 4",
+        "value": "3333",
+        "year": "2025",
+        "unit": "tCO2e",
+        "reopenedEvidencePages": [
+          29,
+          3,
+          8
+        ]
+      },
+      {
+        "metric": "Scope 3 emissions / Category 5",
+        "value": "657",
+        "year": "2025",
+        "unit": "tCO2e",
+        "reopenedEvidencePages": [
+          29,
+          3,
+          8
+        ]
+      },
+      {
+        "metric": "Scope 3 emissions / Category 6",
+        "value": "434",
+        "year": "2025",
+        "unit": "tCO2e",
+        "reopenedEvidencePages": [
+          29,
+          3,
+          8
+        ]
+      },
+      {
+        "metric": "Scope 3 emissions / Category 7",
+        "value": "11661",
+        "year": "2025",
+        "unit": "tCO2e",
+        "reopenedEvidencePages": [
+          29,
+          3,
+          8
+        ]
+      },
+      {
+        "metric": "Scope 3 emissions / Category 8",
+        "value": "297",
+        "year": "2025",
+        "unit": "tCO2e",
+        "reopenedEvidencePages": [
+          29,
+          3,
+          8
+        ]
+      },
+      {
+        "metric": "Scope 3 emissions / Category 9",
+        "value": "4883",
+        "year": "2025",
+        "unit": "tCO2e",
+        "reopenedEvidencePages": [
+          29,
+          3,
+          8
+        ]
+      }
+    ]
+  },
+  "productionEntryReplay": {
+    "authorizedSnapshot": true,
+    "narrowRowQuote": true,
+    "matchedValue": "313185",
+    "reusedArtifact": true
+  },
+  "automatedChecks": {
+    "unitAndIntegrationTestsPassed": 245,
+    "sampleChecksPassed": 110
+  },
+  "live": {
+    "run": "/tmp/ik-v05-k02-blind.by00V1",
+    "model": {
+      "provider": "ali-bailian",
+      "model": "deepseek-v4.1-flash-1017"
+    },
+    "elapsedMs": 161594,
+    "dispatches": 1,
+    "candidates": 10,
+    "admitted2025Cells": 10,
+    "total2025Cells": 10,
+    "rows": [
+      {
+        "metric": "Scope 3 emissions / total",
+        "value": "313185",
+        "year": "2025",
+        "unit": "tCO2e",
+        "reopenedEvidencePages": [
+          29,
+          3,
+          8
+        ]
+      },
+      {
+        "metric": "Scope 3 emissions / Category 1",
+        "value": "233225",
+        "year": "2025",
+        "unit": "tCO2e",
+        "reopenedEvidencePages": [
+          29,
+          3,
+          8
+        ]
+      },
+      {
+        "metric": "Scope 3 emissions / Category 2",
+        "value": "18849",
+        "year": "2025",
+        "unit": "tCO2e",
+        "reopenedEvidencePages": [
+          29,
+          3,
+          8
+        ]
+      },
+      {
+        "metric": "Scope 3 emissions / Category 3 (Market-based)",
+        "value": "39846",
+        "year": "2025",
+        "unit": "tCO2e",
+        "reopenedEvidencePages": [
+          29,
+          3,
+          8
+        ]
+      },
+      {
+        "metric": "Scope 3 emissions / Category 4",
+        "value": "3333",
+        "year": "2025",
+        "unit": "tCO2e",
+        "reopenedEvidencePages": [
+          29,
+          3,
+          8
+        ]
+      },
+      {
+        "metric": "Scope 3 emissions / Category 5",
+        "value": "657",
+        "year": "2025",
+        "unit": "tCO2e",
+        "reopenedEvidencePages": [
+          29,
+          3,
+          8
+        ]
+      },
+      {
+        "metric": "Scope 3 emissions / Category 6",
+        "value": "434",
+        "year": "2025",
+        "unit": "tCO2e",
+        "reopenedEvidencePages": [
+          29,
+          3,
+          8
+        ]
+      },
+      {
+        "metric": "Scope 3 emissions / Category 7",
+        "value": "11661",
+        "year": "2025",
+        "unit": "tCO2e",
+        "reopenedEvidencePages": [
+          29,
+          3,
+          8
+        ]
+      },
+      {
+        "metric": "Scope 3 emissions / Category 8",
+        "value": "297",
+        "year": "2025",
+        "unit": "tCO2e",
+        "reopenedEvidencePages": [
+          29,
+          3,
+          8
+        ]
+      },
+      {
+        "metric": "Scope 3 emissions / Category 9",
+        "value": "4883",
+        "year": "2025",
+        "unit": "tCO2e",
+        "reopenedEvidencePages": [
+          29,
+          3,
+          8
+        ]
+      }
+    ],
+    "compiledSha256": "5300445e9ebce37e0186fe7abfbc83a6ec322e7f6b18112b4130fc720de46ca9",
+    "experimentTimeoutMs": 170000
+  },
+  "priorAttempt": {
+    "run": "/tmp/ik-v05-k02-blind.x4drR5",
+    "experimentTimeoutMs": 100000,
+    "outcome": "DEADLINE_EXCEEDED"
+  }
+}

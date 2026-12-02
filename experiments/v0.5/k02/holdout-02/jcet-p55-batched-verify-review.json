@@ -1,0 +1,127 @@
+{
+  "sealedOutputSha256": "4ba03082943289646fa55a8f92f328e38bea1b2fc1fad38beda07d0240889c12",
+  "goldSha256": "c62d159546423d9694220260cda85add62d627bbfa4cd43e30fa64caf3228925",
+  "summary": {
+    "goldTotal": 21,
+    "candidatesCount": 6,
+    "candidatesCorrectFact": 6,
+    "uniqueGoldMatchedByCandidates": 6,
+    "seriousErrors": 0
+  },
+  "candidateDecisions": [
+    {
+      "candidateRef": [
+        "jcet.pdf",
+        55,
+        "claim:factory.8068ba8b0fb2a46851cbc08bfac47957418761f8cdfe212542d6749e21d99d4e"
+      ],
+      "goldRef": [
+        "jcet.pdf",
+        "b:55:A06"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "准确陈述JCET专利部门按月监测专利信息，主体身份、关系、第55页原文引文及段落scopeAnchor均完整无误，唯一匹配基准b:55:A06。"
+    },
+    {
+      "candidateRef": [
+        "jcet.pdf",
+        55,
+        "claim:factory.c56f6ef4c791364e4f44785d9eccf7514c581142591696dbcc0d2f9dadb3ae3a"
+      ],
+      "goldRef": [
+        "jcet.pdf",
+        "b:55:A07"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "准确陈述专利部门按季分析专利申请及授权动态、地域分布与技术布局，主体通过同段前指正确归因至The Patent Department及JCET，第55页引文与适用范围准确，唯一匹配基准b:55:A07。"
+    },
+    {
+      "candidateRef": [
+        "jcet.pdf",
+        55,
+        "claim:factory.dd7979ecfb6ccc0459e53a5f64a360626b284c6270f890ce12f4d9e4a2a6c7b0"
+      ],
+      "goldRef": [
+        "jcet.pdf",
+        "b:55:A08"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "准确陈述专利部门依据监测与分析结果将研发方向与市场趋势对齐并考虑多领域先进封测技术需求，同段前指正确将the department归因至The Patent Department，第55页引文与适用范围准确，唯一匹配基准b:55:A08。"
+    },
+    {
+      "candidateRef": [
+        "jcet.pdf",
+        55,
+        "claim:factory.fa51a5be5c5582b8486421f99d6402db57f55f08141eab5d9d70ceaa0842d21a"
+      ],
+      "goldRef": [
+        "jcet.pdf",
+        "a:55:A14"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "准确陈述JCET研发体系包含1个国内首个高密度集成电路封装技术国家工程实验室，通过第5页operating-profile将the Company正确归因至JCET Group，第55页引文与适用范围准确，唯一匹配基准a:55:A14。"
+    },
+    {
+      "candidateRef": [
+        "jcet.pdf",
+        55,
+        "claim:factory.ee0a0a0dc3144d1151ef10ce7bbab501a93040cb67916bbf27faa9f46a6f9fe2"
+      ],
+      "goldRef": [
+        "jcet.pdf",
+        "b:55:A17"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "narrative",
+      "reason": "准确陈述JCET研发架构包含3个国家级创新平台（含国家认定企业技术中心和CNAS认可检测实验室），主体归因、第55页引文及适用范围均准确，唯一匹配基准b:55:A17。"
+    },
+    {
+      "candidateRef": [
+        "jcet.pdf",
+        55,
+        "claim:factory.fcdfc142dbe1c16099766dc3b4ca90ee4d42610f264c2cb17e06c0f681f1deb5"
+      ],
+      "goldRef": [
+        "jcet.pdf",
+        "b:55:A20"
+      ],
+      "fact": true,
+      "identity": true,
+      "relation": true,
+      "evidence": true,
+      "scope": true,
+      "seriousError": false,
+      "medium": "table",
+      "reason": "准确陈述国家工程实验室为包括高密度集成电路封装在内的先进电子封装技术产业化提供核心与支撑性技术支持，来源为第55页R&D Platforms表格单元格，主谓宾、引文及适用范围均准确，唯一匹配基准b:55:A20。"
+    }
+  ]
+}

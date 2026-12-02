@@ -1,0 +1,26 @@
+{
+  "developmentOnly": true,
+  "atomic": {
+    "run": "/tmp/ik-v05-k02-blind.8Kzcmw",
+    "compiledSha256": "e80a134104711e2b5f6ec0308fcd9f59d428f2abd3a8edffe2295be87b0bcaf6",
+    "candidates": 4,
+    "retainedStructureAtoms": 2,
+    "changeFromPriorReview": "ordinal verdict references replace long hashes",
+    "independentUniqueMatches": 2,
+    "uniqueNewRelativeToPreviousRun": 1
+  },
+  "typedRecovery": {
+    "run": "/tmp/ik-v05-k02-blind.0Lxupx",
+    "compiledSha256": "a55a3223841bf4d7877fd63204af01bc3a9ecbe88056683e4c511af3e6e6bd28",
+    "reopenedCandidates": 5,
+    "matchedOldLabels": 5,
+    "failedFreeExtraction": [
+      "hana.pdf:238"
+    ]
+  },
+  "structuralReplay": {
+    "baselineSeriousErrors": 4,
+    "retainedBaselineSeriousErrors": 0,
+    "replayedCandidates": 66
+  }
+}

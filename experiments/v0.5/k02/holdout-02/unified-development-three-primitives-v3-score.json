@@ -1,0 +1,90 @@
+{
+  "batch": "k02-development-three-primitives-22page-v3",
+  "developmentOnly": true,
+  "sealedOutputSha256": "57410cee94455b73e695bc7b427b9e68420c53342a3c0c9289aa110a797efb66",
+  "goldSha256": "c62d159546423d9694220260cda85add62d627bbfa4cd43e30fa64caf3228925",
+  "totalGold": 175,
+  "totalCandidates": 91,
+  "candidatesCorrectAllDimensions": 67,
+  "uniqueGoldMatched": 61,
+  "recallRate": 0.3486,
+  "seriousErrors": 0,
+  "byMedium": {
+    "narrative": {
+      "uniqueGoldMatched": 18,
+      "goldTotal": 108
+    },
+    "table": {
+      "uniqueGoldMatched": 40,
+      "goldTotal": 64
+    },
+    "figure": {
+      "uniqueGoldMatched": 3,
+      "goldTotal": 3
+    }
+  },
+  "byFile": {
+    "jcet.pdf": {
+      "goldTotal": 62,
+      "candidatesCount": 35,
+      "uniqueGoldMatched": 22,
+      "seriousErrors": 0
+    },
+    "utac.pdf": {
+      "goldTotal": 47,
+      "candidatesCount": 28,
+      "uniqueGoldMatched": 25,
+      "seriousErrors": 0
+    },
+    "unisem.pdf": {
+      "goldTotal": 40,
+      "candidatesCount": 12,
+      "uniqueGoldMatched": 10,
+      "seriousErrors": 0
+    },
+    "globetronics.pdf": {
+      "goldTotal": 20,
+      "candidatesCount": 3,
+      "uniqueGoldMatched": 3,
+      "seriousErrors": 0
+    },
+    "hana.pdf": {
+      "goldTotal": 5,
+      "candidatesCount": 13,
+      "uniqueGoldMatched": 1,
+      "seriousErrors": 0
+    },
+    "shinko.pdf": {
+      "goldTotal": 1,
+      "candidatesCount": 0,
+      "uniqueGoldMatched": 0,
+      "seriousErrors": 0
+    },
+    "inari.pdf": {
+      "goldTotal": 0,
+      "candidatesCount": 0,
+      "uniqueGoldMatched": 0,
+      "seriousErrors": 0
+    },
+    "tonghsing.pdf": {
+      "goldTotal": 0,
+      "candidatesCount": 0,
+      "uniqueGoldMatched": 0,
+      "seriousErrors": 0
+    }
+  },
+  "comparisonVsHistory": {
+    "v1": {
+      "uniqueGoldMatched": 51,
+      "seriousErrors": 20
+    },
+    "v2": {
+      "uniqueGoldMatched": 72,
+      "seriousErrors": 8
+    },
+    "batchedBaseline": {
+      "uniqueGoldMatched": 74,
+      "seriousErrors": 0
+    }
+  }
+}

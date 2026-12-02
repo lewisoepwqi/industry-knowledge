@@ -1,0 +1,16 @@
+{
+  "developmentOnly": true,
+  "run": "/tmp/ik-v05-k02-blind.IP1DLu",
+  "compiledSha256": "83ce0ce288731178fdf43c4f0899595d7dc9e1c6b78d76103cc880948e07734f",
+  "model": {
+    "provider": "ali-bailian",
+    "model": "qwen4-max"
+  },
+  "elapsedMs": 47270,
+  "originalAndScopeReopened": true,
+  "candidates": 3,
+  "matchedOldLabels": 3,
+  "seriousErrors": 0,
+  "visualReleaseReviewRequired": true,
+  "review": "figure-scope-independent-review.json"
+}

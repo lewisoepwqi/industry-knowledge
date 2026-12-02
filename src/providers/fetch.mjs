@@ -119,7 +119,7 @@ export function createFetchProvider({
           }, timeoutMs)
         }),
       ])
-      if (resp?.status >= 300 && resp.status < 400) throw err('UNAUTHORIZED', 'HTTP redirects denied')
+      if (resp?.status >= 300 && resp.status < 400) throw err('UNAUTHORIZED', 'HTTP redirects denied', { httpStatus: resp.status })
       if (Buffer.byteLength(resp?.body ?? '') > maxBytes) throw err('RESPONSE_TOO_LARGE', 'Response exceeds configured byte limit')
     } catch (e) {
       const code = e?.code ?? 'TRANSIENT_PROVIDER_ERROR'
@@ -130,7 +130,7 @@ export function createFetchProvider({
       if (budget && ledgerId) {
         try { budget.settle({ ledgerId, actualAmount: 1, usageKnown: false }) } catch { /* ignore */ }
       }
-      throw err(code, `fetch 失败: ${e?.message ?? e}`)
+      throw err(code, `fetch 失败: ${e?.message ?? e}`, { httpStatus: e?.httpStatus })
     } finally {
       clearTimeout(timer)
     }

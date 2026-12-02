@@ -1,0 +1,60 @@
+[
+  {
+    "errors": {
+      "discover": "unsupported JSON schema: schema.properties.reason.maxLength is not a supported keyword (subset: type/oneOf/properties/required/additionalProperties/items/enum/const + annotations)"
+    },
+    "calls": [
+      {
+        "subject": "agent_invocation",
+        "status": "settled",
+        "known": 0,
+        "count": 1
+      },
+      {
+        "subject": "fetch",
+        "status": "settled",
+        "known": 1,
+        "count": 1
+      },
+      {
+        "subject": "search",
+        "status": "settled",
+        "known": 0,
+        "count": 1
+      }
+    ],
+    "modelReceipts": []
+  },
+  {
+    "errors": {
+      "discover": "unsupported JSON schema: schema.properties.reason.maxLength is not a supported keyword (subset: type/oneOf/properties/required/additionalProperties/items/enum/const + annotations)"
+    },
+    "calls": [
+      {
+        "subject": "agent_invocation",
+        "status": "settled",
+        "known": 0,
+        "count": 1
+      },
+      {
+        "subject": "fetch",
+        "status": "settled",
+        "known": 0,
+        "count": 1
+      },
+      {
+        "subject": "fetch",
+        "status": "settled",
+        "known": 1,
+        "count": 1
+      },
+      {
+        "subject": "search",
+        "status": "settled",
+        "known": 0,
+        "count": 2
+      }
+    ],
+    "modelReceipts": []
+  }
+]

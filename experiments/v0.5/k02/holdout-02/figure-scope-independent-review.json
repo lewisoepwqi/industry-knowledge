@@ -1,0 +1,79 @@
+{
+  "reviewKind": "independent_development_page_layered_diagram_review",
+  "blindAcceptance": false,
+  "inputSha256": {
+    "compiled.json": "83ce0ce288731178fdf43c4f0899595d7dc9e1c6b78d76103cc880948e07734f",
+    "gold-candidate.json": "c62d159546423d9694220260cda85add62d627bbfa4cd43e30fa64caf3228925",
+    "globetronics.pdf": "7498b84d51f5666ad64d4d90dd9d7b7e51797901a6ff2d50164c2ad487ed69a9"
+  },
+  "file": "globetronics.pdf",
+  "physicalPage": 23,
+  "figureReopenBoxPxAt72Dpi": [
+    940,
+    229,
+    1136,
+    416
+  ],
+  "scopePageBoxCentipoints": [
+    73429,
+    16669,
+    92729,
+    20509
+  ],
+  "candidateCount": 3,
+  "correctCount": 3,
+  "uniquelyMatchedOldDiagramFacts": 3,
+  "oldDiagramFactsCount": 3,
+  "oldTotalFactsOnPage": 20,
+  "seriousErrors": 0,
+  "organizationAffiliationAssertions": 0,
+  "scopeNote": "同一 INNOVATION 小节把专有封装技术开发及初创企业投资并列，并紧接概念验证中心段及相邻图。足以确立图示与封装相关创新活动的语境。候选只描述图内圈层及标签，不推断组织隶属、流程、发生日期或经营效果。",
+  "minorRationaleNote": "scopeProof.reason 中把略写的外圈描述称为逐字一致，精确标签应以图中 Partnership with External Technology (Start-ups and accelerators) 为准。候选标签及原文范围引文均正确。",
+  "entries": [
+    {
+      "candidateId": "claim:factory.fc12c93f8d1b9fcd5d8b7cd5c2e3bdf9ca334548dbb7fcf6f422cca4614a3526",
+      "goldRef": "a:23:A20",
+      "layer": "outer",
+      "label": "Partnership with External Technology (Start-ups and accelerators)",
+      "leaderLineConfirmed": true,
+      "plotReopenedAtPhysicalPage": 23,
+      "scopeAnchorReopenedAtPhysicalPage": 23,
+      "scopeRelevanceCorrect": true,
+      "organizationalAffiliationAsserted": false,
+      "correct": true,
+      "matched": true,
+      "seriousError": false,
+      "reason": "左上蓝色两行标签经蓝色折线连至深蓝外圈，括号内为 Start-ups and accelerators。"
+    },
+    {
+      "candidateId": "claim:factory.6ea1e1708320002aef7a7818416ab1acb9488a901241d2dd6f321256af9d1d4a",
+      "goldRef": "a:23:A19",
+      "layer": "middle",
+      "label": "POC Centres",
+      "leaderLineConfirmed": true,
+      "plotReopenedAtPhysicalPage": 23,
+      "scopeAnchorReopenedAtPhysicalPage": 23,
+      "scopeRelevanceCorrect": true,
+      "organizationalAffiliationAsserted": false,
+      "correct": true,
+      "matched": true,
+      "seriousError": false,
+      "reason": "右侧黄色 POC Centres 经黄色引线连至中圈。"
+    },
+    {
+      "candidateId": "claim:factory.56598775e11b50782db2bc003c5d2ec4fbf77be68a51a1af5509f059849a8d0c",
+      "goldRef": "a:23:A18",
+      "layer": "core",
+      "label": "Organic Internal Technology Expertise",
+      "leaderLineConfirmed": true,
+      "plotReopenedAtPhysicalPage": 23,
+      "scopeAnchorReopenedAtPhysicalPage": 23,
+      "scopeRelevanceCorrect": true,
+      "organizationalAffiliationAsserted": false,
+      "correct": true,
+      "matched": true,
+      "seriousError": false,
+      "reason": "底部红色标签经红色引线连至中央红色实心圆。"
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+[
+  {
+    "change": "默认规划超时",
+    "errors": [
+      "调用超时"
+    ],
+    "slots": 0,
+    "ledger": [
+      {
+        "subject": "agent_invocation",
+        "status": "settled",
+        "known": 0,
+        "count": 1
+      },
+      {
+        "subject": "llm_call",
+        "status": "settled",
+        "known": 0,
+        "count": 1
+      }
+    ],
+    "modelUsage": [
+      {
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "totalTokens": 0
+      }
+    ]
+  },
+  {
+    "change": "延长规划等待",
+    "errors": [
+      "search 失败: cannot get property \"web\" without inject"
+    ],
+    "slots": 9,
+    "ledger": [
+      {
+        "subject": "agent_invocation",
+        "status": "settled",
+        "known": 0,
+        "count": 1
+      },
+      {
+        "subject": "llm_call",
+        "status": "settled",
+        "known": 1,
+        "count": 1
+      },
+      {
+        "subject": "search",
+        "status": "settled",
+        "known": 0,
+        "count": 1
+      }
+    ],
+    "modelUsage": [
+      {
+        "inputTokens": 30,
+        "outputTokens": 8094,
+        "cacheReadTokens": 1536,
+        "totalTokens": 9660
+      }
+    ]
+  },
+  {
+    "change": "验证 DSH 依赖声明",
+    "errors": [
+      "unknown tool \"industry_knowledge\""
+    ],
+    "slots": 0,
+    "ledger": [],
+    "modelUsage": []
+  },
+  {
+    "change": "使用 factory 专属搜索依赖",
+    "errors": [],
+    "slots": 9,
+    "ledger": [
+      {
+        "subject": "agent_invocation",
+        "status": "settled",
+        "known": 0,
+        "count": 1
+      },
+      {
+        "subject": "llm_call",
+        "status": "settled",
+        "known": 1,
+        "count": 1
+      },
+      {
+        "subject": "search",
+        "status": "settled",
+        "known": 0,
+        "count": 2
+      }
+    ],
+    "modelUsage": [
+      {
+        "inputTokens": 431,
+        "outputTokens": 8944,
+        "cacheReadTokens": 1152,
+        "totalTokens": 10527
+      }
+    ]
+  }
+]

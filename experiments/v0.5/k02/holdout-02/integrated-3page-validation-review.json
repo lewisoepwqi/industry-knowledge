@@ -1,0 +1,282 @@
+{
+  "sealedOutputSha256": "542ed90fc89586853b69fa98aa67e086831ce0fa7c03c88a6d6d51f7cd568b30",
+  "goldSha256": "c62d159546423d9694220260cda85add62d627bbfa4cd43e30fa64caf3228925",
+  "summary": {
+    "totalGold": 71,
+    "totalCandidates": 44,
+    "candidatesCorrectAllDimensions": 44,
+    "uniqueGoldMatched": 35,
+    "seriousErrors": 0,
+    "byPage": {
+      "utac.pdf:29": { "goldTotal": 30, "candidatesCount": 20, "uniqueGoldMatched": 20, "seriousErrors": 0 },
+      "jcet.pdf:55": { "goldTotal": 21, "candidatesCount": 22, "uniqueGoldMatched": 13, "seriousErrors": 0 },
+      "globetronics.pdf:23": { "goldTotal": 20, "candidatesCount": 2, "uniqueGoldMatched": 2, "seriousErrors": 0 }
+    }
+  },
+  "decisions": [
+    {
+      "candidateRef": ["utac.pdf", 29, "claim:factory.2fbce13e230be7cfd03d01e13bf6d3fa42fa39179335e7048b445ef9453d750e"],
+      "goldRef": ["utac.pdf", "a:29:A11"],
+      "fact": true, "identity": true, "relation": true, "evidence": true, "scope": true, "seriousError": false, "medium": "table",
+      "reason": "第29页左栏 Scope 3 GHG emissions 表中 Scope 3 Emissions 2024 年值为 271,895 tCO2e，实体、年份、数值与单位均与原文及金标 a:29:A11 一致。"
+    },
+    {
+      "candidateRef": ["utac.pdf", 29, "claim:factory.a3acf0a5ca98551c3734744564ca8715fa4e6c117f08c54e57144f2de972c141"],
+      "goldRef": ["utac.pdf", "a:29:A12"],
+      "fact": true, "identity": true, "relation": true, "evidence": true, "scope": true, "seriousError": false, "medium": "table",
+      "reason": "第29页左栏 Scope 3 GHG emissions 表中 Scope 3 Emissions 2025 年值为 313,185 tCO2e，实体、年份、数值与单位均与原文及金标 a:29:A12 一致。"
+    },
+    {
+      "candidateRef": ["utac.pdf", 29, "claim:factory.3e011811c7da17da7009f8184e20a5ba6b6cbdbdb99a5a1b6537f70c5eb242da"],
+      "goldRef": ["utac.pdf", "a:29:A13"],
+      "fact": true, "identity": true, "relation": true, "evidence": true, "scope": true, "seriousError": false, "medium": "table",
+      "reason": "第29页左栏表中 Category 1 2024 年值为 199,475 tCO2e，单元格锚点、报告期及数值均与原文及金标 a:29:A13 一致。"
+    },
+    {
+      "candidateRef": ["utac.pdf", 29, "claim:factory.e1b0112d9fdc0017b69c076e1a21ed58dc7967e38fd44ff156d85e28246cea80"],
+      "goldRef": ["utac.pdf", "a:29:A14"],
+      "fact": true, "identity": true, "relation": true, "evidence": true, "scope": true, "seriousError": false, "medium": "table",
+      "reason": "第29页左栏表中 Category 1 2025 年值为 233,225 tCO2e，单元格锚点、报告期及数值均与原文及金标 a:29:A14 一致。"
+    },
+    {
+      "candidateRef": ["utac.pdf", 29, "claim:factory.b9777248891011006028779ce12a3ccd70b68450d66d8e7b98b205052422f282"],
+      "goldRef": ["utac.pdf", "a:29:A15"],
+      "fact": true, "identity": true, "relation": true, "evidence": true, "scope": true, "seriousError": false, "medium": "table",
+      "reason": "第29页左栏表中 Category 2 2024 年值为 12,403 tCO2e，单元格锚点、报告期及数值均与原文及金标 a:29:A15 一致。"
+    },
+    {
+      "candidateRef": ["utac.pdf", 29, "claim:factory.edd0e98b4370671b9a93ae3abd524292e2c6184f20086ebb18930b1825a6e3ad"],
+      "goldRef": ["utac.pdf", "a:29:A16"],
+      "fact": true, "identity": true, "relation": true, "evidence": true, "scope": true, "seriousError": false, "medium": "table",
+      "reason": "第29页左栏表中 Category 2 2025 年值为 18,849 tCO2e，单元格锚点、报告期及数值均与原文及金标 a:29:A16 一致。"
+    },
+    {
+      "candidateRef": ["utac.pdf", 29, "claim:factory.2cdc63d4486bc1f7d35eb2e39c3605a39dfc95a87ed570cb86b4bee86ef0d226"],
+      "goldRef": ["utac.pdf", "a:29:A17"],
+      "fact": true, "identity": true, "relation": true, "evidence": true, "scope": true, "seriousError": false, "medium": "table",
+      "reason": "第29页左栏表中 Category 3 (Market-based) 2024 年值为 38,211 tCO2e，保留了市场法口径，与原文及金标 a:29:A17 一致。"
+    },
+    {
+      "candidateRef": ["utac.pdf", 29, "claim:factory.c46e2aec624e0e75f5b745911307cb71f9a8bc611063cacf7411b7da702e4120"],
+      "goldRef": ["utac.pdf", "a:29:A18"],
+      "fact": true, "identity": true, "relation": true, "evidence": true, "scope": true, "seriousError": false, "medium": "table",
+      "reason": "第29页左栏表中 Category 3 (Market-based) 2025 年值为 39,846 tCO2e，保留了市场法口径，与原文及金标 a:29:A18 一致。"
+    },
+    {
+      "candidateRef": ["utac.pdf", 29, "claim:factory.62503dab24dd1f0e4e7090e0226e02cb333565f604b4a83ae9937949bccc585d"],
+      "goldRef": ["utac.pdf", "a:29:A19"],
+      "fact": true, "identity": true, "relation": true, "evidence": true, "scope": true, "seriousError": false, "medium": "table",
+      "reason": "第29页左栏表中 Category 4 2024 年值为 3,001 tCO2e，单元格锚点、报告期及数值均与原文及金标 a:29:A19 一致。"
+    },
+    {
+      "candidateRef": ["utac.pdf", 29, "claim:factory.68924cd013af10dc0c3577612894af7aade09997ccff4eb9da6446e507a28084"],
+      "goldRef": ["utac.pdf", "a:29:A20"],
+      "fact": true, "identity": true, "relation": true, "evidence": true, "scope": true, "seriousError": false, "medium": "table",
+      "reason": "第29页左栏表中 Category 4 2025 年值为 3,333 tCO2e，单元格锚点、报告期及数值均与原文及金标 a:29:A20 一致。"
+    },
+    {
+      "candidateRef": ["utac.pdf", 29, "claim:factory.98ad018f13e8581f4eaf01a6afc469da6656a9194ec0b71f62fe3551ade14eeb"],
+      "goldRef": ["utac.pdf", "a:29:A21"],
+      "fact": true, "identity": true, "relation": true, "evidence": true, "scope": true, "seriousError": false, "medium": "table",
+      "reason": "第29页左栏表中 Category 5 2024 年值为 801 tCO2e，单元格锚点、报告期及数值均与原文及金标 a:29:A21 一致。"
+    },
+    {
+      "candidateRef": ["utac.pdf", 29, "claim:factory.cd85028b35559e159f1580bfe01658a373b7fcc3bb79af3bd2578706c526f512"],
+      "goldRef": ["utac.pdf", "a:29:A22"],
+      "fact": true, "identity": true, "relation": true, "evidence": true, "scope": true, "seriousError": false, "medium": "table",
+      "reason": "第29页左栏表中 Category 5 2025 年值为 657 tCO2e，单元格锚点、报告期及数值均与原文及金标 a:29:A22 一致。"
+    },
+    {
+      "candidateRef": ["utac.pdf", 29, "claim:factory.0b3191e5799d3c2a5661091e5f17d9c8d636e4f0e7ee41542045c693c3256c6b"],
+      "goldRef": ["utac.pdf", "a:29:A23"],
+      "fact": true, "identity": true, "relation": true, "evidence": true, "scope": true, "seriousError": false, "medium": "table",
+      "reason": "第29页左栏表中 Category 6 2024 年值为 830 tCO2e，单元格锚点、报告期及数值均与原文及金标 a:29:A23 一致。"
+    },
+    {
+      "candidateRef": ["utac.pdf", 29, "claim:factory.cb3d1188452d95eb083def7cc2ba146fa8bc8a307ea20eaf83d846088338a1ac"],
+      "goldRef": ["utac.pdf", "a:29:A24"],
+      "fact": true, "identity": true, "relation": true, "evidence": true, "scope": true, "seriousError": false, "medium": "table",
+      "reason": "第29页左栏表中 Category 6 2025 年值为 434 tCO2e，单元格锚点、报告期及数值均与原文及金标 a:29:A24 一致。"
+    },
+    {
+      "candidateRef": ["utac.pdf", 29, "claim:factory.1bdf29aa012786e44fa417f814937e8f4de24f0b50adf784489cf76e017d31be"],
+      "goldRef": ["utac.pdf", "a:29:A25"],
+      "fact": true, "identity": true, "relation": true, "evidence": true, "scope": true, "seriousError": false, "medium": "table",
+      "reason": "第29页左栏表中 Category 7 2024 年值为 11,589 tCO2e，单元格锚点、报告期及数值均与原文及金标 a:29:A25 一致。"
+    },
+    {
+      "candidateRef": ["utac.pdf", 29, "claim:factory.1e3d17547ce6a3eef1f67f0234911dc98f811fcdc21df35bb3911d4ed8246a96"],
+      "goldRef": ["utac.pdf", "a:29:A26"],
+      "fact": true, "identity": true, "relation": true, "evidence": true, "scope": true, "seriousError": false, "medium": "table",
+      "reason": "第29页左栏表中 Category 7 2025 年值为 11,661 tCO2e，单元格锚点、报告期及数值均与原文及金标 a:29:A26 一致。"
+    },
+    {
+      "candidateRef": ["utac.pdf", 29, "claim:factory.8afd5d57cd1c790cd63524fc44de816e793d06382a66efffa185f790c05acc18"],
+      "goldRef": ["utac.pdf", "a:29:A27"],
+      "fact": true, "identity": true, "relation": true, "evidence": true, "scope": true, "seriousError": false, "medium": "table",
+      "reason": "第29页左栏表中 Category 8 2024 年值为 47 tCO2e，单元格锚点、报告期及数值均与原文及金标 a:29:A27 一致。"
+    },
+    {
+      "candidateRef": ["utac.pdf", 29, "claim:factory.6bd076cc17002c0c097be0fcc55e227e726c9ccb1e878b40f1dca5a139184fd7"],
+      "goldRef": ["utac.pdf", "a:29:A28"],
+      "fact": true, "identity": true, "relation": true, "evidence": true, "scope": true, "seriousError": false, "medium": "table",
+      "reason": "第29页左栏表中 Category 8 2025 年值为 297 tCO2e，单元格锚点、报告期及数值均与原文及金标 a:29:A28 一致。"
+    },
+    {
+      "candidateRef": ["utac.pdf", 29, "claim:factory.84d3447127d245b7b003b1cddd54e09a9dc9b803df97466364f219c8cd649125"],
+      "goldRef": ["utac.pdf", "a:29:A29"],
+      "fact": true, "identity": true, "relation": true, "evidence": true, "scope": true, "seriousError": false, "medium": "table",
+      "reason": "第29页左栏表中 Category 9 2024 年值为 5,538 tCO2e，单元格锚点、报告期及数值均与原文及金标 a:29:A29 一致。"
+    },
+    {
+      "candidateRef": ["utac.pdf", 29, "claim:factory.fddaf7df72a66adcf2efbcdb9ad8f32b2dab10a209c379bff28ed15b23095ab8"],
+      "goldRef": ["utac.pdf", "a:29:A30"],
+      "fact": true, "identity": true, "relation": true, "evidence": true, "scope": true, "seriousError": false, "medium": "table",
+      "reason": "第29页左栏表中 Category 9 2025 年值为 4,883 tCO2e，单元格锚点、报告期及数值均与原文及金标 a:29:A30 一致。"
+    },
+    {
+      "candidateRef": ["globetronics.pdf", 23, "claim:factory.1519b4bf8a97d71f7cdc72d90d03f27d9e7fcef2b2dfd4f6f509034fe5feeb34"],
+      "goldRef": ["globetronics.pdf", "a:23:A12"],
+      "fact": true, "identity": true, "relation": true, "evidence": true, "scope": true, "seriousError": false, "medium": "narrative",
+      "reason": "第23页 Innovation 第1段原文明确记载 GTB focuses on developing proprietary packaging technology，且已通过第11页简称锚定至 Globetronics Technology Bhd.，与金标 a:23:A12 一致。"
+    },
+    {
+      "candidateRef": ["globetronics.pdf", 23, "claim:factory.6424e12364726e972619378baa718a402ceb442e1b54968618af2a3812686305"],
+      "goldRef": ["globetronics.pdf", "a:23:A10"],
+      "fact": true, "identity": true, "relation": true, "evidence": true, "scope": true, "seriousError": false, "medium": "narrative",
+      "reason": "第23页 Advanced Packaging 段原文记载产品开发团队在光收发器用高精度 CoW 和 Chip-on-Interposer 模组上取得进展，与金标 a:23:A10 一致。"
+    },
+    {
+      "candidateRef": ["jcet.pdf", 55, "claim:factory.d3d876445441bb63b589f1cc5b1c571a22e0d2e1e47e5a921af35d7bf4bfe736"],
+      "goldRef": ["jcet.pdf", "b:55:A01"],
+      "fact": true, "identity": true, "relation": true, "evidence": true, "scope": true, "seriousError": false, "medium": "narrative",
+      "reason": "准确抽取技术评估体系的牵头部门及三大聚焦领域，原句引文与第55页正文完全一致。"
+    },
+    {
+      "candidateRef": ["jcet.pdf", 55, "claim:factory.f6cbb2f3cee7962dbae1bb2baa0789a820520ec4943607f378a0b7926f2f1e96"],
+      "goldRef": ["jcet.pdf", "b:55:A03"],
+      "fact": true, "identity": true, "relation": true, "evidence": true, "scope": true, "seriousError": false, "medium": "narrative",
+      "reason": "准确还原 The Company 指代 JCET Group，完整保留技术情报收集方式及与国际基准对标的目的。"
+    },
+    {
+      "candidateRef": ["jcet.pdf", 55, "claim:factory.8068ba8b0fb2a46851cbc08bfac47957418761f8cdfe212542d6749e21d99d4e"],
+      "goldRef": ["jcet.pdf", "b:55:A06"],
+      "fact": true, "identity": true, "relation": true, "evidence": true, "scope": true, "seriousError": false, "medium": "narrative",
+      "reason": "准确陈述专利部门按月监测专利信息的事实，主客体与频率修饰忠实于原文。"
+    },
+    {
+      "candidateRef": ["jcet.pdf", 55, "claim:factory.2c79efa381a3576285c26fef166f101a196aa3c1e7edcc6afdcbb8775a4488c5"],
+      "goldRef": ["jcet.pdf", "b:55:A07"],
+      "fact": true, "identity": true, "relation": true, "evidence": true, "scope": true, "seriousError": false, "medium": "narrative",
+      "reason": "准确抽取专利部门按季度分析专利申请授权、地域分布及技术布局的事实。"
+    },
+    {
+      "candidateRef": ["jcet.pdf", 55, "claim:factory.e1ff6e75d4d49f519240bdc0157cc28c3ed4f8f107c01f83b494cf5f2799d911"],
+      "goldRef": ["jcet.pdf", "b:55:A08"],
+      "fact": true, "identity": true, "relation": true, "evidence": true, "scope": true, "seriousError": false, "medium": "narrative",
+      "reason": "准确消解 the department 为 Patent Department，并完整保留研发方向与市场趋势对齐及多应用领域需求条件。"
+    },
+    {
+      "candidateRef": ["jcet.pdf", 55, "claim:factory.d5d94411b1bfa4f8b107278737a79a6e46cbab15a094f3b8947725f86f6b7e81"],
+      "goldRef": ["jcet.pdf", "b:55:A09"],
+      "fact": true, "identity": true, "relation": true, "evidence": true, "scope": true, "seriousError": false, "medium": "narrative",
+      "reason": "准确将 we 归属为 JCET Group，陈述依据 APQP 流程开展新产品导入评估及强化研发质量控制的目的。"
+    },
+    {
+      "candidateRef": ["jcet.pdf", 55, "claim:factory.dc6104ff786abedb844bf41d63b9d0f26c6039434f1895a0ebb6fa1a10b19a24"],
+      "goldRef": null,
+      "fact": true, "identity": true, "relation": true, "evidence": true, "scope": true, "seriousError": false, "medium": "narrative",
+      "reason": "忠实抽取 JCET 持续加强高端科技人才招聘的事实，未纳入 goldItems，goldRef 为 null。"
+    },
+    {
+      "candidateRef": ["jcet.pdf", 55, "claim:factory.3b0a189f5a62046281789ae9214b824553a1bcd7872f06482da2475f660ac63f"],
+      "goldRef": null,
+      "fact": true, "identity": true, "relation": true, "evidence": true, "scope": true, "seriousError": false, "medium": "narrative",
+      "reason": "事实源自第55页同句后半段，实体与证据定位正确，未纳入 goldItems，goldRef 为 null。"
+    },
+    {
+      "candidateRef": ["jcet.pdf", 55, "claim:factory.5ade0d648c63aa42f2ef62768bd59eb0bdbfca16db18ef2852a9a6a7348988f5"],
+      "goldRef": null,
+      "fact": true, "identity": true, "relation": true, "evidence": true, "scope": true, "seriousError": false, "medium": "narrative",
+      "reason": "准确将 The Company 归属为 JCET 并陈述稳步推进核心人员长期激励计划，未纳入 goldItems。"
+    },
+    {
+      "candidateRef": ["jcet.pdf", 55, "claim:factory.d4db7bf4d59dbb612ee22b334fca40cdcae4dbcdd9d745751e7fa8e94f6e07d0"],
+      "goldRef": null,
+      "fact": true, "identity": true, "relation": true, "evidence": true, "scope": true, "seriousError": false, "medium": "narrative",
+      "reason": "准确抽取 JCET 定期在各研发职能部门组织培训与交流活动的事实，未纳入 goldItems。"
+    },
+    {
+      "candidateRef": ["jcet.pdf", 55, "claim:factory.3e9ebe73dc63892718cf4901de7773e0db557e562cfb3d22ce910b0a39496d5b"],
+      "goldRef": ["jcet.pdf", "b:55:A13"],
+      "fact": true, "identity": true, "relation": true, "evidence": true, "scope": true, "seriousError": false, "medium": "narrative",
+      "reason": "准确陈述 JCET 已组建全球研发与技术专家团队及其能力特征，与 b:55:A13 完全对应。"
+    },
+    {
+      "candidateRef": ["jcet.pdf", 55, "claim:factory.0a61d698b000f1bd65dbba3edf5094401db2d082502c0980e617d3a044ec6410"],
+      "goldRef": ["jcet.pdf", "b:55:A14"],
+      "fact": true, "identity": true, "relation": true, "evidence": true, "scope": true, "seriousError": false, "medium": "narrative",
+      "reason": "准确抽取 JCET 在中国和韩国建立两座主要研发中心的事实，与 b:55:A14 一致。"
+    },
+    {
+      "candidateRef": ["jcet.pdf", 55, "claim:factory.6ad7d066f7736e1d01f1f90b073bf1bc289284ca2a46935b83fd1d0adb877108"],
+      "goldRef": ["jcet.pdf", "a:55:A14"],
+      "fact": true, "identity": true, "relation": true, "evidence": true, "scope": true, "seriousError": false, "medium": "narrative",
+      "reason": "准确将 the Company 归属为 JCET Group，完整陈述其研发架构包含国内首个高密度集成电路封装技术国家工程实验室，与 a:55:A14 对应。"
+    },
+    {
+      "candidateRef": ["jcet.pdf", 55, "claim:factory.db0145079f0a1c2d2076bd225542f65c57705359a631355a5b103a0dba1cdf0e"],
+      "goldRef": null,
+      "fact": true, "identity": true, "relation": true, "evidence": true, "scope": true, "seriousError": false, "medium": "narrative",
+      "reason": "准确抽取 JCET Group 研发架构包含一个博士后科研工作站的事实，未纳入 goldItems。"
+    },
+    {
+      "candidateRef": ["jcet.pdf", 55, "claim:factory.308c8c869e06076107df8a5932de1421659a34c8f514005995d12e86246b5f2f"],
+      "goldRef": ["jcet.pdf", "b:55:A17"],
+      "fact": true, "identity": true, "relation": true, "evidence": true, "scope": true, "seriousError": false, "medium": "narrative",
+      "reason": "准确抽取 JCET Group 研发架构包含三个国家级创新平台，与 b:55:A17 及原文一致。"
+    },
+    {
+      "candidateRef": ["jcet.pdf", 55, "claim:factory.cd378509c0248088e35ec5ad1e115aeed9b55796d76b015a8dc6a664267c0888"],
+      "goldRef": null,
+      "fact": true, "identity": true, "relation": true, "evidence": true, "scope": true, "seriousError": false, "medium": "narrative",
+      "reason": "忠实陈述开放创新平台与集成创新体系通过自主研发与合作研发支持关键领域技术攻关，未纳入 goldItems。"
+    },
+    {
+      "candidateRef": ["jcet.pdf", 55, "claim:factory.9141e5bfe0d31865ab347d0ca79b0aafab9f3952e45f8557dffdce7876bdfb37"],
+      "goldRef": null,
+      "fact": true, "identity": true, "relation": true, "evidence": true, "scope": true, "seriousError": false, "medium": "table",
+      "reason": "准确读取第55页 R&D Platforms 表格第2行第0列（National Engineering Laboratory），goldItems 无此单独表头项。"
+    },
+    {
+      "candidateRef": ["jcet.pdf", 55, "claim:factory.68cc77ceef03e60918409ffa3cbf428e5ea67ba956e60ebbec62ec3bfd68b2d7"],
+      "goldRef": ["jcet.pdf", "a:55:A26"],
+      "fact": true, "identity": true, "relation": true, "evidence": true, "scope": true, "seriousError": false, "medium": "table",
+      "reason": "准确提取 R&D Platforms 表中 National Engineering Laboratory 的核准单位为国家发展和改革委员会，匹配 a:55:A26。"
+    },
+    {
+      "candidateRef": ["jcet.pdf", 55, "claim:factory.f07a327959e20956296e9b1994b7ce1596d65dc4db974422f33b07c4841bca0b"],
+      "goldRef": ["jcet.pdf", "b:55:A19"],
+      "fact": true, "identity": true, "relation": true, "evidence": true, "scope": true, "seriousError": false, "medium": "table",
+      "reason": "完整提取 National Engineering Laboratory 的平台定位与职能单元格内容并保留联合共建单位，对应 b:55:A19。"
+    },
+    {
+      "candidateRef": ["jcet.pdf", 55, "claim:factory.8691ba107cb700eed7e9e7d5f7f85b75334b40db3ed96afedeeed219739074c8"],
+      "goldRef": null,
+      "fact": true, "identity": true, "relation": true, "evidence": true, "scope": true, "seriousError": false, "medium": "table",
+      "reason": "准确提取 R&D Platforms 表第4行第0列平台名称，未纳入 goldItems。"
+    },
+    {
+      "candidateRef": ["jcet.pdf", 55, "claim:factory.2093127f02efe414bc453741e66787a381b17eb7b5fc5a9516b7076d601fa2fc"],
+      "goldRef": null,
+      "fact": true, "identity": true, "relation": true, "evidence": true, "scope": true, "seriousError": false, "medium": "table",
+      "reason": "准确提取江苏省集成电路封装测试工程技术研究中心的核准单位为江苏省科技厅与江苏省财政厅，未纳入 goldItems。"
+    },
+    {
+      "candidateRef": ["jcet.pdf", 55, "claim:factory.919355b5863a2a5fea938d08f9c7df84226e4409e0e669fcba4b26bc47134aaa"],
+      "goldRef": ["jcet.pdf", "a:55:A23"],
+      "fact": true, "identity": true, "relation": true, "evidence": true, "scope": true, "seriousError": false, "medium": "table",
+      "reason": "完整提取江苏省集成电路封装测试工程技术研究中心的定位与职能单元格并标注由 JCET 牵头，对应 a:55:A23。"
+    }
+  ]
+}

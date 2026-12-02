@@ -1,0 +1,58 @@
+{
+  "status": "adjudicated_candidate_needs_signoff",
+  "initial_fact_rows": 462,
+  "groups": 238,
+  "outcomes": {
+    "include": 175,
+    "background": 58,
+    "unresolved": 4,
+    "invalid": 1
+  },
+  "by_file": {
+    "jcet.pdf": {
+      "include": 62,
+      "background": 15
+    },
+    "inari.pdf": {
+      "background": 4
+    },
+    "utac.pdf": {
+      "include": 47
+    },
+    "globetronics.pdf": {
+      "include": 20,
+      "unresolved": 3,
+      "background": 4
+    },
+    "tonghsing.pdf": {
+      "background": 3
+    },
+    "unisem.pdf": {
+      "include": 40,
+      "invalid": 1,
+      "unresolved": 1
+    },
+    "hana.pdf": {
+      "include": 5,
+      "background": 18
+    },
+    "shinko.pdf": {
+      "background": 14,
+      "include": 1
+    }
+  },
+  "inputs": {
+    "globetronics.pdf.jsonl": "91941be6f15e974f8c3630ffa3175813e9b24abd989b551176ee184f901c7506",
+    "hana.pdf.jsonl": "43d4cbf9b403f3998e11b9c960e1e1565747dadd5a1849402068dd9866e2979e",
+    "inari.pdf.jsonl": "2be689ad9fe22331d71576f008f8ab4aa7c4cbf33ea26ec4b712d105f8de2e8e",
+    "jcet.pdf.jsonl": "ad923fde0d931bafc057f29610c8f1a176d8e5d434d3f946798e790dda8e3920",
+    "shinko.pdf.jsonl": "2ebaa88455746309483a4c97577790ca1eb732904b0874d5a4de10b381637c66",
+    "tonghsing.pdf.jsonl": "76314baa1ec5bfaeb72b9b667ab51bc41abee428db47a2ec3ed587bf2e6fce16",
+    "unisem.pdf.jsonl": "0afc09ea0f934e9c1bad4f3be1089a50936908c41e28f62639ff0ef4244ba4fc",
+    "utac.pdf.jsonl": "0f061f9aed1989dec31c583ba47666349c0b1434d307884d41bd1b342f52271f",
+    "jcet.json": "4b980b85abe399f797857ea169e139f2bfc1675ed405692d6c67c667f9f18b28",
+    "utac.json": "236dc5566f461aefb431117be13c68ca49e9e8bdafe2f350e4303a0f32205918",
+    "unisem.json": "5e22697a44b7b7a2f6d5a38c131a7226faa91c5380e910e8211a0a73ba6fae64"
+  },
+  "candidate_sha256": "c62d159546423d9694220260cda85add62d627bbfa4cd43e30fa64caf3228925"
+}

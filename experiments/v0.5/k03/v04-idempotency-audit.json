@@ -1,0 +1,9 @@
+{
+  "developmentOnly": true,
+  "workspaceId": "workspace:reference-v04",
+  "receiptId": "receipt:patch_reference_v04_85d2d5223bad7e0b.3",
+  "sameReceipt": true,
+  "sameCurrentRelease": true,
+  "changedAssets": [],
+  "zeroDuplicateWrites": true
+}

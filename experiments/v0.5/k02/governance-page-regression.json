@@ -1,0 +1,31 @@
+{
+  "mode": "known_governance_page_anchor_regression",
+  "semanticScoring": false,
+  "compiledSha256": "3ec4fdad7c830bb4a5b98cd4ca60f8c5f74a35d9c5c9b6ee26bbe9df51adde10",
+  "blindPagesSha256": "0f9efb0d43517541ae80b15f13df72266852864e03b164a714035180bd74d2c5",
+  "pages": [
+    {
+      "file": "kulicke.pdf",
+      "page": 18,
+      "targetFacts": 4,
+      "excerptCorrespondences": 4,
+      "reopened": 4,
+      "scopePages": [
+        16
+      ],
+      "modelStageError": null
+    },
+    {
+      "file": "powertech.pdf",
+      "page": 48,
+      "targetFacts": 6,
+      "excerptCorrespondences": 6,
+      "reopened": 6,
+      "scopePages": [
+        49,
+        88
+      ],
+      "modelStageError": null
+    }
+  ]
+}

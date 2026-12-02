@@ -1,0 +1,79 @@
+{
+  "developmentOnly": true,
+  "file": "jcet.pdf",
+  "physicalPage": 43,
+  "run": "/tmp/ik-v05-k02-blind.NExKkm",
+  "sourceHash": "sha256:05a5efce897dcf9fe71bc5463cd2bb527370760be09ea662af8574130b125be0",
+  "compiledSha256": "45839d625c127bfae413949601087d839e7ab1b2cc58f76d85cf0b21c9e46450",
+  "model": {
+    "provider": "ali-bailian",
+    "model": "deepseek-v4.1-flash-1017"
+  },
+  "elapsedMs": 152458,
+  "candidates": 18,
+  "verifiedEvidenceReopen": 18,
+  "quantifierCounts": {
+    "single_site": 9,
+    "shared_sites": 6,
+    "table_total": 3
+  },
+  "siteBoundaryPages": [
+    6,
+    103
+  ],
+  "independentPublisherRun": false,
+  "fixedProposalModalityRegression": {
+    "sourceRun": "/tmp/ik-v05-k02-blind.NExKkm",
+    "replayedCandidates": 18,
+    "changed": [
+      {
+        "id": "claim:factory.9a4e66ba13d9e3e04cfc54d169dace8af6bfcbc441d16f70d73ab32f1db43ae8",
+        "metric": "Power Generation",
+        "value": "665",
+        "aggregation": "single_site",
+        "before": "actual",
+        "after": "possible"
+      },
+      {
+        "id": "claim:factory.3d046c8cece08ee544be3751334352719822f351d3d49db9b7811d3610e87940",
+        "metric": "Power Generation",
+        "value": "124",
+        "aggregation": "single_site",
+        "before": "actual",
+        "after": "possible"
+      },
+      {
+        "id": "claim:factory.c5d599059f6d955b6624742d6218361c300f3d2283a996fd479fbbbd7df0b692",
+        "metric": "Power Generation",
+        "value": "1175.6",
+        "aggregation": "shared_sites",
+        "before": "actual",
+        "after": "possible"
+      },
+      {
+        "id": "claim:factory.3451ae5a8987c1c85fca9b51f821f1451594ebf6398d1c239ad3575d65525aaf",
+        "metric": "Power Generation",
+        "value": "1009",
+        "aggregation": "single_site",
+        "before": "actual",
+        "after": "possible"
+      },
+      {
+        "id": "claim:factory.7a5208002806015b6f7e7855a0ee1d64732afd8e9ea87decc4b0048e8576c6d2",
+        "metric": "Installed PV Capacity",
+        "value": "38.132",
+        "aggregation": "table_total",
+        "before": "actual",
+        "after": "possible"
+      },
+      {
+        "id": "claim:factory.308d870b78467be9af1c14c126ff339bda320a3eab6465722c88c765f47316dd",
+        "metric": "Power Generation",
+        "value": "4205.3",
+        "aggregation": "table_total",
+        "before": "actual",
+        "after": "possible"
+      }
+    ]
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "mode": "known_segment_failure_regression",
+  "file": "kulicke.pdf",
+  "page": 44,
+  "compiledSha256": "c3b5cfd4cd48a8667fe73514daa68e7dd27e0178704a381df1cb203fa4e97294",
+  "blindPagesSha256": "d5d4eb731cfeef7ef9a620427e348e9a7f49c8dd2822ae8dbd54ff07181ef763",
+  "previousStructuredSha256": "0f815af73bad87407f990d0ec77fcf0b27d37aff7c66123d7e47f267c29f9233",
+  "modelCalls": 2,
+  "registryVersion": "1.3.0",
+  "fixedModelOutput": {
+    "proposals": 24,
+    "version_1_2": {
+      "segmentStatistics": 0,
+      "segments": {},
+      "reopenedRows": 0
+    },
+    "version_1_3": {
+      "segmentStatistics": 18,
+      "segments": {
+        "Ball Bonding Equipment": 6,
+        "Wedge Bonding Equipment": 6,
+        "Advanced Solutions": 6
+      },
+      "reopenedRows": 18
+    }
+  },
+  "live": {
+    "segmentStatistics": 18,
+    "segments": {
+      "Ball Bonding Equipment": 6,
+      "Wedge Bonding Equipment": 6,
+      "Advanced Solutions": 6
+    },
+    "reopenedRows": 18,
+    "structuredColumns": {
+      "Ball Bonding Equipment": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "Wedge Bonding Equipment": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "Advanced Solutions": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "modelStageError": null,
+    "candidates": 18,
+    "deferred": 16,
+    "previouslyProposedValuesMatched": 18,
+    "unmatchedValueKeys": []
+  }
+}

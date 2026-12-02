@@ -1,0 +1,56 @@
+{
+  "developmentOnly": true,
+  "sourceCount": 8,
+  "pageCount": 22,
+  "model": {
+    "provider": "ali-bailian",
+    "model": "deepseek-v4.1-flash-1017"
+  },
+  "elapsedMs": 445007,
+  "mode": {
+    "visual": false,
+    "groundedNarratives": false,
+    "segmentedExtraction": false
+  },
+  "sourceVersion": {
+    "sourceSha256": "4add6d4a00e82052a65221729483164606bf93991149d607dedefcdb428929af",
+    "scopeSha256": "df00d5dd38baad926de96b9a6e9c8b54aed7d7109b4d968624cd9ec6e4c27695",
+    "parserVersion": "pdftotext version 24.02.0"
+  },
+  "blindPagesSha256": "100fcc12a2f7c0a729b145ce4db5440fe54610f121ce98cc43e9e1405cb24faf",
+  "compiledOutputSha256": "6ecf0618776186263eae84e329e17e2750045158f9e2ee0bbb2b0a74e4e78e53",
+  "frozenInputsManifestSha256": "551aa7d691ff8f34a8ac92c572999a55b3566b2201130fa5465f0d07a676599a",
+  "candidates": 64,
+  "accountedModelCalls": 23,
+  "modelCallsWithoutTokenUsage": 4,
+  "failures": [
+    {
+      "file": "unisem.pdf",
+      "page": 152,
+      "code": "DEADLINE_EXCEEDED",
+      "retainedCandidates": 13,
+      "fullPageFailure": false
+    },
+    {
+      "file": "unisem.pdf",
+      "page": 66,
+      "code": "DEADLINE_EXCEEDED",
+      "retainedCandidates": 0,
+      "fullPageFailure": true
+    },
+    {
+      "file": "globetronics.pdf",
+      "page": 73,
+      "code": "DEADLINE_EXCEEDED",
+      "retainedCandidates": 0,
+      "fullPageFailure": true
+    },
+    {
+      "file": "jcet.pdf",
+      "page": 43,
+      "code": "DEADLINE_EXCEEDED",
+      "retainedCandidates": 18,
+      "fullPageFailure": false
+    }
+  ]
+}

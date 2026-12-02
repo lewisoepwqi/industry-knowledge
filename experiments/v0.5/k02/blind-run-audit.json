@@ -1,0 +1,241 @@
+{
+  "sealedOutputSha256": "14b2d05dc084e7a0777447a08c40ed72750836da5ff288360ff39c56645f7942",
+  "blindPagesSha256": "9be741525795d1f30e3cd85832479c3a9eed38a6886d232c61f1ba89f1051d4c",
+  "goldCandidateSha256": "eb052ff91147396bcf0456921160eb02848bd63f6f5d0711d37817945635e05b",
+  "completedPages": 21,
+  "errorPages": 3,
+  "candidates": 20,
+  "deferred": 178,
+  "labeledTargetFacts": 183,
+  "maxPossibleMatches": 11,
+  "maxPossibleRecall": 0.060109289617486336,
+  "modelCalls": 23,
+  "modelCallsWithReportedTokenCount": 23,
+  "modelCallsWithKnownTokenCount": 21,
+  "knownTokenTotal": 123354,
+  "finalizerFailure": {
+    "code": "ERR_INVALID_ARG_TYPE",
+    "message": "Provided value cannot be bound to SQLite parameter 2."
+  },
+  "audit": [
+    {
+      "file": "ase.pdf",
+      "page": 37,
+      "target": 0,
+      "candidates": 0,
+      "deferred": 9,
+      "error": null,
+      "maxPossibleMatches": 0,
+      "elapsedMs": 13079
+    },
+    {
+      "file": "ase.pdf",
+      "page": 2,
+      "target": 0,
+      "candidates": 0,
+      "deferred": 0,
+      "error": {
+        "code": "AGENT_PROVIDER_FAILED",
+        "message": "DSH stop reason: error"
+      },
+      "maxPossibleMatches": 0,
+      "elapsedMs": 20233
+    },
+    {
+      "file": "ase.pdf",
+      "page": 21,
+      "target": 0,
+      "candidates": 0,
+      "deferred": 0,
+      "error": {
+        "code": "AGENT_PROVIDER_FAILED",
+        "message": "DSH stop reason: error"
+      },
+      "maxPossibleMatches": 0,
+      "elapsedMs": 15255
+    },
+    {
+      "file": "chipmos.pdf",
+      "page": 28,
+      "target": 5,
+      "candidates": 0,
+      "deferred": 13,
+      "error": null,
+      "maxPossibleMatches": 0,
+      "elapsedMs": 25068
+    },
+    {
+      "file": "kulicke.pdf",
+      "page": 18,
+      "target": 4,
+      "candidates": 6,
+      "deferred": 8,
+      "error": null,
+      "maxPossibleMatches": 4,
+      "elapsedMs": 23181
+    },
+    {
+      "file": "kulicke.pdf",
+      "page": 4,
+      "target": 18,
+      "candidates": 0,
+      "deferred": 10,
+      "error": null,
+      "maxPossibleMatches": 0,
+      "elapsedMs": 21549
+    },
+    {
+      "file": "kulicke.pdf",
+      "page": 44,
+      "target": 34,
+      "candidates": 0,
+      "deferred": 13,
+      "error": null,
+      "maxPossibleMatches": 0,
+      "elapsedMs": 13057
+    },
+    {
+      "file": "teradyne.pdf",
+      "page": 45,
+      "target": 3,
+      "candidates": 1,
+      "deferred": 8,
+      "error": null,
+      "maxPossibleMatches": 1,
+      "elapsedMs": 12140
+    },
+    {
+      "file": "teradyne.pdf",
+      "page": 49,
+      "target": 0,
+      "candidates": 0,
+      "deferred": 8,
+      "error": null,
+      "maxPossibleMatches": 0,
+      "elapsedMs": 16173
+    },
+    {
+      "file": "teradyne.pdf",
+      "page": 63,
+      "target": 23,
+      "candidates": 1,
+      "deferred": 11,
+      "error": null,
+      "maxPossibleMatches": 1,
+      "elapsedMs": 17225
+    },
+    {
+      "file": "indie.pdf",
+      "page": 49,
+      "target": 0,
+      "candidates": 0,
+      "deferred": 7,
+      "error": null,
+      "maxPossibleMatches": 0,
+      "elapsedMs": 21441
+    },
+    {
+      "file": "indie.pdf",
+      "page": 115,
+      "target": 0,
+      "candidates": 0,
+      "deferred": 15,
+      "error": null,
+      "maxPossibleMatches": 0,
+      "elapsedMs": 12713
+    },
+    {
+      "file": "indie.pdf",
+      "page": 91,
+      "target": 0,
+      "candidates": 7,
+      "deferred": 13,
+      "error": null,
+      "maxPossibleMatches": 0,
+      "elapsedMs": 49206
+    },
+    {
+      "file": "sigurd.pdf",
+      "page": 26,
+      "target": 0,
+      "candidates": 0,
+      "deferred": 10,
+      "error": null,
+      "maxPossibleMatches": 0,
+      "elapsedMs": 17566
+    },
+    {
+      "file": "sigurd.pdf",
+      "page": 49,
+      "target": 0,
+      "candidates": 0,
+      "deferred": 10,
+      "error": null,
+      "maxPossibleMatches": 0,
+      "elapsedMs": 19443
+    },
+    {
+      "file": "powertech.pdf",
+      "page": 91,
+      "target": 33,
+      "candidates": 0,
+      "deferred": 7,
+      "error": null,
+      "maxPossibleMatches": 0,
+      "elapsedMs": 8900
+    },
+    {
+      "file": "powertech.pdf",
+      "page": 48,
+      "target": 6,
+      "candidates": 1,
+      "deferred": 10,
+      "error": null,
+      "maxPossibleMatches": 1,
+      "elapsedMs": 19065
+    },
+    {
+      "file": "powertech.pdf",
+      "page": 85,
+      "target": 0,
+      "candidates": 0,
+      "deferred": 0,
+      "error": {
+        "code": "INVALID_SCHEMA",
+        "message": "角色 compiler 结构化输出校验失败（已重试 1 次）：schema mismatch"
+      },
+      "maxPossibleMatches": 0,
+      "elapsedMs": 27989
+    },
+    {
+      "file": "mpi.pdf",
+      "page": 37,
+      "target": 47,
+      "candidates": 4,
+      "deferred": 9,
+      "error": null,
+      "maxPossibleMatches": 4,
+      "elapsedMs": 24722
+    },
+    {
+      "file": "mpi.pdf",
+      "page": 130,
+      "target": 0,
+      "candidates": 0,
+      "deferred": 8,
+      "error": null,
+      "maxPossibleMatches": 0,
+      "elapsedMs": 9807
+    },
+    {
+      "file": "mpi.pdf",
+      "page": 55,
+      "target": 10,
+      "candidates": 0,
+      "deferred": 9,
+      "error": null,
+      "maxPossibleMatches": 0,
+      "elapsedMs": 14052
+    }
+  ]
+}

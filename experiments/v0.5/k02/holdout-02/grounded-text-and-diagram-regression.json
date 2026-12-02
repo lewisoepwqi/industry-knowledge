@@ -1,0 +1,140 @@
+{
+  "developmentOnly": true,
+  "sourceDocuments": 2,
+  "narrative": {
+    "model": {
+      "provider": "ali-bailian",
+      "model": "qwen4-max"
+    },
+    "run": "/tmp/ik-v05-k02-blind.OhurDU",
+    "compiledSha256": "8689d831a47b15aa69686bb8c71123048977ef75555875580e8822f277de749c",
+    "elapsedMs": 288704,
+    "dispatches": 6,
+    "pages": [
+      {
+        "file": "globetronics.pdf",
+        "physicalPage": 23,
+        "narrativeStages": [
+          {
+            "evidenceId": "ev:k02.blind.1",
+            "proposed": 6,
+            "anchored": 1,
+            "supported": 1
+          }
+        ],
+        "retainedByGroundedPath": 1,
+        "otherCandidates": 0
+      },
+      {
+        "file": "jcet.pdf",
+        "physicalPage": 55,
+        "narrativeStages": [
+          {
+            "evidenceId": "ev:k02.blind.2",
+            "proposed": 10,
+            "anchored": 5,
+            "supported": 5
+          }
+        ],
+        "retainedByGroundedPath": 5,
+        "otherCandidates": 5
+      }
+    ],
+    "layoutOnlyReplay": {
+      "developmentOnly": true,
+      "sourceRun": "/tmp/ik-v05-k02-blind.piWnQq",
+      "networkCalls": 0,
+      "variants": [
+        {
+          "withCoordinates": false,
+          "stages": [
+            {
+              "evidenceId": "ev:block-comparison",
+              "proposed": 6,
+              "anchored": 0,
+              "supported": 0
+            }
+          ],
+          "verifiedCandidates": 0,
+          "anchoredRows": []
+        },
+        {
+          "withCoordinates": true,
+          "stages": [
+            {
+              "evidenceId": "ev:block-comparison",
+              "proposed": 6,
+              "anchored": 1,
+              "supported": 0
+            }
+          ],
+          "verifiedCandidates": 0,
+          "anchoredRows": [
+            [
+              "GTB",
+              "focuses on developing",
+              "proprietary packaging technology"
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "diagram": {
+    "run": "/tmp/ik-v05-k02-blind.1S7Bim",
+    "model": {
+      "provider": "ali-bailian",
+      "model": "qwen4-max"
+    },
+    "compiledSha256": "7964609872f2834390f3c982e141d218b2845109a5bc35fd87c6e42d7474c418",
+    "elapsedMs": 29015,
+    "automaticLocation": true,
+    "readableRelationships": 3,
+    "availableRelationships": 3,
+    "sourceAndCropReopened": true,
+    "evidence": {
+      "evidenceId": "ev:k02.blind.1",
+      "rawHash": "sha256:7498b84d51f5666ad64d4d90dd9d7b7e51797901a6ff2d50164c2ad487ed69a9",
+      "locator": {
+        "kind": "pdf",
+        "page": 23
+      },
+      "title": "Innovation Ecosystem",
+      "boxPx": [
+        937,
+        232,
+        1133,
+        415
+      ],
+      "renderHash": "sha256:627fb48b9a17fdd0c3712e8d7b4fc0f762818c470ea1f31f278cf625f66801af",
+      "cropHash": "sha256:f2eccdc1bbd3bcbdcbda319b8740def94d2830a05c980a59fbaa1defd786ba62",
+      "printedLines": [
+        "Innovation Ecosystem",
+        "Partnership with External Technology",
+        "(Start-ups and accelerators)",
+        "POC Centres",
+        "Organic Internal Technology Expertise"
+      ],
+      "relations": [
+        {
+          "zone": "outer",
+          "label": "Partnership with External Technology (Start-ups and accelerators)",
+          "reason": "A leader line descends from beneath the two-line label at top left, then turns horizontally and ends at the left edge of the dark-blue outer ring; the parenthetical line directly below completes the label."
+        },
+        {
+          "zone": "middle",
+          "label": "POC Centres",
+          "reason": "A yellow leader line starts at the right edge of the yellow middle ring, runs right, then bends down to the yellow 'POC Centres' text at bottom right; line color matches the middle ring and label."
+        },
+        {
+          "zone": "core",
+          "label": "Organic Internal Technology Expertise",
+          "reason": "A red vertical leader line extends from the red central circle down to the red label text at the bottom; line color matches the core and label."
+        }
+      ],
+      "publishable": false,
+      "reviewStatus": "visual_review_required"
+    },
+    "candidates": 0
+  }
+}

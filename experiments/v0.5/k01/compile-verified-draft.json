@@ -1,0 +1,1284 @@
+{
+  "compile": {
+    "isError": false,
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"authoritative\":false,\"candidates\":[{\"id\":\"claim:factory.29af0a9be94ba35ee43d08aeb7efba79bb47c9f43be7888c326a507fc35fe6ca\",\"proposition\":[\"ent:factory.20145e062bd8bf7d27b1096477bcddddfb7193aa859d02d0a956f7b8e596ef18\",\"has_organization_unit\",\"ent:factory.517a985ae423d1f456616bcdbf141b857b83b41de50c44e9d7f2fdbf5c7d0e1a\",{\"enterpriseId\":\"ent:factory.20145e062bd8bf7d27b1096477bcddddfb7193aa859d02d0a956f7b8e596ef18\",\"reportedTime\":\"2025-06-30\"}],\"subject\":{\"entity_id\":\"ent:factory.20145e062bd8bf7d27b1096477bcddddfb7193aa859d02d0a956f7b8e596ef18\",\"name\":\"珠海航宇微科技股份有限公司\",\"entity_type\":\"Enterprise\"},\"object\":{\"entity_id\":\"ent:factory.517a985ae423d1f456616bcdbf141b857b83b41de50c44e9d7f2fdbf5c7d0e1a\",\"name\":\"事业部\",\"entity_type\":\"OrganizationUnit\"},\"enterprise\":{\"entity_id\":\"ent:factory.20145e062bd8bf7d27b1096477bcddddfb7193aa859d02d0a956f7b8e596ef18\",\"name\":\"珠海航宇微科技股份有限公司\",\"entity_type\":\"Enterprise\"},\"predicate\":\"has_organization_unit\",\"polarity\":\"positive\",\"scope\":{\"enterpriseId\":\"ent:factory.20145e062bd8bf7d27b1096477bcddddfb7193aa859d02d0a956f7b8e596ef18\",\"reportedTime\":\"2025-06-30\"},\"evidenceIds\":[\"ev:draft:88bf25aa4a5fb6ff2a8584acb669a9b6cf8d6f8553c5dbe154b83de3348cd981\"],\"statements\":[\"据2025年半年度报告，珠海航宇微科技股份有限公司设有事业部，事业部由副总经理主持开展工作。\"]},{\"id\":\"claim:factory.a7e23f96cddc36fa8854af157833404bd20561031a660f9f0200441af360fc8d\",\"proposition\":[\"ent:factory.12d9fea8c2b9d6b9ad4845f249e84fa7740e0463b7b17c3e3cf96cb1072298ce\",\"fulfills_role\",\"ent:factory.6b53896455938fb7c48ab8f6ca0bad4a23f5aafb2ce310ef561762a8c11f2242\",{\"enterpriseId\":\"ent:factory.20145e062bd8bf7d27b1096477bcddddfb7193aa859d02d0a956f7b8e596ef18\",\"reportedTime\":\"2025-06-30\"}],\"subject\":{\"entity_id\":\"ent:factory.12d9fea8c2b9d6b9ad4845f249e84fa7740e0463b7b17c3e3cf96cb1072298ce\",\"name\":\"事业部副总经理(珠海航宇微科技股份有限公司)\",\"entity_type\":\"Position\"},\"object\":{\"entity_id\":\"ent:factory.6b53896455938fb7c48ab8f6ca0bad4a23f5aafb2ce310ef561762a8c11f2242\",\"name\":\"事业部负责人\",\"entity_type\":\"Role\"},\"enterprise\":{\"entity_id\":\"ent:factory.20145e062bd8bf7d27b1096477bcddddfb7193aa859d02d0a956f7b8e596ef18\",\"name\":\"珠海航宇微科技股份有限公司\",\"entity_type\":\"Enterprise\"},\"predicate\":\"fulfills_role\",\"polarity\":\"positive\",\"scope\":{\"enterpriseId\":\"ent:factory.20145e062bd8bf7d27b1096477bcddddfb7193aa859d02d0a956f7b8e596ef18\",\"reportedTime\":\"2025-06-30\"},\"evidenceIds\":[\"ev:draft:88bf25aa4a5fb6ff2a8584acb669a9b6cf8d6f8553c5dbe154b83de3348cd981\"],\"statements\":[\"珠海航宇微科技股份有限公司的事业部由副总经理主持工作，该岗位承担事业部负责人角色。\"]},{\"id\":\"claim:factory.e92f7ba5bd846cbba6e2cd087b941cdb6794338a2acb7a29eb7db05e7123117e\",\"proposition\":[\"ent:factory.6b53896455938fb7c48ab8f6ca0bad4a23f5aafb2ce310ef561762a8c11f2242\",\"has_responsibility\",\"ent:factory.c2845e8145d1bdf8e833b48ee3ab5681f8b0f4822e1cf7515a5a95021fff5e8a\",{\"enterpriseId\":\"ent:factory.20145e062bd8bf7d27b1096477bcddddfb7193aa859d02d0a956f7b8e596ef18\",\"reportedTime\":\"2025-06-30\"}],\"subject\":{\"entity_id\":\"ent:factory.6b53896455938fb7c48ab8f6ca0bad4a23f5aafb2ce310ef561762a8c11f2242\",\"name\":\"事业部负责人\",\"entity_type\":\"Role\"},\"object\":{\"entity_id\":\"ent:factory.c2845e8145d1bdf8e833b48ee3ab5681f8b0f4822e1cf7515a5a95021fff5e8a\",\"name\":\"主持事业部开展工作,包括研发课题、项目管理、进度协调\",\"entity_type\":\"Responsibility\"},\"enterprise\":{\"entity_id\":\"ent:factory.20145e062bd8bf7d27b1096477bcddddfb7193aa859d02d0a956f7b8e596ef18\",\"name\":\"珠海航宇微科技股份有限公司\",\"entity_type\":\"Enterprise\"},\"predicate\":\"has_responsibility\",\"polarity\":\"positive\",\"scope\":{\"enterpriseId\":\"ent:factory.20145e062bd8bf7d27b1096477bcddddfb7193aa859d02d0a956f7b8e596ef18\",\"reportedTime\":\"2025-06-30\"},\"evidenceIds\":[\"ev:draft:88bf25aa4a5fb6ff2a8584acb669a9b6cf8d6f8553c5dbe154b83de3348cd981\"],\"statements\":[\"珠海航宇微科技股份有限公司事业部负责人的职责为主持事业部开展工作，涵盖研发课题、项目管理与进度协调。\"]},{\"id\":\"claim:factory.7ab85d08878f4b1a0eb7875143b3736756abf697195af073c855550750d6b928\",\"proposition\":[\"ent:factory.eed8d70cf6abdab9671fac9858d05ba6938b2f7a411d3fa1f5d5958c6513b2f8\",\"realized_via\",\"ent:factory.1b15aea1fd9e682630799926f87a967e7283c02b8c2ea2e9687c564eebfc06c8\",{\"enterpriseId\":\"ent:factory.20145e062bd8bf7d27b1096477bcddddfb7193aa859d02d0a956f7b8e596ef18\",\"reportedTime\":\"2025-06-30\"}],\"subject\":{\"entity_id\":\"ent:factory.eed8d70cf6abdab9671fac9858d05ba6938b2f7a411d3fa1f5d5958c6513b2f8\",\"name\":\"研发项目实施\",\"entity_type\":\"Function\"},\"object\":{\"entity_id\":\"ent:factory.1b15aea1fd9e682630799926f87a967e7283c02b8c2ea2e9687c564eebfc06c8\",\"name\":\"项目经理负责制\",\"entity_type\":\"OrganizationPattern\"},\"enterprise\":{\"entity_id\":\"ent:factory.20145e062bd8bf7d27b1096477bcddddfb7193aa859d02d0a956f7b8e596ef18\",\"name\":\"珠海航宇微科技股份有限公司\",\"entity_type\":\"Enterprise\"},\"predicate\":\"realized_via\",\"polarity\":\"positive\",\"scope\":{\"enterpriseId\":\"ent:factory.20145e062bd8bf7d27b1096477bcddddfb7193aa859d02d0a956f7b8e596ef18\",\"reportedTime\":\"2025-06-30\"},\"evidenceIds\":[\"ev:draft:88bf25aa4a5fb6ff2a8584acb669a9b6cf8d6f8553c5dbe154b83de3348cd981\"],\"statements\":[\"珠海航宇微科技股份有限公司的研发工作以项目经理负责制的组织模式开展。\"]},{\"id\":\"claim:factory.b245908e60ab07edbdceba2d3e24e0640841505b8cd3f252b90e29ef375a5511\",\"proposition\":[\"ent:factory.b5d9a5ca139b9f0a822a61678c0cd499300d9f707a89567a02b480baddf1dfc2\",\"has_responsibility\",\"ent:factory.81fcad68a0b2e92612935232db14f044b95a4b192b21766c16bbef1e99adba57\",{\"enterpriseId\":\"ent:factory.20145e062bd8bf7d27b1096477bcddddfb7193aa859d02d0a956f7b8e596ef18\",\"reportedTime\":\"2025-06-30\"}],\"subject\":{\"entity_id\":\"ent:factory.b5d9a5ca139b9f0a822a61678c0cd499300d9f707a89567a02b480baddf1dfc2\",\"name\":\"项目经理(珠海航宇微科技股份有限公司)\",\"entity_type\":\"Role\"},\"object\":{\"entity_id\":\"ent:factory.81fcad68a0b2e92612935232db14f044b95a4b192b21766c16bbef1e99adba57\",\"name\":\"组织实施研发项目,包括项目策划、项目研发、跟踪协调、交付验收\",\"entity_type\":\"Responsibility\"},\"enterprise\":{\"entity_id\":\"ent:factory.20145e062bd8bf7d27b1096477bcddddfb7193aa859d02d0a956f7b8e596ef18\",\"name\":\"珠海航宇微科技股份有限公司\",\"entity_type\":\"Enterprise\"},\"predicate\":\"has_responsibility\",\"polarity\":\"positive\",\"scope\":{\"enterpriseId\":\"ent:factory.20145e062bd8bf7d27b1096477bcddddfb7193aa859d02d0a956f7b8e596ef18\",\"reportedTime\":\"2025-06-30\"},\"evidenceIds\":[\"ev:draft:88bf25aa4a5fb6ff2a8584acb669a9b6cf8d6f8553c5dbe154b83de3348cd981\"],\"statements\":[\"珠海航宇微科技股份有限公司的项目经理负责组织实施研发项目，职责覆盖项目策划、项目研发、跟踪协调与交付验收。\"]},{\"id\":\"claim:factory.68b5521a9a2929dcabc8c01a7ce6a1e753153796a259b320cd34ea5741241220\",\"proposition\":[\"ent:factory.95c2e3b5ddc471d03461b2c110b7515db633186046ac91d98b3ed87cfd1c1e87\",\"realized_via\",\"ent:factory.6e9a8912948944c9fa1ae1af0b54adb2a18e495658570f61820f01f2cdcc2623\",{\"enterpriseId\":\"ent:factory.20145e062bd8bf7d27b1096477bcddddfb7193aa859d02d0a956f7b8e596ef18\",\"reportedTime\":\"2025-06-30\"}],\"subject\":{\"entity_id\":\"ent:factory.95c2e3b5ddc471d03461b2c110b7515db633186046ac91d98b3ed87cfd1c1e87\",\"name\":\"项目人员管理\",\"entity_type\":\"Function\"},\"object\":{\"entity_id\":\"ent:factory.6e9a8912948944c9fa1ae1af0b54adb2a18e495658570f61820f01f2cdcc2623\",\"name\":\"矩阵式管理\",\"entity_type\":\"OrganizationPattern\"},\"enterprise\":{\"entity_id\":\"ent:factory.20145e062bd8bf7d27b1096477bcddddfb7193aa859d02d0a956f7b8e596ef18\",\"name\":\"珠海航宇微科技股份有限公司\",\"entity_type\":\"Enterprise\"},\"predicate\":\"realized_via\",\"polarity\":\"positive\",\"scope\":{\"enterpriseId\":\"ent:factory.20145e062bd8bf7d27b1096477bcddddfb7193aa859d02d0a956f7b8e596ef18\",\"reportedTime\":\"2025-06-30\"},\"evidenceIds\":[\"ev:draft:88bf25aa4a5fb6ff2a8584acb669a9b6cf8d6f8553c5dbe154b83de3348cd981\"],\"statements\":[\"珠海航宇微科技股份有限公司的项目人员采用矩阵式管理。\"]},{\"id\":\"claim:factory.28a0500543c99e6491cee0783f3d4afb020b7aa952b714ec3b3217d0c1ccdc1f\",\"proposition\":[\"ent:factory.b2d7de661648881d402a5e01aab34505f885d791c1f0c66bca8e7ae8169396c9\",\"contains_activity\",\"ent:factory.d6da2cb3d0ad4555a0a2936581aa82be8e77d12461c9539feb9308640537246a\",{\"enterpriseId\":\"ent:factory.78222ff1470a07bc572d9b09bbe1f9e68ed5c28caaba710ef71c8542ec5f8ee1\",\"reportedTime\":null,\"unresolvedTimeInDocument\":\"sha256:145c4c65c9b206418eed889a3a82aae12fbec03797e5fd2ccc19f51d5737cc27\"}],\"subject\":{\"entity_id\":\"ent:factory.b2d7de661648881d402a5e01aab34505f885d791c1f0c66bca8e7ae8169396c9\",\"name\":\"产品转生产前内部环节\",\"entity_type\":\"Process\"},\"object\":{\"entity_id\":\"ent:factory.d6da2cb3d0ad4555a0a2936581aa82be8e77d12461c9539feb9308640537246a\",\"name\":\"工艺开发与优化\",\"entity_type\":\"Activity\"},\"enterprise\":{\"entity_id\":\"ent:factory.78222ff1470a07bc572d9b09bbe1f9e68ed5c28caaba710ef71c8542ec5f8ee1\",\"name\":\"合肥颀中科技股份有限公司\",\"entity_type\":\"Enterprise\"},\"predicate\":\"contains_activity\",\"polarity\":\"positive\",\"scope\":{\"enterpriseId\":\"ent:factory.78222ff1470a07bc572d9b09bbe1f9e68ed5c28caaba710ef71c8542ec5f8ee1\",\"reportedTime\":null,\"unresolvedTimeInDocument\":\"sha256:145c4c65c9b206418eed889a3a82aae12fbec03797e5fd2ccc19f51d5737cc27\"},\"evidenceIds\":[\"ev:draft:96b0563c8249871e19f832d600a0d0f57091368851673707f1727edde09de5b7\"],\"statements\":[\"合肥颀中科技股份有限公司披露的产品转生产前内部环节包含工艺开发与优化。\"]},{\"id\":\"claim:factory.037a09bfa116188b500296c2a8099dbe3922639a6e395140bb79f6afd787826b\",\"proposition\":[\"ent:factory.b2d7de661648881d402a5e01aab34505f885d791c1f0c66bca8e7ae8169396c9\",\"contains_activity\",\"ent:factory.be99113c360710abb8b5a83a48b60da788be7cfd93f0eeedb52a6cd30c7a239f\",{\"enterpriseId\":\"ent:factory.78222ff1470a07bc572d9b09bbe1f9e68ed5c28caaba710ef71c8542ec5f8ee1\",\"reportedTime\":null,\"unresolvedTimeInDocument\":\"sha256:145c4c65c9b206418eed889a3a82aae12fbec03797e5fd2ccc19f51d5737cc27\"}],\"subject\":{\"entity_id\":\"ent:factory.b2d7de661648881d402a5e01aab34505f885d791c1f0c66bca8e7ae8169396c9\",\"name\":\"产品转生产前内部环节\",\"entity_type\":\"Process\"},\"object\":{\"entity_id\":\"ent:factory.be99113c360710abb8b5a83a48b60da788be7cfd93f0eeedb52a6cd30c7a239f\",\"name\":\"封装结构通线验证\",\"entity_type\":\"Activity\"},\"enterprise\":{\"entity_id\":\"ent:factory.78222ff1470a07bc572d9b09bbe1f9e68ed5c28caaba710ef71c8542ec5f8ee1\",\"name\":\"合肥颀中科技股份有限公司\",\"entity_type\":\"Enterprise\"},\"predicate\":\"contains_activity\",\"polarity\":\"positive\",\"scope\":{\"enterpriseId\":\"ent:factory.78222ff1470a07bc572d9b09bbe1f9e68ed5c28caaba710ef71c8542ec5f8ee1\",\"reportedTime\":null,\"unresolvedTimeInDocument\":\"sha256:145c4c65c9b206418eed889a3a82aae12fbec03797e5fd2ccc19f51d5737cc27\"},\"evidenceIds\":[\"ev:draft:96b0563c8249871e19f832d600a0d0f57091368851673707f1727edde09de5b7\"],\"statements\":[\"合肥颀中科技股份有限公司披露的产品转生产前内部环节包含封装结构通线验证。\"]},{\"id\":\"claim:factory.b761bc8cc96018a4ff0c40420f72cd7db50d2c31e01cf691cd50e37dfcf3d10e\",\"proposition\":[\"ent:factory.b2d7de661648881d402a5e01aab34505f885d791c1f0c66bca8e7ae8169396c9\",\"contains_activity\",\"ent:factory.ba282ffd0affbe3fb226db2eb056eddffff3e061fc74ff8da850cf9d961ea405\",{\"enterpriseId\":\"ent:factory.78222ff1470a07bc572d9b09bbe1f9e68ed5c28caaba710ef71c8542ec5f8ee1\",\"reportedTime\":null,\"unresolvedTimeInDocument\":\"sha256:145c4c65c9b206418eed889a3a82aae12fbec03797e5fd2ccc19f51d5737cc27\"}],\"subject\":{\"entity_id\":\"ent:factory.b2d7de661648881d402a5e01aab34505f885d791c1f0c66bca8e7ae8169396c9\",\"name\":\"产品转生产前内部环节\",\"entity_type\":\"Process\"},\"object\":{\"entity_id\":\"ent:factory.ba282ffd0affbe3fb226db2eb056eddffff3e061fc74ff8da850cf9d961ea405\",\"name\":\"客户验证(客户真片投片及可靠性验证)\",\"entity_type\":\"Activity\"},\"enterprise\":{\"entity_id\":\"ent:factory.78222ff1470a07bc572d9b09bbe1f9e68ed5c28caaba710ef71c8542ec5f8ee1\",\"name\":\"合肥颀中科技股份有限公司\",\"entity_type\":\"Enterprise\"},\"predicate\":\"contains_activity\",\"polarity\":\"positive\",\"scope\":{\"enterpriseId\":\"ent:factory.78222ff1470a07bc572d9b09bbe1f9e68ed5c28caaba710ef71c8542ec5f8ee1\",\"reportedTime\":null,\"unresolvedTimeInDocument\":\"sha256:145c4c65c9b206418eed889a3a82aae12fbec03797e5fd2ccc19f51d5737cc27\"},\"evidenceIds\":[\"ev:draft:96b0563c8249871e19f832d600a0d0f57091368851673707f1727edde09de5b7\"],\"statements\":[\"合肥颀中科技股份有限公司披露的产品转生产前内部环节包含客户验证，客户验证指客户真片投片及可靠性验证。\"]},{\"id\":\"claim:factory.ca7fa148e346afcf9b1286fa23bfce97c8261a0ef19d15f2837cec85de05a3e6\",\"proposition\":[\"ent:factory.b2d7de661648881d402a5e01aab34505f885d791c1f0c66bca8e7ae8169396c9\",\"contains_activity\",\"ent:factory.3edc1626585d5a5cb1c9e69d9dfc90018aeaee208d04dbf3fa33c260548647a9\",{\"enterpriseId\":\"ent:factory.78222ff1470a07bc572d9b09bbe1f9e68ed5c28caaba710ef71c8542ec5f8ee1\",\"reportedTime\":null,\"unresolvedTimeInDocument\":\"sha256:145c4c65c9b206418eed889a3a82aae12fbec03797e5fd2ccc19f51d5737cc27\"}],\"subject\":{\"entity_id\":\"ent:factory.b2d7de661648881d402a5e01aab34505f885d791c1f0c66bca8e7ae8169396c9\",\"name\":\"产品转生产前内部环节\",\"entity_type\":\"Process\"},\"object\":{\"entity_id\":\"ent:factory.3edc1626585d5a5cb1c9e69d9dfc90018aeaee208d04dbf3fa33c260548647a9\",\"name\":\"试产(根据客户需求进行样品生产)\",\"entity_type\":\"Activity\"},\"enterprise\":{\"entity_id\":\"ent:factory.78222ff1470a07bc572d9b09bbe1f9e68ed5c28caaba710ef71c8542ec5f8ee1\",\"name\":\"合肥颀中科技股份有限公司\",\"entity_type\":\"Enterprise\"},\"predicate\":\"contains_activity\",\"polarity\":\"positive\",\"scope\":{\"enterpriseId\":\"ent:factory.78222ff1470a07bc572d9b09bbe1f9e68ed5c28caaba710ef71c8542ec5f8ee1\",\"reportedTime\":null,\"unresolvedTimeInDocument\":\"sha256:145c4c65c9b206418eed889a3a82aae12fbec03797e5fd2ccc19f51d5737cc27\"},\"evidenceIds\":[\"ev:draft:96b0563c8249871e19f832d600a0d0f57091368851673707f1727edde09de5b7\"],\"statements\":[\"合肥颀中科技股份有限公司披露的产品转生产前内部环节包含试产，试产指根据客户需求进行样品生产。\"]},{\"id\":\"claim:factory.9800becc5418a55399f6fcb3e94ee5db3a7e7ab6f5486b479f327a46964b1869\",\"proposition\":[\"ent:factory.b2d7de661648881d402a5e01aab34505f885d791c1f0c66bca8e7ae8169396c9\",\"contains_activity\",\"ent:factory.1d74a85665af9bf949dc6ae9c925fad5bd6b538ade5a1327773c3343c2d5b341\",{\"enterpriseId\":\"ent:factory.78222ff1470a07bc572d9b09bbe1f9e68ed5c28caaba710ef71c8542ec5f8ee1\",\"reportedTime\":null,\"unresolvedTimeInDocument\":\"sha256:145c4c65c9b206418eed889a3a82aae12fbec03797e5fd2ccc19f51d5737cc27\"}],\"subject\":{\"entity_id\":\"ent:factory.b2d7de661648881d402a5e01aab34505f885d791c1f0c66bca8e7ae8169396c9\",\"name\":\"产品转生产前内部环节\",\"entity_type\":\"Process\"},\"object\":{\"entity_id\":\"ent:factory.1d74a85665af9bf949dc6ae9c925fad5bd6b538ade5a1327773c3343c2d5b341\",\"name\":\"量产(小批量量产、大批量量产)\",\"entity_type\":\"Activity\"},\"enterprise\":{\"entity_id\":\"ent:factory.78222ff1470a07bc572d9b09bbe1f9e68ed5c28caaba710ef71c8542ec5f8ee1\",\"name\":\"合肥颀中科技股份有限公司\",\"entity_type\":\"Enterprise\"},\"predicate\":\"contains_activity\",\"polarity\":\"positive\",\"scope\":{\"enterpriseId\":\"ent:factory.78222ff1470a07bc572d9b09bbe1f9e68ed5c28caaba710ef71c8542ec5f8ee1\",\"reportedTime\":null,\"unresolvedTimeInDocument\":\"sha256:145c4c65c9b206418eed889a3a82aae12fbec03797e5fd2ccc19f51d5737cc27\"},\"evidenceIds\":[\"ev:draft:96b0563c8249871e19f832d600a0d0f57091368851673707f1727edde09de5b7\"],\"statements\":[\"合肥颀中科技股份有限公司披露的产品转生产前内部环节包含量产，量产分为小批量量产与大批量量产。\"]},{\"id\":\"claim:factory.9ac0448b1afe77c07dd3ad6457f98c3b0f1b6392642badc36090198720415cb3\",\"proposition\":[\"ent:factory.ba282ffd0affbe3fb226db2eb056eddffff3e061fc74ff8da850cf9d961ea405\",\"precedes\",\"ent:factory.3edc1626585d5a5cb1c9e69d9dfc90018aeaee208d04dbf3fa33c260548647a9\",{\"enterpriseId\":\"ent:factory.78222ff1470a07bc572d9b09bbe1f9e68ed5c28caaba710ef71c8542ec5f8ee1\",\"reportedTime\":null,\"unresolvedTimeInDocument\":\"sha256:145c4c65c9b206418eed889a3a82aae12fbec03797e5fd2ccc19f51d5737cc27\"}],\"subject\":{\"entity_id\":\"ent:factory.ba282ffd0affbe3fb226db2eb056eddffff3e061fc74ff8da850cf9d961ea405\",\"name\":\"客户验证(客户真片投片及可靠性验证)\",\"entity_type\":\"Activity\"},\"object\":{\"entity_id\":\"ent:factory.3edc1626585d5a5cb1c9e69d9dfc90018aeaee208d04dbf3fa33c260548647a9\",\"name\":\"试产(根据客户需求进行样品生产)\",\"entity_type\":\"Activity\"},\"enterprise\":{\"entity_id\":\"ent:factory.78222ff1470a07bc572d9b09bbe1f9e68ed5c28caaba710ef71c8542ec5f8ee1\",\"name\":\"合肥颀中科技股份有限公司\",\"entity_type\":\"Enterprise\"},\"predicate\":\"precedes\",\"polarity\":\"positive\",\"scope\":{\"enterpriseId\":\"ent:factory.78222ff1470a07bc572d9b09bbe1f9e68ed5c28caaba710ef71c8542ec5f8ee1\",\"reportedTime\":null,\"unresolvedTimeInDocument\":\"sha256:145c4c65c9b206418eed889a3a82aae12fbec03797e5fd2ccc19f51d5737cc27\"},\"evidenceIds\":[\"ev:draft:96b0563c8249871e19f832d600a0d0f57091368851673707f1727edde09de5b7\"],\"statements\":[\"按合肥颀中科技股份有限公司问询回复的环节列举顺序，客户验证先于试产。\"]},{\"id\":\"claim:factory.081428e4664e4c147f557ad50e6985041674d6142fa3b3c3d741ea820d30c5de\",\"proposition\":[\"ent:factory.3edc1626585d5a5cb1c9e69d9dfc90018aeaee208d04dbf3fa33c260548647a9\",\"precedes\",\"ent:factory.1d74a85665af9bf949dc6ae9c925fad5bd6b538ade5a1327773c3343c2d5b341\",{\"enterpriseId\":\"ent:factory.78222ff1470a07bc572d9b09bbe1f9e68ed5c28caaba710ef71c8542ec5f8ee1\",\"reportedTime\":null,\"unresolvedTimeInDocument\":\"sha256:145c4c65c9b206418eed889a3a82aae12fbec03797e5fd2ccc19f51d5737cc27\"}],\"subject\":{\"entity_id\":\"ent:factory.3edc1626585d5a5cb1c9e69d9dfc90018aeaee208d04dbf3fa33c260548647a9\",\"name\":\"试产(根据客户需求进行样品生产)\",\"entity_type\":\"Activity\"},\"object\":{\"entity_id\":\"ent:factory.1d74a85665af9bf949dc6ae9c925fad5bd6b538ade5a1327773c3343c2d5b341\",\"name\":\"量产(小批量量产、大批量量产)\",\"entity_type\":\"Activity\"},\"enterprise\":{\"entity_id\":\"ent:factory.78222ff1470a07bc572d9b09bbe1f9e68ed5c28caaba710ef71c8542ec5f8ee1\",\"name\":\"合肥颀中科技股份有限公司\",\"entity_type\":\"Enterprise\"},\"predicate\":\"precedes\",\"polarity\":\"positive\",\"scope\":{\"enterpriseId\":\"ent:factory.78222ff1470a07bc572d9b09bbe1f9e68ed5c28caaba710ef71c8542ec5f8ee1\",\"reportedTime\":null,\"unresolvedTimeInDocument\":\"sha256:145c4c65c9b206418eed889a3a82aae12fbec03797e5fd2ccc19f51d5737cc27\"},\"evidenceIds\":[\"ev:draft:96b0563c8249871e19f832d600a0d0f57091368851673707f1727edde09de5b7\"],\"statements\":[\"按合肥颀中科技股份有限公司问询回复的环节列举顺序，试产先于量产。\"]}],\"deferred\":[{\"reason\":\"国星光电：2025年1-9月公司产能利用率提升至91.13%、盈利能力进一步恢复——数值与趋势性因果表述，无登记谓词可映射。\"},{\"reason\":\"国星光电：集成电路产品销售及电子产品和家电行业政府补贴对消费的拉动效应导致封测需求扩大——行业层面因果推断，非企业级可登记事实。\"},{\"reason\":\"深科达：截至报告期末拥有研发人员221名、占员工总数22.95%——人员数量与占比，属数值，无登记谓词。\"},{\"reason\":\"深科达：与中国科学院深圳先进技术研究院确定联合培养模式——外部机构合作关系，现有谓词域不含跨企业/机构合作。\"},{\"reason\":\"深科达：以研发技术人员、销售服务人员及核心管理人员组成的人才队伍“在同类企业中具有较强的人才竞争优势”——评价性比较表述，无法登记。\"},{\"reason\":\"利扬芯片：集成电路产业链存在第三方专业测试厂商、封测一体公司、晶圆代工企业、IDM厂商和芯片设计公司等模式，其中晶圆代工、封测一体与第三方专业测试厂商均可对外提供晶圆测试或芯片成品测试服务——行业性跨企业归纳，主体非单一企业，按规则不转为事实。\"},{\"reason\":\"通富微电：本次募投项目对应业务2025年度产能利用率达78.88%（含前次募投项目陆续投产产能），且需为新开拓客户预留产能——数值及募投产能安排，无登记谓词。\"},{\"reason\":\"华太电子：在小批量可靠性测试和终端市场应用导入阶段将增加芯片工程量产人员、产品工程师、可靠性测试和分析人员、封装工程人员、量产测试工程师、应用开发人员等——人员增量与阶段对应关系，现有谓词无法合法映射到具体岗位/角色。\"},{\"reason\":\"颀中科技：客户验证、试产、量产的判定标准与“持续提升良率水平和交付能力”的目标——定性目标与判定口径，无对应登记谓词（仅环节包含与先后关系已登记）。\"},{\"reason\":\"珠海航宇微：事业部与项目经理负责制下“研发课题、项目管理、进度协调”等具体分工的岗位级对应关系未在引文中明确，未登记为岗位归属事实。\"},{\"reason\":\"各企业（国星光电、深科达、利扬芯片、通富微电、颀中科技、华太电子）未在引文中出现行业归类、经营原型、价值链或能力层级的显式表述，故未生成 classified_as / matches_archetype / has_value_chain 等事实。\"}],\"conflicts\":[],\"registryVersion\":\"1.2.0\",\"decisions\":[{\"id\":\"claim:factory.29af0a9be94ba35ee43d08aeb7efba79bb47c9f43be7888c326a507fc35fe6ca\",\"outcome\":\"supported\",\"reason\":\"证据 ev:draft:88bf25aa（珠海航宇微 2025 年半年度报告第 18 页，封面标注“2025 年半年度报告”“2025-041”）原文出现“事业部由副总经理主持开展工作”，由企业组织架构描述可确认主体珠海航宇微科技股份有限公司设有“事业部”这一组织单元，关系、主体一致；适用时段为该半年报覆盖的 2025-06-30 报告期末（scope.reportedTime 与文档期间吻合），无相反表述。\"},{\"id\":\"claim:factory.a7e23f96cddc36fa8854af157833404bd20561031a660f9f0200441af360fc8d\",\"outcome\":\"supported\",\"reason\":\"同一摘录“事业部由副总经理主持开展工作”表明该事业部由副总经理主持/领导，与“主持工作的副总经理承担事业部负责人角色”的映射相符，关系方向（职位→角色）与主体（该公司体系内的副总经理职位）成立。补充说明：原文只说“副总经理”而未写明是否为“事业部级副总经理”，实体命名带有归一化推断成分，但不影响“该职位主持事业部工作即承担负责人角色”的判断；时段仍限定于 2025 年半年报期。\"},{\"id\":\"claim:factory.e92f7ba5bd846cbba6e2cd087b941cdb6794338a2acb7a29eb7db05e7123117e\",\"outcome\":\"supported\",\"reason\":\"摘录“事业部由副总经理主持开展工作，包括研发课题，项目管理、进度协调等”逐项对应责任内容（主持事业部工作：研发课题、项目管理、进度协调），责任主体即主持事业部工作的负责人角色，主体、关系一致；时段为 2025-06-30 报告期末。\"},{\"id\":\"claim:factory.7ab85d08878f4b1a0eb7875143b3736756abf697195af073c855550750d6b928\",\"outcome\":\"supported\",\"reason\":\"摘录“公司的研发工作以项目经理负责制的形式开展”直接支持“研发工作（研发项目的实施）以项目经理负责制的组织模式开展”，主体为企业、对象为组织模式，关系一致；时段为 2025 年半年报期（2025-06-30）。\"},{\"id\":\"claim:factory.b245908e60ab07edbdceba2d3e24e0640841505b8cd3f252b90e29ef375a5511\",\"outcome\":\"supported\",\"reason\":\"摘录“由项目经理组织实施、包括项目策划、项目研发、跟踪协调、交付验收等”与责任清单完全对应，主体为该公司项目经理角色，关系为角色—职责；适用时段为 2025-06-30 报告期末，无相反证据。\"},{\"id\":\"claim:factory.68b5521a9a2929dcabc8c01a7ce6a1e753153796a259b320cd34ea5741241220\",\"outcome\":\"supported\",\"reason\":\"摘录“项目人员采用矩阵式管理”直接支持项目人员管理以矩阵式组织模式实现，主体（企业内项目人员管理职能）、关系（实现方式）一致；时段为 2025 年半年报期。\"},{\"id\":\"claim:factory.28a0500543c99e6491cee0783f3d4afb020b7aa952b714ec3b3217d0c1ccdc1f\",\"outcome\":\"supported\",\"reason\":\"证据 ev:draft:96b0563c（合肥颀中科技向不特定对象发行可转债审核问询函回复，2025 年 8 月，第 31 页）在“相关产品转生产前公司内部环节体现……”的同一列举中出现“工艺开发与优化”，主体企业、所属过程与要素关系均可确认。注意：该段落在摘录中被截断（以“真测试、工艺开发与优化…”开头），过程归属依赖该列举句；另外该文件未给出该流程描述的适用时点，scope.reportedTime 为 null 并记录了 unresolvedTimeInDocument，故仅在此无时点限定的披露范围内成立，不能推定为当前状态。\"},{\"id\":\"claim:factory.037a09bfa116188b500296c2a8099dbe3922639a6e395140bb79f6afd787826b\",\"outcome\":\"supported\",\"reason\":\"同一摘录列举中明确出现“封装结构通线验证”，且处于“产品转生产前公司内部环节”的同一句群内，包含关系成立；适用时点同样未在文件中载明（reportedTime 为空、unresolvedTimeInDocument 已标注），只是该回复文本对环节构成的描述，不表示任何特定日期成立。\"},{\"id\":\"claim:factory.b761bc8cc96018a4ff0c40420f72cd7db50d2c31e01cf691cd50e37dfcf3d10e\",\"outcome\":\"supported\",\"reason\":\"摘录原文“客户验证指客户真片投片及可靠性验证”，主体归属与活动内容（客户真片投片＋可靠性验证）与摘录完全一致，属该过程列举的要素；时点缺失已在 scope 标注，未外推为当前或任意时点成立。\"},{\"id\":\"claim:factory.ca7fa148e346afcf9b1286fa23bfce97c8261a0ef19d15f2837cec85de05a3e6\",\"outcome\":\"supported\",\"reason\":\"摘录“试产指根据客户需求进行样品的生产”，与主张的活动名称及释义一致，且与前述环节同属该段列举；适用时点未载明（reportedTime 为 null，附 unresolvedTimeInDocument），仅在文档层面的环节构成描述中成立。\"},{\"id\":\"claim:factory.9800becc5418a55399f6fcb3e94ee5db3a7e7ab6f5486b479f327a46964b1869\",\"outcome\":\"supported\",\"reason\":\"摘录“量产可分小批量量产和大批量量产”，与主张的活动名称及细分构成一致，且出现在同一“环节体现”列举句中。需说明两点：其一，摘录在该句之前即被截断，列举的开头语（如“主要环节包括…”）不可见，故“量产”被归入“转生产前内部环节”的过程归属依赖这一列举句的整体读法；其二，文件未载明适用时点（scope 已标注 unresolvedTimeInDocument），结论不得移用于当前或其他时点。\"},{\"id\":\"claim:factory.9ac0448b1afe77c07dd3ad6457f98c3b0f1b6392642badc36090198720415cb3\",\"outcome\":\"supported\",\"reason\":\"主张明确限定为“按问询回复的环节列举顺序”，而摘录中的列举次序确为“……封装结构通线验证；客户验证指客户真片投片及可靠性验证；试产指根据客户需求进行样品的生产；量产可分小批量量产和大批量量产”，客户验证先于试产出现，故按该限定成立。限定说明：该先后仅为文本列举顺序（分号并列释义结构），原文未使用“先/后/之后”等时序表述，因此不宜将其理解为对实际工序时间的断言；时点亦未载明。\"},{\"id\":\"claim:factory.081428e4664e4c147f557ad50e6985041674d6142fa3b3c3d741ea820d30c5de\",\"outcome\":\"supported\",\"reason\":\"同样以“列举顺序”为限：摘录中“试产指根据客户需求进行样品的生产”位于“量产可分小批量量产和大批量量产”之前，次序与主张一致，且“样品生产（试产）→ 小/大批量量产”的释义内容与该次序相互印证。与前条相同，原文未显式声明工序时序，且该文件未载明适用时点，结论仅限该回复文本的列举顺序。\"}],\"inputDigest\":\"sha256:2592fcd1b58eb3a9856da57bc1da81a21343be8f4ff5f89b6626e9f55ab0bf71\",\"candidateDigest\":\"sha256:2b2f70bb05cfad4382e3719ba1e87742d5971040d6d800b412b3636a856a1dc2\"}"
+      }
+    ],
+    "value": {
+      "authoritative": false,
+      "candidates": [
+        {
+          "id": "claim:factory.29af0a9be94ba35ee43d08aeb7efba79bb47c9f43be7888c326a507fc35fe6ca",
+          "proposition": [
+            "ent:factory.20145e062bd8bf7d27b1096477bcddddfb7193aa859d02d0a956f7b8e596ef18",
+            "has_organization_unit",
+            "ent:factory.517a985ae423d1f456616bcdbf141b857b83b41de50c44e9d7f2fdbf5c7d0e1a",
+            {
+              "enterpriseId": "ent:factory.20145e062bd8bf7d27b1096477bcddddfb7193aa859d02d0a956f7b8e596ef18",
+              "reportedTime": "2025-06-30"
+            }
+          ],
+          "subject": {
+            "entity_id": "ent:factory.20145e062bd8bf7d27b1096477bcddddfb7193aa859d02d0a956f7b8e596ef18",
+            "name": "珠海航宇微科技股份有限公司",
+            "entity_type": "Enterprise"
+          },
+          "object": {
+            "entity_id": "ent:factory.517a985ae423d1f456616bcdbf141b857b83b41de50c44e9d7f2fdbf5c7d0e1a",
+            "name": "事业部",
+            "entity_type": "OrganizationUnit"
+          },
+          "enterprise": {
+            "entity_id": "ent:factory.20145e062bd8bf7d27b1096477bcddddfb7193aa859d02d0a956f7b8e596ef18",
+            "name": "珠海航宇微科技股份有限公司",
+            "entity_type": "Enterprise"
+          },
+          "predicate": "has_organization_unit",
+          "polarity": "positive",
+          "scope": {
+            "enterpriseId": "ent:factory.20145e062bd8bf7d27b1096477bcddddfb7193aa859d02d0a956f7b8e596ef18",
+            "reportedTime": "2025-06-30"
+          },
+          "evidenceIds": [
+            "ev:draft:88bf25aa4a5fb6ff2a8584acb669a9b6cf8d6f8553c5dbe154b83de3348cd981"
+          ],
+          "statements": [
+            "据2025年半年度报告，珠海航宇微科技股份有限公司设有事业部，事业部由副总经理主持开展工作。"
+          ]
+        },
+        {
+          "id": "claim:factory.a7e23f96cddc36fa8854af157833404bd20561031a660f9f0200441af360fc8d",
+          "proposition": [
+            "ent:factory.12d9fea8c2b9d6b9ad4845f249e84fa7740e0463b7b17c3e3cf96cb1072298ce",
+            "fulfills_role",
+            "ent:factory.6b53896455938fb7c48ab8f6ca0bad4a23f5aafb2ce310ef561762a8c11f2242",
+            {
+              "enterpriseId": "ent:factory.20145e062bd8bf7d27b1096477bcddddfb7193aa859d02d0a956f7b8e596ef18",
+              "reportedTime": "2025-06-30"
+            }
+          ],
+          "subject": {
+            "entity_id": "ent:factory.12d9fea8c2b9d6b9ad4845f249e84fa7740e0463b7b17c3e3cf96cb1072298ce",
+            "name": "事业部副总经理(珠海航宇微科技股份有限公司)",
+            "entity_type": "Position"
+          },
+          "object": {
+            "entity_id": "ent:factory.6b53896455938fb7c48ab8f6ca0bad4a23f5aafb2ce310ef561762a8c11f2242",
+            "name": "事业部负责人",
+            "entity_type": "Role"
+          },
+          "enterprise": {
+            "entity_id": "ent:factory.20145e062bd8bf7d27b1096477bcddddfb7193aa859d02d0a956f7b8e596ef18",
+            "name": "珠海航宇微科技股份有限公司",
+            "entity_type": "Enterprise"
+          },
+          "predicate": "fulfills_role",
+          "polarity": "positive",
+          "scope": {
+            "enterpriseId": "ent:factory.20145e062bd8bf7d27b1096477bcddddfb7193aa859d02d0a956f7b8e596ef18",
+            "reportedTime": "2025-06-30"
+          },
+          "evidenceIds": [
+            "ev:draft:88bf25aa4a5fb6ff2a8584acb669a9b6cf8d6f8553c5dbe154b83de3348cd981"
+          ],
+          "statements": [
+            "珠海航宇微科技股份有限公司的事业部由副总经理主持工作，该岗位承担事业部负责人角色。"
+          ]
+        },
+        {
+          "id": "claim:factory.e92f7ba5bd846cbba6e2cd087b941cdb6794338a2acb7a29eb7db05e7123117e",
+          "proposition": [
+            "ent:factory.6b53896455938fb7c48ab8f6ca0bad4a23f5aafb2ce310ef561762a8c11f2242",
+            "has_responsibility",
+            "ent:factory.c2845e8145d1bdf8e833b48ee3ab5681f8b0f4822e1cf7515a5a95021fff5e8a",
+            {
+              "enterpriseId": "ent:factory.20145e062bd8bf7d27b1096477bcddddfb7193aa859d02d0a956f7b8e596ef18",
+              "reportedTime": "2025-06-30"
+            }
+          ],
+          "subject": {
+            "entity_id": "ent:factory.6b53896455938fb7c48ab8f6ca0bad4a23f5aafb2ce310ef561762a8c11f2242",
+            "name": "事业部负责人",
+            "entity_type": "Role"
+          },
+          "object": {
+            "entity_id": "ent:factory.c2845e8145d1bdf8e833b48ee3ab5681f8b0f4822e1cf7515a5a95021fff5e8a",
+            "name": "主持事业部开展工作,包括研发课题、项目管理、进度协调",
+            "entity_type": "Responsibility"
+          },
+          "enterprise": {
+            "entity_id": "ent:factory.20145e062bd8bf7d27b1096477bcddddfb7193aa859d02d0a956f7b8e596ef18",
+            "name": "珠海航宇微科技股份有限公司",
+            "entity_type": "Enterprise"
+          },
+          "predicate": "has_responsibility",
+          "polarity": "positive",
+          "scope": {
+            "enterpriseId": "ent:factory.20145e062bd8bf7d27b1096477bcddddfb7193aa859d02d0a956f7b8e596ef18",
+            "reportedTime": "2025-06-30"
+          },
+          "evidenceIds": [
+            "ev:draft:88bf25aa4a5fb6ff2a8584acb669a9b6cf8d6f8553c5dbe154b83de3348cd981"
+          ],
+          "statements": [
+            "珠海航宇微科技股份有限公司事业部负责人的职责为主持事业部开展工作，涵盖研发课题、项目管理与进度协调。"
+          ]
+        },
+        {
+          "id": "claim:factory.7ab85d08878f4b1a0eb7875143b3736756abf697195af073c855550750d6b928",
+          "proposition": [
+            "ent:factory.eed8d70cf6abdab9671fac9858d05ba6938b2f7a411d3fa1f5d5958c6513b2f8",
+            "realized_via",
+            "ent:factory.1b15aea1fd9e682630799926f87a967e7283c02b8c2ea2e9687c564eebfc06c8",
+            {
+              "enterpriseId": "ent:factory.20145e062bd8bf7d27b1096477bcddddfb7193aa859d02d0a956f7b8e596ef18",
+              "reportedTime": "2025-06-30"
+            }
+          ],
+          "subject": {
+            "entity_id": "ent:factory.eed8d70cf6abdab9671fac9858d05ba6938b2f7a411d3fa1f5d5958c6513b2f8",
+            "name": "研发项目实施",
+            "entity_type": "Function"
+          },
+          "object": {
+            "entity_id": "ent:factory.1b15aea1fd9e682630799926f87a967e7283c02b8c2ea2e9687c564eebfc06c8",
+            "name": "项目经理负责制",
+            "entity_type": "OrganizationPattern"
+          },
+          "enterprise": {
+            "entity_id": "ent:factory.20145e062bd8bf7d27b1096477bcddddfb7193aa859d02d0a956f7b8e596ef18",
+            "name": "珠海航宇微科技股份有限公司",
+            "entity_type": "Enterprise"
+          },
+          "predicate": "realized_via",
+          "polarity": "positive",
+          "scope": {
+            "enterpriseId": "ent:factory.20145e062bd8bf7d27b1096477bcddddfb7193aa859d02d0a956f7b8e596ef18",
+            "reportedTime": "2025-06-30"
+          },
+          "evidenceIds": [
+            "ev:draft:88bf25aa4a5fb6ff2a8584acb669a9b6cf8d6f8553c5dbe154b83de3348cd981"
+          ],
+          "statements": [
+            "珠海航宇微科技股份有限公司的研发工作以项目经理负责制的组织模式开展。"
+          ]
+        },
+        {
+          "id": "claim:factory.b245908e60ab07edbdceba2d3e24e0640841505b8cd3f252b90e29ef375a5511",
+          "proposition": [
+            "ent:factory.b5d9a5ca139b9f0a822a61678c0cd499300d9f707a89567a02b480baddf1dfc2",
+            "has_responsibility",
+            "ent:factory.81fcad68a0b2e92612935232db14f044b95a4b192b21766c16bbef1e99adba57",
+            {
+              "enterpriseId": "ent:factory.20145e062bd8bf7d27b1096477bcddddfb7193aa859d02d0a956f7b8e596ef18",
+              "reportedTime": "2025-06-30"
+            }
+          ],
+          "subject": {
+            "entity_id": "ent:factory.b5d9a5ca139b9f0a822a61678c0cd499300d9f707a89567a02b480baddf1dfc2",
+            "name": "项目经理(珠海航宇微科技股份有限公司)",
+            "entity_type": "Role"
+          },
+          "object": {
+            "entity_id": "ent:factory.81fcad68a0b2e92612935232db14f044b95a4b192b21766c16bbef1e99adba57",
+            "name": "组织实施研发项目,包括项目策划、项目研发、跟踪协调、交付验收",
+            "entity_type": "Responsibility"
+          },
+          "enterprise": {
+            "entity_id": "ent:factory.20145e062bd8bf7d27b1096477bcddddfb7193aa859d02d0a956f7b8e596ef18",
+            "name": "珠海航宇微科技股份有限公司",
+            "entity_type": "Enterprise"
+          },
+          "predicate": "has_responsibility",
+          "polarity": "positive",
+          "scope": {
+            "enterpriseId": "ent:factory.20145e062bd8bf7d27b1096477bcddddfb7193aa859d02d0a956f7b8e596ef18",
+            "reportedTime": "2025-06-30"
+          },
+          "evidenceIds": [
+            "ev:draft:88bf25aa4a5fb6ff2a8584acb669a9b6cf8d6f8553c5dbe154b83de3348cd981"
+          ],
+          "statements": [
+            "珠海航宇微科技股份有限公司的项目经理负责组织实施研发项目，职责覆盖项目策划、项目研发、跟踪协调与交付验收。"
+          ]
+        },
+        {
+          "id": "claim:factory.68b5521a9a2929dcabc8c01a7ce6a1e753153796a259b320cd34ea5741241220",
+          "proposition": [
+            "ent:factory.95c2e3b5ddc471d03461b2c110b7515db633186046ac91d98b3ed87cfd1c1e87",
+            "realized_via",
+            "ent:factory.6e9a8912948944c9fa1ae1af0b54adb2a18e495658570f61820f01f2cdcc2623",
+            {
+              "enterpriseId": "ent:factory.20145e062bd8bf7d27b1096477bcddddfb7193aa859d02d0a956f7b8e596ef18",
+              "reportedTime": "2025-06-30"
+            }
+          ],
+          "subject": {
+            "entity_id": "ent:factory.95c2e3b5ddc471d03461b2c110b7515db633186046ac91d98b3ed87cfd1c1e87",
+            "name": "项目人员管理",
+            "entity_type": "Function"
+          },
+          "object": {
+            "entity_id": "ent:factory.6e9a8912948944c9fa1ae1af0b54adb2a18e495658570f61820f01f2cdcc2623",
+            "name": "矩阵式管理",
+            "entity_type": "OrganizationPattern"
+          },
+          "enterprise": {
+            "entity_id": "ent:factory.20145e062bd8bf7d27b1096477bcddddfb7193aa859d02d0a956f7b8e596ef18",
+            "name": "珠海航宇微科技股份有限公司",
+            "entity_type": "Enterprise"
+          },
+          "predicate": "realized_via",
+          "polarity": "positive",
+          "scope": {
+            "enterpriseId": "ent:factory.20145e062bd8bf7d27b1096477bcddddfb7193aa859d02d0a956f7b8e596ef18",
+            "reportedTime": "2025-06-30"
+          },
+          "evidenceIds": [
+            "ev:draft:88bf25aa4a5fb6ff2a8584acb669a9b6cf8d6f8553c5dbe154b83de3348cd981"
+          ],
+          "statements": [
+            "珠海航宇微科技股份有限公司的项目人员采用矩阵式管理。"
+          ]
+        },
+        {
+          "id": "claim:factory.28a0500543c99e6491cee0783f3d4afb020b7aa952b714ec3b3217d0c1ccdc1f",
+          "proposition": [
+            "ent:factory.b2d7de661648881d402a5e01aab34505f885d791c1f0c66bca8e7ae8169396c9",
+            "contains_activity",
+            "ent:factory.d6da2cb3d0ad4555a0a2936581aa82be8e77d12461c9539feb9308640537246a",
+            {
+              "enterpriseId": "ent:factory.78222ff1470a07bc572d9b09bbe1f9e68ed5c28caaba710ef71c8542ec5f8ee1",
+              "reportedTime": null,
+              "unresolvedTimeInDocument": "sha256:145c4c65c9b206418eed889a3a82aae12fbec03797e5fd2ccc19f51d5737cc27"
+            }
+          ],
+          "subject": {
+            "entity_id": "ent:factory.b2d7de661648881d402a5e01aab34505f885d791c1f0c66bca8e7ae8169396c9",
+            "name": "产品转生产前内部环节",
+            "entity_type": "Process"
+          },
+          "object": {
+            "entity_id": "ent:factory.d6da2cb3d0ad4555a0a2936581aa82be8e77d12461c9539feb9308640537246a",
+            "name": "工艺开发与优化",
+            "entity_type": "Activity"
+          },
+          "enterprise": {
+            "entity_id": "ent:factory.78222ff1470a07bc572d9b09bbe1f9e68ed5c28caaba710ef71c8542ec5f8ee1",
+            "name": "合肥颀中科技股份有限公司",
+            "entity_type": "Enterprise"
+          },
+          "predicate": "contains_activity",
+          "polarity": "positive",
+          "scope": {
+            "enterpriseId": "ent:factory.78222ff1470a07bc572d9b09bbe1f9e68ed5c28caaba710ef71c8542ec5f8ee1",
+            "reportedTime": null,
+            "unresolvedTimeInDocument": "sha256:145c4c65c9b206418eed889a3a82aae12fbec03797e5fd2ccc19f51d5737cc27"
+          },
+          "evidenceIds": [
+            "ev:draft:96b0563c8249871e19f832d600a0d0f57091368851673707f1727edde09de5b7"
+          ],
+          "statements": [
+            "合肥颀中科技股份有限公司披露的产品转生产前内部环节包含工艺开发与优化。"
+          ]
+        },
+        {
+          "id": "claim:factory.037a09bfa116188b500296c2a8099dbe3922639a6e395140bb79f6afd787826b",
+          "proposition": [
+            "ent:factory.b2d7de661648881d402a5e01aab34505f885d791c1f0c66bca8e7ae8169396c9",
+            "contains_activity",
+            "ent:factory.be99113c360710abb8b5a83a48b60da788be7cfd93f0eeedb52a6cd30c7a239f",
+            {
+              "enterpriseId": "ent:factory.78222ff1470a07bc572d9b09bbe1f9e68ed5c28caaba710ef71c8542ec5f8ee1",
+              "reportedTime": null,
+              "unresolvedTimeInDocument": "sha256:145c4c65c9b206418eed889a3a82aae12fbec03797e5fd2ccc19f51d5737cc27"
+            }
+          ],
+          "subject": {
+            "entity_id": "ent:factory.b2d7de661648881d402a5e01aab34505f885d791c1f0c66bca8e7ae8169396c9",
+            "name": "产品转生产前内部环节",
+            "entity_type": "Process"
+          },
+          "object": {
+            "entity_id": "ent:factory.be99113c360710abb8b5a83a48b60da788be7cfd93f0eeedb52a6cd30c7a239f",
+            "name": "封装结构通线验证",
+            "entity_type": "Activity"
+          },
+          "enterprise": {
+            "entity_id": "ent:factory.78222ff1470a07bc572d9b09bbe1f9e68ed5c28caaba710ef71c8542ec5f8ee1",
+            "name": "合肥颀中科技股份有限公司",
+            "entity_type": "Enterprise"
+          },
+          "predicate": "contains_activity",
+          "polarity": "positive",
+          "scope": {
+            "enterpriseId": "ent:factory.78222ff1470a07bc572d9b09bbe1f9e68ed5c28caaba710ef71c8542ec5f8ee1",
+            "reportedTime": null,
+            "unresolvedTimeInDocument": "sha256:145c4c65c9b206418eed889a3a82aae12fbec03797e5fd2ccc19f51d5737cc27"
+          },
+          "evidenceIds": [
+            "ev:draft:96b0563c8249871e19f832d600a0d0f57091368851673707f1727edde09de5b7"
+          ],
+          "statements": [
+            "合肥颀中科技股份有限公司披露的产品转生产前内部环节包含封装结构通线验证。"
+          ]
+        },
+        {
+          "id": "claim:factory.b761bc8cc96018a4ff0c40420f72cd7db50d2c31e01cf691cd50e37dfcf3d10e",
+          "proposition": [
+            "ent:factory.b2d7de661648881d402a5e01aab34505f885d791c1f0c66bca8e7ae8169396c9",
+            "contains_activity",
+            "ent:factory.ba282ffd0affbe3fb226db2eb056eddffff3e061fc74ff8da850cf9d961ea405",
+            {
+              "enterpriseId": "ent:factory.78222ff1470a07bc572d9b09bbe1f9e68ed5c28caaba710ef71c8542ec5f8ee1",
+              "reportedTime": null,
+              "unresolvedTimeInDocument": "sha256:145c4c65c9b206418eed889a3a82aae12fbec03797e5fd2ccc19f51d5737cc27"
+            }
+          ],
+          "subject": {
+            "entity_id": "ent:factory.b2d7de661648881d402a5e01aab34505f885d791c1f0c66bca8e7ae8169396c9",
+            "name": "产品转生产前内部环节",
+            "entity_type": "Process"
+          },
+          "object": {
+            "entity_id": "ent:factory.ba282ffd0affbe3fb226db2eb056eddffff3e061fc74ff8da850cf9d961ea405",
+            "name": "客户验证(客户真片投片及可靠性验证)",
+            "entity_type": "Activity"
+          },
+          "enterprise": {
+            "entity_id": "ent:factory.78222ff1470a07bc572d9b09bbe1f9e68ed5c28caaba710ef71c8542ec5f8ee1",
+            "name": "合肥颀中科技股份有限公司",
+            "entity_type": "Enterprise"
+          },
+          "predicate": "contains_activity",
+          "polarity": "positive",
+          "scope": {
+            "enterpriseId": "ent:factory.78222ff1470a07bc572d9b09bbe1f9e68ed5c28caaba710ef71c8542ec5f8ee1",
+            "reportedTime": null,
+            "unresolvedTimeInDocument": "sha256:145c4c65c9b206418eed889a3a82aae12fbec03797e5fd2ccc19f51d5737cc27"
+          },
+          "evidenceIds": [
+            "ev:draft:96b0563c8249871e19f832d600a0d0f57091368851673707f1727edde09de5b7"
+          ],
+          "statements": [
+            "合肥颀中科技股份有限公司披露的产品转生产前内部环节包含客户验证，客户验证指客户真片投片及可靠性验证。"
+          ]
+        },
+        {
+          "id": "claim:factory.ca7fa148e346afcf9b1286fa23bfce97c8261a0ef19d15f2837cec85de05a3e6",
+          "proposition": [
+            "ent:factory.b2d7de661648881d402a5e01aab34505f885d791c1f0c66bca8e7ae8169396c9",
+            "contains_activity",
+            "ent:factory.3edc1626585d5a5cb1c9e69d9dfc90018aeaee208d04dbf3fa33c260548647a9",
+            {
+              "enterpriseId": "ent:factory.78222ff1470a07bc572d9b09bbe1f9e68ed5c28caaba710ef71c8542ec5f8ee1",
+              "reportedTime": null,
+              "unresolvedTimeInDocument": "sha256:145c4c65c9b206418eed889a3a82aae12fbec03797e5fd2ccc19f51d5737cc27"
+            }
+          ],
+          "subject": {
+            "entity_id": "ent:factory.b2d7de661648881d402a5e01aab34505f885d791c1f0c66bca8e7ae8169396c9",
+            "name": "产品转生产前内部环节",
+            "entity_type": "Process"
+          },
+          "object": {
+            "entity_id": "ent:factory.3edc1626585d5a5cb1c9e69d9dfc90018aeaee208d04dbf3fa33c260548647a9",
+            "name": "试产(根据客户需求进行样品生产)",
+            "entity_type": "Activity"
+          },
+          "enterprise": {
+            "entity_id": "ent:factory.78222ff1470a07bc572d9b09bbe1f9e68ed5c28caaba710ef71c8542ec5f8ee1",
+            "name": "合肥颀中科技股份有限公司",
+            "entity_type": "Enterprise"
+          },
+          "predicate": "contains_activity",
+          "polarity": "positive",
+          "scope": {
+            "enterpriseId": "ent:factory.78222ff1470a07bc572d9b09bbe1f9e68ed5c28caaba710ef71c8542ec5f8ee1",
+            "reportedTime": null,
+            "unresolvedTimeInDocument": "sha256:145c4c65c9b206418eed889a3a82aae12fbec03797e5fd2ccc19f51d5737cc27"
+          },
+          "evidenceIds": [
+            "ev:draft:96b0563c8249871e19f832d600a0d0f57091368851673707f1727edde09de5b7"
+          ],
+          "statements": [
+            "合肥颀中科技股份有限公司披露的产品转生产前内部环节包含试产，试产指根据客户需求进行样品生产。"
+          ]
+        },
+        {
+          "id": "claim:factory.9800becc5418a55399f6fcb3e94ee5db3a7e7ab6f5486b479f327a46964b1869",
+          "proposition": [
+            "ent:factory.b2d7de661648881d402a5e01aab34505f885d791c1f0c66bca8e7ae8169396c9",
+            "contains_activity",
+            "ent:factory.1d74a85665af9bf949dc6ae9c925fad5bd6b538ade5a1327773c3343c2d5b341",
+            {
+              "enterpriseId": "ent:factory.78222ff1470a07bc572d9b09bbe1f9e68ed5c28caaba710ef71c8542ec5f8ee1",
+              "reportedTime": null,
+              "unresolvedTimeInDocument": "sha256:145c4c65c9b206418eed889a3a82aae12fbec03797e5fd2ccc19f51d5737cc27"
+            }
+          ],
+          "subject": {
+            "entity_id": "ent:factory.b2d7de661648881d402a5e01aab34505f885d791c1f0c66bca8e7ae8169396c9",
+            "name": "产品转生产前内部环节",
+            "entity_type": "Process"
+          },
+          "object": {
+            "entity_id": "ent:factory.1d74a85665af9bf949dc6ae9c925fad5bd6b538ade5a1327773c3343c2d5b341",
+            "name": "量产(小批量量产、大批量量产)",
+            "entity_type": "Activity"
+          },
+          "enterprise": {
+            "entity_id": "ent:factory.78222ff1470a07bc572d9b09bbe1f9e68ed5c28caaba710ef71c8542ec5f8ee1",
+            "name": "合肥颀中科技股份有限公司",
+            "entity_type": "Enterprise"
+          },
+          "predicate": "contains_activity",
+          "polarity": "positive",
+          "scope": {
+            "enterpriseId": "ent:factory.78222ff1470a07bc572d9b09bbe1f9e68ed5c28caaba710ef71c8542ec5f8ee1",
+            "reportedTime": null,
+            "unresolvedTimeInDocument": "sha256:145c4c65c9b206418eed889a3a82aae12fbec03797e5fd2ccc19f51d5737cc27"
+          },
+          "evidenceIds": [
+            "ev:draft:96b0563c8249871e19f832d600a0d0f57091368851673707f1727edde09de5b7"
+          ],
+          "statements": [
+            "合肥颀中科技股份有限公司披露的产品转生产前内部环节包含量产，量产分为小批量量产与大批量量产。"
+          ]
+        },
+        {
+          "id": "claim:factory.9ac0448b1afe77c07dd3ad6457f98c3b0f1b6392642badc36090198720415cb3",
+          "proposition": [
+            "ent:factory.ba282ffd0affbe3fb226db2eb056eddffff3e061fc74ff8da850cf9d961ea405",
+            "precedes",
+            "ent:factory.3edc1626585d5a5cb1c9e69d9dfc90018aeaee208d04dbf3fa33c260548647a9",
+            {
+              "enterpriseId": "ent:factory.78222ff1470a07bc572d9b09bbe1f9e68ed5c28caaba710ef71c8542ec5f8ee1",
+              "reportedTime": null,
+              "unresolvedTimeInDocument": "sha256:145c4c65c9b206418eed889a3a82aae12fbec03797e5fd2ccc19f51d5737cc27"
+            }
+          ],
+          "subject": {
+            "entity_id": "ent:factory.ba282ffd0affbe3fb226db2eb056eddffff3e061fc74ff8da850cf9d961ea405",
+            "name": "客户验证(客户真片投片及可靠性验证)",
+            "entity_type": "Activity"
+          },
+          "object": {
+            "entity_id": "ent:factory.3edc1626585d5a5cb1c9e69d9dfc90018aeaee208d04dbf3fa33c260548647a9",
+            "name": "试产(根据客户需求进行样品生产)",
+            "entity_type": "Activity"
+          },
+          "enterprise": {
+            "entity_id": "ent:factory.78222ff1470a07bc572d9b09bbe1f9e68ed5c28caaba710ef71c8542ec5f8ee1",
+            "name": "合肥颀中科技股份有限公司",
+            "entity_type": "Enterprise"
+          },
+          "predicate": "precedes",
+          "polarity": "positive",
+          "scope": {
+            "enterpriseId": "ent:factory.78222ff1470a07bc572d9b09bbe1f9e68ed5c28caaba710ef71c8542ec5f8ee1",
+            "reportedTime": null,
+            "unresolvedTimeInDocument": "sha256:145c4c65c9b206418eed889a3a82aae12fbec03797e5fd2ccc19f51d5737cc27"
+          },
+          "evidenceIds": [
+            "ev:draft:96b0563c8249871e19f832d600a0d0f57091368851673707f1727edde09de5b7"
+          ],
+          "statements": [
+            "按合肥颀中科技股份有限公司问询回复的环节列举顺序，客户验证先于试产。"
+          ]
+        },
+        {
+          "id": "claim:factory.081428e4664e4c147f557ad50e6985041674d6142fa3b3c3d741ea820d30c5de",
+          "proposition": [
+            "ent:factory.3edc1626585d5a5cb1c9e69d9dfc90018aeaee208d04dbf3fa33c260548647a9",
+            "precedes",
+            "ent:factory.1d74a85665af9bf949dc6ae9c925fad5bd6b538ade5a1327773c3343c2d5b341",
+            {
+              "enterpriseId": "ent:factory.78222ff1470a07bc572d9b09bbe1f9e68ed5c28caaba710ef71c8542ec5f8ee1",
+              "reportedTime": null,
+              "unresolvedTimeInDocument": "sha256:145c4c65c9b206418eed889a3a82aae12fbec03797e5fd2ccc19f51d5737cc27"
+            }
+          ],
+          "subject": {
+            "entity_id": "ent:factory.3edc1626585d5a5cb1c9e69d9dfc90018aeaee208d04dbf3fa33c260548647a9",
+            "name": "试产(根据客户需求进行样品生产)",
+            "entity_type": "Activity"
+          },
+          "object": {
+            "entity_id": "ent:factory.1d74a85665af9bf949dc6ae9c925fad5bd6b538ade5a1327773c3343c2d5b341",
+            "name": "量产(小批量量产、大批量量产)",
+            "entity_type": "Activity"
+          },
+          "enterprise": {
+            "entity_id": "ent:factory.78222ff1470a07bc572d9b09bbe1f9e68ed5c28caaba710ef71c8542ec5f8ee1",
+            "name": "合肥颀中科技股份有限公司",
+            "entity_type": "Enterprise"
+          },
+          "predicate": "precedes",
+          "polarity": "positive",
+          "scope": {
+            "enterpriseId": "ent:factory.78222ff1470a07bc572d9b09bbe1f9e68ed5c28caaba710ef71c8542ec5f8ee1",
+            "reportedTime": null,
+            "unresolvedTimeInDocument": "sha256:145c4c65c9b206418eed889a3a82aae12fbec03797e5fd2ccc19f51d5737cc27"
+          },
+          "evidenceIds": [
+            "ev:draft:96b0563c8249871e19f832d600a0d0f57091368851673707f1727edde09de5b7"
+          ],
+          "statements": [
+            "按合肥颀中科技股份有限公司问询回复的环节列举顺序，试产先于量产。"
+          ]
+        }
+      ],
+      "deferred": [
+        {
+          "reason": "国星光电：2025年1-9月公司产能利用率提升至91.13%、盈利能力进一步恢复——数值与趋势性因果表述，无登记谓词可映射。"
+        },
+        {
+          "reason": "国星光电：集成电路产品销售及电子产品和家电行业政府补贴对消费的拉动效应导致封测需求扩大——行业层面因果推断，非企业级可登记事实。"
+        },
+        {
+          "reason": "深科达：截至报告期末拥有研发人员221名、占员工总数22.95%——人员数量与占比，属数值，无登记谓词。"
+        },
+        {
+          "reason": "深科达：与中国科学院深圳先进技术研究院确定联合培养模式——外部机构合作关系，现有谓词域不含跨企业/机构合作。"
+        },
+        {
+          "reason": "深科达：以研发技术人员、销售服务人员及核心管理人员组成的人才队伍“在同类企业中具有较强的人才竞争优势”——评价性比较表述，无法登记。"
+        },
+        {
+          "reason": "利扬芯片：集成电路产业链存在第三方专业测试厂商、封测一体公司、晶圆代工企业、IDM厂商和芯片设计公司等模式，其中晶圆代工、封测一体与第三方专业测试厂商均可对外提供晶圆测试或芯片成品测试服务——行业性跨企业归纳，主体非单一企业，按规则不转为事实。"
+        },
+        {
+          "reason": "通富微电：本次募投项目对应业务2025年度产能利用率达78.88%（含前次募投项目陆续投产产能），且需为新开拓客户预留产能——数值及募投产能安排，无登记谓词。"
+        },
+        {
+          "reason": "华太电子：在小批量可靠性测试和终端市场应用导入阶段将增加芯片工程量产人员、产品工程师、可靠性测试和分析人员、封装工程人员、量产测试工程师、应用开发人员等——人员增量与阶段对应关系，现有谓词无法合法映射到具体岗位/角色。"
+        },
+        {
+          "reason": "颀中科技：客户验证、试产、量产的判定标准与“持续提升良率水平和交付能力”的目标——定性目标与判定口径，无对应登记谓词（仅环节包含与先后关系已登记）。"
+        },
+        {
+          "reason": "珠海航宇微：事业部与项目经理负责制下“研发课题、项目管理、进度协调”等具体分工的岗位级对应关系未在引文中明确，未登记为岗位归属事实。"
+        },
+        {
+          "reason": "各企业（国星光电、深科达、利扬芯片、通富微电、颀中科技、华太电子）未在引文中出现行业归类、经营原型、价值链或能力层级的显式表述，故未生成 classified_as / matches_archetype / has_value_chain 等事实。"
+        }
+      ],
+      "conflicts": [],
+      "registryVersion": "1.2.0",
+      "decisions": [
+        {
+          "id": "claim:factory.29af0a9be94ba35ee43d08aeb7efba79bb47c9f43be7888c326a507fc35fe6ca",
+          "outcome": "supported",
+          "reason": "证据 ev:draft:88bf25aa（珠海航宇微 2025 年半年度报告第 18 页，封面标注“2025 年半年度报告”“2025-041”）原文出现“事业部由副总经理主持开展工作”，由企业组织架构描述可确认主体珠海航宇微科技股份有限公司设有“事业部”这一组织单元，关系、主体一致；适用时段为该半年报覆盖的 2025-06-30 报告期末（scope.reportedTime 与文档期间吻合），无相反表述。"
+        },
+        {
+          "id": "claim:factory.a7e23f96cddc36fa8854af157833404bd20561031a660f9f0200441af360fc8d",
+          "outcome": "supported",
+          "reason": "同一摘录“事业部由副总经理主持开展工作”表明该事业部由副总经理主持/领导，与“主持工作的副总经理承担事业部负责人角色”的映射相符，关系方向（职位→角色）与主体（该公司体系内的副总经理职位）成立。补充说明：原文只说“副总经理”而未写明是否为“事业部级副总经理”，实体命名带有归一化推断成分，但不影响“该职位主持事业部工作即承担负责人角色”的判断；时段仍限定于 2025 年半年报期。"
+        },
+        {
+          "id": "claim:factory.e92f7ba5bd846cbba6e2cd087b941cdb6794338a2acb7a29eb7db05e7123117e",
+          "outcome": "supported",
+          "reason": "摘录“事业部由副总经理主持开展工作，包括研发课题，项目管理、进度协调等”逐项对应责任内容（主持事业部工作：研发课题、项目管理、进度协调），责任主体即主持事业部工作的负责人角色，主体、关系一致；时段为 2025-06-30 报告期末。"
+        },
+        {
+          "id": "claim:factory.7ab85d08878f4b1a0eb7875143b3736756abf697195af073c855550750d6b928",
+          "outcome": "supported",
+          "reason": "摘录“公司的研发工作以项目经理负责制的形式开展”直接支持“研发工作（研发项目的实施）以项目经理负责制的组织模式开展”，主体为企业、对象为组织模式，关系一致；时段为 2025 年半年报期（2025-06-30）。"
+        },
+        {
+          "id": "claim:factory.b245908e60ab07edbdceba2d3e24e0640841505b8cd3f252b90e29ef375a5511",
+          "outcome": "supported",
+          "reason": "摘录“由项目经理组织实施、包括项目策划、项目研发、跟踪协调、交付验收等”与责任清单完全对应，主体为该公司项目经理角色，关系为角色—职责；适用时段为 2025-06-30 报告期末，无相反证据。"
+        },
+        {
+          "id": "claim:factory.68b5521a9a2929dcabc8c01a7ce6a1e753153796a259b320cd34ea5741241220",
+          "outcome": "supported",
+          "reason": "摘录“项目人员采用矩阵式管理”直接支持项目人员管理以矩阵式组织模式实现，主体（企业内项目人员管理职能）、关系（实现方式）一致；时段为 2025 年半年报期。"
+        },
+        {
+          "id": "claim:factory.28a0500543c99e6491cee0783f3d4afb020b7aa952b714ec3b3217d0c1ccdc1f",
+          "outcome": "supported",
+          "reason": "证据 ev:draft:96b0563c（合肥颀中科技向不特定对象发行可转债审核问询函回复，2025 年 8 月，第 31 页）在“相关产品转生产前公司内部环节体现……”的同一列举中出现“工艺开发与优化”，主体企业、所属过程与要素关系均可确认。注意：该段落在摘录中被截断（以“真测试、工艺开发与优化…”开头），过程归属依赖该列举句；另外该文件未给出该流程描述的适用时点，scope.reportedTime 为 null 并记录了 unresolvedTimeInDocument，故仅在此无时点限定的披露范围内成立，不能推定为当前状态。"
+        },
+        {
+          "id": "claim:factory.037a09bfa116188b500296c2a8099dbe3922639a6e395140bb79f6afd787826b",
+          "outcome": "supported",
+          "reason": "同一摘录列举中明确出现“封装结构通线验证”，且处于“产品转生产前公司内部环节”的同一句群内，包含关系成立；适用时点同样未在文件中载明（reportedTime 为空、unresolvedTimeInDocument 已标注），只是该回复文本对环节构成的描述，不表示任何特定日期成立。"
+        },
+        {
+          "id": "claim:factory.b761bc8cc96018a4ff0c40420f72cd7db50d2c31e01cf691cd50e37dfcf3d10e",
+          "outcome": "supported",
+          "reason": "摘录原文“客户验证指客户真片投片及可靠性验证”，主体归属与活动内容（客户真片投片＋可靠性验证）与摘录完全一致，属该过程列举的要素；时点缺失已在 scope 标注，未外推为当前或任意时点成立。"
+        },
+        {
+          "id": "claim:factory.ca7fa148e346afcf9b1286fa23bfce97c8261a0ef19d15f2837cec85de05a3e6",
+          "outcome": "supported",
+          "reason": "摘录“试产指根据客户需求进行样品的生产”，与主张的活动名称及释义一致，且与前述环节同属该段列举；适用时点未载明（reportedTime 为 null，附 unresolvedTimeInDocument），仅在文档层面的环节构成描述中成立。"
+        },
+        {
+          "id": "claim:factory.9800becc5418a55399f6fcb3e94ee5db3a7e7ab6f5486b479f327a46964b1869",
+          "outcome": "supported",
+          "reason": "摘录“量产可分小批量量产和大批量量产”，与主张的活动名称及细分构成一致，且出现在同一“环节体现”列举句中。需说明两点：其一，摘录在该句之前即被截断，列举的开头语（如“主要环节包括…”）不可见，故“量产”被归入“转生产前内部环节”的过程归属依赖这一列举句的整体读法；其二，文件未载明适用时点（scope 已标注 unresolvedTimeInDocument），结论不得移用于当前或其他时点。"
+        },
+        {
+          "id": "claim:factory.9ac0448b1afe77c07dd3ad6457f98c3b0f1b6392642badc36090198720415cb3",
+          "outcome": "supported",
+          "reason": "主张明确限定为“按问询回复的环节列举顺序”，而摘录中的列举次序确为“……封装结构通线验证；客户验证指客户真片投片及可靠性验证；试产指根据客户需求进行样品的生产；量产可分小批量量产和大批量量产”，客户验证先于试产出现，故按该限定成立。限定说明：该先后仅为文本列举顺序（分号并列释义结构），原文未使用“先/后/之后”等时序表述，因此不宜将其理解为对实际工序时间的断言；时点亦未载明。"
+        },
+        {
+          "id": "claim:factory.081428e4664e4c147f557ad50e6985041674d6142fa3b3c3d741ea820d30c5de",
+          "outcome": "supported",
+          "reason": "同样以“列举顺序”为限：摘录中“试产指根据客户需求进行样品的生产”位于“量产可分小批量量产和大批量量产”之前，次序与主张一致，且“样品生产（试产）→ 小/大批量量产”的释义内容与该次序相互印证。与前条相同，原文未显式声明工序时序，且该文件未载明适用时点，结论仅限该回复文本的列举顺序。"
+        }
+      ],
+      "inputDigest": "sha256:2592fcd1b58eb3a9856da57bc1da81a21343be8f4ff5f89b6626e9f55ab0bf71",
+      "candidateDigest": "sha256:2b2f70bb05cfad4382e3719ba1e87742d5971040d6d800b412b3636a856a1dc2"
+    }
+  },
+  "compileReplay": {
+    "isError": false,
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"authoritative\":false,\"candidates\":[{\"id\":\"claim:factory.29af0a9be94ba35ee43d08aeb7efba79bb47c9f43be7888c326a507fc35fe6ca\",\"proposition\":[\"ent:factory.20145e062bd8bf7d27b1096477bcddddfb7193aa859d02d0a956f7b8e596ef18\",\"has_organization_unit\",\"ent:factory.517a985ae423d1f456616bcdbf141b857b83b41de50c44e9d7f2fdbf5c7d0e1a\",{\"enterpriseId\":\"ent:factory.20145e062bd8bf7d27b1096477bcddddfb7193aa859d02d0a956f7b8e596ef18\",\"reportedTime\":\"2025-06-30\"}],\"subject\":{\"entity_id\":\"ent:factory.20145e062bd8bf7d27b1096477bcddddfb7193aa859d02d0a956f7b8e596ef18\",\"name\":\"珠海航宇微科技股份有限公司\",\"entity_type\":\"Enterprise\"},\"object\":{\"entity_id\":\"ent:factory.517a985ae423d1f456616bcdbf141b857b83b41de50c44e9d7f2fdbf5c7d0e1a\",\"name\":\"事业部\",\"entity_type\":\"OrganizationUnit\"},\"enterprise\":{\"entity_id\":\"ent:factory.20145e062bd8bf7d27b1096477bcddddfb7193aa859d02d0a956f7b8e596ef18\",\"name\":\"珠海航宇微科技股份有限公司\",\"entity_type\":\"Enterprise\"},\"predicate\":\"has_organization_unit\",\"polarity\":\"positive\",\"scope\":{\"enterpriseId\":\"ent:factory.20145e062bd8bf7d27b1096477bcddddfb7193aa859d02d0a956f7b8e596ef18\",\"reportedTime\":\"2025-06-30\"},\"evidenceIds\":[\"ev:draft:88bf25aa4a5fb6ff2a8584acb669a9b6cf8d6f8553c5dbe154b83de3348cd981\"],\"statements\":[\"据2025年半年度报告，珠海航宇微科技股份有限公司设有事业部，事业部由副总经理主持开展工作。\"]},{\"id\":\"claim:factory.a7e23f96cddc36fa8854af157833404bd20561031a660f9f0200441af360fc8d\",\"proposition\":[\"ent:factory.12d9fea8c2b9d6b9ad4845f249e84fa7740e0463b7b17c3e3cf96cb1072298ce\",\"fulfills_role\",\"ent:factory.6b53896455938fb7c48ab8f6ca0bad4a23f5aafb2ce310ef561762a8c11f2242\",{\"enterpriseId\":\"ent:factory.20145e062bd8bf7d27b1096477bcddddfb7193aa859d02d0a956f7b8e596ef18\",\"reportedTime\":\"2025-06-30\"}],\"subject\":{\"entity_id\":\"ent:factory.12d9fea8c2b9d6b9ad4845f249e84fa7740e0463b7b17c3e3cf96cb1072298ce\",\"name\":\"事业部副总经理(珠海航宇微科技股份有限公司)\",\"entity_type\":\"Position\"},\"object\":{\"entity_id\":\"ent:factory.6b53896455938fb7c48ab8f6ca0bad4a23f5aafb2ce310ef561762a8c11f2242\",\"name\":\"事业部负责人\",\"entity_type\":\"Role\"},\"enterprise\":{\"entity_id\":\"ent:factory.20145e062bd8bf7d27b1096477bcddddfb7193aa859d02d0a956f7b8e596ef18\",\"name\":\"珠海航宇微科技股份有限公司\",\"entity_type\":\"Enterprise\"},\"predicate\":\"fulfills_role\",\"polarity\":\"positive\",\"scope\":{\"enterpriseId\":\"ent:factory.20145e062bd8bf7d27b1096477bcddddfb7193aa859d02d0a956f7b8e596ef18\",\"reportedTime\":\"2025-06-30\"},\"evidenceIds\":[\"ev:draft:88bf25aa4a5fb6ff2a8584acb669a9b6cf8d6f8553c5dbe154b83de3348cd981\"],\"statements\":[\"珠海航宇微科技股份有限公司的事业部由副总经理主持工作，该岗位承担事业部负责人角色。\"]},{\"id\":\"claim:factory.e92f7ba5bd846cbba6e2cd087b941cdb6794338a2acb7a29eb7db05e7123117e\",\"proposition\":[\"ent:factory.6b53896455938fb7c48ab8f6ca0bad4a23f5aafb2ce310ef561762a8c11f2242\",\"has_responsibility\",\"ent:factory.c2845e8145d1bdf8e833b48ee3ab5681f8b0f4822e1cf7515a5a95021fff5e8a\",{\"enterpriseId\":\"ent:factory.20145e062bd8bf7d27b1096477bcddddfb7193aa859d02d0a956f7b8e596ef18\",\"reportedTime\":\"2025-06-30\"}],\"subject\":{\"entity_id\":\"ent:factory.6b53896455938fb7c48ab8f6ca0bad4a23f5aafb2ce310ef561762a8c11f2242\",\"name\":\"事业部负责人\",\"entity_type\":\"Role\"},\"object\":{\"entity_id\":\"ent:factory.c2845e8145d1bdf8e833b48ee3ab5681f8b0f4822e1cf7515a5a95021fff5e8a\",\"name\":\"主持事业部开展工作,包括研发课题、项目管理、进度协调\",\"entity_type\":\"Responsibility\"},\"enterprise\":{\"entity_id\":\"ent:factory.20145e062bd8bf7d27b1096477bcddddfb7193aa859d02d0a956f7b8e596ef18\",\"name\":\"珠海航宇微科技股份有限公司\",\"entity_type\":\"Enterprise\"},\"predicate\":\"has_responsibility\",\"polarity\":\"positive\",\"scope\":{\"enterpriseId\":\"ent:factory.20145e062bd8bf7d27b1096477bcddddfb7193aa859d02d0a956f7b8e596ef18\",\"reportedTime\":\"2025-06-30\"},\"evidenceIds\":[\"ev:draft:88bf25aa4a5fb6ff2a8584acb669a9b6cf8d6f8553c5dbe154b83de3348cd981\"],\"statements\":[\"珠海航宇微科技股份有限公司事业部负责人的职责为主持事业部开展工作，涵盖研发课题、项目管理与进度协调。\"]},{\"id\":\"claim:factory.7ab85d08878f4b1a0eb7875143b3736756abf697195af073c855550750d6b928\",\"proposition\":[\"ent:factory.eed8d70cf6abdab9671fac9858d05ba6938b2f7a411d3fa1f5d5958c6513b2f8\",\"realized_via\",\"ent:factory.1b15aea1fd9e682630799926f87a967e7283c02b8c2ea2e9687c564eebfc06c8\",{\"enterpriseId\":\"ent:factory.20145e062bd8bf7d27b1096477bcddddfb7193aa859d02d0a956f7b8e596ef18\",\"reportedTime\":\"2025-06-30\"}],\"subject\":{\"entity_id\":\"ent:factory.eed8d70cf6abdab9671fac9858d05ba6938b2f7a411d3fa1f5d5958c6513b2f8\",\"name\":\"研发项目实施\",\"entity_type\":\"Function\"},\"object\":{\"entity_id\":\"ent:factory.1b15aea1fd9e682630799926f87a967e7283c02b8c2ea2e9687c564eebfc06c8\",\"name\":\"项目经理负责制\",\"entity_type\":\"OrganizationPattern\"},\"enterprise\":{\"entity_id\":\"ent:factory.20145e062bd8bf7d27b1096477bcddddfb7193aa859d02d0a956f7b8e596ef18\",\"name\":\"珠海航宇微科技股份有限公司\",\"entity_type\":\"Enterprise\"},\"predicate\":\"realized_via\",\"polarity\":\"positive\",\"scope\":{\"enterpriseId\":\"ent:factory.20145e062bd8bf7d27b1096477bcddddfb7193aa859d02d0a956f7b8e596ef18\",\"reportedTime\":\"2025-06-30\"},\"evidenceIds\":[\"ev:draft:88bf25aa4a5fb6ff2a8584acb669a9b6cf8d6f8553c5dbe154b83de3348cd981\"],\"statements\":[\"珠海航宇微科技股份有限公司的研发工作以项目经理负责制的组织模式开展。\"]},{\"id\":\"claim:factory.b245908e60ab07edbdceba2d3e24e0640841505b8cd3f252b90e29ef375a5511\",\"proposition\":[\"ent:factory.b5d9a5ca139b9f0a822a61678c0cd499300d9f707a89567a02b480baddf1dfc2\",\"has_responsibility\",\"ent:factory.81fcad68a0b2e92612935232db14f044b95a4b192b21766c16bbef1e99adba57\",{\"enterpriseId\":\"ent:factory.20145e062bd8bf7d27b1096477bcddddfb7193aa859d02d0a956f7b8e596ef18\",\"reportedTime\":\"2025-06-30\"}],\"subject\":{\"entity_id\":\"ent:factory.b5d9a5ca139b9f0a822a61678c0cd499300d9f707a89567a02b480baddf1dfc2\",\"name\":\"项目经理(珠海航宇微科技股份有限公司)\",\"entity_type\":\"Role\"},\"object\":{\"entity_id\":\"ent:factory.81fcad68a0b2e92612935232db14f044b95a4b192b21766c16bbef1e99adba57\",\"name\":\"组织实施研发项目,包括项目策划、项目研发、跟踪协调、交付验收\",\"entity_type\":\"Responsibility\"},\"enterprise\":{\"entity_id\":\"ent:factory.20145e062bd8bf7d27b1096477bcddddfb7193aa859d02d0a956f7b8e596ef18\",\"name\":\"珠海航宇微科技股份有限公司\",\"entity_type\":\"Enterprise\"},\"predicate\":\"has_responsibility\",\"polarity\":\"positive\",\"scope\":{\"enterpriseId\":\"ent:factory.20145e062bd8bf7d27b1096477bcddddfb7193aa859d02d0a956f7b8e596ef18\",\"reportedTime\":\"2025-06-30\"},\"evidenceIds\":[\"ev:draft:88bf25aa4a5fb6ff2a8584acb669a9b6cf8d6f8553c5dbe154b83de3348cd981\"],\"statements\":[\"珠海航宇微科技股份有限公司的项目经理负责组织实施研发项目，职责覆盖项目策划、项目研发、跟踪协调与交付验收。\"]},{\"id\":\"claim:factory.68b5521a9a2929dcabc8c01a7ce6a1e753153796a259b320cd34ea5741241220\",\"proposition\":[\"ent:factory.95c2e3b5ddc471d03461b2c110b7515db633186046ac91d98b3ed87cfd1c1e87\",\"realized_via\",\"ent:factory.6e9a8912948944c9fa1ae1af0b54adb2a18e495658570f61820f01f2cdcc2623\",{\"enterpriseId\":\"ent:factory.20145e062bd8bf7d27b1096477bcddddfb7193aa859d02d0a956f7b8e596ef18\",\"reportedTime\":\"2025-06-30\"}],\"subject\":{\"entity_id\":\"ent:factory.95c2e3b5ddc471d03461b2c110b7515db633186046ac91d98b3ed87cfd1c1e87\",\"name\":\"项目人员管理\",\"entity_type\":\"Function\"},\"object\":{\"entity_id\":\"ent:factory.6e9a8912948944c9fa1ae1af0b54adb2a18e495658570f61820f01f2cdcc2623\",\"name\":\"矩阵式管理\",\"entity_type\":\"OrganizationPattern\"},\"enterprise\":{\"entity_id\":\"ent:factory.20145e062bd8bf7d27b1096477bcddddfb7193aa859d02d0a956f7b8e596ef18\",\"name\":\"珠海航宇微科技股份有限公司\",\"entity_type\":\"Enterprise\"},\"predicate\":\"realized_via\",\"polarity\":\"positive\",\"scope\":{\"enterpriseId\":\"ent:factory.20145e062bd8bf7d27b1096477bcddddfb7193aa859d02d0a956f7b8e596ef18\",\"reportedTime\":\"2025-06-30\"},\"evidenceIds\":[\"ev:draft:88bf25aa4a5fb6ff2a8584acb669a9b6cf8d6f8553c5dbe154b83de3348cd981\"],\"statements\":[\"珠海航宇微科技股份有限公司的项目人员采用矩阵式管理。\"]},{\"id\":\"claim:factory.28a0500543c99e6491cee0783f3d4afb020b7aa952b714ec3b3217d0c1ccdc1f\",\"proposition\":[\"ent:factory.b2d7de661648881d402a5e01aab34505f885d791c1f0c66bca8e7ae8169396c9\",\"contains_activity\",\"ent:factory.d6da2cb3d0ad4555a0a2936581aa82be8e77d12461c9539feb9308640537246a\",{\"enterpriseId\":\"ent:factory.78222ff1470a07bc572d9b09bbe1f9e68ed5c28caaba710ef71c8542ec5f8ee1\",\"reportedTime\":null,\"unresolvedTimeInDocument\":\"sha256:145c4c65c9b206418eed889a3a82aae12fbec03797e5fd2ccc19f51d5737cc27\"}],\"subject\":{\"entity_id\":\"ent:factory.b2d7de661648881d402a5e01aab34505f885d791c1f0c66bca8e7ae8169396c9\",\"name\":\"产品转生产前内部环节\",\"entity_type\":\"Process\"},\"object\":{\"entity_id\":\"ent:factory.d6da2cb3d0ad4555a0a2936581aa82be8e77d12461c9539feb9308640537246a\",\"name\":\"工艺开发与优化\",\"entity_type\":\"Activity\"},\"enterprise\":{\"entity_id\":\"ent:factory.78222ff1470a07bc572d9b09bbe1f9e68ed5c28caaba710ef71c8542ec5f8ee1\",\"name\":\"合肥颀中科技股份有限公司\",\"entity_type\":\"Enterprise\"},\"predicate\":\"contains_activity\",\"polarity\":\"positive\",\"scope\":{\"enterpriseId\":\"ent:factory.78222ff1470a07bc572d9b09bbe1f9e68ed5c28caaba710ef71c8542ec5f8ee1\",\"reportedTime\":null,\"unresolvedTimeInDocument\":\"sha256:145c4c65c9b206418eed889a3a82aae12fbec03797e5fd2ccc19f51d5737cc27\"},\"evidenceIds\":[\"ev:draft:96b0563c8249871e19f832d600a0d0f57091368851673707f1727edde09de5b7\"],\"statements\":[\"合肥颀中科技股份有限公司披露的产品转生产前内部环节包含工艺开发与优化。\"]},{\"id\":\"claim:factory.037a09bfa116188b500296c2a8099dbe3922639a6e395140bb79f6afd787826b\",\"proposition\":[\"ent:factory.b2d7de661648881d402a5e01aab34505f885d791c1f0c66bca8e7ae8169396c9\",\"contains_activity\",\"ent:factory.be99113c360710abb8b5a83a48b60da788be7cfd93f0eeedb52a6cd30c7a239f\",{\"enterpriseId\":\"ent:factory.78222ff1470a07bc572d9b09bbe1f9e68ed5c28caaba710ef71c8542ec5f8ee1\",\"reportedTime\":null,\"unresolvedTimeInDocument\":\"sha256:145c4c65c9b206418eed889a3a82aae12fbec03797e5fd2ccc19f51d5737cc27\"}],\"subject\":{\"entity_id\":\"ent:factory.b2d7de661648881d402a5e01aab34505f885d791c1f0c66bca8e7ae8169396c9\",\"name\":\"产品转生产前内部环节\",\"entity_type\":\"Process\"},\"object\":{\"entity_id\":\"ent:factory.be99113c360710abb8b5a83a48b60da788be7cfd93f0eeedb52a6cd30c7a239f\",\"name\":\"封装结构通线验证\",\"entity_type\":\"Activity\"},\"enterprise\":{\"entity_id\":\"ent:factory.78222ff1470a07bc572d9b09bbe1f9e68ed5c28caaba710ef71c8542ec5f8ee1\",\"name\":\"合肥颀中科技股份有限公司\",\"entity_type\":\"Enterprise\"},\"predicate\":\"contains_activity\",\"polarity\":\"positive\",\"scope\":{\"enterpriseId\":\"ent:factory.78222ff1470a07bc572d9b09bbe1f9e68ed5c28caaba710ef71c8542ec5f8ee1\",\"reportedTime\":null,\"unresolvedTimeInDocument\":\"sha256:145c4c65c9b206418eed889a3a82aae12fbec03797e5fd2ccc19f51d5737cc27\"},\"evidenceIds\":[\"ev:draft:96b0563c8249871e19f832d600a0d0f57091368851673707f1727edde09de5b7\"],\"statements\":[\"合肥颀中科技股份有限公司披露的产品转生产前内部环节包含封装结构通线验证。\"]},{\"id\":\"claim:factory.b761bc8cc96018a4ff0c40420f72cd7db50d2c31e01cf691cd50e37dfcf3d10e\",\"proposition\":[\"ent:factory.b2d7de661648881d402a5e01aab34505f885d791c1f0c66bca8e7ae8169396c9\",\"contains_activity\",\"ent:factory.ba282ffd0affbe3fb226db2eb056eddffff3e061fc74ff8da850cf9d961ea405\",{\"enterpriseId\":\"ent:factory.78222ff1470a07bc572d9b09bbe1f9e68ed5c28caaba710ef71c8542ec5f8ee1\",\"reportedTime\":null,\"unresolvedTimeInDocument\":\"sha256:145c4c65c9b206418eed889a3a82aae12fbec03797e5fd2ccc19f51d5737cc27\"}],\"subject\":{\"entity_id\":\"ent:factory.b2d7de661648881d402a5e01aab34505f885d791c1f0c66bca8e7ae8169396c9\",\"name\":\"产品转生产前内部环节\",\"entity_type\":\"Process\"},\"object\":{\"entity_id\":\"ent:factory.ba282ffd0affbe3fb226db2eb056eddffff3e061fc74ff8da850cf9d961ea405\",\"name\":\"客户验证(客户真片投片及可靠性验证)\",\"entity_type\":\"Activity\"},\"enterprise\":{\"entity_id\":\"ent:factory.78222ff1470a07bc572d9b09bbe1f9e68ed5c28caaba710ef71c8542ec5f8ee1\",\"name\":\"合肥颀中科技股份有限公司\",\"entity_type\":\"Enterprise\"},\"predicate\":\"contains_activity\",\"polarity\":\"positive\",\"scope\":{\"enterpriseId\":\"ent:factory.78222ff1470a07bc572d9b09bbe1f9e68ed5c28caaba710ef71c8542ec5f8ee1\",\"reportedTime\":null,\"unresolvedTimeInDocument\":\"sha256:145c4c65c9b206418eed889a3a82aae12fbec03797e5fd2ccc19f51d5737cc27\"},\"evidenceIds\":[\"ev:draft:96b0563c8249871e19f832d600a0d0f57091368851673707f1727edde09de5b7\"],\"statements\":[\"合肥颀中科技股份有限公司披露的产品转生产前内部环节包含客户验证，客户验证指客户真片投片及可靠性验证。\"]},{\"id\":\"claim:factory.ca7fa148e346afcf9b1286fa23bfce97c8261a0ef19d15f2837cec85de05a3e6\",\"proposition\":[\"ent:factory.b2d7de661648881d402a5e01aab34505f885d791c1f0c66bca8e7ae8169396c9\",\"contains_activity\",\"ent:factory.3edc1626585d5a5cb1c9e69d9dfc90018aeaee208d04dbf3fa33c260548647a9\",{\"enterpriseId\":\"ent:factory.78222ff1470a07bc572d9b09bbe1f9e68ed5c28caaba710ef71c8542ec5f8ee1\",\"reportedTime\":null,\"unresolvedTimeInDocument\":\"sha256:145c4c65c9b206418eed889a3a82aae12fbec03797e5fd2ccc19f51d5737cc27\"}],\"subject\":{\"entity_id\":\"ent:factory.b2d7de661648881d402a5e01aab34505f885d791c1f0c66bca8e7ae8169396c9\",\"name\":\"产品转生产前内部环节\",\"entity_type\":\"Process\"},\"object\":{\"entity_id\":\"ent:factory.3edc1626585d5a5cb1c9e69d9dfc90018aeaee208d04dbf3fa33c260548647a9\",\"name\":\"试产(根据客户需求进行样品生产)\",\"entity_type\":\"Activity\"},\"enterprise\":{\"entity_id\":\"ent:factory.78222ff1470a07bc572d9b09bbe1f9e68ed5c28caaba710ef71c8542ec5f8ee1\",\"name\":\"合肥颀中科技股份有限公司\",\"entity_type\":\"Enterprise\"},\"predicate\":\"contains_activity\",\"polarity\":\"positive\",\"scope\":{\"enterpriseId\":\"ent:factory.78222ff1470a07bc572d9b09bbe1f9e68ed5c28caaba710ef71c8542ec5f8ee1\",\"reportedTime\":null,\"unresolvedTimeInDocument\":\"sha256:145c4c65c9b206418eed889a3a82aae12fbec03797e5fd2ccc19f51d5737cc27\"},\"evidenceIds\":[\"ev:draft:96b0563c8249871e19f832d600a0d0f57091368851673707f1727edde09de5b7\"],\"statements\":[\"合肥颀中科技股份有限公司披露的产品转生产前内部环节包含试产，试产指根据客户需求进行样品生产。\"]},{\"id\":\"claim:factory.9800becc5418a55399f6fcb3e94ee5db3a7e7ab6f5486b479f327a46964b1869\",\"proposition\":[\"ent:factory.b2d7de661648881d402a5e01aab34505f885d791c1f0c66bca8e7ae8169396c9\",\"contains_activity\",\"ent:factory.1d74a85665af9bf949dc6ae9c925fad5bd6b538ade5a1327773c3343c2d5b341\",{\"enterpriseId\":\"ent:factory.78222ff1470a07bc572d9b09bbe1f9e68ed5c28caaba710ef71c8542ec5f8ee1\",\"reportedTime\":null,\"unresolvedTimeInDocument\":\"sha256:145c4c65c9b206418eed889a3a82aae12fbec03797e5fd2ccc19f51d5737cc27\"}],\"subject\":{\"entity_id\":\"ent:factory.b2d7de661648881d402a5e01aab34505f885d791c1f0c66bca8e7ae8169396c9\",\"name\":\"产品转生产前内部环节\",\"entity_type\":\"Process\"},\"object\":{\"entity_id\":\"ent:factory.1d74a85665af9bf949dc6ae9c925fad5bd6b538ade5a1327773c3343c2d5b341\",\"name\":\"量产(小批量量产、大批量量产)\",\"entity_type\":\"Activity\"},\"enterprise\":{\"entity_id\":\"ent:factory.78222ff1470a07bc572d9b09bbe1f9e68ed5c28caaba710ef71c8542ec5f8ee1\",\"name\":\"合肥颀中科技股份有限公司\",\"entity_type\":\"Enterprise\"},\"predicate\":\"contains_activity\",\"polarity\":\"positive\",\"scope\":{\"enterpriseId\":\"ent:factory.78222ff1470a07bc572d9b09bbe1f9e68ed5c28caaba710ef71c8542ec5f8ee1\",\"reportedTime\":null,\"unresolvedTimeInDocument\":\"sha256:145c4c65c9b206418eed889a3a82aae12fbec03797e5fd2ccc19f51d5737cc27\"},\"evidenceIds\":[\"ev:draft:96b0563c8249871e19f832d600a0d0f57091368851673707f1727edde09de5b7\"],\"statements\":[\"合肥颀中科技股份有限公司披露的产品转生产前内部环节包含量产，量产分为小批量量产与大批量量产。\"]},{\"id\":\"claim:factory.9ac0448b1afe77c07dd3ad6457f98c3b0f1b6392642badc36090198720415cb3\",\"proposition\":[\"ent:factory.ba282ffd0affbe3fb226db2eb056eddffff3e061fc74ff8da850cf9d961ea405\",\"precedes\",\"ent:factory.3edc1626585d5a5cb1c9e69d9dfc90018aeaee208d04dbf3fa33c260548647a9\",{\"enterpriseId\":\"ent:factory.78222ff1470a07bc572d9b09bbe1f9e68ed5c28caaba710ef71c8542ec5f8ee1\",\"reportedTime\":null,\"unresolvedTimeInDocument\":\"sha256:145c4c65c9b206418eed889a3a82aae12fbec03797e5fd2ccc19f51d5737cc27\"}],\"subject\":{\"entity_id\":\"ent:factory.ba282ffd0affbe3fb226db2eb056eddffff3e061fc74ff8da850cf9d961ea405\",\"name\":\"客户验证(客户真片投片及可靠性验证)\",\"entity_type\":\"Activity\"},\"object\":{\"entity_id\":\"ent:factory.3edc1626585d5a5cb1c9e69d9dfc90018aeaee208d04dbf3fa33c260548647a9\",\"name\":\"试产(根据客户需求进行样品生产)\",\"entity_type\":\"Activity\"},\"enterprise\":{\"entity_id\":\"ent:factory.78222ff1470a07bc572d9b09bbe1f9e68ed5c28caaba710ef71c8542ec5f8ee1\",\"name\":\"合肥颀中科技股份有限公司\",\"entity_type\":\"Enterprise\"},\"predicate\":\"precedes\",\"polarity\":\"positive\",\"scope\":{\"enterpriseId\":\"ent:factory.78222ff1470a07bc572d9b09bbe1f9e68ed5c28caaba710ef71c8542ec5f8ee1\",\"reportedTime\":null,\"unresolvedTimeInDocument\":\"sha256:145c4c65c9b206418eed889a3a82aae12fbec03797e5fd2ccc19f51d5737cc27\"},\"evidenceIds\":[\"ev:draft:96b0563c8249871e19f832d600a0d0f57091368851673707f1727edde09de5b7\"],\"statements\":[\"按合肥颀中科技股份有限公司问询回复的环节列举顺序，客户验证先于试产。\"]},{\"id\":\"claim:factory.081428e4664e4c147f557ad50e6985041674d6142fa3b3c3d741ea820d30c5de\",\"proposition\":[\"ent:factory.3edc1626585d5a5cb1c9e69d9dfc90018aeaee208d04dbf3fa33c260548647a9\",\"precedes\",\"ent:factory.1d74a85665af9bf949dc6ae9c925fad5bd6b538ade5a1327773c3343c2d5b341\",{\"enterpriseId\":\"ent:factory.78222ff1470a07bc572d9b09bbe1f9e68ed5c28caaba710ef71c8542ec5f8ee1\",\"reportedTime\":null,\"unresolvedTimeInDocument\":\"sha256:145c4c65c9b206418eed889a3a82aae12fbec03797e5fd2ccc19f51d5737cc27\"}],\"subject\":{\"entity_id\":\"ent:factory.3edc1626585d5a5cb1c9e69d9dfc90018aeaee208d04dbf3fa33c260548647a9\",\"name\":\"试产(根据客户需求进行样品生产)\",\"entity_type\":\"Activity\"},\"object\":{\"entity_id\":\"ent:factory.1d74a85665af9bf949dc6ae9c925fad5bd6b538ade5a1327773c3343c2d5b341\",\"name\":\"量产(小批量量产、大批量量产)\",\"entity_type\":\"Activity\"},\"enterprise\":{\"entity_id\":\"ent:factory.78222ff1470a07bc572d9b09bbe1f9e68ed5c28caaba710ef71c8542ec5f8ee1\",\"name\":\"合肥颀中科技股份有限公司\",\"entity_type\":\"Enterprise\"},\"predicate\":\"precedes\",\"polarity\":\"positive\",\"scope\":{\"enterpriseId\":\"ent:factory.78222ff1470a07bc572d9b09bbe1f9e68ed5c28caaba710ef71c8542ec5f8ee1\",\"reportedTime\":null,\"unresolvedTimeInDocument\":\"sha256:145c4c65c9b206418eed889a3a82aae12fbec03797e5fd2ccc19f51d5737cc27\"},\"evidenceIds\":[\"ev:draft:96b0563c8249871e19f832d600a0d0f57091368851673707f1727edde09de5b7\"],\"statements\":[\"按合肥颀中科技股份有限公司问询回复的环节列举顺序，试产先于量产。\"]}],\"deferred\":[{\"reason\":\"国星光电：2025年1-9月公司产能利用率提升至91.13%、盈利能力进一步恢复——数值与趋势性因果表述，无登记谓词可映射。\"},{\"reason\":\"国星光电：集成电路产品销售及电子产品和家电行业政府补贴对消费的拉动效应导致封测需求扩大——行业层面因果推断，非企业级可登记事实。\"},{\"reason\":\"深科达：截至报告期末拥有研发人员221名、占员工总数22.95%——人员数量与占比，属数值，无登记谓词。\"},{\"reason\":\"深科达：与中国科学院深圳先进技术研究院确定联合培养模式——外部机构合作关系，现有谓词域不含跨企业/机构合作。\"},{\"reason\":\"深科达：以研发技术人员、销售服务人员及核心管理人员组成的人才队伍“在同类企业中具有较强的人才竞争优势”——评价性比较表述，无法登记。\"},{\"reason\":\"利扬芯片：集成电路产业链存在第三方专业测试厂商、封测一体公司、晶圆代工企业、IDM厂商和芯片设计公司等模式，其中晶圆代工、封测一体与第三方专业测试厂商均可对外提供晶圆测试或芯片成品测试服务——行业性跨企业归纳，主体非单一企业，按规则不转为事实。\"},{\"reason\":\"通富微电：本次募投项目对应业务2025年度产能利用率达78.88%（含前次募投项目陆续投产产能），且需为新开拓客户预留产能——数值及募投产能安排，无登记谓词。\"},{\"reason\":\"华太电子：在小批量可靠性测试和终端市场应用导入阶段将增加芯片工程量产人员、产品工程师、可靠性测试和分析人员、封装工程人员、量产测试工程师、应用开发人员等——人员增量与阶段对应关系，现有谓词无法合法映射到具体岗位/角色。\"},{\"reason\":\"颀中科技：客户验证、试产、量产的判定标准与“持续提升良率水平和交付能力”的目标——定性目标与判定口径，无对应登记谓词（仅环节包含与先后关系已登记）。\"},{\"reason\":\"珠海航宇微：事业部与项目经理负责制下“研发课题、项目管理、进度协调”等具体分工的岗位级对应关系未在引文中明确，未登记为岗位归属事实。\"},{\"reason\":\"各企业（国星光电、深科达、利扬芯片、通富微电、颀中科技、华太电子）未在引文中出现行业归类、经营原型、价值链或能力层级的显式表述，故未生成 classified_as / matches_archetype / has_value_chain 等事实。\"}],\"conflicts\":[],\"registryVersion\":\"1.2.0\",\"decisions\":[{\"id\":\"claim:factory.29af0a9be94ba35ee43d08aeb7efba79bb47c9f43be7888c326a507fc35fe6ca\",\"outcome\":\"supported\",\"reason\":\"证据 ev:draft:88bf25aa（珠海航宇微 2025 年半年度报告第 18 页，封面标注“2025 年半年度报告”“2025-041”）原文出现“事业部由副总经理主持开展工作”，由企业组织架构描述可确认主体珠海航宇微科技股份有限公司设有“事业部”这一组织单元，关系、主体一致；适用时段为该半年报覆盖的 2025-06-30 报告期末（scope.reportedTime 与文档期间吻合），无相反表述。\"},{\"id\":\"claim:factory.a7e23f96cddc36fa8854af157833404bd20561031a660f9f0200441af360fc8d\",\"outcome\":\"supported\",\"reason\":\"同一摘录“事业部由副总经理主持开展工作”表明该事业部由副总经理主持/领导，与“主持工作的副总经理承担事业部负责人角色”的映射相符，关系方向（职位→角色）与主体（该公司体系内的副总经理职位）成立。补充说明：原文只说“副总经理”而未写明是否为“事业部级副总经理”，实体命名带有归一化推断成分，但不影响“该职位主持事业部工作即承担负责人角色”的判断；时段仍限定于 2025 年半年报期。\"},{\"id\":\"claim:factory.e92f7ba5bd846cbba6e2cd087b941cdb6794338a2acb7a29eb7db05e7123117e\",\"outcome\":\"supported\",\"reason\":\"摘录“事业部由副总经理主持开展工作，包括研发课题，项目管理、进度协调等”逐项对应责任内容（主持事业部工作：研发课题、项目管理、进度协调），责任主体即主持事业部工作的负责人角色，主体、关系一致；时段为 2025-06-30 报告期末。\"},{\"id\":\"claim:factory.7ab85d08878f4b1a0eb7875143b3736756abf697195af073c855550750d6b928\",\"outcome\":\"supported\",\"reason\":\"摘录“公司的研发工作以项目经理负责制的形式开展”直接支持“研发工作（研发项目的实施）以项目经理负责制的组织模式开展”，主体为企业、对象为组织模式，关系一致；时段为 2025 年半年报期（2025-06-30）。\"},{\"id\":\"claim:factory.b245908e60ab07edbdceba2d3e24e0640841505b8cd3f252b90e29ef375a5511\",\"outcome\":\"supported\",\"reason\":\"摘录“由项目经理组织实施、包括项目策划、项目研发、跟踪协调、交付验收等”与责任清单完全对应，主体为该公司项目经理角色，关系为角色—职责；适用时段为 2025-06-30 报告期末，无相反证据。\"},{\"id\":\"claim:factory.68b5521a9a2929dcabc8c01a7ce6a1e753153796a259b320cd34ea5741241220\",\"outcome\":\"supported\",\"reason\":\"摘录“项目人员采用矩阵式管理”直接支持项目人员管理以矩阵式组织模式实现，主体（企业内项目人员管理职能）、关系（实现方式）一致；时段为 2025 年半年报期。\"},{\"id\":\"claim:factory.28a0500543c99e6491cee0783f3d4afb020b7aa952b714ec3b3217d0c1ccdc1f\",\"outcome\":\"supported\",\"reason\":\"证据 ev:draft:96b0563c（合肥颀中科技向不特定对象发行可转债审核问询函回复，2025 年 8 月，第 31 页）在“相关产品转生产前公司内部环节体现……”的同一列举中出现“工艺开发与优化”，主体企业、所属过程与要素关系均可确认。注意：该段落在摘录中被截断（以“真测试、工艺开发与优化…”开头），过程归属依赖该列举句；另外该文件未给出该流程描述的适用时点，scope.reportedTime 为 null 并记录了 unresolvedTimeInDocument，故仅在此无时点限定的披露范围内成立，不能推定为当前状态。\"},{\"id\":\"claim:factory.037a09bfa116188b500296c2a8099dbe3922639a6e395140bb79f6afd787826b\",\"outcome\":\"supported\",\"reason\":\"同一摘录列举中明确出现“封装结构通线验证”，且处于“产品转生产前公司内部环节”的同一句群内，包含关系成立；适用时点同样未在文件中载明（reportedTime 为空、unresolvedTimeInDocument 已标注），只是该回复文本对环节构成的描述，不表示任何特定日期成立。\"},{\"id\":\"claim:factory.b761bc8cc96018a4ff0c40420f72cd7db50d2c31e01cf691cd50e37dfcf3d10e\",\"outcome\":\"supported\",\"reason\":\"摘录原文“客户验证指客户真片投片及可靠性验证”，主体归属与活动内容（客户真片投片＋可靠性验证）与摘录完全一致，属该过程列举的要素；时点缺失已在 scope 标注，未外推为当前或任意时点成立。\"},{\"id\":\"claim:factory.ca7fa148e346afcf9b1286fa23bfce97c8261a0ef19d15f2837cec85de05a3e6\",\"outcome\":\"supported\",\"reason\":\"摘录“试产指根据客户需求进行样品的生产”，与主张的活动名称及释义一致，且与前述环节同属该段列举；适用时点未载明（reportedTime 为 null，附 unresolvedTimeInDocument），仅在文档层面的环节构成描述中成立。\"},{\"id\":\"claim:factory.9800becc5418a55399f6fcb3e94ee5db3a7e7ab6f5486b479f327a46964b1869\",\"outcome\":\"supported\",\"reason\":\"摘录“量产可分小批量量产和大批量量产”，与主张的活动名称及细分构成一致，且出现在同一“环节体现”列举句中。需说明两点：其一，摘录在该句之前即被截断，列举的开头语（如“主要环节包括…”）不可见，故“量产”被归入“转生产前内部环节”的过程归属依赖这一列举句的整体读法；其二，文件未载明适用时点（scope 已标注 unresolvedTimeInDocument），结论不得移用于当前或其他时点。\"},{\"id\":\"claim:factory.9ac0448b1afe77c07dd3ad6457f98c3b0f1b6392642badc36090198720415cb3\",\"outcome\":\"supported\",\"reason\":\"主张明确限定为“按问询回复的环节列举顺序”，而摘录中的列举次序确为“……封装结构通线验证；客户验证指客户真片投片及可靠性验证；试产指根据客户需求进行样品的生产；量产可分小批量量产和大批量量产”，客户验证先于试产出现，故按该限定成立。限定说明：该先后仅为文本列举顺序（分号并列释义结构），原文未使用“先/后/之后”等时序表述，因此不宜将其理解为对实际工序时间的断言；时点亦未载明。\"},{\"id\":\"claim:factory.081428e4664e4c147f557ad50e6985041674d6142fa3b3c3d741ea820d30c5de\",\"outcome\":\"supported\",\"reason\":\"同样以“列举顺序”为限：摘录中“试产指根据客户需求进行样品的生产”位于“量产可分小批量量产和大批量量产”之前，次序与主张一致，且“样品生产（试产）→ 小/大批量量产”的释义内容与该次序相互印证。与前条相同，原文未显式声明工序时序，且该文件未载明适用时点，结论仅限该回复文本的列举顺序。\"}],\"inputDigest\":\"sha256:2592fcd1b58eb3a9856da57bc1da81a21343be8f4ff5f89b6626e9f55ab0bf71\",\"candidateDigest\":\"sha256:2b2f70bb05cfad4382e3719ba1e87742d5971040d6d800b412b3636a856a1dc2\"}"
+      }
+    ],
+    "value": {
+      "authoritative": false,
+      "candidates": [
+        {
+          "id": "claim:factory.29af0a9be94ba35ee43d08aeb7efba79bb47c9f43be7888c326a507fc35fe6ca",
+          "proposition": [
+            "ent:factory.20145e062bd8bf7d27b1096477bcddddfb7193aa859d02d0a956f7b8e596ef18",
+            "has_organization_unit",
+            "ent:factory.517a985ae423d1f456616bcdbf141b857b83b41de50c44e9d7f2fdbf5c7d0e1a",
+            {
+              "enterpriseId": "ent:factory.20145e062bd8bf7d27b1096477bcddddfb7193aa859d02d0a956f7b8e596ef18",
+              "reportedTime": "2025-06-30"
+            }
+          ],
+          "subject": {
+            "entity_id": "ent:factory.20145e062bd8bf7d27b1096477bcddddfb7193aa859d02d0a956f7b8e596ef18",
+            "name": "珠海航宇微科技股份有限公司",
+            "entity_type": "Enterprise"
+          },
+          "object": {
+            "entity_id": "ent:factory.517a985ae423d1f456616bcdbf141b857b83b41de50c44e9d7f2fdbf5c7d0e1a",
+            "name": "事业部",
+            "entity_type": "OrganizationUnit"
+          },
+          "enterprise": {
+            "entity_id": "ent:factory.20145e062bd8bf7d27b1096477bcddddfb7193aa859d02d0a956f7b8e596ef18",
+            "name": "珠海航宇微科技股份有限公司",
+            "entity_type": "Enterprise"
+          },
+          "predicate": "has_organization_unit",
+          "polarity": "positive",
+          "scope": {
+            "enterpriseId": "ent:factory.20145e062bd8bf7d27b1096477bcddddfb7193aa859d02d0a956f7b8e596ef18",
+            "reportedTime": "2025-06-30"
+          },
+          "evidenceIds": [
+            "ev:draft:88bf25aa4a5fb6ff2a8584acb669a9b6cf8d6f8553c5dbe154b83de3348cd981"
+          ],
+          "statements": [
+            "据2025年半年度报告，珠海航宇微科技股份有限公司设有事业部，事业部由副总经理主持开展工作。"
+          ]
+        },
+        {
+          "id": "claim:factory.a7e23f96cddc36fa8854af157833404bd20561031a660f9f0200441af360fc8d",
+          "proposition": [
+            "ent:factory.12d9fea8c2b9d6b9ad4845f249e84fa7740e0463b7b17c3e3cf96cb1072298ce",
+            "fulfills_role",
+            "ent:factory.6b53896455938fb7c48ab8f6ca0bad4a23f5aafb2ce310ef561762a8c11f2242",
+            {
+              "enterpriseId": "ent:factory.20145e062bd8bf7d27b1096477bcddddfb7193aa859d02d0a956f7b8e596ef18",
+              "reportedTime": "2025-06-30"
+            }
+          ],
+          "subject": {
+            "entity_id": "ent:factory.12d9fea8c2b9d6b9ad4845f249e84fa7740e0463b7b17c3e3cf96cb1072298ce",
+            "name": "事业部副总经理(珠海航宇微科技股份有限公司)",
+            "entity_type": "Position"
+          },
+          "object": {
+            "entity_id": "ent:factory.6b53896455938fb7c48ab8f6ca0bad4a23f5aafb2ce310ef561762a8c11f2242",
+            "name": "事业部负责人",
+            "entity_type": "Role"
+          },
+          "enterprise": {
+            "entity_id": "ent:factory.20145e062bd8bf7d27b1096477bcddddfb7193aa859d02d0a956f7b8e596ef18",
+            "name": "珠海航宇微科技股份有限公司",
+            "entity_type": "Enterprise"
+          },
+          "predicate": "fulfills_role",
+          "polarity": "positive",
+          "scope": {
+            "enterpriseId": "ent:factory.20145e062bd8bf7d27b1096477bcddddfb7193aa859d02d0a956f7b8e596ef18",
+            "reportedTime": "2025-06-30"
+          },
+          "evidenceIds": [
+            "ev:draft:88bf25aa4a5fb6ff2a8584acb669a9b6cf8d6f8553c5dbe154b83de3348cd981"
+          ],
+          "statements": [
+            "珠海航宇微科技股份有限公司的事业部由副总经理主持工作，该岗位承担事业部负责人角色。"
+          ]
+        },
+        {
+          "id": "claim:factory.e92f7ba5bd846cbba6e2cd087b941cdb6794338a2acb7a29eb7db05e7123117e",
+          "proposition": [
+            "ent:factory.6b53896455938fb7c48ab8f6ca0bad4a23f5aafb2ce310ef561762a8c11f2242",
+            "has_responsibility",
+            "ent:factory.c2845e8145d1bdf8e833b48ee3ab5681f8b0f4822e1cf7515a5a95021fff5e8a",
+            {
+              "enterpriseId": "ent:factory.20145e062bd8bf7d27b1096477bcddddfb7193aa859d02d0a956f7b8e596ef18",
+              "reportedTime": "2025-06-30"
+            }
+          ],
+          "subject": {
+            "entity_id": "ent:factory.6b53896455938fb7c48ab8f6ca0bad4a23f5aafb2ce310ef561762a8c11f2242",
+            "name": "事业部负责人",
+            "entity_type": "Role"
+          },
+          "object": {
+            "entity_id": "ent:factory.c2845e8145d1bdf8e833b48ee3ab5681f8b0f4822e1cf7515a5a95021fff5e8a",
+            "name": "主持事业部开展工作,包括研发课题、项目管理、进度协调",
+            "entity_type": "Responsibility"
+          },
+          "enterprise": {
+            "entity_id": "ent:factory.20145e062bd8bf7d27b1096477bcddddfb7193aa859d02d0a956f7b8e596ef18",
+            "name": "珠海航宇微科技股份有限公司",
+            "entity_type": "Enterprise"
+          },
+          "predicate": "has_responsibility",
+          "polarity": "positive",
+          "scope": {
+            "enterpriseId": "ent:factory.20145e062bd8bf7d27b1096477bcddddfb7193aa859d02d0a956f7b8e596ef18",
+            "reportedTime": "2025-06-30"
+          },
+          "evidenceIds": [
+            "ev:draft:88bf25aa4a5fb6ff2a8584acb669a9b6cf8d6f8553c5dbe154b83de3348cd981"
+          ],
+          "statements": [
+            "珠海航宇微科技股份有限公司事业部负责人的职责为主持事业部开展工作，涵盖研发课题、项目管理与进度协调。"
+          ]
+        },
+        {
+          "id": "claim:factory.7ab85d08878f4b1a0eb7875143b3736756abf697195af073c855550750d6b928",
+          "proposition": [
+            "ent:factory.eed8d70cf6abdab9671fac9858d05ba6938b2f7a411d3fa1f5d5958c6513b2f8",
+            "realized_via",
+            "ent:factory.1b15aea1fd9e682630799926f87a967e7283c02b8c2ea2e9687c564eebfc06c8",
+            {
+              "enterpriseId": "ent:factory.20145e062bd8bf7d27b1096477bcddddfb7193aa859d02d0a956f7b8e596ef18",
+              "reportedTime": "2025-06-30"
+            }
+          ],
+          "subject": {
+            "entity_id": "ent:factory.eed8d70cf6abdab9671fac9858d05ba6938b2f7a411d3fa1f5d5958c6513b2f8",
+            "name": "研发项目实施",
+            "entity_type": "Function"
+          },
+          "object": {
+            "entity_id": "ent:factory.1b15aea1fd9e682630799926f87a967e7283c02b8c2ea2e9687c564eebfc06c8",
+            "name": "项目经理负责制",
+            "entity_type": "OrganizationPattern"
+          },
+          "enterprise": {
+            "entity_id": "ent:factory.20145e062bd8bf7d27b1096477bcddddfb7193aa859d02d0a956f7b8e596ef18",
+            "name": "珠海航宇微科技股份有限公司",
+            "entity_type": "Enterprise"
+          },
+          "predicate": "realized_via",
+          "polarity": "positive",
+          "scope": {
+            "enterpriseId": "ent:factory.20145e062bd8bf7d27b1096477bcddddfb7193aa859d02d0a956f7b8e596ef18",
+            "reportedTime": "2025-06-30"
+          },
+          "evidenceIds": [
+            "ev:draft:88bf25aa4a5fb6ff2a8584acb669a9b6cf8d6f8553c5dbe154b83de3348cd981"
+          ],
+          "statements": [
+            "珠海航宇微科技股份有限公司的研发工作以项目经理负责制的组织模式开展。"
+          ]
+        },
+        {
+          "id": "claim:factory.b245908e60ab07edbdceba2d3e24e0640841505b8cd3f252b90e29ef375a5511",
+          "proposition": [
+            "ent:factory.b5d9a5ca139b9f0a822a61678c0cd499300d9f707a89567a02b480baddf1dfc2",
+            "has_responsibility",
+            "ent:factory.81fcad68a0b2e92612935232db14f044b95a4b192b21766c16bbef1e99adba57",
+            {
+              "enterpriseId": "ent:factory.20145e062bd8bf7d27b1096477bcddddfb7193aa859d02d0a956f7b8e596ef18",
+              "reportedTime": "2025-06-30"
+            }
+          ],
+          "subject": {
+            "entity_id": "ent:factory.b5d9a5ca139b9f0a822a61678c0cd499300d9f707a89567a02b480baddf1dfc2",
+            "name": "项目经理(珠海航宇微科技股份有限公司)",
+            "entity_type": "Role"
+          },
+          "object": {
+            "entity_id": "ent:factory.81fcad68a0b2e92612935232db14f044b95a4b192b21766c16bbef1e99adba57",
+            "name": "组织实施研发项目,包括项目策划、项目研发、跟踪协调、交付验收",
+            "entity_type": "Responsibility"
+          },
+          "enterprise": {
+            "entity_id": "ent:factory.20145e062bd8bf7d27b1096477bcddddfb7193aa859d02d0a956f7b8e596ef18",
+            "name": "珠海航宇微科技股份有限公司",
+            "entity_type": "Enterprise"
+          },
+          "predicate": "has_responsibility",
+          "polarity": "positive",
+          "scope": {
+            "enterpriseId": "ent:factory.20145e062bd8bf7d27b1096477bcddddfb7193aa859d02d0a956f7b8e596ef18",
+            "reportedTime": "2025-06-30"
+          },
+          "evidenceIds": [
+            "ev:draft:88bf25aa4a5fb6ff2a8584acb669a9b6cf8d6f8553c5dbe154b83de3348cd981"
+          ],
+          "statements": [
+            "珠海航宇微科技股份有限公司的项目经理负责组织实施研发项目，职责覆盖项目策划、项目研发、跟踪协调与交付验收。"
+          ]
+        },
+        {
+          "id": "claim:factory.68b5521a9a2929dcabc8c01a7ce6a1e753153796a259b320cd34ea5741241220",
+          "proposition": [
+            "ent:factory.95c2e3b5ddc471d03461b2c110b7515db633186046ac91d98b3ed87cfd1c1e87",
+            "realized_via",
+            "ent:factory.6e9a8912948944c9fa1ae1af0b54adb2a18e495658570f61820f01f2cdcc2623",
+            {
+              "enterpriseId": "ent:factory.20145e062bd8bf7d27b1096477bcddddfb7193aa859d02d0a956f7b8e596ef18",
+              "reportedTime": "2025-06-30"
+            }
+          ],
+          "subject": {
+            "entity_id": "ent:factory.95c2e3b5ddc471d03461b2c110b7515db633186046ac91d98b3ed87cfd1c1e87",
+            "name": "项目人员管理",
+            "entity_type": "Function"
+          },
+          "object": {
+            "entity_id": "ent:factory.6e9a8912948944c9fa1ae1af0b54adb2a18e495658570f61820f01f2cdcc2623",
+            "name": "矩阵式管理",
+            "entity_type": "OrganizationPattern"
+          },
+          "enterprise": {
+            "entity_id": "ent:factory.20145e062bd8bf7d27b1096477bcddddfb7193aa859d02d0a956f7b8e596ef18",
+            "name": "珠海航宇微科技股份有限公司",
+            "entity_type": "Enterprise"
+          },
+          "predicate": "realized_via",
+          "polarity": "positive",
+          "scope": {
+            "enterpriseId": "ent:factory.20145e062bd8bf7d27b1096477bcddddfb7193aa859d02d0a956f7b8e596ef18",
+            "reportedTime": "2025-06-30"
+          },
+          "evidenceIds": [
+            "ev:draft:88bf25aa4a5fb6ff2a8584acb669a9b6cf8d6f8553c5dbe154b83de3348cd981"
+          ],
+          "statements": [
+            "珠海航宇微科技股份有限公司的项目人员采用矩阵式管理。"
+          ]
+        },
+        {
+          "id": "claim:factory.28a0500543c99e6491cee0783f3d4afb020b7aa952b714ec3b3217d0c1ccdc1f",
+          "proposition": [
+            "ent:factory.b2d7de661648881d402a5e01aab34505f885d791c1f0c66bca8e7ae8169396c9",
+            "contains_activity",
+            "ent:factory.d6da2cb3d0ad4555a0a2936581aa82be8e77d12461c9539feb9308640537246a",
+            {
+              "enterpriseId": "ent:factory.78222ff1470a07bc572d9b09bbe1f9e68ed5c28caaba710ef71c8542ec5f8ee1",
+              "reportedTime": null,
+              "unresolvedTimeInDocument": "sha256:145c4c65c9b206418eed889a3a82aae12fbec03797e5fd2ccc19f51d5737cc27"
+            }
+          ],
+          "subject": {
+            "entity_id": "ent:factory.b2d7de661648881d402a5e01aab34505f885d791c1f0c66bca8e7ae8169396c9",
+            "name": "产品转生产前内部环节",
+            "entity_type": "Process"
+          },
+          "object": {
+            "entity_id": "ent:factory.d6da2cb3d0ad4555a0a2936581aa82be8e77d12461c9539feb9308640537246a",
+            "name": "工艺开发与优化",
+            "entity_type": "Activity"
+          },
+          "enterprise": {
+            "entity_id": "ent:factory.78222ff1470a07bc572d9b09bbe1f9e68ed5c28caaba710ef71c8542ec5f8ee1",
+            "name": "合肥颀中科技股份有限公司",
+            "entity_type": "Enterprise"
+          },
+          "predicate": "contains_activity",
+          "polarity": "positive",
+          "scope": {
+            "enterpriseId": "ent:factory.78222ff1470a07bc572d9b09bbe1f9e68ed5c28caaba710ef71c8542ec5f8ee1",
+            "reportedTime": null,
+            "unresolvedTimeInDocument": "sha256:145c4c65c9b206418eed889a3a82aae12fbec03797e5fd2ccc19f51d5737cc27"
+          },
+          "evidenceIds": [
+            "ev:draft:96b0563c8249871e19f832d600a0d0f57091368851673707f1727edde09de5b7"
+          ],
+          "statements": [
+            "合肥颀中科技股份有限公司披露的产品转生产前内部环节包含工艺开发与优化。"
+          ]
+        },
+        {
+          "id": "claim:factory.037a09bfa116188b500296c2a8099dbe3922639a6e395140bb79f6afd787826b",
+          "proposition": [
+            "ent:factory.b2d7de661648881d402a5e01aab34505f885d791c1f0c66bca8e7ae8169396c9",
+            "contains_activity",
+            "ent:factory.be99113c360710abb8b5a83a48b60da788be7cfd93f0eeedb52a6cd30c7a239f",
+            {
+              "enterpriseId": "ent:factory.78222ff1470a07bc572d9b09bbe1f9e68ed5c28caaba710ef71c8542ec5f8ee1",
+              "reportedTime": null,
+              "unresolvedTimeInDocument": "sha256:145c4c65c9b206418eed889a3a82aae12fbec03797e5fd2ccc19f51d5737cc27"
+            }
+          ],
+          "subject": {
+            "entity_id": "ent:factory.b2d7de661648881d402a5e01aab34505f885d791c1f0c66bca8e7ae8169396c9",
+            "name": "产品转生产前内部环节",
+            "entity_type": "Process"
+          },
+          "object": {
+            "entity_id": "ent:factory.be99113c360710abb8b5a83a48b60da788be7cfd93f0eeedb52a6cd30c7a239f",
+            "name": "封装结构通线验证",
+            "entity_type": "Activity"
+          },
+          "enterprise": {
+            "entity_id": "ent:factory.78222ff1470a07bc572d9b09bbe1f9e68ed5c28caaba710ef71c8542ec5f8ee1",
+            "name": "合肥颀中科技股份有限公司",
+            "entity_type": "Enterprise"
+          },
+          "predicate": "contains_activity",
+          "polarity": "positive",
+          "scope": {
+            "enterpriseId": "ent:factory.78222ff1470a07bc572d9b09bbe1f9e68ed5c28caaba710ef71c8542ec5f8ee1",
+            "reportedTime": null,
+            "unresolvedTimeInDocument": "sha256:145c4c65c9b206418eed889a3a82aae12fbec03797e5fd2ccc19f51d5737cc27"
+          },
+          "evidenceIds": [
+            "ev:draft:96b0563c8249871e19f832d600a0d0f57091368851673707f1727edde09de5b7"
+          ],
+          "statements": [
+            "合肥颀中科技股份有限公司披露的产品转生产前内部环节包含封装结构通线验证。"
+          ]
+        },
+        {
+          "id": "claim:factory.b761bc8cc96018a4ff0c40420f72cd7db50d2c31e01cf691cd50e37dfcf3d10e",
+          "proposition": [
+            "ent:factory.b2d7de661648881d402a5e01aab34505f885d791c1f0c66bca8e7ae8169396c9",
+            "contains_activity",
+            "ent:factory.ba282ffd0affbe3fb226db2eb056eddffff3e061fc74ff8da850cf9d961ea405",
+            {
+              "enterpriseId": "ent:factory.78222ff1470a07bc572d9b09bbe1f9e68ed5c28caaba710ef71c8542ec5f8ee1",
+              "reportedTime": null,
+              "unresolvedTimeInDocument": "sha256:145c4c65c9b206418eed889a3a82aae12fbec03797e5fd2ccc19f51d5737cc27"
+            }
+          ],
+          "subject": {
+            "entity_id": "ent:factory.b2d7de661648881d402a5e01aab34505f885d791c1f0c66bca8e7ae8169396c9",
+            "name": "产品转生产前内部环节",
+            "entity_type": "Process"
+          },
+          "object": {
+            "entity_id": "ent:factory.ba282ffd0affbe3fb226db2eb056eddffff3e061fc74ff8da850cf9d961ea405",
+            "name": "客户验证(客户真片投片及可靠性验证)",
+            "entity_type": "Activity"
+          },
+          "enterprise": {
+            "entity_id": "ent:factory.78222ff1470a07bc572d9b09bbe1f9e68ed5c28caaba710ef71c8542ec5f8ee1",
+            "name": "合肥颀中科技股份有限公司",
+            "entity_type": "Enterprise"
+          },
+          "predicate": "contains_activity",
+          "polarity": "positive",
+          "scope": {
+            "enterpriseId": "ent:factory.78222ff1470a07bc572d9b09bbe1f9e68ed5c28caaba710ef71c8542ec5f8ee1",
+            "reportedTime": null,
+            "unresolvedTimeInDocument": "sha256:145c4c65c9b206418eed889a3a82aae12fbec03797e5fd2ccc19f51d5737cc27"
+          },
+          "evidenceIds": [
+            "ev:draft:96b0563c8249871e19f832d600a0d0f57091368851673707f1727edde09de5b7"
+          ],
+          "statements": [
+            "合肥颀中科技股份有限公司披露的产品转生产前内部环节包含客户验证，客户验证指客户真片投片及可靠性验证。"
+          ]
+        },
+        {
+          "id": "claim:factory.ca7fa148e346afcf9b1286fa23bfce97c8261a0ef19d15f2837cec85de05a3e6",
+          "proposition": [
+            "ent:factory.b2d7de661648881d402a5e01aab34505f885d791c1f0c66bca8e7ae8169396c9",
+            "contains_activity",
+            "ent:factory.3edc1626585d5a5cb1c9e69d9dfc90018aeaee208d04dbf3fa33c260548647a9",
+            {
+              "enterpriseId": "ent:factory.78222ff1470a07bc572d9b09bbe1f9e68ed5c28caaba710ef71c8542ec5f8ee1",
+              "reportedTime": null,
+              "unresolvedTimeInDocument": "sha256:145c4c65c9b206418eed889a3a82aae12fbec03797e5fd2ccc19f51d5737cc27"
+            }
+          ],
+          "subject": {
+            "entity_id": "ent:factory.b2d7de661648881d402a5e01aab34505f885d791c1f0c66bca8e7ae8169396c9",
+            "name": "产品转生产前内部环节",
+            "entity_type": "Process"
+          },
+          "object": {
+            "entity_id": "ent:factory.3edc1626585d5a5cb1c9e69d9dfc90018aeaee208d04dbf3fa33c260548647a9",
+            "name": "试产(根据客户需求进行样品生产)",
+            "entity_type": "Activity"
+          },
+          "enterprise": {
+            "entity_id": "ent:factory.78222ff1470a07bc572d9b09bbe1f9e68ed5c28caaba710ef71c8542ec5f8ee1",
+            "name": "合肥颀中科技股份有限公司",
+            "entity_type": "Enterprise"
+          },
+          "predicate": "contains_activity",
+          "polarity": "positive",
+          "scope": {
+            "enterpriseId": "ent:factory.78222ff1470a07bc572d9b09bbe1f9e68ed5c28caaba710ef71c8542ec5f8ee1",
+            "reportedTime": null,
+            "unresolvedTimeInDocument": "sha256:145c4c65c9b206418eed889a3a82aae12fbec03797e5fd2ccc19f51d5737cc27"
+          },
+          "evidenceIds": [
+            "ev:draft:96b0563c8249871e19f832d600a0d0f57091368851673707f1727edde09de5b7"
+          ],
+          "statements": [
+            "合肥颀中科技股份有限公司披露的产品转生产前内部环节包含试产，试产指根据客户需求进行样品生产。"
+          ]
+        },
+        {
+          "id": "claim:factory.9800becc5418a55399f6fcb3e94ee5db3a7e7ab6f5486b479f327a46964b1869",
+          "proposition": [
+            "ent:factory.b2d7de661648881d402a5e01aab34505f885d791c1f0c66bca8e7ae8169396c9",
+            "contains_activity",
+            "ent:factory.1d74a85665af9bf949dc6ae9c925fad5bd6b538ade5a1327773c3343c2d5b341",
+            {
+              "enterpriseId": "ent:factory.78222ff1470a07bc572d9b09bbe1f9e68ed5c28caaba710ef71c8542ec5f8ee1",
+              "reportedTime": null,
+              "unresolvedTimeInDocument": "sha256:145c4c65c9b206418eed889a3a82aae12fbec03797e5fd2ccc19f51d5737cc27"
+            }
+          ],
+          "subject": {
+            "entity_id": "ent:factory.b2d7de661648881d402a5e01aab34505f885d791c1f0c66bca8e7ae8169396c9",
+            "name": "产品转生产前内部环节",
+            "entity_type": "Process"
+          },
+          "object": {
+            "entity_id": "ent:factory.1d74a85665af9bf949dc6ae9c925fad5bd6b538ade5a1327773c3343c2d5b341",
+            "name": "量产(小批量量产、大批量量产)",
+            "entity_type": "Activity"
+          },
+          "enterprise": {
+            "entity_id": "ent:factory.78222ff1470a07bc572d9b09bbe1f9e68ed5c28caaba710ef71c8542ec5f8ee1",
+            "name": "合肥颀中科技股份有限公司",
+            "entity_type": "Enterprise"
+          },
+          "predicate": "contains_activity",
+          "polarity": "positive",
+          "scope": {
+            "enterpriseId": "ent:factory.78222ff1470a07bc572d9b09bbe1f9e68ed5c28caaba710ef71c8542ec5f8ee1",
+            "reportedTime": null,
+            "unresolvedTimeInDocument": "sha256:145c4c65c9b206418eed889a3a82aae12fbec03797e5fd2ccc19f51d5737cc27"
+          },
+          "evidenceIds": [
+            "ev:draft:96b0563c8249871e19f832d600a0d0f57091368851673707f1727edde09de5b7"
+          ],
+          "statements": [
+            "合肥颀中科技股份有限公司披露的产品转生产前内部环节包含量产，量产分为小批量量产与大批量量产。"
+          ]
+        },
+        {
+          "id": "claim:factory.9ac0448b1afe77c07dd3ad6457f98c3b0f1b6392642badc36090198720415cb3",
+          "proposition": [
+            "ent:factory.ba282ffd0affbe3fb226db2eb056eddffff3e061fc74ff8da850cf9d961ea405",
+            "precedes",
+            "ent:factory.3edc1626585d5a5cb1c9e69d9dfc90018aeaee208d04dbf3fa33c260548647a9",
+            {
+              "enterpriseId": "ent:factory.78222ff1470a07bc572d9b09bbe1f9e68ed5c28caaba710ef71c8542ec5f8ee1",
+              "reportedTime": null,
+              "unresolvedTimeInDocument": "sha256:145c4c65c9b206418eed889a3a82aae12fbec03797e5fd2ccc19f51d5737cc27"
+            }
+          ],
+          "subject": {
+            "entity_id": "ent:factory.ba282ffd0affbe3fb226db2eb056eddffff3e061fc74ff8da850cf9d961ea405",
+            "name": "客户验证(客户真片投片及可靠性验证)",
+            "entity_type": "Activity"
+          },
+          "object": {
+            "entity_id": "ent:factory.3edc1626585d5a5cb1c9e69d9dfc90018aeaee208d04dbf3fa33c260548647a9",
+            "name": "试产(根据客户需求进行样品生产)",
+            "entity_type": "Activity"
+          },
+          "enterprise": {
+            "entity_id": "ent:factory.78222ff1470a07bc572d9b09bbe1f9e68ed5c28caaba710ef71c8542ec5f8ee1",
+            "name": "合肥颀中科技股份有限公司",
+            "entity_type": "Enterprise"
+          },
+          "predicate": "precedes",
+          "polarity": "positive",
+          "scope": {
+            "enterpriseId": "ent:factory.78222ff1470a07bc572d9b09bbe1f9e68ed5c28caaba710ef71c8542ec5f8ee1",
+            "reportedTime": null,
+            "unresolvedTimeInDocument": "sha256:145c4c65c9b206418eed889a3a82aae12fbec03797e5fd2ccc19f51d5737cc27"
+          },
+          "evidenceIds": [
+            "ev:draft:96b0563c8249871e19f832d600a0d0f57091368851673707f1727edde09de5b7"
+          ],
+          "statements": [
+            "按合肥颀中科技股份有限公司问询回复的环节列举顺序，客户验证先于试产。"
+          ]
+        },
+        {
+          "id": "claim:factory.081428e4664e4c147f557ad50e6985041674d6142fa3b3c3d741ea820d30c5de",
+          "proposition": [
+            "ent:factory.3edc1626585d5a5cb1c9e69d9dfc90018aeaee208d04dbf3fa33c260548647a9",
+            "precedes",
+            "ent:factory.1d74a85665af9bf949dc6ae9c925fad5bd6b538ade5a1327773c3343c2d5b341",
+            {
+              "enterpriseId": "ent:factory.78222ff1470a07bc572d9b09bbe1f9e68ed5c28caaba710ef71c8542ec5f8ee1",
+              "reportedTime": null,
+              "unresolvedTimeInDocument": "sha256:145c4c65c9b206418eed889a3a82aae12fbec03797e5fd2ccc19f51d5737cc27"
+            }
+          ],
+          "subject": {
+            "entity_id": "ent:factory.3edc1626585d5a5cb1c9e69d9dfc90018aeaee208d04dbf3fa33c260548647a9",
+            "name": "试产(根据客户需求进行样品生产)",
+            "entity_type": "Activity"
+          },
+          "object": {
+            "entity_id": "ent:factory.1d74a85665af9bf949dc6ae9c925fad5bd6b538ade5a1327773c3343c2d5b341",
+            "name": "量产(小批量量产、大批量量产)",
+            "entity_type": "Activity"
+          },
+          "enterprise": {
+            "entity_id": "ent:factory.78222ff1470a07bc572d9b09bbe1f9e68ed5c28caaba710ef71c8542ec5f8ee1",
+            "name": "合肥颀中科技股份有限公司",
+            "entity_type": "Enterprise"
+          },
+          "predicate": "precedes",
+          "polarity": "positive",
+          "scope": {
+            "enterpriseId": "ent:factory.78222ff1470a07bc572d9b09bbe1f9e68ed5c28caaba710ef71c8542ec5f8ee1",
+            "reportedTime": null,
+            "unresolvedTimeInDocument": "sha256:145c4c65c9b206418eed889a3a82aae12fbec03797e5fd2ccc19f51d5737cc27"
+          },
+          "evidenceIds": [
+            "ev:draft:96b0563c8249871e19f832d600a0d0f57091368851673707f1727edde09de5b7"
+          ],
+          "statements": [
+            "按合肥颀中科技股份有限公司问询回复的环节列举顺序，试产先于量产。"
+          ]
+        }
+      ],
+      "deferred": [
+        {
+          "reason": "国星光电：2025年1-9月公司产能利用率提升至91.13%、盈利能力进一步恢复——数值与趋势性因果表述，无登记谓词可映射。"
+        },
+        {
+          "reason": "国星光电：集成电路产品销售及电子产品和家电行业政府补贴对消费的拉动效应导致封测需求扩大——行业层面因果推断，非企业级可登记事实。"
+        },
+        {
+          "reason": "深科达：截至报告期末拥有研发人员221名、占员工总数22.95%——人员数量与占比，属数值，无登记谓词。"
+        },
+        {
+          "reason": "深科达：与中国科学院深圳先进技术研究院确定联合培养模式——外部机构合作关系，现有谓词域不含跨企业/机构合作。"
+        },
+        {
+          "reason": "深科达：以研发技术人员、销售服务人员及核心管理人员组成的人才队伍“在同类企业中具有较强的人才竞争优势”——评价性比较表述，无法登记。"
+        },
+        {
+          "reason": "利扬芯片：集成电路产业链存在第三方专业测试厂商、封测一体公司、晶圆代工企业、IDM厂商和芯片设计公司等模式，其中晶圆代工、封测一体与第三方专业测试厂商均可对外提供晶圆测试或芯片成品测试服务——行业性跨企业归纳，主体非单一企业，按规则不转为事实。"
+        },
+        {
+          "reason": "通富微电：本次募投项目对应业务2025年度产能利用率达78.88%（含前次募投项目陆续投产产能），且需为新开拓客户预留产能——数值及募投产能安排，无登记谓词。"
+        },
+        {
+          "reason": "华太电子：在小批量可靠性测试和终端市场应用导入阶段将增加芯片工程量产人员、产品工程师、可靠性测试和分析人员、封装工程人员、量产测试工程师、应用开发人员等——人员增量与阶段对应关系，现有谓词无法合法映射到具体岗位/角色。"
+        },
+        {
+          "reason": "颀中科技：客户验证、试产、量产的判定标准与“持续提升良率水平和交付能力”的目标——定性目标与判定口径，无对应登记谓词（仅环节包含与先后关系已登记）。"
+        },
+        {
+          "reason": "珠海航宇微：事业部与项目经理负责制下“研发课题、项目管理、进度协调”等具体分工的岗位级对应关系未在引文中明确，未登记为岗位归属事实。"
+        },
+        {
+          "reason": "各企业（国星光电、深科达、利扬芯片、通富微电、颀中科技、华太电子）未在引文中出现行业归类、经营原型、价值链或能力层级的显式表述，故未生成 classified_as / matches_archetype / has_value_chain 等事实。"
+        }
+      ],
+      "conflicts": [],
+      "registryVersion": "1.2.0",
+      "decisions": [
+        {
+          "id": "claim:factory.29af0a9be94ba35ee43d08aeb7efba79bb47c9f43be7888c326a507fc35fe6ca",
+          "outcome": "supported",
+          "reason": "证据 ev:draft:88bf25aa（珠海航宇微 2025 年半年度报告第 18 页，封面标注“2025 年半年度报告”“2025-041”）原文出现“事业部由副总经理主持开展工作”，由企业组织架构描述可确认主体珠海航宇微科技股份有限公司设有“事业部”这一组织单元，关系、主体一致；适用时段为该半年报覆盖的 2025-06-30 报告期末（scope.reportedTime 与文档期间吻合），无相反表述。"
+        },
+        {
+          "id": "claim:factory.a7e23f96cddc36fa8854af157833404bd20561031a660f9f0200441af360fc8d",
+          "outcome": "supported",
+          "reason": "同一摘录“事业部由副总经理主持开展工作”表明该事业部由副总经理主持/领导，与“主持工作的副总经理承担事业部负责人角色”的映射相符，关系方向（职位→角色）与主体（该公司体系内的副总经理职位）成立。补充说明：原文只说“副总经理”而未写明是否为“事业部级副总经理”，实体命名带有归一化推断成分，但不影响“该职位主持事业部工作即承担负责人角色”的判断；时段仍限定于 2025 年半年报期。"
+        },
+        {
+          "id": "claim:factory.e92f7ba5bd846cbba6e2cd087b941cdb6794338a2acb7a29eb7db05e7123117e",
+          "outcome": "supported",
+          "reason": "摘录“事业部由副总经理主持开展工作，包括研发课题，项目管理、进度协调等”逐项对应责任内容（主持事业部工作：研发课题、项目管理、进度协调），责任主体即主持事业部工作的负责人角色，主体、关系一致；时段为 2025-06-30 报告期末。"
+        },
+        {
+          "id": "claim:factory.7ab85d08878f4b1a0eb7875143b3736756abf697195af073c855550750d6b928",
+          "outcome": "supported",
+          "reason": "摘录“公司的研发工作以项目经理负责制的形式开展”直接支持“研发工作（研发项目的实施）以项目经理负责制的组织模式开展”，主体为企业、对象为组织模式，关系一致；时段为 2025 年半年报期（2025-06-30）。"
+        },
+        {
+          "id": "claim:factory.b245908e60ab07edbdceba2d3e24e0640841505b8cd3f252b90e29ef375a5511",
+          "outcome": "supported",
+          "reason": "摘录“由项目经理组织实施、包括项目策划、项目研发、跟踪协调、交付验收等”与责任清单完全对应，主体为该公司项目经理角色，关系为角色—职责；适用时段为 2025-06-30 报告期末，无相反证据。"
+        },
+        {
+          "id": "claim:factory.68b5521a9a2929dcabc8c01a7ce6a1e753153796a259b320cd34ea5741241220",
+          "outcome": "supported",
+          "reason": "摘录“项目人员采用矩阵式管理”直接支持项目人员管理以矩阵式组织模式实现，主体（企业内项目人员管理职能）、关系（实现方式）一致；时段为 2025 年半年报期。"
+        },
+        {
+          "id": "claim:factory.28a0500543c99e6491cee0783f3d4afb020b7aa952b714ec3b3217d0c1ccdc1f",
+          "outcome": "supported",
+          "reason": "证据 ev:draft:96b0563c（合肥颀中科技向不特定对象发行可转债审核问询函回复，2025 年 8 月，第 31 页）在“相关产品转生产前公司内部环节体现……”的同一列举中出现“工艺开发与优化”，主体企业、所属过程与要素关系均可确认。注意：该段落在摘录中被截断（以“真测试、工艺开发与优化…”开头），过程归属依赖该列举句；另外该文件未给出该流程描述的适用时点，scope.reportedTime 为 null 并记录了 unresolvedTimeInDocument，故仅在此无时点限定的披露范围内成立，不能推定为当前状态。"
+        },
+        {
+          "id": "claim:factory.037a09bfa116188b500296c2a8099dbe3922639a6e395140bb79f6afd787826b",
+          "outcome": "supported",
+          "reason": "同一摘录列举中明确出现“封装结构通线验证”，且处于“产品转生产前公司内部环节”的同一句群内，包含关系成立；适用时点同样未在文件中载明（reportedTime 为空、unresolvedTimeInDocument 已标注），只是该回复文本对环节构成的描述，不表示任何特定日期成立。"
+        },
+        {
+          "id": "claim:factory.b761bc8cc96018a4ff0c40420f72cd7db50d2c31e01cf691cd50e37dfcf3d10e",
+          "outcome": "supported",
+          "reason": "摘录原文“客户验证指客户真片投片及可靠性验证”，主体归属与活动内容（客户真片投片＋可靠性验证）与摘录完全一致，属该过程列举的要素；时点缺失已在 scope 标注，未外推为当前或任意时点成立。"
+        },
+        {
+          "id": "claim:factory.ca7fa148e346afcf9b1286fa23bfce97c8261a0ef19d15f2837cec85de05a3e6",
+          "outcome": "supported",
+          "reason": "摘录“试产指根据客户需求进行样品的生产”，与主张的活动名称及释义一致，且与前述环节同属该段列举；适用时点未载明（reportedTime 为 null，附 unresolvedTimeInDocument），仅在文档层面的环节构成描述中成立。"
+        },
+        {
+          "id": "claim:factory.9800becc5418a55399f6fcb3e94ee5db3a7e7ab6f5486b479f327a46964b1869",
+          "outcome": "supported",
+          "reason": "摘录“量产可分小批量量产和大批量量产”，与主张的活动名称及细分构成一致，且出现在同一“环节体现”列举句中。需说明两点：其一，摘录在该句之前即被截断，列举的开头语（如“主要环节包括…”）不可见，故“量产”被归入“转生产前内部环节”的过程归属依赖这一列举句的整体读法；其二，文件未载明适用时点（scope 已标注 unresolvedTimeInDocument），结论不得移用于当前或其他时点。"
+        },
+        {
+          "id": "claim:factory.9ac0448b1afe77c07dd3ad6457f98c3b0f1b6392642badc36090198720415cb3",
+          "outcome": "supported",
+          "reason": "主张明确限定为“按问询回复的环节列举顺序”，而摘录中的列举次序确为“……封装结构通线验证；客户验证指客户真片投片及可靠性验证；试产指根据客户需求进行样品的生产；量产可分小批量量产和大批量量产”，客户验证先于试产出现，故按该限定成立。限定说明：该先后仅为文本列举顺序（分号并列释义结构），原文未使用“先/后/之后”等时序表述，因此不宜将其理解为对实际工序时间的断言；时点亦未载明。"
+        },
+        {
+          "id": "claim:factory.081428e4664e4c147f557ad50e6985041674d6142fa3b3c3d741ea820d30c5de",
+          "outcome": "supported",
+          "reason": "同样以“列举顺序”为限：摘录中“试产指根据客户需求进行样品的生产”位于“量产可分小批量量产和大批量量产”之前，次序与主张一致，且“样品生产（试产）→ 小/大批量量产”的释义内容与该次序相互印证。与前条相同，原文未显式声明工序时序，且该文件未载明适用时点，结论仅限该回复文本的列举顺序。"
+        }
+      ],
+      "inputDigest": "sha256:2592fcd1b58eb3a9856da57bc1da81a21343be8f4ff5f89b6626e9f55ab0bf71",
+      "candidateDigest": "sha256:2b2f70bb05cfad4382e3719ba1e87742d5971040d6d800b412b3636a856a1dc2"
+    }
+  }
+}

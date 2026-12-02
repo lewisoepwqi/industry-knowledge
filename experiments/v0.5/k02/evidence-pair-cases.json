@@ -1,0 +1,24 @@
+[
+  {
+    "id": "utac-reported-emissions",
+    "file": "utac.pdf",
+    "sha256": "52c20d0eaa4e1022c711682fce4cfdcd5a8034d9de23640734b3c0de1fd5e883",
+    "physicalPage": 29,
+    "requiredEvidence": [
+      { "role": "metric-and-period", "page": 29, "from": "Emissions (tCO2e)", "through": "313,185" },
+      { "role": "reporting-boundary", "page": 3, "from": "Reporting Scope", "through": "and UGS America Sales Inc." },
+      { "role": "business-relevance", "page": 8, "from": "company specializing", "through": "semiconductor chips and devices." }
+    ]
+  },
+  {
+    "id": "utac-flood-assessment",
+    "file": "utac.pdf",
+    "sha256": "52c20d0eaa4e1022c711682fce4cfdcd5a8034d9de23640734b3c0de1fd5e883",
+    "physicalPage": 40,
+    "requiredEvidence": [
+      { "role": "reported-fact", "page": 40, "from": "Based on our qualitative assessment, coastal floods", "through": "with flash floods presenting risk across all in-scope sites." },
+      { "role": "assessment-boundary", "page": 37, "from": "Qualitative Scenario Analysis", "through": "IEA Current policies)" },
+      { "role": "business-relevance", "page": 8, "from": "company specializing", "through": "semiconductor chips and devices." }
+    ]
+  }
+]

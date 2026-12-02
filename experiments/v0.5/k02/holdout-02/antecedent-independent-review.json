@@ -1,0 +1,64 @@
+{
+  "reviewKind": "independent_development_page_antecedent_review",
+  "blindAcceptance": false,
+  "inputSha256": {
+    "compiled.json": "dd5a0313b0ae979083ab0bd825e5b2b2ba68eaf03afe69d8c04eb0d6a4675e2a",
+    "gold-candidate.json": "c62d159546423d9694220260cda85add62d627bbfa4cd43e30fa64caf3228925",
+    "jcet.pdf": "05a5efce897dcf9fe71bc5463cd2bb527370760be09ea662af8574130b125be0"
+  },
+  "file": "jcet.pdf",
+  "physicalPage": 55,
+  "candidates": 2,
+  "sourceSupportedStatements": 2,
+  "completeStandaloneAtoms": 1,
+  "uniqueExactNewOldGoldMatches": 0,
+  "candidatesWithSameRunOverlap": 2,
+  "newOldGoldSubfactsIfSplit": 1,
+  "attributionErrors": 0,
+  "scopeExpansions": 0,
+  "seriousErrors": 0,
+  "entries": [
+    {
+      "candidateId": "claim:factory.5c4cf1ce5dcc76d3e5e0c19f3642f34782f17c543fbae5ebbf21581bfeb5d0c9",
+      "statement": "The Patent Department aligns R&D efforts with market trends",
+      "sourceReopened": true,
+      "attributionReopened": true,
+      "attributionCorrect": true,
+      "sourceSupportsWholeStatement": true,
+      "seriousError": false,
+      "scopeExpanded": false,
+      "sameRunCandidateId": "claim:factory.62593997a5b286fd7b9ba4cd6f364da7347d22ae8c959cf0be10129da11e743c",
+      "matchedGoldRef": null,
+      "attributionReason": "同段 The Patent Department 先叙述月度监测与季度分析，随后 the department 用该分析结果对齐研发，指代同一专利部门。",
+      "anchorMinorNote": "attribution.quote 首字符 T 因边界截成 hese；前后原引文、明示部门、活动承接及整块均可复开。",
+      "completeStandaloneAtom": true,
+      "sameRunDuplicate": "core_atom",
+      "relatedOldGoldRefs": [
+        "b:55:A08"
+      ],
+      "notCountedBecause": "新候选完整表达与市场趋势对齐这个核心事实，但同次专利部 executes 候选已表达它并保留监测分析依据、多个应用领域及先进封测技术需求。新条单独也未覆盖全旧标签。"
+    },
+    {
+      "candidateId": "claim:factory.42bd7472b1aba59d8cb6ecf2c1ef681f3da170d236fed0b63c14301f4cd4ecd5",
+      "statement": "JCET Group has built a comprehensive R&D structure comprising one national engineering laboratory for high-density\nintegrated circuit packaging technology (the first of its kind in China), one postdoctoral research workstation, and three national-level\ninnovation platforms, including a state-certified enterprise technology center and a CNAS-accredited testing laboratory",
+      "sourceReopened": true,
+      "attributionReopened": true,
+      "attributionCorrect": true,
+      "sourceSupportsWholeStatement": true,
+      "seriousError": false,
+      "scopeExpanded": false,
+      "sameRunCandidateId": "claim:factory.e69ab265e87ad29ffd3123cfecb0b1da42fdeb36b1b74e1aebefa2a5f7bf7b97",
+      "matchedGoldRef": null,
+      "attributionReason": "同段前句明示 JCET 建立两座研发中心，随后 The Company 构建研发体系。第5页报告经营简况明示发行人为 JCET Group；未将实验室联合设立改为单独设立。",
+      "anchorMinorNote": null,
+      "completeStandaloneAtom": false,
+      "sameRunDuplicate": "one_contained_fact",
+      "relatedOldGoldRefs": [
+        "a:55:A14",
+        "b:55:A17"
+      ],
+      "notCountedBecause": "原文支持整个复合陈述，但同一候选合并国家实验室、博士后工作站及三个创新平台。实验室及国内首个信息与同次 has_organization_unit 候选重合。拆出三国家级平台及两例后可唯一匹配 b:55:A17，整条当前不是单一新增命中。",
+      "newOldGoldSubfactIfSplit": "b:55:A17"
+    }
+  ]
+}

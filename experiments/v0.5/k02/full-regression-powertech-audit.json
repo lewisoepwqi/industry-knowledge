@@ -1,0 +1,98 @@
+{
+  "mode": "known_failure_regression",
+  "compiledSha256": "d105ab08e4968298445f0d67ea36b5410fafa8a4f9e99ffa8d7a0654fa5c238a",
+  "goldCandidateSha256": "eb052ff91147396bcf0456921160eb02848bd63f6f5d0711d37817945635e05b",
+  "tableFacts": 20,
+  "matchedTableFacts": 14,
+  "missingTableFacts": [
+    [
+      "ic packaging",
+      "2025",
+      "estimate",
+      "NT$ billions",
+      "482.5"
+    ],
+    [
+      "ic packaging",
+      "2025",
+      "estimate",
+      "%",
+      "14"
+    ],
+    [
+      "ic packaging",
+      "2026",
+      "forecast",
+      "NT$ billions",
+      "516.3"
+    ],
+    [
+      "ic testing",
+      "2025",
+      "estimate",
+      "NT$ billions",
+      "228.6"
+    ],
+    [
+      "ic testing",
+      "2025",
+      "estimate",
+      "%",
+      "14.2"
+    ],
+    [
+      "ic testing",
+      "2026",
+      "forecast",
+      "NT$ billions",
+      "243.4"
+    ]
+  ],
+  "unexpectedStatistics": [
+    [
+      "ic packaging",
+      "2025",
+      "historical",
+      "NT$ billions",
+      "482.5"
+    ],
+    [
+      "ic packaging",
+      "2026",
+      "estimate",
+      "NT$ billions",
+      "516.3"
+    ],
+    [
+      "ic testing",
+      "2025",
+      "historical",
+      "NT$ billions",
+      "228.6"
+    ],
+    [
+      "ic testing",
+      "2026",
+      "estimate",
+      "NT$ billions",
+      "243.4"
+    ],
+    [
+      "ic packaging",
+      "2025",
+      "historical",
+      "%",
+      "14"
+    ],
+    [
+      "ic testing",
+      "2025",
+      "historical",
+      "%",
+      "14.2"
+    ]
+  ],
+  "nonStatisticalPowertechCandidates": 0,
+  "indieOutOfScopeCandidates": 0,
+  "modelCalls": 25
+}

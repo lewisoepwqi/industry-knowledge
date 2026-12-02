@@ -1,0 +1,90 @@
+{
+  "pages": 17,
+  "reviewers": [
+    {
+      "agent": "a",
+      "sha256": "9b2529ca002926fce2891c99c8854f1d54dfe1c78ca925a0b3afc483d628bc17",
+      "pages": 17,
+      "statuses": {
+        "事实": 268,
+        "需视觉复核": 1,
+        "无目标事实": 6
+      },
+      "nonFactPages": [
+        {
+          "file": "amkor.pdf",
+          "page": 17,
+          "status": "需视觉复核"
+        },
+        {
+          "file": "advantest.pdf",
+          "page": 38,
+          "status": "无目标事实"
+        },
+        {
+          "file": "cohu.pdf",
+          "page": 44,
+          "status": "无目标事实"
+        },
+        {
+          "file": "kyec.pdf",
+          "page": 141,
+          "status": "无目标事实"
+        },
+        {
+          "file": "kyec.pdf",
+          "page": 152,
+          "status": "无目标事实"
+        },
+        {
+          "file": "technoprobe.pdf",
+          "page": 126,
+          "status": "无目标事实"
+        },
+        {
+          "file": "technoprobe.pdf",
+          "page": 242,
+          "status": "无目标事实"
+        }
+      ]
+    },
+    {
+      "agent": "b",
+      "sha256": "22bcf1e09c0b4d42429ef54b4546efff177e68df246d3430279bd84a992ae104",
+      "pages": 17,
+      "statuses": {
+        "事实": 284,
+        "需视觉复核": 1,
+        "无目标事实": 4
+      },
+      "nonFactPages": [
+        {
+          "file": "amkor.pdf",
+          "page": 17,
+          "status": "需视觉复核"
+        },
+        {
+          "file": "advantest.pdf",
+          "page": 38,
+          "status": "无目标事实"
+        },
+        {
+          "file": "kyec.pdf",
+          "page": 141,
+          "status": "无目标事实"
+        },
+        {
+          "file": "kyec.pdf",
+          "page": 152,
+          "status": "无目标事实"
+        },
+        {
+          "file": "technoprobe.pdf",
+          "page": 242,
+          "status": "无目标事实"
+        }
+      ]
+    }
+  ],
+  "factRows": 552
+}

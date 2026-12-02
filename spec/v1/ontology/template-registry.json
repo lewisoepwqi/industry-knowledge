@@ -2,8 +2,8 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://dsh-industry-knowledge.local/spec/v1/ontology/template-registry.json",
   "title": "Claim expression template registry v1",
-  "description": "claim.expression.kind='template' 的权威清单（关闭 G-1）。未注册的 template_id 必须在 P01 被拒绝（不得返回 unknown 后放行）。当前仅注册 management_pattern@0.1：它对应 02 §2 的 Context/Problem/Forces/Solution/Preconditions/Consequences/Anti-patterns/Evidence 八槽。",
-  "registry_version": "1.0.0",
+  "description": "claim.expression.kind='template' 的权威清单（关闭 G-1）。未注册的 template_id 必须在 P01 被拒绝（不得返回 unknown 后放行）。management_pattern@0.1 对应 02 §2 的 Context/Problem/Forces/Solution/Preconditions/Consequences/Anti-patterns/Evidence 八槽。supplier_assessment_item 描述审核要点或指标，training_curriculum_topic 描述报告课程主题。",
+  "registry_version": "1.11.0",
   "freeze_status": "proposed",
   "templates": [
     {
@@ -26,6 +26,275 @@
         "缺 evidence_bindings → needs_evidence（不得只靠文字描述发布）",
         "prescriptive 模板主张默认人工审核（见 contracts/gates.md §2）"
       ]
+    },
+    {
+      "template_id": "supplier_assessment_item",
+      "version": "1.0.0",
+      "applies_to_claim_types": ["descriptive"],
+      "description": "仅记录供应商评估表内披露的要点或绩效指标。",
+      "slots": {
+        "issuer": { "type": "string", "required": true },
+        "report_year": { "type": "string", "required": true },
+        "focus": { "type": "string", "required": true },
+        "column": { "type": "string", "required": true, "enum": ["Key items", "Performance indicators"] },
+        "item": { "type": "string", "required": true },
+        "report_sites": { "type": "array", "items": "string", "required": true, "minItems": 1 }
+      },
+      "validation_notes": [
+        "必须绑定维度、列名与单项原文，可使用同一表块的连续引文并按列复核",
+        "report_sites 只记录同一评估表及披露的报告边界所列站点，不将要点外推至未披露站点",
+        "不得从要点或指标推断供应商合规、通过、法律义务或实际表现"
+      ]
+    },
+    {
+      "template_id": "training_curriculum_topic",
+      "version": "1.0.0",
+      "applies_to_claim_types": ["descriptive"],
+      "description": "记录报告明确列出的培训课程主题。",
+      "slots": {
+        "issuer": { "type": "string", "required": true },
+        "report_year": { "type": "string", "required": true },
+        "program": { "type": "string", "required": true },
+        "topic": { "type": "string", "required": true },
+        "report_sites": { "type": "array", "items": "string", "required": true, "minItems": 1 }
+      },
+      "validation_notes": [
+        "绑定课程清单原句及已确认的报告范围",
+        "课程主题不能推断实际受训人数、能力达成或岗位任职要求"
+      ]
+    },
+    {
+      "template_id": "reported_technical_event",
+      "version": "1.0.0",
+      "applies_to_claim_types": ["descriptive"],
+      "description": "记录发行人披露的技术产品发布、交付、应用、平台使用或量产预期。",
+      "slots": {
+        "issuer": { "type": "string", "required": true },
+        "subject": { "type": "string", "required": true },
+        "action": { "type": "string", "required": true },
+        "object": { "type": "string", "required": true },
+        "period": { "type": "string", "required": true }
+      },
+      "validation_notes": [
+        "技术事件必须复开同一原句的命名主体、对象与动作。",
+        "展望保留 possible 模态，不得写作已交付或已量产。"
+      ]
+    },
+    {
+      "template_id": "reported_change_driver",
+      "version": "1.0.0",
+      "applies_to_claim_types": ["descriptive"],
+      "description": "记录发行人针对分部营收变化明确披露的归因。",
+      "slots": {
+        "issuer": { "type": "string", "required": true },
+        "segment": { "type": "string", "required": true },
+        "period": { "type": "string", "required": true },
+        "comparison_period": { "type": "string", "required": true },
+        "direction": { "type": "string", "required": true },
+        "effect": { "type": "string", "required": true },
+        "driver": { "type": "string", "required": true }
+      },
+      "validation_notes": [
+        "保留报告归因者及分部范围，区分主要驱动与抵销因素",
+        "严禁把上游原因提升为直接驱动，发布前进入人工审核"
+      ]
+    },
+    {
+      "template_id": "supplier_management_practice",
+      "version": "1.0.0",
+      "applies_to_claim_types": ["descriptive"],
+      "description": "记录供应商管理披露的沟通、审核重点、执行依据或适用对象。",
+      "slots": {
+        "issuer": { "type": "string", "required": true },
+        "report_year": { "type": "string", "required": true },
+        "practice": { "type": "string", "required": true },
+        "reported_detail": { "type": "string", "required": true },
+        "report_sites": { "type": "array", "items": "string", "required": true, "minItems": 1 }
+      },
+      "validation_notes": ["绑定供应商披露原句和当期报告边界，不推断未披露的频次、合规结论或通过结果"]
+    },
+    {
+      "template_id": "reported_person_expertise",
+      "version": "1.0.0",
+      "applies_to_claim_types": ["descriptive"],
+      "description": "保留具名个人的报告专长列示。",
+      "slots": {
+        "issuer": { "type": "string", "required": true },
+        "person": { "type": "string", "required": true },
+        "skills": { "type": "array", "items": "string", "required": true, "minItems": 1 },
+        "report_year": { "type": "string", "required": true },
+        "listing_basis": { "type": "string", "required": true }
+      },
+      "validation_notes": ["专长须与同名人员在同一原表连续行，从个人专长不得推断岗位的任职条件。"]
+    },
+    {
+      "template_id": "reported_position_holder",
+      "version": "1.0.0",
+      "applies_to_claim_types": ["descriptive"],
+      "description": "记录同一披露中具名人员列示的职务。",
+      "slots": {
+        "issuer": { "type": "string", "required": true },
+        "person": { "type": "string", "required": true },
+        "position": { "type": "string", "required": true },
+        "report_year": { "type": "string", "required": true },
+        "listing_basis": { "type": "string", "required": true }
+      },
+      "validation_notes": [
+        "职务须来自姓名与职务同一原始行",
+        "跨页简介只用于人员消歧和范围确认，不作为该年任职起止、岗位职责或个体薪酬证据"
+      ]
+    },
+    {
+      "template_id": "reported_production_governance",
+      "version": "1.0.0",
+      "applies_to_claim_types": ["descriptive"],
+      "description": "记录原件中能与生产范围同时核实的环境、安全、健康管理披露。",
+      "slots": {
+        "issuer": { "type": "string", "required": true },
+        "scope_label": { "type": "string", "required": true },
+        "practice": { "type": "string", "required": true },
+        "reported_detail": { "type": "string", "required": true },
+        "reported_time": { "type": "string", "required": true }
+      },
+      "validation_notes": [
+        "保留原文的发行人生产范围或关键制造及研发站点。",
+        "报告所述认证不推断为现行有效认证或所有站点均获认证。"
+      ]
+    },
+    {
+      "template_id": "reported_supplier_requirement",
+      "version": "1.0.0",
+      "applies_to_claim_types": ["normative"],
+      "description": "保留报告披露的供应商承诺义务及准则所列要求。",
+      "slots": {
+        "issuer": { "type": "string", "required": true },
+        "subject": { "type": "string", "required": true },
+        "relation": { "type": "string", "required": true, "enum": ["requires_commitment", "lists_standard"] },
+        "requirement": { "type": "string", "required": true },
+        "report_year": { "type": "string", "required": true },
+        "report_sites": { "type": "array", "items": "string", "required": true, "minItems": 1 }
+      },
+      "validation_notes": ["保存供应商与准则条款的实际关系。发布必须通过人工规范审核。"]
+    },
+    {
+      "template_id": "reported_layered_diagram",
+      "version": "1.0.0",
+      "applies_to_claim_types": ["descriptive"],
+      "description": "记录有可复开引线、标签及行业范围的发行人同心圈层图。",
+      "slots": {
+        "issuer": { "type": "string", "required": true },
+        "diagram_title": { "type": "string", "required": true },
+        "label": { "type": "string", "required": true },
+        "region": { "type": "string", "required": true, "enum": ["core", "middle", "outer"] },
+        "relation_type": { "type": "string", "required": true, "enum": ["indicated_region"] }
+      },
+      "validation_notes": ["仅记录图示标签和位置。适用范围须独立核验，发布前须复核视觉证据。"]
+    },
+    {
+      "template_id": "reported_safety_training",
+      "version": "1.0.0",
+      "applies_to_claim_types": ["descriptive", "normative"],
+      "description": "保存报告列出的实际安全培训内容、适用范围或要求。",
+      "slots": {
+        "issuer": { "type": "string", "required": true },
+        "disclosure_year": { "type": "string", "required": true },
+        "topic": { "type": "string", "required": true },
+        "reported_detail": { "type": "string", "required": true },
+        "regions": { "type": "array", "items": "string", "required": true, "minItems": 1 }
+      },
+      "validation_notes": ["报告年度不是活动发生日期。要求和权利内容保留原文并走人工核验。"]
+    },
+    {
+      "template_id": "reported_performance_comparison",
+      "version": "1.0.0",
+      "applies_to_claim_types": ["statistical"],
+      "description": "记录报告中具备明确期间和适用范围的相对指标及其报告目标。",
+      "slots": {
+        "issuer": { "type": "string", "required": true },
+        "year": { "type": "string", "required": true },
+        "metric": { "type": "string", "required": true },
+        "target_percent": { "type": "string", "required": true },
+        "observed_percent": { "type": "string", "required": true },
+        "observed_direction": { "type": "string", "required": true, "enum": ["increase", "reduction", "recycling rate"] },
+        "target_result": { "type": "string", "required": true, "enum": ["missed", "exceeded"] },
+        "report_scope": { "type": "string", "required": true },
+        "baseline_year": { "type": "string" },
+        "emission_scope": { "type": "string" }
+      },
+      "validation_notes": ["区分实绩与目标。指标的专项范围优先，不推断集团总量归属任一工厂。"]
+    },
+    {
+      "template_id": "reported_operational_disclosure",
+      "version": "1.0.0",
+      "applies_to_claim_types": ["descriptive"],
+      "description": "保存带原文主体、动作和客体的运营事件、管理实践、技术能力或岗位活动。",
+      "slots": {
+        "issuer": { "type": "string", "required": true },
+        "actor": { "type": "string", "required": true },
+        "action": { "type": "string", "required": true },
+        "object": { "type": "string", "required": true },
+        "category": { "type": "string", "required": true, "enum": ["operation_event", "reported_practice", "technical_capability", "role_activity"] },
+        "period": { "type": "string", "required": true },
+        "object_context": { "type": "string" },
+        "qualification": { "type": "string" }
+      },
+      "validation_notes": [
+        "主体、动作和客体来自同一连续原文；范围须由同段或具有相同具名主体的原文支持。",
+        "保留实际与可能的区别，须独立核查事实与范围，不作因果、组织隶属或规范推断。"
+      ]
+    },
+    {
+      "template_id": "reported_risk_assessment",
+      "version": "1.0.0",
+      "applies_to_claim_types": ["descriptive"],
+      "description": "记录发行人定性风险评估所披露的风险、地点和条件。",
+      "slots": {
+        "issuer": { "type": "string", "required": true },
+        "report_year": { "type": "string", "required": true },
+        "hazard": { "type": "string", "required": true },
+        "finding": { "type": "string", "required": true, "enum": ["material_only", "material", "risk_in_assessed_sites", "outlook"] },
+        "assessment_basis": { "type": "string", "required": true },
+        "affected_regions": { "type": "array", "items": "string", "minItems": 1 },
+        "conditions": { "type": "string" }
+      },
+      "validation_notes": [
+        "定性评估的归属、地点、情景和比较条件须引自原文，不能推定风险已经发生。",
+        "报告年只标识出处。没有明确映射时，不能用场景的期限定换成实际发生期间。"
+      ]
+    },
+    {
+      "template_id": "reported_photovoltaic_metric",
+      "version": "1.0.0",
+      "applies_to_claim_types": ["statistical"],
+      "description": "记录有明确制造站点边界和表头单位的发行人光伏项目表单元格。",
+      "slots": {
+        "issuer": { "type": "string", "required": true },
+        "report_year": { "type": "string", "required": true },
+        "sites": { "type": "array", "items": "string", "required": true, "minItems": 1 },
+        "aggregation": { "type": "string", "required": true, "enum": ["single_site", "shared_sites", "table_total"] },
+        "metric": { "type": "string", "required": true, "enum": ["Installed PV Capacity", "Power Generation", "Estimated Carbon Reduction"] },
+        "unit": { "type": "string", "required": true },
+        "printed_value": { "type": "string", "required": true },
+        "project_status": { "type": "string", "required": true }
+      },
+      "validation_notes": [
+        "报告年标识出处。不推断数据发生于该年或所有项目已经实现所列产出。",
+        "共享数值和合计保留其所覆盖全部站点，不按单一法人归属或创建虚构组织单元。"
+      ]
+    },
+    {
+      "template_id": "reported_workforce_practice",
+      "version": "1.0.0",
+      "applies_to_claim_types": ["descriptive"],
+      "description": "记录报告披露的培训、职业发展和员工参与实践与重点。",
+      "slots": {
+        "issuer": { "type": "string", "required": true },
+        "report_year": { "type": "string", "required": true },
+        "practice": { "type": "string", "required": true },
+        "reported_detail": { "type": "string", "required": true },
+        "report_sites": { "type": "array", "items": "string", "required": true, "minItems": 1 }
+      },
+      "validation_notes": ["必须保留原句所述范围、实践或重点，不推断实际员工能力或培训效果。"]
     }
   ],
   "rejected_template_ids": ["recommended_function", "generic_text"]

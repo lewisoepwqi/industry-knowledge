@@ -1,0 +1,238 @@
+{
+  "sealedOutputSha256": "f4abc1aea965b660a4e4d616bc302f34fefb5294a29f6ef1cd64f0f5f89c7f4f",
+  "blindPagesSha256": "f6137c8bf4874836d4420e3fbee654320c18a1d50b84fccd48cbe31e4c15aa9d",
+  "goldCandidateSha256": "eb052ff91147396bcf0456921160eb02848bd63f6f5d0711d37817945635e05b",
+  "completedPages": 21,
+  "errorPages": 3,
+  "candidates": 110,
+  "deferred": 300,
+  "labeledTargetFacts": 183,
+  "maxPossibleMatches": 110,
+  "maxPossibleRecall": 0.6010928961748634,
+  "modelCalls": 23,
+  "modelCallsWithReportedTokenCount": 23,
+  "modelCallsWithKnownTokenCount": 21,
+  "knownTokenTotal": 377141,
+  "finalizerFailure": null,
+  "audit": [
+    {
+      "file": "ase.pdf",
+      "page": 37,
+      "target": 0,
+      "candidates": 0,
+      "deferred": 0,
+      "error": {
+        "code": "AGENT_PROVIDER_FAILED",
+        "message": "DSH stop reason: error"
+      },
+      "maxPossibleMatches": 0,
+      "elapsedMs": 11586
+    },
+    {
+      "file": "ase.pdf",
+      "page": 2,
+      "target": 0,
+      "candidates": 0,
+      "deferred": 23,
+      "error": null,
+      "maxPossibleMatches": 0,
+      "elapsedMs": 90147
+    },
+    {
+      "file": "ase.pdf",
+      "page": 21,
+      "target": 0,
+      "candidates": 0,
+      "deferred": 30,
+      "error": null,
+      "maxPossibleMatches": 0,
+      "elapsedMs": 69141
+    },
+    {
+      "file": "chipmos.pdf",
+      "page": 28,
+      "target": 5,
+      "candidates": 0,
+      "deferred": 13,
+      "error": null,
+      "maxPossibleMatches": 0,
+      "elapsedMs": 56606
+    },
+    {
+      "file": "kulicke.pdf",
+      "page": 18,
+      "target": 4,
+      "candidates": 0,
+      "deferred": 5,
+      "error": null,
+      "maxPossibleMatches": 0,
+      "elapsedMs": 21527
+    },
+    {
+      "file": "kulicke.pdf",
+      "page": 4,
+      "target": 18,
+      "candidates": 8,
+      "deferred": 16,
+      "error": null,
+      "maxPossibleMatches": 8,
+      "elapsedMs": 76058
+    },
+    {
+      "file": "kulicke.pdf",
+      "page": 44,
+      "target": 34,
+      "candidates": 21,
+      "deferred": 15,
+      "error": null,
+      "maxPossibleMatches": 21,
+      "elapsedMs": 80340
+    },
+    {
+      "file": "teradyne.pdf",
+      "page": 45,
+      "target": 3,
+      "candidates": 2,
+      "deferred": 17,
+      "error": null,
+      "maxPossibleMatches": 2,
+      "elapsedMs": 52441
+    },
+    {
+      "file": "teradyne.pdf",
+      "page": 49,
+      "target": 0,
+      "candidates": 0,
+      "deferred": 27,
+      "error": null,
+      "maxPossibleMatches": 0,
+      "elapsedMs": 95352
+    },
+    {
+      "file": "teradyne.pdf",
+      "page": 63,
+      "target": 23,
+      "candidates": 12,
+      "deferred": 12,
+      "error": null,
+      "maxPossibleMatches": 12,
+      "elapsedMs": 57581
+    },
+    {
+      "file": "indie.pdf",
+      "page": 49,
+      "target": 0,
+      "candidates": 0,
+      "deferred": 8,
+      "error": null,
+      "maxPossibleMatches": 0,
+      "elapsedMs": 9035
+    },
+    {
+      "file": "indie.pdf",
+      "page": 115,
+      "target": 0,
+      "candidates": 0,
+      "deferred": 7,
+      "error": null,
+      "maxPossibleMatches": 0,
+      "elapsedMs": 10101
+    },
+    {
+      "file": "indie.pdf",
+      "page": 91,
+      "target": 0,
+      "candidates": 0,
+      "deferred": 8,
+      "error": null,
+      "maxPossibleMatches": 0,
+      "elapsedMs": 14387
+    },
+    {
+      "file": "sigurd.pdf",
+      "page": 26,
+      "target": 0,
+      "candidates": 0,
+      "deferred": 28,
+      "error": null,
+      "maxPossibleMatches": 0,
+      "elapsedMs": 96583
+    },
+    {
+      "file": "sigurd.pdf",
+      "page": 49,
+      "target": 0,
+      "candidates": 0,
+      "deferred": 0,
+      "error": {
+        "code": "AGENT_PROVIDER_FAILED",
+        "message": "DSH stop reason: error"
+      },
+      "maxPossibleMatches": 0,
+      "elapsedMs": 35870
+    },
+    {
+      "file": "powertech.pdf",
+      "page": 91,
+      "target": 33,
+      "candidates": 20,
+      "deferred": 7,
+      "error": null,
+      "maxPossibleMatches": 20,
+      "elapsedMs": 45772
+    },
+    {
+      "file": "powertech.pdf",
+      "page": 48,
+      "target": 6,
+      "candidates": 0,
+      "deferred": 5,
+      "error": null,
+      "maxPossibleMatches": 0,
+      "elapsedMs": 45924
+    },
+    {
+      "file": "powertech.pdf",
+      "page": 85,
+      "target": 0,
+      "candidates": 0,
+      "deferred": 0,
+      "error": {
+        "code": "INVALID_SCHEMA",
+        "message": "角色 compiler 结构化输出校验失败（已重试 1 次）：schema mismatch"
+      },
+      "maxPossibleMatches": 0,
+      "elapsedMs": 24959
+    },
+    {
+      "file": "mpi.pdf",
+      "page": 37,
+      "target": 47,
+      "candidates": 41,
+      "deferred": 12,
+      "error": null,
+      "maxPossibleMatches": 41,
+      "elapsedMs": 64903
+    },
+    {
+      "file": "mpi.pdf",
+      "page": 130,
+      "target": 0,
+      "candidates": 0,
+      "deferred": 47,
+      "error": null,
+      "maxPossibleMatches": 0,
+      "elapsedMs": 85814
+    },
+    {
+      "file": "mpi.pdf",
+      "page": 55,
+      "target": 10,
+      "candidates": 6,
+      "deferred": 20,
+      "error": null,
+      "maxPossibleMatches": 6,
+      "elapsedMs": 141470
+    }
+  ]
+}

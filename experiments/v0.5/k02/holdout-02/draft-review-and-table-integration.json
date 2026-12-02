@@ -1,0 +1,100 @@
+{
+  "developmentOnly": true,
+  "draftReview": {
+    "file": "utac.pdf",
+    "physicalPage": 40,
+    "run": "/tmp/ik-v05-k02-blind.RGhQPN",
+    "model": {
+      "provider": "ali-bailian",
+      "model": "qwen4-max"
+    },
+    "elapsedMs": 58517,
+    "initialPlaceholderResponses": 4,
+    "strictDeepseekAttempt": "DEADLINE_EXCEEDED",
+    "compiledSha256": "df35982d48074502a0ffd1f8527bd3ec79f6216e9b3e4d85e97c02fe54d42210",
+    "counts": {
+      "supported": 1,
+      "insufficient": 3
+    },
+    "draftCandidatesAdmittedForRelease": 0,
+    "decisions": [
+      {
+        "id": "draft:factory.a3f19fb942925db5865c5a429381b7073051c20b01155f3c89595840096f0a48",
+        "outcome": "supported",
+        "checks": {
+          "subject": "supported",
+          "scope": "supported",
+          "modality": "supported"
+        },
+        "quote": "with flash floods presenting risk across all in-scope sites.",
+        "reason": "锚文逐字写明突发性洪水对全部评估范围场址（all in-scope sites）构成风险，主体与覆盖范围一致；表述为定性评估且不含任何概率数值，与未披露量化概率的限定相符，reported语气有据。"
+      },
+      {
+        "id": "draft:factory.669781a6d037efb4fb71ab0c00a409cb0557e69c23cd00cf17944c815e2b8166",
+        "outcome": "insufficient",
+        "checks": {
+          "subject": "insufficient",
+          "scope": "supported",
+          "modality": "supported"
+        },
+        "quote": "The severity and likelihood of floods is likely to increase materially over time, particularly in the high emission scenario, but also to an extent in the low emission scenario.",
+        "reason": "锚文支持严重度与可能性随时间显著上升、高排放情景更明显且低排放亦有一定上升，另一锚文给出1.5°C与>3°C两条评估路径，情景限定与forecast语气均有据；但两条锚文均未出现UTAC Group名称，主体归属缺乏依据。"
+      },
+      {
+        "id": "draft:factory.b673ab0829ec3eefe8d431186587ae468a714803de41970989b677d02393cb23",
+        "outcome": "insufficient",
+        "checks": {
+          "subject": "supported",
+          "scope": "insufficient",
+          "modality": "supported"
+        },
+        "quote": "For flash and river floods, this is expected to occur material for all future time horizons",
+        "reason": "锚文支持闪洪与河流洪水在全部未来时间范围预期为实质性，基准年2024另有锚文佐证，expected表明forecast语气成立；但短期2030、中期2040、长期2050的具体年份界定在本条锚文中没有依据，期间限定不完整。"
+      },
+      {
+        "id": "draft:factory.c0e7da4dcc1d25b7df109f1891c010dc5a65a69a32c0bb83d2d53079353e1e74",
+        "outcome": "insufficient",
+        "checks": {
+          "subject": "supported",
+          "scope": "insufficient",
+          "modality": "supported"
+        },
+        "quote": "for coastal floods, the impact is expected to only materialize in the medium- to long-term time horizon",
+        "reason": "锚文支持沿海洪水影响仅在中期至长期显现而非短期，长期2050有另一锚文佐证，expected表明forecast语气成立；但中期对应2040在本条锚文中无依据，2040–2050区间起点缺乏证据。"
+      }
+    ],
+    "productionReplay": {
+      "normalCompiler": true,
+      "independentArtifact": true,
+      "decisions": [
+        {
+          "id": "draft:factory.a3f19fb942925db5865c5a429381b7073051c20b01155f3c89595840096f0a48",
+          "outcome": "supported",
+          "checks": {
+            "subject": "supported",
+            "scope": "supported",
+            "modality": "supported"
+          },
+          "quote": "with flash floods presenting risk across all in-scope sites.",
+          "reason": "锚文逐字写明突发性洪水对全部评估范围场址（all in-scope sites）构成风险，主体与覆盖范围一致；表述为定性评估且不含任何概率数值，与未披露量化概率的限定相符，reported语气有据。"
+        }
+      ],
+      "compileAndReviewCacheReused": true,
+      "publishableCandidates": 0,
+      "additionalReleases": 0
+    }
+  },
+  "table": {
+    "run": "/tmp/ik-v05-k02-blind.tYzolt",
+    "compiledSha256": "c393b6a52486d4d5f9a960a240c760e9ea465273683e82989c40e8518f5dc1ac",
+    "physicalPage": 43,
+    "numericCells": 18,
+    "sharedGroups": 2,
+    "misattributionProposalsDeferred": 3,
+    "compiledCandidates": 0
+  },
+  "automatedChecks": {
+    "testsPassed": 248,
+    "sampleChecksPassed": 110
+  }
+}

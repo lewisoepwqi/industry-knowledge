@@ -1,0 +1,75 @@
+{
+  "mode": "known_chart_development_probe",
+  "file": "powertech.pdf",
+  "page": 91,
+  "compiledSha256": "4174e551326b480af8a06858157be3220bfe41ced0d528e945a058e223df1be6",
+  "goldCandidateSha256": "eb052ff91147396bcf0456921160eb02848bd63f6f5d0711d37817945635e05b",
+  "imageSha256": "a694b099987f3de17ef235fed230b0094b2293c044a4a5802714c831f81fa2f7",
+  "locator": {
+    "page": 91,
+    "objectId": 266
+  },
+  "retainedLabelCount": 13,
+  "matchedKnownLabels": 13,
+  "matched": [
+    {
+      "year": "2015",
+      "series": "packaging"
+    },
+    {
+      "year": "2015",
+      "series": "testing"
+    },
+    {
+      "year": "2016",
+      "series": "packaging"
+    },
+    {
+      "year": "2016",
+      "series": "testing"
+    },
+    {
+      "year": "2017",
+      "series": "packaging"
+    },
+    {
+      "year": "2017",
+      "series": "testing"
+    },
+    {
+      "year": "2018",
+      "series": "packaging"
+    },
+    {
+      "year": "2019",
+      "series": "packaging"
+    },
+    {
+      "year": "2019",
+      "series": "testing"
+    },
+    {
+      "year": "2020",
+      "series": "packaging"
+    },
+    {
+      "year": "2020",
+      "series": "testing"
+    },
+    {
+      "year": "2021",
+      "series": "packaging"
+    },
+    {
+      "year": "2021",
+      "series": "testing"
+    }
+  ],
+  "humanWithheldCell": {
+    "year": "2018",
+    "series": "testing",
+    "reportedReadableByModel": true,
+    "disposition": "withheld"
+  },
+  "visualFactsPublished": 0
+}

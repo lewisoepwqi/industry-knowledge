@@ -1,0 +1,396 @@
+{
+  "developmentOnly": true,
+  "zeroTableRegex": true,
+  "sourceRunDir": "/tmp/ik-v05-k02-blind.TZj3Sm",
+  "compiledOutputSha256": "2ccded9cbd9761195ec6880522de27de37ea707cf066a49f946f5cb65cb2d3f7",
+  "elapsedMs": 230442,
+  "modelCalls": {
+    "total": 10,
+    "usageKnown": 10,
+    "usageUnknown": 0,
+    "knownTotalTokens": 43420
+  },
+  "results": [
+    {
+      "evidenceId": "ev:k02.blind.1",
+      "file": "utac.pdf",
+      "page": 29,
+      "tablesCount": 1,
+      "elapsedMs": 94648,
+      "stages": [
+        {
+          "evidenceId": "ev:k02.blind.1",
+          "tableIndex": 0,
+          "proposed": 20,
+          "anchored": 12,
+          "supported": 5,
+          "bindingRefusals": {
+            "quote_not_reopened": 8
+          }
+        }
+      ],
+      "candidatesCount": 5,
+      "candidates": [
+        {
+          "id": "claim:factory.2fbce13e230be7cfd03d01e13bf6d3fa42fa39179335e7048b445ef9453d750e",
+          "statements": [
+            "UTAC Group 2024 Scope 3 Emissions 271,895 tCO2e"
+          ],
+          "scope": {
+            "reportedTime": "2024",
+            "enterpriseId": "ent:utac_group"
+          },
+          "anchors": [
+            {
+              "evidenceId": "ev:k02.blind.1",
+              "locator": {
+                "kind": "pdf",
+                "page": 29
+              },
+              "quote": "Scope 3 Emissions 271,895",
+              "rawHash": "sha256:52c20d0eaa4e1022c711682fce4cfdcd5a8034d9de23640734b3c0de1fd5e883",
+              "scopeAnchor": {
+                "quote": "UTAC Group is a prominent privately-owned company specializing                    By End Market                                                   By Service\nin the provision of manufacturing assembly and test services for                  2025 Revenue                                                    2025 Shipment Service\nsemiconductor chips and devices. Our extensive portfolio spans a wide\narray of sectors, catering to both industrial and consumer markets. We\nserve a diverse client base that includes fabless enterprises, integrated\ndevice manufacturers, and wafer foundries. The Group has experienced\nno significant changes to its core activities, value chain, or business",
+                "line": "UTAC Group is a prominent privately-owned company specializing",
+                "fromColumn": 0,
+                "page": 8,
+                "id": "operating-profile-p8",
+                "kind": "operating-profile",
+                "locator": {
+                  "kind": "pdf",
+                  "page": 8
+                }
+              },
+              "tableIndex": 0,
+              "rowIndex": 1,
+              "colIndex": 1,
+              "rowHeader": "Scope 3 Emissions",
+              "colHeader": "2024",
+              "boxCentipoints": [
+                30219,
+                11687,
+                34903,
+                12817
+              ]
+            }
+          ]
+        },
+        {
+          "id": "claim:factory.a3acf0a5ca98551c3734744564ca8715fa4e6c117f08c54e57144f2de972c141",
+          "statements": [
+            "UTAC Group 2025 Scope 3 Emissions 313,185 tCO2e"
+          ],
+          "scope": {
+            "reportedTime": "2025",
+            "enterpriseId": "ent:utac_group"
+          },
+          "anchors": [
+            {
+              "evidenceId": "ev:k02.blind.1",
+              "locator": {
+                "kind": "pdf",
+                "page": 29
+              },
+              "quote": "Scope 3 Emissions 313,185",
+              "rawHash": "sha256:52c20d0eaa4e1022c711682fce4cfdcd5a8034d9de23640734b3c0de1fd5e883",
+              "scopeAnchor": {
+                "quote": "UTAC Group is a prominent privately-owned company specializing                    By End Market                                                   By Service\nin the provision of manufacturing assembly and test services for                  2025 Revenue                                                    2025 Shipment Service\nsemiconductor chips and devices. Our extensive portfolio spans a wide\narray of sectors, catering to both industrial and consumer markets. We\nserve a diverse client base that includes fabless enterprises, integrated\ndevice manufacturers, and wafer foundries. The Group has experienced\nno significant changes to its core activities, value chain, or business",
+                "line": "UTAC Group is a prominent privately-owned company specializing",
+                "fromColumn": 0,
+                "page": 8,
+                "id": "operating-profile-p8",
+                "kind": "operating-profile",
+                "locator": {
+                  "kind": "pdf",
+                  "page": 8
+                }
+              },
+              "tableIndex": 0,
+              "rowIndex": 1,
+              "colIndex": 2,
+              "rowHeader": "Scope 3 Emissions",
+              "colHeader": "2025",
+              "boxCentipoints": [
+                40124,
+                11687,
+                44803,
+                12817
+              ]
+            }
+          ]
+        },
+        {
+          "id": "claim:factory.3e011811c7da17da7009f8184e20a5ba6b6cbdbdb99a5a1b6537f70c5eb242da",
+          "statements": [
+            "UTAC Group 2024 Scope 3 Category 1 emissions 199,475 tCO2e"
+          ],
+          "scope": {
+            "reportedTime": "2024",
+            "enterpriseId": "ent:utac_group"
+          },
+          "anchors": [
+            {
+              "evidenceId": "ev:k02.blind.1",
+              "locator": {
+                "kind": "pdf",
+                "page": 29
+              },
+              "quote": "Category 1 199,475",
+              "rawHash": "sha256:52c20d0eaa4e1022c711682fce4cfdcd5a8034d9de23640734b3c0de1fd5e883",
+              "scopeAnchor": {
+                "quote": "UTAC Group is a prominent privately-owned company specializing                    By End Market                                                   By Service\nin the provision of manufacturing assembly and test services for                  2025 Revenue                                                    2025 Shipment Service\nsemiconductor chips and devices. Our extensive portfolio spans a wide\narray of sectors, catering to both industrial and consumer markets. We\nserve a diverse client base that includes fabless enterprises, integrated\ndevice manufacturers, and wafer foundries. The Group has experienced\nno significant changes to its core activities, value chain, or business",
+                "line": "UTAC Group is a prominent privately-owned company specializing",
+                "fromColumn": 0,
+                "page": 8,
+                "id": "operating-profile-p8",
+                "kind": "operating-profile",
+                "locator": {
+                  "kind": "pdf",
+                  "page": 8
+                }
+              },
+              "tableIndex": 0,
+              "rowIndex": 2,
+              "colIndex": 1,
+              "rowHeader": "Category 1",
+              "colHeader": "2024",
+              "boxCentipoints": [
+                30882,
+                15600,
+                34919,
+                16650
+              ]
+            }
+          ]
+        },
+        {
+          "id": "claim:factory.e1b0112d9fdc0017b69c076e1a21ed58dc7967e38fd44ff156d85e28246cea80",
+          "statements": [
+            "UTAC Group 2025 Scope 3 Category 1 emissions 233,225 tCO2e"
+          ],
+          "scope": {
+            "reportedTime": "2025",
+            "enterpriseId": "ent:utac_group"
+          },
+          "anchors": [
+            {
+              "evidenceId": "ev:k02.blind.1",
+              "locator": {
+                "kind": "pdf",
+                "page": 29
+              },
+              "quote": "Category 1 233,225",
+              "rawHash": "sha256:52c20d0eaa4e1022c711682fce4cfdcd5a8034d9de23640734b3c0de1fd5e883",
+              "scopeAnchor": {
+                "quote": "UTAC Group is a prominent privately-owned company specializing                    By End Market                                                   By Service\nin the provision of manufacturing assembly and test services for                  2025 Revenue                                                    2025 Shipment Service\nsemiconductor chips and devices. Our extensive portfolio spans a wide\narray of sectors, catering to both industrial and consumer markets. We\nserve a diverse client base that includes fabless enterprises, integrated\ndevice manufacturers, and wafer foundries. The Group has experienced\nno significant changes to its core activities, value chain, or business",
+                "line": "UTAC Group is a prominent privately-owned company specializing",
+                "fromColumn": 0,
+                "page": 8,
+                "id": "operating-profile-p8",
+                "kind": "operating-profile",
+                "locator": {
+                  "kind": "pdf",
+                  "page": 8
+                }
+              },
+              "tableIndex": 0,
+              "rowIndex": 2,
+              "colIndex": 2,
+              "rowHeader": "Category 1",
+              "colHeader": "2025",
+              "boxCentipoints": [
+                40564,
+                15599,
+                45260,
+                16650
+              ]
+            }
+          ]
+        },
+        {
+          "id": "claim:factory.b9777248891011006028779ce12a3ccd70b68450d66d8e7b98b205052422f282",
+          "statements": [
+            "UTAC Group 2024 Scope 3 Category 2 emissions 12,403 tCO2e"
+          ],
+          "scope": {
+            "reportedTime": "2024",
+            "enterpriseId": "ent:utac_group"
+          },
+          "anchors": [
+            {
+              "evidenceId": "ev:k02.blind.1",
+              "locator": {
+                "kind": "pdf",
+                "page": 29
+              },
+              "quote": "Category 2 12,403",
+              "rawHash": "sha256:52c20d0eaa4e1022c711682fce4cfdcd5a8034d9de23640734b3c0de1fd5e883",
+              "scopeAnchor": {
+                "quote": "UTAC Group is a prominent privately-owned company specializing                    By End Market                                                   By Service\nin the provision of manufacturing assembly and test services for                  2025 Revenue                                                    2025 Shipment Service\nsemiconductor chips and devices. Our extensive portfolio spans a wide\narray of sectors, catering to both industrial and consumer markets. We\nserve a diverse client base that includes fabless enterprises, integrated\ndevice manufacturers, and wafer foundries. The Group has experienced\nno significant changes to its core activities, value chain, or business",
+                "line": "UTAC Group is a prominent privately-owned company specializing",
+                "fromColumn": 0,
+                "page": 8,
+                "id": "operating-profile-p8",
+                "kind": "operating-profile",
+                "locator": {
+                  "kind": "pdf",
+                  "page": 8
+                }
+              },
+              "tableIndex": 0,
+              "rowIndex": 3,
+              "colIndex": 1,
+              "rowHeader": "Category 2",
+              "colHeader": "2024",
+              "boxCentipoints": [
+                31565,
+                19699,
+                34901,
+                20750
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "evidenceId": "ev:k02.blind.2",
+      "file": "jcet.pdf",
+      "page": 55,
+      "tablesCount": 1,
+      "elapsedMs": 230442,
+      "stages": [
+        {
+          "evidenceId": "ev:k02.blind.2",
+          "tableIndex": 0,
+          "proposed": 15,
+          "anchored": 8,
+          "supported": 3,
+          "bindingRefusals": {
+            "missing_qualification": 7
+          }
+        }
+      ],
+      "candidatesCount": 3,
+      "candidates": [
+        {
+          "id": "claim:factory.70f0cd819a177ed42b162ebcdafa9d49859ec6f7d30426ebd1ee27af6362fb76",
+          "statements": [
+            "JCET Group — National Engineering Laboratory R&D platform name National Engineering Laboratory"
+          ],
+          "scope": {
+            "reportedTime": null,
+            "enterpriseId": "ent:jcet_group"
+          },
+          "anchors": [
+            {
+              "evidenceId": "ev:k02.blind.2",
+              "locator": {
+                "kind": "pdf",
+                "page": 55
+              },
+              "quote": "National Engineering Laboratory",
+              "rawHash": "sha256:05a5efce897dcf9fe71bc5463cd2bb527370760be09ea662af8574130b125be0",
+              "scopeAnchor": {
+                "locator": {
+                  "kind": "pdf",
+                  "page": 55
+                },
+                "quote": "Building A Scientific and Technological Innovation Platform National Engineering Laboratory National Development and Reform Commission The National Engineering Laboratory, jointly established with Shennan Circuits Co., Ltd., the Institute of Microelectronics of the Chinese Academy of Sciences, and the Shenzhen Institutes of Advanced Technology, provides core and enabling technological support for the industrialization of advanced electronic packaging technologies, including high-density integrated circuit packaging. The platform plays a leading role in driving breakthroughs in several core packaging technologies and critical processes, achieving a leading position domestically and reaching internationally advanced standards."
+              },
+              "tableIndex": 0,
+              "rowIndex": 2,
+              "colIndex": 0,
+              "rowHeader": "National Engineering Laboratory",
+              "colHeader": "R&D Platforms",
+              "boxCentipoints": [
+                8997,
+                53919,
+                13050,
+                56496
+              ]
+            }
+          ]
+        },
+        {
+          "id": "claim:factory.8691ba107cb700eed7e9e7d5f7f85b75334b40db3ed96afedeeed219739074c8",
+          "statements": [
+            "JCET Group R&D Platforms Jiangsu Provincial Engineering Technology Research Center for Integrated Circuit Packaging and Testing (JCET)"
+          ],
+          "scope": {
+            "reportedTime": null,
+            "enterpriseId": "ent:jcet_group"
+          },
+          "anchors": [
+            {
+              "evidenceId": "ev:k02.blind.2",
+              "locator": {
+                "kind": "pdf",
+                "page": 55
+              },
+              "quote": "Jiangsu Provincial Engineering Technology Research Center for Integrated Circuit Packaging and Testing (JCET)",
+              "rawHash": "sha256:05a5efce897dcf9fe71bc5463cd2bb527370760be09ea662af8574130b125be0",
+              "scopeAnchor": {
+                "locator": {
+                  "kind": "pdf",
+                  "page": 55
+                },
+                "quote": "Building A Scientific and Technological Innovation Platform Jiangsu Provincial Engineering Technology Research Center for Integrated Circuit Packaging and Testing (JCET) Jiangsu Provincial Department of Science and Technology, and Department of Finance of Jiangsu Province Led by JCET, this engineering R&D platform for integrated circuit packaging and testing is dedicated to the development of flip chip packaging technologies, encompassing engineering research, pilot testing, and integrated technical services. The platform also plays a key role in promoting the transformation and diffusion of technological achievements, driving improvements in technological capabilities and advancing scientific and technological progress across the entire industry chain, while enhancing JCET's innovation capacity and market competitiveness."
+              },
+              "tableIndex": 0,
+              "rowIndex": 4,
+              "colIndex": 0,
+              "rowHeader": "Jiangsu Provincial Engineering Technology Research Center for Integrated Circuit Packaging and Testing (JCET)",
+              "colHeader": "R&D Platforms",
+              "boxCentipoints": [
+                7804,
+                64623,
+                14219,
+                70811
+              ]
+            }
+          ]
+        },
+        {
+          "id": "claim:factory.2093127f02efe414bc453741e66787a381b17eb7b5fc5a9516b7076d601fa2fc",
+          "statements": [
+            "Jiangsu Provincial Engineering Technology Research Center for Integrated Circuit Packaging and Testing (JCET) Approval Authorities Jiangsu Provincial Department of Science and Technology, and Department of Finance of Jiangsu Province"
+          ],
+          "scope": {
+            "reportedTime": null,
+            "enterpriseId": "ent:jcet_group"
+          },
+          "anchors": [
+            {
+              "evidenceId": "ev:k02.blind.2",
+              "locator": {
+                "kind": "pdf",
+                "page": 55
+              },
+              "quote": "Jiangsu Provincial Department of Science and Technology, and Department of Finance of Jiangsu Province",
+              "rawHash": "sha256:05a5efce897dcf9fe71bc5463cd2bb527370760be09ea662af8574130b125be0",
+              "scopeAnchor": {
+                "locator": {
+                  "kind": "pdf",
+                  "page": 55
+                },
+                "quote": "Building A Scientific and Technological Innovation Platform Jiangsu Provincial Engineering Technology Research Center for Integrated Circuit Packaging and Testing (JCET) Jiangsu Provincial Department of Science and Technology, and Department of Finance of Jiangsu Province Led by JCET, this engineering R&D platform for integrated circuit packaging and testing is dedicated to the development of flip chip packaging technologies, encompassing engineering research, pilot testing, and integrated technical services. The platform also plays a key role in promoting the transformation and diffusion of technological achievements, driving improvements in technological capabilities and advancing scientific and technological progress across the entire industry chain, while enhancing JCET's innovation capacity and market competitiveness."
+              },
+              "tableIndex": 0,
+              "rowIndex": 4,
+              "colIndex": 1,
+              "rowHeader": "Jiangsu Provincial Engineering Technology Research Center for Integrated Circuit Packaging and Testing (JCET)",
+              "colHeader": "Approval Authorities",
+              "boxCentipoints": [
+                15196,
+                66068,
+                25364,
+                69382
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

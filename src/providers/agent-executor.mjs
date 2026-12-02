@@ -197,7 +197,9 @@ export function createAgentExecutor({
       if (tryIdx === 1) {
         throw err('INVALID_SCHEMA', `角色 ${role} 结构化输出校验失败（已重试 1 次）：${check?.reason ?? 'schema mismatch'}`)
       }
-      currentPrompt = `${String(prompt ?? '')}\n\n[STRUCTURE_REPAIR] 上次输出未通过 Schema 校验：${check?.reason ?? 'invalid structure'}。请仅输出合法 JSON 对象。`
+      const repair = `[STRUCTURE_REPAIR] 上次输出未通过 Schema 校验：${check?.reason ?? 'invalid structure'}。请仅输出合法 JSON 对象。`
+      currentPrompt = Array.isArray(prompt) ? [...prompt, { type: 'text', text: repair }]
+        : `${String(prompt ?? '')}\n\n${repair}`
     }
 
     const durationMs = Date.now() - startMs

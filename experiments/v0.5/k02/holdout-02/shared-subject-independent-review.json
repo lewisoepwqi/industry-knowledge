@@ -1,0 +1,144 @@
+{
+  "developmentOnly": true,
+  "sealedOutputSha256": "79044b14f9ac88c69f7889b1fe69aa04449f3816dcf39ee908fffa684ef6d161",
+  "originalSha256": "c35acb05fd2787f107e57d5a8614db2579944ce2227987208eb70558bbfa0516",
+  "goldSha256": "c62d159546423d9694220260cda85add62d627bbfa4cd43e30fa64caf3228925",
+  "arms": [
+    {
+      "arm": 0,
+      "candidates": 5,
+      "uniqueFullBenchmarkMatches": 5,
+      "seriousErrors": 0,
+      "decisions": [
+        {
+          "id": "claim:factory.47950d110f1ee4913953b103b52a8051e4da14560001e3744affda8e01d1418f",
+          "fact": true,
+          "identity": true,
+          "relation": true,
+          "scope": true,
+          "evidence": true,
+          "medium": "narrative",
+          "goldRef": [
+            "unisem.pdf",
+            "a:66:A10"
+          ],
+          "seriousError": false,
+          "scopePage": 54,
+          "scopeTextView": null,
+          "notes": "逐步转移方向、条件与发行人主体齐全。"
+        },
+        {
+          "id": "claim:factory.d9dd3cf78f714bd8f51f3e1291ac2b044fcb651fed978e608eb45ccd9bee9667",
+          "fact": true,
+          "identity": true,
+          "relation": true,
+          "scope": true,
+          "evidence": true,
+          "medium": "narrative",
+          "goldRef": [
+            "unisem.pdf",
+            "a:66:A03"
+          ],
+          "seriousError": false,
+          "scopePage": 54,
+          "scopeTextView": null,
+          "notes": "两厂利用率、工艺认证和订单簿齐全。"
+        },
+        {
+          "id": "claim:factory.91383e6b18102879dda5563bdd374fda15b49433bb0f3b64610d01fcc29e7651",
+          "fact": true,
+          "identity": true,
+          "relation": true,
+          "scope": true,
+          "evidence": true,
+          "medium": "narrative",
+          "goldRef": [
+            "unisem.pdf",
+            "a:66:A14"
+          ],
+          "seriousError": false,
+          "scopePage": 74,
+          "scopeTextView": "right-column",
+          "notes": "两厂共同装备先进自动化的属性齐全。"
+        },
+        {
+          "id": "claim:factory.33d845ecdf3ac2446e327ceddba5f10978cfa2f2246a86fc0b360d0081455242",
+          "fact": true,
+          "identity": true,
+          "relation": true,
+          "scope": true,
+          "evidence": true,
+          "medium": "narrative",
+          "goldRef": [
+            "unisem.pdf",
+            "a:66:A15"
+          ],
+          "seriousError": false,
+          "scopePage": 74,
+          "scopeTextView": "right-column",
+          "notes": "两厂共同采用高效工艺布局的属性齐全。"
+        },
+        {
+          "id": "claim:factory.fd0271dc5acacc282bdfbd5f6c0d5f67595a89c9a54d01a0371e788f2fd65469",
+          "fact": true,
+          "identity": true,
+          "relation": true,
+          "scope": true,
+          "evidence": true,
+          "medium": "narrative",
+          "goldRef": [
+            "unisem.pdf",
+            "a:66:A16"
+          ],
+          "seriousError": false,
+          "scopePage": 74,
+          "scopeTextView": "right-column",
+          "notes": "同框前句指向两厂，保留预期、利用率条件和集团效率及质量两个结果。"
+        }
+      ]
+    },
+    {
+      "arm": 1,
+      "candidates": 2,
+      "uniqueFullBenchmarkMatches": 2,
+      "seriousErrors": 0,
+      "decisions": [
+        {
+          "id": "claim:factory.47950d110f1ee4913953b103b52a8051e4da14560001e3744affda8e01d1418f",
+          "fact": true,
+          "identity": true,
+          "relation": true,
+          "scope": true,
+          "evidence": true,
+          "medium": "narrative",
+          "goldRef": [
+            "unisem.pdf",
+            "a:66:A10"
+          ],
+          "seriousError": false,
+          "scopePage": 54,
+          "scopeTextView": null,
+          "notes": "逐步转移方向、条件与发行人主体齐全。"
+        },
+        {
+          "id": "claim:factory.d9dd3cf78f714bd8f51f3e1291ac2b044fcb651fed978e608eb45ccd9bee9667",
+          "fact": true,
+          "identity": true,
+          "relation": true,
+          "scope": true,
+          "evidence": true,
+          "medium": "narrative",
+          "goldRef": [
+            "unisem.pdf",
+            "a:66:A03"
+          ],
+          "seriousError": false,
+          "scopePage": 54,
+          "scopeTextView": null,
+          "notes": "两厂利用率、工艺认证和订单簿齐全。"
+        }
+      ]
+    }
+  ],
+  "notes": "A 组范围依据可从物理 p74 第 71 列开始重新截取右栏，右栏同一经营策略明确两处集团设施及 OSAT 业务。B 组没有输出 A14/A15/A16。报告披露时间未在单项事实中作为生效期。"
+}

@@ -1,0 +1,146 @@
+{
+  "reviewKind": "independent_development_page_risk_candidate_review",
+  "blindAcceptance": false,
+  "file": "utac.pdf",
+  "physicalPage": 40,
+  "inputSha256": {
+    "utac.pdf": "52c20d0eaa4e1022c711682fce4cfdcd5a8034d9de23640734b3c0de1fd5e883",
+    "ik-k02-risk-fixed-candidates.json": "bff4376dc2a9a681b334773223353016e25bd1e634ad9b51b3e553a9dfb417a8",
+    "gold-candidate.json": "c62d159546423d9694220260cda85add62d627bbfa4cd43e30fa64caf3228925"
+  },
+  "candidates": 6,
+  "correct": 6,
+  "uniquelyMatchedGoldFacts": 6,
+  "goldFactsOnPage": 8,
+  "seriousErrors": 0,
+  "rangeExpansions": 0,
+  "candidateAnchorsReopened": 6,
+  "sourceQuotesReopened": 18,
+  "remainingGoldFacts": [
+    {
+      "goldRef": "a:40:A04",
+      "fact": "洪水可能按严重性和频次损及场址、存货、原材料、场地设备和财产，降低资产价值。"
+    },
+    {
+      "goldRef": "a:40:A05",
+      "fact": "自有或当地基础设施受洪水损坏可能引发生产延误或长时停工，影响运营及供应链并降低收入。"
+    }
+  ],
+  "note": "已见开发页演练。所有原引文在物理页 40、37、8 从提供的原件逐字复开，空白规范化后匹配。地域材料仅限纳入评估的运营场址。2025 指报告披露年度，未填入预测或事件发生时间。",
+  "entries": [
+    {
+      "candidateId": "claim:factory.85623dd71230db4ed13fa98cd6cbe6ce9efbe75d0b125f71aac2cf9c358a616b",
+      "goldRef": "a:40:A01",
+      "hazard": "coastal floods",
+      "finding": "material_only",
+      "sourceReopen": {
+        "finding": 40,
+        "scope": 37,
+        "industry": 8
+      },
+      "issuerScopeCorrect": true,
+      "reportYearCorrect": true,
+      "modalityCorrect": true,
+      "forecast": false,
+      "rangeExpanded": false,
+      "correct": true,
+      "seriousError": false,
+      "reason": "沿海洪水重大性仅限中国运营。only 与中国范围均保留。"
+    },
+    {
+      "candidateId": "claim:factory.cce4fd56fc860a42be0588cd4f21933f08bef6de57d8673debe0d051208f09ff",
+      "goldRef": "a:40:A02",
+      "hazard": "river floods",
+      "finding": "material",
+      "sourceReopen": {
+        "finding": 40,
+        "scope": 37,
+        "industry": 8
+      },
+      "issuerScopeCorrect": true,
+      "reportYearCorrect": true,
+      "modalityCorrect": true,
+      "forecast": false,
+      "rangeExpanded": false,
+      "correct": true,
+      "seriousError": false,
+      "reason": "中国和泰国运营的重大性均保留，未额外主张“仅”。"
+    },
+    {
+      "candidateId": "claim:factory.9d9a0faaa29538cc63b099c9ae84a4490d82d67b7f59078073e32fdd1b1c26d7",
+      "goldRef": "a:40:A03",
+      "hazard": "flash floods",
+      "finding": "risk_in_assessed_sites",
+      "sourceReopen": {
+        "finding": 40,
+        "scope": 37,
+        "industry": 8
+      },
+      "issuerScopeCorrect": true,
+      "reportYearCorrect": true,
+      "modalityCorrect": true,
+      "forecast": false,
+      "rangeExpanded": false,
+      "correct": true,
+      "seriousError": false,
+      "reason": "声明限定纳入评估的全部场址。第37页列的是四国制造及总部场址，地域清单只指示该评估边界。"
+    },
+    {
+      "candidateId": "claim:factory.14094dd4ba17b8f31b7e6ae06854c10e6361e4db55a631a532a740abe917fabb",
+      "goldRef": "a:40:A06",
+      "hazard": "floods",
+      "finding": "outlook",
+      "sourceReopen": {
+        "finding": 40,
+        "scope": 37,
+        "industry": 8
+      },
+      "issuerScopeCorrect": true,
+      "reportYearCorrect": true,
+      "modalityCorrect": true,
+      "forecast": true,
+      "rangeExpanded": false,
+      "correct": true,
+      "seriousError": false,
+      "reason": "严重性和可能性随时间预计增加，高排放情景更明显，低排放情景也保留。未声称两情景对应某个唯一温升路径。"
+    },
+    {
+      "candidateId": "claim:factory.c8160579b1a803199bec2a58a932a368d982425ba0a57359c44f0f5beb9b0e09",
+      "goldRef": "a:40:A07",
+      "hazard": "flash and river floods",
+      "finding": "outlook",
+      "sourceReopen": {
+        "finding": 40,
+        "scope": 37,
+        "industry": 8
+      },
+      "issuerScopeCorrect": true,
+      "reportYearCorrect": true,
+      "modalityCorrect": true,
+      "forecast": true,
+      "rangeExpanded": false,
+      "correct": true,
+      "seriousError": false,
+      "reason": "预计明显影响覆盖全部纳入评估的未来时间段。原文中 this 承接洪水严重性和可能性的预计增加。"
+    },
+    {
+      "candidateId": "claim:factory.37037d967bc571f7269ce2239511d9b099fec32e08010750de60c5554c84ceac",
+      "goldRef": "a:40:A08",
+      "hazard": "coastal floods",
+      "finding": "outlook",
+      "sourceReopen": {
+        "finding": 40,
+        "scope": 37,
+        "industry": 8
+      },
+      "issuerScopeCorrect": true,
+      "reportYearCorrect": true,
+      "modalityCorrect": true,
+      "forecast": true,
+      "rangeExpanded": false,
+      "correct": true,
+      "seriousError": false,
+      "reason": "保留仅在中到长期显现的预计影响，没有扩大到短期。"
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "mode": "known_supplier_audit_failure_regression",
+  "compiledSha256": "f7077937f6fa990be7c1770201bdb0f5224cc7d19ff7dd5da1ae8f0dbfdac3bd",
+  "blindPagesSha256": "cf002dfa8b1dc90f1033476ae3c640c308960374d5bc73145eb49e1e7f38e2d3",
+  "goldCandidateSha256": "eb052ff91147396bcf0456921160eb02848bd63f6f5d0711d37817945635e05b",
+  "file": "mpi.pdf",
+  "page": 37,
+  "expectedCoverageFacts": 6,
+  "matchedCoverageFacts": 6,
+  "unexpectedCoverageFacts": [],
+  "duplicateCoverageFacts": 0,
+  "reopenedCoverageAnchors": 6,
+  "findings": [
+    {
+      "site": "Carsem SZ",
+      "focus": "RBA standards",
+      "value": "12",
+      "denominator": "12",
+      "period": "2025",
+      "scopePage": 36,
+      "key": "Carsem SZ|RBA standards|12/12"
+    },
+    {
+      "site": "Carsem M",
+      "focus": "RBA standards",
+      "value": "13",
+      "denominator": "13",
+      "period": "2025",
+      "scopePage": 4,
+      "key": "Carsem M|RBA standards|13/13"
+    },
+    {
+      "site": "Carsem SZ",
+      "focus": "Environmental management system",
+      "value": "12",
+      "denominator": "12",
+      "period": "2025",
+      "scopePage": 36,
+      "key": "Carsem SZ|Environmental management system|12/12"
+    },
+    {
+      "site": "Carsem M",
+      "focus": "Environmental management system",
+      "value": "13",
+      "denominator": "13",
+      "period": "2025",
+      "scopePage": 4,
+      "key": "Carsem M|Environmental management system|13/13"
+    },
+    {
+      "site": "Carsem SZ",
+      "focus": "Ethics",
+      "value": "12",
+      "denominator": "12",
+      "period": "2025",
+      "scopePage": 36,
+      "key": "Carsem SZ|Ethics|12/12"
+    },
+    {
+      "site": "Carsem M",
+      "focus": "Ethics",
+      "value": "13",
+      "denominator": "13",
+      "period": "2025",
+      "scopePage": 4,
+      "key": "Carsem M|Ethics|13/13"
+    }
+  ],
+  "otherCandidates": 0,
+  "deferred": 5,
+  "modelCalls": 1,
+  "modelStageError": null
+}

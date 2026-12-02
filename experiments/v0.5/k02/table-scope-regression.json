@@ -1,0 +1,12 @@
+{
+  "mode": "known_failure_regression",
+  "compiledSha256": "5eaef9f529b93384f7483c631000385c270c4f2e27c9085ab2778e86052412ee",
+  "goldCandidateSha256": "eb052ff91147396bcf0456921160eb02848bd63f6f5d0711d37817945635e05b",
+  "tableFacts": 20,
+  "matchedTableFacts": 20,
+  "missingTableFacts": [],
+  "unexpectedStatistics": [],
+  "nonStatisticalPowertechCandidates": 0,
+  "indieOutOfScopeCandidates": 0,
+  "modelCalls": 2
+}

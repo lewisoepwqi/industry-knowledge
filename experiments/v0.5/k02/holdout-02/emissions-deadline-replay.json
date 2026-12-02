@@ -1,0 +1,23 @@
+{
+  "developmentOnly": true,
+  "file": "utac.pdf",
+  "page": 29,
+  "sourceSha256": "52c20d0eaa4e1022c711682fce4cfdcd5a8034d9de23640734b3c0de1fd5e883",
+  "networkCalls": 0,
+  "simulatedError": {
+    "code": "DEADLINE_EXCEEDED"
+  },
+  "priorReviewedCandidateIdsReproduced": [
+    "claim:factory.2cfa60796c84a122f66ac4f08d51c27f4f9013e9d5c0cde5a753226027d1f807",
+    "claim:factory.a86db286322d360e85d66fdbe2f91cc8ddb29c732603f695cb46f973d6226545",
+    "claim:factory.fcf4ea8fdd7012386e9dcec4f416d1845eaa7ba113753e2c9be0ff7a2f5659d5",
+    "claim:factory.edd917a9cb7897203dce6b04856e738ad71969b877735226a6aa3f687f45eaf9",
+    "claim:factory.8a639219d73bc5d8c69435f9c7dd7f0f34f06d314487e1ca707e0d07c05e7f1f",
+    "claim:factory.66c56390aa5a0ae1f428700ab0ced95d878015de78f4a7d61f2be717c1452214",
+    "claim:factory.8c281cf5401993a8dfe3997cf23f7eea1d22cd84add82780674714bbf3c06d44",
+    "claim:factory.c3d555b8fbe0bfab7e425e2efc92f8b3f82dd5e3a0fbcdfaac80864c6a7a90da",
+    "claim:factory.e9c37d3ae4aa983baaf946b6d817c068a43945b7bee3e93be20c148d6f1c0a4e",
+    "claim:factory.97d5807d579ac7d55b295cd2f826494c6227de7c3e14b4b7085384beba9457d2"
+  ],
+  "missingBoundaryReturnedNoCandidates": true
+}

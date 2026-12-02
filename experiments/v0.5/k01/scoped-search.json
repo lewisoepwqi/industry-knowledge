@@ -1,0 +1,391 @@
+{
+  "errors": {},
+  "plan": {
+    "inputHash": "sha256:ff6a4fe8658b78bbd665bdce33d90e4e612a951399302a3f5a8ffd7d8bd94b3b",
+    "topic": "系统研究半导体封装测试行业的经营原型、价值链与业务能力、流程、组织职能、岗位与人员能力",
+    "scope": {
+      "industry_ids": [
+        "industry:semiconductor-packaging-test"
+      ],
+      "as_of": "2026-12-01"
+    },
+    "budget": {
+      "max_units": 9,
+      "max_search_calls": 2,
+      "max_fetch_attempts": 2,
+      "max_agent_invocations": 2,
+      "max_model_calls": 4
+    },
+    "baseReleaseId": "release:genesis",
+    "taskId": "task:k01",
+    "revision": 1,
+    "eligibility": {},
+    "sourcePolicy": "policy:default",
+    "reviewPolicy": "policy:default",
+    "slots": [
+      {
+        "domain": "行业环境与经营逻辑",
+        "question": "半导体封测（OSAT）行业的供需周期、封装单价与产能利用率在 2023–2026 年如何演变，是否足以支撑“重资产+代工+规模效应”这一经营原型的解释力？",
+        "query": "封测 产能利用率 价格 资本开支",
+        "sourceStrategy": "只取一手披露：A 股封测公司（长电科技、通富微电、华天科技、甬矽电子、晶方科技）2023–2025 年报与 2026 半年报的“行业情况”“经营情况讨论与分析”章节；台湾地区同业（日月光投控、力成、京元电）月度营收与法说会简报；SEMI 与 CSIA（中国半导体行业协会）产能/资本支出统计。媒体与券商报告仅用于定位原文，数据必须回溯到披露件，并记录报告期与统计口径（月/季、含税与否）。",
+        "acceptance": "至少两种来源（协会统计 + 上市公司披露）在方向上一致地说明 2023–2026 年产能利用率、封装单价、Capex/收入比的拐点与幅度；能列出周期驱动变量（消费电子补库、存储/HBM、AI 算力、汽车电子）及其向封测订单传导的时滞（季度级）；给出重资产原型的量化特征（固定资产/营收、折旧/营收区间），而非仅定性描述。",
+        "counterQuestion": "若 2024–2026 年产能利用率回升而封装单价与毛利率未同步改善，则“稼动率上升即盈利改善”的行业逻辑失效——此时需要哪组成本侧证据（折旧年限、人工成本、材料涨价、产品结构）来解释利润与稼动率的背离？",
+        "slotId": "S-1",
+        "scope": {
+          "industry_ids": [
+            "industry:semiconductor-packaging-test"
+          ],
+          "as_of": "2026-12-01"
+        },
+        "required": true
+      },
+      {
+        "domain": "行业环境与经营逻辑",
+        "question": "长电科技、通富微电、华天科技等头部封测企业的收入结构、毛利率与研发费用率差异由什么驱动？先进封装（Bumping、SiP、2.5D/Chiplet）占比提升是否真正改变了盈利结构？",
+        "query": "长电科技 通富微电 华天科技 先进封装 毛利率",
+        "sourceStrategy": "巨潮资讯/上交所/深交所披露的 2023–2025 年报与 2026 半年报的分产品、分客户、分地区收入拆分；招股说明书“主营业务”章节；投资者关系活动记录表与业绩说明会问答。只用已实现数据，剔除券商盈利预测与“目标价”类内容；同一指标跨公司须统一口径（是否含测试、是否合并报表、汇率处理）。",
+        "acceptance": "至少 3 家公司、连续 3 个完整年度可比的营收、毛利率、先进封装收入占比、研发费用率与海外收入占比数据表；能把毛利率差异归因到客户集中度（如单一大客户占比）、产品组合（存储/逻辑/射频/车规）与稼动率中的具体一项，并给出区间值而非单点案例。",
+        "counterQuestion": "若先进封装收入占比更高的公司毛利率并未系统性高于以传统引线框架封装为主的公司，则“先进封装=更高盈利”的假设不成立——需要哪一组对照样本（同客户、同产能周期、同折旧政策）才能证伪？",
+        "slotId": "S-2",
+        "scope": {
+          "industry_ids": [
+            "industry:semiconductor-packaging-test"
+          ],
+          "as_of": "2026-12-01"
+        },
+        "required": true
+      },
+      {
+        "domain": "价值链与业务能力",
+        "question": "封测企业在半导体价值链中实际占据哪些环节，与晶圆代工、IDM、IC 设计公司的分工边界如何划定？构成其业务能力的核心要素（封装设计/DFM、Bumping、装配、CP/FT 测试、系统级 SiP、可靠性验证）各由谁承担？",
+        "query": "封装测试 价值链 分工 测试",
+        "sourceStrategy": "封测公司年报“业务模式”“行业地位”章节与招股说明书“业务与技术”；日月光、安靠（Amkor）10-K 与年报中的服务品类定义；Yole/Prismark/SEMI 产业链环节划分报告；中英文口径对照（OSAT vs. assembly & test vs. back-end）。区分“制造环节”与“服务环节”的表述差异，避免把“封测”笼统当作单环节。",
+        "acceptance": "能画出设计→晶圆制造→Bumping/封装→CP/FT 测试→模组/系统组装的环节图，并标注封测企业实际占据的环节与外包渗透率；每项能力至少有一条可验证证据（客户认证周期、产能规模、设备清单、专利数量）；说明 IDM 自封装与外包之间的切换条件（产能紧张度、先进封装良率、资本开支能力）。",
+        "counterQuestion": "若头部 IDM（英特尔、三星、SK 海力士）持续扩大内部封装产能，或晶圆厂（台积电 CoWoS/SoIC、面板级封装）向封测环节延伸，则“封测是稳定独立的外包环节”这一价值链假设边界收缩——需要哪些产能规划与订单归属证据才能判断边界移动的真实幅度？",
+        "slotId": "S-3",
+        "scope": {
+          "industry_ids": [
+            "industry:semiconductor-packaging-test"
+          ],
+          "as_of": "2026-12-01"
+        },
+        "required": true
+      },
+      {
+        "domain": "价值链与业务能力",
+        "question": "封测业务能力的关键资源依赖是什么——设备（划片机、键合机、塑封、测试机、探针台）、材料（IC 基板、引线框架、环氧塑封料、键合丝）与客户认证壁垒，各自国产化程度与切换成本如何？",
+        "query": "封测 设备 材料 国产化 基板",
+        "sourceStrategy": "招股说明书“主要原材料和设备采购”章节（前五大供应商及采购占比）；募投项目公告中的设备清单与单价；设备/材料上市公司（华峰测控、长川科技、新益昌、兴森科技、深南电路）年报的客户结构与封测客户占比；中国电子专用设备工业协会与 CSIA 统计。以“采购占比 + 供应商名单”双证据交叉，区分公司自述与第三方统计。",
+        "acceptance": "给出封测成本结构中前三大项（材料、设备折旧、人工）占比区间与关键品类的国产化率估计；说明认证周期（车规 AEC-Q100 二次料号认证通常以季度计）与切换成本的具体表现；能指出哪些环节（高端测试机、ABF 载板、高精度键合）仍是能力瓶颈并给出证据。",
+        "counterQuestion": "若关键设备与材料已高度国产化、交期从半年缩短至数月，则“设备/材料卡脖子”作为能力壁垒的解释力下降——此时应改用什么证据支撑壁垒判断（客户认证锁定、良率学习曲线、专利与工艺 know-how、产能预订协议）？",
+        "slotId": "S-4",
+        "scope": {
+          "industry_ids": [
+            "industry:semiconductor-packaging-test"
+          ],
+          "as_of": "2026-12-01"
+        },
+        "required": true
+      },
+      {
+        "domain": "流程体系",
+        "question": "封测企业从客户导入到量产的主流程包含哪些阶段与关键控制点（封装设计/DFM、工程批、可靠性验证、小批量试产、量产爬坡、良率移交），各阶段的责任部门、评审节点与交付物是什么？",
+        "query": "封装 新产品导入 量产 良率 可靠性",
+        "sourceStrategy": "招股说明书“质量控制”“生产流程”章节与公司官网制程介绍页；IATF 16949 / ISO 9001 / ISO 26262 与 AEC-Q100/Q006 认证披露、客户稽核与外部审核报告；对照 APQP/PPAP、NPI 阶段门（Gate）通用框架。避免采用培训机构或自媒体流程图作为唯一依据，流程图必须有至少一处原始披露支撑。",
+        "acceptance": "输出不少于 5 个阶段的流程图，每阶段列明输入、关键控制点（如 DFM 评审、可靠性抽样方案、首件确认）、输出交付物（工程批报告、认证报告、量产放行单）与责任角色；至少一处引用原始披露（车规认证范围、良率或 DPPM 指标、客户稽核结论）；能说明流程节点与良率爬坡速度、交期之间的因果链。",
+        "counterQuestion": "若各家公司披露的 NPI 流程高度同质（都是“设计—工程批—认证—量产”），说明流程本身不构成差异化——真正的差异是否在良率爬坡斜率与工程变更响应速度？需要什么数据（爬坡周期月数、工程批次数、变更平均关闭天数）才能验证？",
+        "slotId": "S-5",
+        "scope": {
+          "industry_ids": [
+            "industry:semiconductor-packaging-test"
+          ],
+          "as_of": "2026-12-01"
+        },
+        "required": true
+      },
+      {
+        "domain": "流程体系",
+        "question": "封测量产阶段的品质与异常处理流程如何运行——SPC 管控、MRB 处置、8D 客诉闭环、工程变更（PCN/ECN）与失效分析（FA）的接口与时限要求是什么？",
+        "query": "封测 品质 8D 变更管理 SPC",
+        "sourceStrategy": "公司年报/ESG 报告中质量管理体系章节与质量目标（DPPM、客诉响应时效）；招股说明书“质量控制”对不良品处理与追溯的描述；车规客户的供应商质量手册（公开版 PPAP/PCN 要求）；行业协会与认证机构公开的审核要点。以“制度文本 + 已披露的质量指标”配对取证，纯制度描述不计为达成。",
+        "acceptance": "能描述从异常发现→围堵→根因分析→纠正措施→效果验证的完整闭环与各环节时限；给出可验证的质量结果指标（DPPM、客诉关闭周期、报废率、MRB 比例）至少两项且有出处；说明变更管理（PCN）在车规/工业客户中的额外审批要求与切换风险。",
+        "counterQuestion": "若头部企业的客诉率与报废率长期处于同一水平区间，则“品质流程是竞争力来源”这一说法缺乏区分度——是否应把流程能力重新定义为“异常响应速度与批次追溯颗粒度”？需要什么底层数据（MES 追溯层级、批次锁定时间）才能判断？",
+        "slotId": "S-6",
+        "scope": {
+          "industry_ids": [
+            "industry:semiconductor-packaging-test"
+          ],
+          "as_of": "2026-12-01"
+        },
+        "required": true
+      },
+      {
+        "domain": "组织与管控",
+        "question": "封测企业的组织架构与管控模式如何设置——总部职能（市场、研发、品质、供应链、投资）与工厂（厂务、制造、工程、品保）之间在投资、定价、产能分配、人事上的决策权如何划分？多基地与跨国基地（如并购后的双品牌运营）如何管控？",
+        "query": "封测 组织架构 事业部 工厂 管控",
+        "sourceStrategy": "上市公司年报“公司治理”“组织结构”章节与招股说明书“组织机构”图；公司官网 About/全球基地页与 ESG 报告中的基地分布与员工结构；重大并购公告（如长电科技收购星科金朋）中的整合方案与管控安排；股东大会/董事会决议中关于授权额度的记载。以披露的架构图与授权条款为准，不用猎聘类岗位推测替代。",
+        "acceptance": "至少两家公司的组织架构图 + 权责说明，能明确区分总部与工厂在投资审批、客户定价、产能排产、品质放行、关键人事五类事项上的决策归属；说明事业部制/职能制/矩阵制的实际形态与汇报线；对跨国并购案例给出整合代价（管理半径、双重系统、人才流失）的披露证据。",
+        "counterQuestion": "若采用事业部制与采用职能制的公司在良率、交付达成率上无显著差异，则“组织架构决定绩效”的假设过强——是否应转向考察考核机制与授权额度（厂长盈亏责任、内部结算价、IT 系统统一度）？需要哪些可查证的授权文件或考核办法支撑？",
+        "slotId": "S-7",
+        "scope": {
+          "industry_ids": [
+            "industry:semiconductor-packaging-test"
+          ],
+          "as_of": "2026-12-01"
+        },
+        "required": true
+      },
+      {
+        "domain": "岗位与职责",
+        "question": "封测工厂的关键岗位序列（封装/测试工艺工程师、设备工程师、NPI 工程师、产品工程师、品质工程师、生产计划与制造主管、厂务）各自承担什么职责、交付物与绩效接口？工程与制造、品质之间的职责界面如何划分？",
+        "query": "封装 工艺工程师 设备工程师 岗位职责",
+        "sourceStrategy": "公司招聘 JD（官网/公开招聘平台，注明抓取日期与岗位级别）与校招岗位说明书；招股说明书“员工构成”（按职能分类的人数与学历结构）；行业协会与职业标准文件；内部培训体系披露（企业大学、技能等级认定）。JD 只能证明职责表述，不能证明实际授权，须与员工结构数据和公开访谈交叉。",
+        "acceptance": "输出覆盖 5 个以上关键岗位的职责矩阵（职责、关键交付物、上游输入、下游客户岗位、对应指标）；能指出工程/制造/品质三者在一处真实冲突场景（如良率与交期冲突、变更放行）中的裁决归属；岗位数量与职能占比须有年报员工结构数据支撑。",
+        "counterQuestion": "若不同企业同名岗位（如“工艺工程师”）的职责范围差异极大，说明岗位名称不构成可比口径——应按“是否对良率负责、是否独立放行变更、是否承担客户接口”重新分类；需要哪些证据（组织图、考核表、JD 中的汇报线）才能确认实际职责？",
+        "slotId": "S-8",
+        "scope": {
+          "industry_ids": [
+            "industry:semiconductor-packaging-test"
+          ],
+          "as_of": "2026-12-01"
+        },
+        "required": true
+      },
+      {
+        "domain": "人才与能力",
+        "question": "封测行业的人才结构与能力要求如何——工程师占员工比例、学历与技能分布、关键稀缺能力（先进封装工艺、测试程序开发、可靠性工程、设备维护）的缺口与培养路径（校企合作、内部技能认证、师徒制）是什么？",
+        "query": "封测 人才 工程师 技能 培养",
+        "sourceStrategy": "年报与 ESG 报告“员工情况”章节（人数、学历、职能分布、培训学时、流失率）；招股说明书员工结构表；CSIA 与半导体行业协会人才白皮书、地方产业人才规划；高校微电子学院与封测企业的联合培养公告；公司技能等级认定与职称评审披露。人才缺口类结论须来自协会或政府规划文件，不能只引媒体标题。",
+        "acceptance": "给出可比的人才结构数据（工程师占比、本科及以上占比、人均培训学时、流失率）至少两家公司三年序列；识别 3 项以上被多方证据共同指向的稀缺能力，并说明其培养周期（年）与替代方案（外招/设备商驻厂/自动化替代）；区分“数量缺口”与“结构缺口”两类结论。",
+        "counterQuestion": "若人才流失率与人均培训投入同向上升、且产能扩张期良率未受明显影响，则“人才短缺制约产能与良率”的假设需要修正——是否设备自动化与工艺标准化已在替代熟练工？需要什么证据（人均产出、自动化设备占比、工程批一次通过率）才能判断？",
+        "slotId": "S-9",
+        "scope": {
+          "industry_ids": [
+            "industry:semiconductor-packaging-test"
+          ],
+          "as_of": "2026-12-01"
+        },
+        "required": true
+      }
+    ],
+    "gaps": {
+      "basisReleaseId": "release:genesis",
+      "slots": [
+        {
+          "slotId": "S-1",
+          "required": true,
+          "question": "半导体封测（OSAT）行业的供需周期、封装单价与产能利用率在 2023–2026 年如何演变，是否足以支撑“重资产+代工+规模效应”这一经营原型的解释力？",
+          "status": "missing",
+          "relevant": false,
+          "applicable": false,
+          "sufficient": false,
+          "missingAspects": [
+            "admitted_applicable_support_missing"
+          ],
+          "claimRefs": []
+        },
+        {
+          "slotId": "S-2",
+          "required": true,
+          "question": "长电科技、通富微电、华天科技等头部封测企业的收入结构、毛利率与研发费用率差异由什么驱动？先进封装（Bumping、SiP、2.5D/Chiplet）占比提升是否真正改变了盈利结构？",
+          "status": "missing",
+          "relevant": false,
+          "applicable": false,
+          "sufficient": false,
+          "missingAspects": [
+            "admitted_applicable_support_missing"
+          ],
+          "claimRefs": []
+        },
+        {
+          "slotId": "S-3",
+          "required": true,
+          "question": "封测企业在半导体价值链中实际占据哪些环节，与晶圆代工、IDM、IC 设计公司的分工边界如何划定？构成其业务能力的核心要素（封装设计/DFM、Bumping、装配、CP/FT 测试、系统级 SiP、可靠性验证）各由谁承担？",
+          "status": "missing",
+          "relevant": false,
+          "applicable": false,
+          "sufficient": false,
+          "missingAspects": [
+            "admitted_applicable_support_missing"
+          ],
+          "claimRefs": []
+        },
+        {
+          "slotId": "S-4",
+          "required": true,
+          "question": "封测业务能力的关键资源依赖是什么——设备（划片机、键合机、塑封、测试机、探针台）、材料（IC 基板、引线框架、环氧塑封料、键合丝）与客户认证壁垒，各自国产化程度与切换成本如何？",
+          "status": "missing",
+          "relevant": false,
+          "applicable": false,
+          "sufficient": false,
+          "missingAspects": [
+            "admitted_applicable_support_missing"
+          ],
+          "claimRefs": []
+        },
+        {
+          "slotId": "S-5",
+          "required": true,
+          "question": "封测企业从客户导入到量产的主流程包含哪些阶段与关键控制点（封装设计/DFM、工程批、可靠性验证、小批量试产、量产爬坡、良率移交），各阶段的责任部门、评审节点与交付物是什么？",
+          "status": "missing",
+          "relevant": false,
+          "applicable": false,
+          "sufficient": false,
+          "missingAspects": [
+            "admitted_applicable_support_missing"
+          ],
+          "claimRefs": []
+        },
+        {
+          "slotId": "S-6",
+          "required": true,
+          "question": "封测量产阶段的品质与异常处理流程如何运行——SPC 管控、MRB 处置、8D 客诉闭环、工程变更（PCN/ECN）与失效分析（FA）的接口与时限要求是什么？",
+          "status": "missing",
+          "relevant": false,
+          "applicable": false,
+          "sufficient": false,
+          "missingAspects": [
+            "admitted_applicable_support_missing"
+          ],
+          "claimRefs": []
+        },
+        {
+          "slotId": "S-7",
+          "required": true,
+          "question": "封测企业的组织架构与管控模式如何设置——总部职能（市场、研发、品质、供应链、投资）与工厂（厂务、制造、工程、品保）之间在投资、定价、产能分配、人事上的决策权如何划分？多基地与跨国基地（如并购后的双品牌运营）如何管控？",
+          "status": "missing",
+          "relevant": false,
+          "applicable": false,
+          "sufficient": false,
+          "missingAspects": [
+            "admitted_applicable_support_missing"
+          ],
+          "claimRefs": []
+        },
+        {
+          "slotId": "S-8",
+          "required": true,
+          "question": "封测工厂的关键岗位序列（封装/测试工艺工程师、设备工程师、NPI 工程师、产品工程师、品质工程师、生产计划与制造主管、厂务）各自承担什么职责、交付物与绩效接口？工程与制造、品质之间的职责界面如何划分？",
+          "status": "missing",
+          "relevant": false,
+          "applicable": false,
+          "sufficient": false,
+          "missingAspects": [
+            "admitted_applicable_support_missing"
+          ],
+          "claimRefs": []
+        },
+        {
+          "slotId": "S-9",
+          "required": true,
+          "question": "封测行业的人才结构与能力要求如何——工程师占员工比例、学历与技能分布、关键稀缺能力（先进封装工艺、测试程序开发、可靠性工程、设备维护）的缺口与培养路径（校企合作、内部技能认证、师徒制）是什么？",
+          "status": "missing",
+          "relevant": false,
+          "applicable": false,
+          "sufficient": false,
+          "missingAspects": [
+            "admitted_applicable_support_missing"
+          ],
+          "claimRefs": []
+        }
+      ],
+      "coveredRequired": 0,
+      "applicableRequired": 9,
+      "reuseSufficient": false,
+      "reusedClaimRefs": []
+    },
+    "unplannedDomains": [
+      "绩效与经营指标",
+      "风险与合规",
+      "标杆案例与实践"
+    ]
+  },
+  "discovery": {
+    "authoritative": false,
+    "rounds": [
+      {
+        "query": "site:sse.com.cn 封测 产能利用率 价格 资本开支",
+        "searchId": "search:a838f73d-7860-42c3-8f9e-2474e834bb81",
+        "slotId": "S-1",
+        "hits": 10,
+        "selected": {
+          "url": "http://big5.sse.com.cn/site/cht/www.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-09-04/600584_20260904_Z0MB.pdf#5#7#5",
+          "title": "Bumping产品广泛应用于消费电子、通讯电子、车载、5G基站、云端等终端，且行业正在从传统封装向FC、FIWLP、FOWLP等先进封装转型"
+        },
+        "evidenceId": "ev:draft:d505e58414c43f7b2150b720e800b0b69a712cc3faf0f3e72041d61df5a05155",
+        "snapshotId": "snap:7a9f00f5-3f45-4ddd-a199-e83fb269aa18"
+      },
+      {
+        "query": "site:szse.cn 若 2024–2026 年产能利用率回升而封装单价与毛利率未同步改善，则“稼动率上升即盈利改善”的行业逻辑失效——此时需要哪组成本侧证据（折旧年限、人工成本、材料涨价、产品结构）来解释利润与稼动率的背离？ Bumping产品广泛应用于消费电子、通讯电子、车载、5G基站、云端等终端，且行业正在从传统封装向FC、FIWLP、FOWLP等先进封装转型",
+        "searchId": "search:97c6cd49-a16f-471d-be3f-5be4171bf11a",
+        "slotId": "S-1",
+        "hits": 0,
+        "selected": null,
+        "evidenceId": null
+      }
+    ],
+    "stop": "round_limit"
+  },
+  "planReplayed": true,
+  "discoveryReplayed": null,
+  "calls": [
+    {
+      "subject": "agent_invocation",
+      "status": "settled",
+      "known": 0,
+      "count": 1
+    },
+    {
+      "subject": "fetch",
+      "status": "settled",
+      "known": 1,
+      "count": 1
+    },
+    {
+      "subject": "llm_call",
+      "status": "settled",
+      "known": 1,
+      "count": 1
+    },
+    {
+      "subject": "search",
+      "status": "settled",
+      "known": 0,
+      "count": 2
+    }
+  ],
+  "modelReceipts": [
+    {
+      "sessionId": "e5de9932-c4f9-4eec-988d-dc336de55a22",
+      "provider": "ali-bailian",
+      "model": "deepseek-v4.1-flash-1017",
+      "providerRequestId": null,
+      "providerResponseId": "resp_8dc83eb6-00b5-9d5c-8ac9-ee3a80c86516",
+      "finishKind": "tool-calls",
+      "tokens": {
+        "inputTokens": 578,
+        "outputTokens": 7283,
+        "cacheReadTokens": 1024,
+        "totalTokens": 8885
+      },
+      "ledgerId": "ledger:k01.llm_call.run.2",
+      "callKey": "model:ledger:k01.agent_invocation.run.1:1",
+      "usageKnown": true
+    }
+  ],
+  "evidence": [
+    {
+      "evidence_id": "ev:draft:d505e58414c43f7b2150b720e800b0b69a712cc3faf0f3e72041d61df5a05155",
+      "status": "candidate",
+      "uri": "http://big5.sse.com.cn/site/cht/www.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-09-04/600584_20260904_Z0MB.pdf#5#7#5",
+      "content_hash": "sha256:21f4e620e777e47524d6f29baec68cc88611b9e327d9e0bf3e1eb85ecf99b46c",
+      "locator_json": "{\"kind\":\"pdf\",\"page\":38}",
+      "quote_hash": "sha256:444e9d70d7624cc70de2527fdbf105be58714e4e4ef126e17c48c1749385a064"
+    }
+  ],
+  "releases": [
+    {
+      "release_id": "release:genesis"
+    }
+  ]
+}

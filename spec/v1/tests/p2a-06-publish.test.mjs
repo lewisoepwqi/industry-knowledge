@@ -216,3 +216,36 @@ test('RLM-04 链断裂（无法回溯到 genesis）→ fail-closed', () => {
   assert.throws(() => publisher.stateAt('release:orphan'), (e) => e.code === 'CHAIN_BROKEN' || e.code === 'REBUILD_MISMATCH')
   close()
 })
+
+test('K03 同范围冲突反例保留旧发布，G3 待解时提交被拒', async () => {
+  const { createReleaseView } = await import('../../../src/core/release-view.mjs')
+  const { db, close, c1, p, gates, publisher } = setup()
+  try {
+    gateAll(gates, p, { 'claim:c1': c1.dependencyHash, 'claim:c2': sha('unused') })
+    const first = commit(publisher, p, ['op:1'])
+    const before = createReleaseView({ db, workspaceId: WS }).stateAt(first.releaseId)
+    const prior = db.prepare('SELECT expression_json,scope_id,polarity FROM claim_revisions WHERE claim_id=? AND revision=1').get('claim:c1')
+    assert.equal(prior.polarity, 'positive')
+    const conflict = addClaim(db, 'claim:opposite', {
+      scopeId: prior.scope_id, expression: JSON.parse(prior.expression_json), polarity: 'negative',
+    })
+    const proposal = addPatch(db, { patchId: 'patch:opposite', baseReleaseId: first.releaseId,
+      ops: [{ opId: 'op:opposite', targetId: conflict.claimId, expectedRevision: 1, payloadHash: sha('opposite') }] })
+    const info = { runId: RUN, stage: 'S06', subjectKind: 'claim', subjectId: conflict.claimId, subjectRevision: 1,
+      policyVersion: 'p1', policyHash: proposal.policyHash, payloadHash: proposal.ops[0].payloadHash,
+      dependencyHash: conflict.dependencyHash, baseReleaseId: first.releaseId }
+    for (const gateId of ['G0', 'G1', 'G2', 'G4']) gates.evaluateGate({
+      ...info, gateId, checks: [{ check_id: 'control', status: 'pass' }],
+    })
+    const blocked = gates.evaluateGate({ ...info, gateId: 'G3', primaryReasonCode: 'unresolved_conflict',
+      checks: [{ check_id: 'same_scope_opposite_polarity', status: 'fail' }] })
+    assert.equal(blocked.verdict, 'disputed')
+    assert.throws(() => publisher.commit({ patchId: proposal.patchId, approvedOpIds: ['op:opposite'] }),
+      error => error.code === 'PUBLISHABLE_REQUIRED' && /G3/.test(error.message))
+    assert.equal(db.prepare('SELECT release_id AS id FROM current_release WHERE workspace_id=?').get(WS).id, first.releaseId)
+    assert.deepEqual(createReleaseView({ db, workspaceId: WS }).stateAt(first.releaseId), before)
+    assert.equal(db.prepare('SELECT count(*) AS n FROM releases WHERE workspace_id=?').get(WS).n, 2)
+  } finally {
+    close()
+  }
+})

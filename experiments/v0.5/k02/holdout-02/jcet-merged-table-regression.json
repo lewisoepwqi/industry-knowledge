@@ -1,0 +1,350 @@
+{
+  "developmentOnly": true,
+  "pageSelection": "reviewer supplied table region and columns",
+  "pdfSha256": "05a5efce897dcf9fe71bc5463cd2bb527370760be09ea662af8574130b125be0",
+  "physicalPage": 43,
+  "dpi": 144,
+  "pagePixels": [
+    1191,
+    1616
+  ],
+  "columnRulingRowsPx": [
+    [
+      1033,
+      1078,
+      1122,
+      1167,
+      1227,
+      1271,
+      1316,
+      1360,
+      1404,
+      1449
+    ],
+    [
+      1033,
+      1271,
+      1316,
+      1404,
+      1449
+    ],
+    [
+      1033,
+      1078,
+      1122,
+      1271,
+      1316,
+      1404,
+      1449
+    ],
+    [
+      1033,
+      1078,
+      1122,
+      1271,
+      1316,
+      1404,
+      1449
+    ],
+    [
+      1033,
+      1078,
+      1122,
+      1271,
+      1316,
+      1404,
+      1449
+    ]
+  ],
+  "numericCells": 18,
+  "sharedMetricGroups": 2,
+  "productionCandidates": 0,
+  "groups": [
+    {
+      "metricBandPx": [
+        1033,
+        1078
+      ],
+      "reportedLabels": [
+        "JCET (Chuzhou) Co., Ltd."
+      ],
+      "subjects": [
+        "JCET (Chuzhou) Co., Ltd."
+      ],
+      "tableTotal": false,
+      "sharedByMultipleSubjects": false,
+      "projectStatus": "Grid-connected",
+      "cells": [
+        {
+          "header": "Installed PV Capacity (MW)",
+          "value": "5",
+          "cellBoxPx": [
+            757,
+            1033,
+            840,
+            1078
+          ]
+        },
+        {
+          "header": "Power Generation (10,000 kWh/year)",
+          "value": "665",
+          "cellBoxPx": [
+            856,
+            1033,
+            928,
+            1078
+          ]
+        },
+        {
+          "header": "Estimated Carbon Reduction (tons of CO₂ equivalent/year)",
+          "value": "3,724",
+          "cellBoxPx": [
+            941,
+            1033,
+            1037,
+            1078
+          ]
+        }
+      ]
+    },
+    {
+      "metricBandPx": [
+        1078,
+        1122
+      ],
+      "reportedLabels": [
+        "STATS ChipPAC Pte. Ltd."
+      ],
+      "subjects": [
+        "STATS ChipPAC Pte. Ltd."
+      ],
+      "tableTotal": false,
+      "sharedByMultipleSubjects": false,
+      "projectStatus": "Grid-connected",
+      "cells": [
+        {
+          "header": "Installed PV Capacity (MW)",
+          "value": "1.032",
+          "cellBoxPx": [
+            757,
+            1078,
+            840,
+            1122
+          ]
+        },
+        {
+          "header": "Power Generation (10,000 kWh/year)",
+          "value": "124",
+          "cellBoxPx": [
+            856,
+            1078,
+            928,
+            1122
+          ]
+        },
+        {
+          "header": "Estimated Carbon Reduction (tons of CO₂ equivalent/year)",
+          "value": "543",
+          "cellBoxPx": [
+            941,
+            1078,
+            1037,
+            1122
+          ]
+        }
+      ]
+    },
+    {
+      "metricBandPx": [
+        1122,
+        1271
+      ],
+      "reportedLabels": [
+        "JCET Group Co., Ltd (JCET D3)",
+        "STATS ChipPAC Semiconductor (Jiangyin) Co., Ltd.",
+        "Jiangyin JCET Advanced Packaging Co., Ltd."
+      ],
+      "subjects": [
+        "JCET Group Co., Ltd (JCET D3)",
+        "STATS ChipPAC Semiconductor (Jiangyin) Co., Ltd.",
+        "Jiangyin JCET Advanced Packaging Co., Ltd."
+      ],
+      "tableTotal": false,
+      "sharedByMultipleSubjects": true,
+      "projectStatus": "Grid-connected",
+      "cells": [
+        {
+          "header": "Installed PV Capacity (MW)",
+          "value": "12",
+          "cellBoxPx": [
+            757,
+            1122,
+            840,
+            1271
+          ]
+        },
+        {
+          "header": "Power Generation (10,000 kWh/year)",
+          "value": "1,175.6",
+          "cellBoxPx": [
+            856,
+            1122,
+            928,
+            1271
+          ]
+        },
+        {
+          "header": "Estimated Carbon Reduction (tons of CO₂ equivalent/year)",
+          "value": "8,229",
+          "cellBoxPx": [
+            941,
+            1122,
+            1037,
+            1271
+          ]
+        }
+      ]
+    },
+    {
+      "metricBandPx": [
+        1271,
+        1316
+      ],
+      "reportedLabels": [
+        "JCET (Suqian) Co., Ltd."
+      ],
+      "subjects": [
+        "JCET (Suqian) Co., Ltd."
+      ],
+      "tableTotal": false,
+      "sharedByMultipleSubjects": false,
+      "projectStatus": "Completed in March 2025",
+      "cells": [
+        {
+          "header": "Installed PV Capacity (MW)",
+          "value": "11",
+          "cellBoxPx": [
+            757,
+            1271,
+            840,
+            1316
+          ]
+        },
+        {
+          "header": "Power Generation (10,000 kWh/year)",
+          "value": "1,009",
+          "cellBoxPx": [
+            856,
+            1271,
+            928,
+            1316
+          ]
+        },
+        {
+          "header": "Estimated Carbon Reduction (tons of CO₂ equivalent/year)",
+          "value": "7,063",
+          "cellBoxPx": [
+            941,
+            1271,
+            1037,
+            1316
+          ]
+        }
+      ]
+    },
+    {
+      "metricBandPx": [
+        1316,
+        1404
+      ],
+      "reportedLabels": [
+        "STATS ChipPAC Korea Ltd.",
+        "JCET STATS ChipPAC Korea Ltd."
+      ],
+      "subjects": [
+        "STATS ChipPAC Korea Ltd.",
+        "JCET STATS ChipPAC Korea Ltd."
+      ],
+      "tableTotal": false,
+      "sharedByMultipleSubjects": true,
+      "projectStatus": "Currently under construction, completion expected by September 2025",
+      "cells": [
+        {
+          "header": "Installed PV Capacity (MW)",
+          "value": "9.1",
+          "cellBoxPx": [
+            757,
+            1316,
+            840,
+            1404
+          ]
+        },
+        {
+          "header": "Power Generation (10,000 kWh/year)",
+          "value": "1,231.7",
+          "cellBoxPx": [
+            856,
+            1316,
+            928,
+            1404
+          ]
+        },
+        {
+          "header": "Estimated Carbon Reduction (tons of CO₂ equivalent/year)",
+          "value": "5,665",
+          "cellBoxPx": [
+            941,
+            1316,
+            1037,
+            1404
+          ]
+        }
+      ]
+    },
+    {
+      "metricBandPx": [
+        1404,
+        1449
+      ],
+      "reportedLabels": [
+        "Total"
+      ],
+      "subjects": [],
+      "tableTotal": true,
+      "sharedByMultipleSubjects": false,
+      "projectStatus": "/",
+      "cells": [
+        {
+          "header": "Installed PV Capacity (MW)",
+          "value": "38.132",
+          "cellBoxPx": [
+            757,
+            1404,
+            840,
+            1449
+          ]
+        },
+        {
+          "header": "Power Generation (10,000 kWh/year)",
+          "value": "4,205.3",
+          "cellBoxPx": [
+            856,
+            1404,
+            928,
+            1449
+          ]
+        },
+        {
+          "header": "Estimated Carbon Reduction (tons of CO₂ equivalent/year)",
+          "value": "25,224",
+          "cellBoxPx": [
+            941,
+            1404,
+            1037,
+            1449
+          ]
+        }
+      ]
+    }
+  ]
+}

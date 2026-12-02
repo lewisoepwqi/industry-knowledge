@@ -263,8 +263,25 @@ export function isExpansion(C, Pset, closure = () => []) {
 export function checkTemplateRegistered(expression, registry) {
   if (!expression || expression.kind !== 'template') return { ok: true }
   const templates = registry?.templates ?? []
-  const found = templates.some(t => t.template_id === expression.template_id)
-  return found ? { ok: true } : { ok: false, reasonCode: 'unregistered_template' }
+  const definition = templates.find(t => t.template_id === expression.template_id &&
+    (!expression.template_version || t.version === expression.template_version))
+  if (!definition) return { ok: false, reasonCode: 'unregistered_template' }
+  if (!definition.slots) return { ok: true }
+  if (expression.template_version !== definition.version) return { ok: false, reasonCode: 'unregistered_template' }
+  const slots = expression.slots ?? {}
+  const valuesMatch = (value, spec) => {
+    if (spec.enum && !spec.enum.includes(value)) return false
+    if (spec.type === 'string') return typeof value === 'string' && value.trim().length > 0
+    if (spec.type === 'array') return Array.isArray(value) && value.length >= (spec.minItems ?? 0) &&
+      value.every(item => typeof item === 'string' && item.trim().length > 0)
+    return false
+  }
+  if (Object.keys(slots).some(name => !Object.hasOwn(definition.slots, name)) ||
+      Object.entries(definition.slots).some(([name, spec]) =>
+        (spec.required || Object.hasOwn(slots, name)) && !valuesMatch(slots[name], spec))) {
+    return { ok: false, reasonCode: 'invalid_template_slots' }
+  }
+  return { ok: true }
 }
 
 /** inference_type=induction 缺 representativeness → 拒绝。 */

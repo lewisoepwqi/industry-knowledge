@@ -1,0 +1,264 @@
+{
+  "sealedOutputSha256": "8377621cdbfaf8b9bba8aadbbfcfbcce2fe46739a624332e94b22503d0b3f4b9",
+  "goldSha256": "c62d159546423d9694220260cda85add62d627bbfa4cd43e30fa64caf3228925",
+  "candidates": 59,
+  "reviewedCandidates": 59,
+  "coverageComplete": true,
+  "scores": {
+    "fact": {
+      "correct": 59,
+      "total": 59,
+      "rate": 1
+    },
+    "identity": {
+      "correct": 59,
+      "total": 59,
+      "rate": 1
+    },
+    "relation": {
+      "correct": 59,
+      "total": 59,
+      "rate": 1
+    },
+    "evidence": {
+      "correct": 59,
+      "total": 59,
+      "rate": 1
+    },
+    "scope": {
+      "correct": 59,
+      "total": 59,
+      "rate": 1
+    }
+  },
+  "recall": {
+    "correct": 56,
+    "total": 175,
+    "rate": 0.32,
+    "lowerBound": false
+  },
+  "seriousErrors": 0,
+  "releaseSample": {
+    "evidence": 0,
+    "scope": 0,
+    "inspected": 0,
+    "seriousErrors": 0,
+    "expected": 0,
+    "complete": false
+  },
+  "byMedium": {
+    "narrative": {
+      "precision": {
+        "correct": 28,
+        "total": 28,
+        "rate": 1
+      },
+      "recall": {
+        "correct": 25,
+        "total": 108,
+        "rate": 0.23148148148148148
+      },
+      "identity": {
+        "correct": 28,
+        "total": 28,
+        "rate": 1
+      },
+      "relation": {
+        "correct": 28,
+        "total": 28,
+        "rate": 1
+      },
+      "evidence": {
+        "correct": 28,
+        "total": 28,
+        "rate": 1
+      },
+      "scope": {
+        "correct": 28,
+        "total": 28,
+        "rate": 1
+      }
+    },
+    "table": {
+      "precision": {
+        "correct": 28,
+        "total": 28,
+        "rate": 1
+      },
+      "recall": {
+        "correct": 28,
+        "total": 64,
+        "rate": 0.4375
+      },
+      "identity": {
+        "correct": 28,
+        "total": 28,
+        "rate": 1
+      },
+      "relation": {
+        "correct": 28,
+        "total": 28,
+        "rate": 1
+      },
+      "evidence": {
+        "correct": 28,
+        "total": 28,
+        "rate": 1
+      },
+      "scope": {
+        "correct": 28,
+        "total": 28,
+        "rate": 1
+      }
+    },
+    "figure": {
+      "precision": {
+        "correct": 3,
+        "total": 3,
+        "rate": 1
+      },
+      "recall": {
+        "correct": 3,
+        "total": 3,
+        "rate": 1
+      },
+      "identity": {
+        "correct": 3,
+        "total": 3,
+        "rate": 1
+      },
+      "relation": {
+        "correct": 3,
+        "total": 3,
+        "rate": 1
+      },
+      "evidence": {
+        "correct": 3,
+        "total": 3,
+        "rate": 1
+      },
+      "scope": {
+        "correct": 3,
+        "total": 3,
+        "rate": 1
+      }
+    }
+  },
+  "candidateThresholdsMet": false,
+  "measuredThresholdsMet": false,
+  "developmentOnly": true,
+  "previousMatchCount": 61,
+  "gained": [
+    [
+      "unisem.pdf",
+      "a:66:A10"
+    ],
+    [
+      "jcet.pdf",
+      "b:55:A08"
+    ],
+    [
+      "globetronics.pdf",
+      "a:23:A20"
+    ],
+    [
+      "globetronics.pdf",
+      "a:23:A19"
+    ],
+    [
+      "globetronics.pdf",
+      "a:23:A18"
+    ]
+  ],
+  "lost": [
+    [
+      "utac.pdf",
+      "a:29:A12"
+    ],
+    [
+      "utac.pdf",
+      "a:29:A14"
+    ],
+    [
+      "utac.pdf",
+      "a:29:A16"
+    ],
+    [
+      "utac.pdf",
+      "a:29:A18"
+    ],
+    [
+      "utac.pdf",
+      "a:29:A20"
+    ],
+    [
+      "utac.pdf",
+      "a:29:A22"
+    ],
+    [
+      "utac.pdf",
+      "a:29:A24"
+    ],
+    [
+      "utac.pdf",
+      "a:29:A26"
+    ],
+    [
+      "utac.pdf",
+      "a:29:A28"
+    ],
+    [
+      "utac.pdf",
+      "a:29:A30"
+    ]
+  ],
+  "previous": {
+    "elapsedMs": 445007,
+    "modelCallsInLedger": 23,
+    "knownTokens": 305142,
+    "unknownCalls": 4
+  },
+  "current": {
+    "elapsedMs": 1062857,
+    "modelCallsInLedger": 101,
+    "knownTokens": 708745,
+    "unknownCalls": 9
+  },
+  "pageErrors": [
+    {
+      "file": "unisem.pdf",
+      "page": 152,
+      "error": "DEADLINE_EXCEEDED"
+    },
+    {
+      "file": "unisem.pdf",
+      "page": 66,
+      "error": "DEADLINE_EXCEEDED"
+    },
+    {
+      "file": "utac.pdf",
+      "page": 29,
+      "error": "DEADLINE_EXCEEDED"
+    },
+    {
+      "file": "globetronics.pdf",
+      "page": 23,
+      "error": "DEADLINE_EXCEEDED"
+    },
+    {
+      "file": "globetronics.pdf",
+      "page": 96,
+      "error": "DEADLINE_EXCEEDED"
+    },
+    {
+      "file": "hana.pdf",
+      "page": 172,
+      "error": "DEADLINE_EXCEEDED"
+    },
+    {
+      "file": "jcet.pdf",
+      "page": 43,
+      "error": "DEADLINE_EXCEEDED"
+    }
+  ]
+}

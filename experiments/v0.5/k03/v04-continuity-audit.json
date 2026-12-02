@@ -1,0 +1,23 @@
+{
+  "workspaceId": "workspace:reference-v04",
+  "baseline": "release:genesis",
+  "finalRelease": "release:workspacereferencev04.r3",
+  "rounds": [
+    {
+      "runId": "run:reference-v04",
+      "basis": "release:genesis",
+      "produced": "release:workspacereferencev04.r2",
+      "knownTokenTotal": 10443,
+      "unknownTokenDispatches": 0,
+      "gaps": 2
+    },
+    {
+      "runId": "run:m3.t2.context.hybrid",
+      "basis": "release:workspacereferencev04.r2",
+      "produced": "release:workspacereferencev04.r3",
+      "knownTokenTotal": 13739,
+      "unknownTokenDispatches": 0,
+      "gaps": 1
+    }
+  ]
+}

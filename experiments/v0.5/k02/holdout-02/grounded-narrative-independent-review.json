@@ -1,0 +1,156 @@
+{
+  "reviewKind": "independent_development_page_narrative_review",
+  "blindAcceptance": false,
+  "inputSha256": {
+    "compiled.json": "8689d831a47b15aa69686bb8c71123048977ef75555875580e8822f277de749c",
+    "gold-candidate.json": "c62d159546423d9694220260cda85add62d627bbfa4cd43e30fa64caf3228925",
+    "jcet.pdf": "05a5efce897dcf9fe71bc5463cd2bb527370760be09ea662af8574130b125be0",
+    "globetronics.pdf": "7498b84d51f5666ad64d4d90dd9d7b7e51797901a6ff2d50164c2ad487ed69a9"
+  },
+  "candidates": 6,
+  "actualCorrectCompleteFacts": 3,
+  "supportedCoreFragments": 6,
+  "uniqueAccurateNewOldLabelMatches": 1,
+  "correctDuplicatesInSameRun": 1,
+  "correctOutsideOldGold": 1,
+  "incompleteCandidates": 3,
+  "seriousErrors": 0,
+  "timeExpansions": 0,
+  "sourcePagesReopened": 2,
+  "note": "严格口径要求候选自身包含原文关键限定及可识别的主客体。可从整页事后补齐的信息不计作候选已提取。以原件页面视觉检查消除跨栏干扰，quoteInFlatLayoutStream 另外记录扁平文本是否连续匹配。只涉及两页已见开发样本。",
+  "entries": [
+    {
+      "file": "globetronics.pdf",
+      "physicalPage": 23,
+      "id": "claim:factory.bf549eeb2e2932f87b3654b90af00f70d89d49e1e86748854db93333a831a9c6",
+      "statement": "GTB developing proprietary packaging\ntechnology",
+      "correct": false,
+      "sourceSupportsCore": true,
+      "visualSourceReopen": true,
+      "quoteInFlatLayoutStream": true,
+      "boxCentipoints": [
+        73429,
+        16669,
+        92729,
+        20509
+      ],
+      "timeExpanded": false,
+      "seriousError": false,
+      "verdict": "incomplete_qualification",
+      "goldRelated": "a:23:A12",
+      "matchedGoldRef": null,
+      "reason": "原文措辞是 focuses on developing，说明开发专有封装技术是创新重点。候选切掉 focuses on 并把 developing 单列为实际行动，不能按原样计入重点标签。未主张完成、投产或特定发生日。"
+    },
+    {
+      "file": "jcet.pdf",
+      "physicalPage": 55,
+      "id": "claim:factory.0397ea30784688d9b9e2567b996a6a901f5326742fb9354672cc6d43328793b0",
+      "statement": "The Patent Department aligns R&D efforts",
+      "correct": false,
+      "sourceSupportsCore": true,
+      "visualSourceReopen": true,
+      "quoteInFlatLayoutStream": true,
+      "boxCentipoints": [
+        7087,
+        10259,
+        52459,
+        22120
+      ],
+      "timeExpanded": false,
+      "seriousError": false,
+      "verdict": "incomplete_atomic_relation",
+      "goldRelated": "b:55:A08",
+      "matchedGoldRef": null,
+      "reason": "部门正确。原文说明基于监测分析，与市场趋势对齐，并考虑多个应用领域的先进封装测试需求。候选仅写 aligns R&D efforts，缺少对齐对象，不能独立表达标签所述关系。"
+    },
+    {
+      "file": "jcet.pdf",
+      "physicalPage": 55,
+      "id": "claim:factory.224a32a9b47da8bf90258c4f4dfed9fa0058760ac1daf05b12ccbb9dc8ca0dc9",
+      "statement": "JCET has built a comprehensive R&D structure comprising one national engineering laboratory for high-density\nintegrated circuit packaging technology",
+      "correct": true,
+      "sourceSupportsCore": true,
+      "visualSourceReopen": true,
+      "quoteInFlatLayoutStream": true,
+      "boxCentipoints": [
+        7087,
+        33846,
+        52451,
+        41207
+      ],
+      "timeExpanded": false,
+      "seriousError": false,
+      "verdict": "correct_duplicate_core",
+      "goldRelated": "a:55:A14",
+      "matchedGoldRef": null,
+      "duplicateCandidateId": "claim:factory.0c1337c35a76318ad677286ad900543bb4448a8fa8bd7ec07fb9d4839535ab20",
+      "reason": "原文支持 JCET 建成研发体系并包含该国家工程实验室。同次运行的组织单元候选已表达该实验室隶属研发结构的核心事实。此外，旧标签还含中国首个的限定，本候选未保留，因此不计完整或新增命中。"
+    },
+    {
+      "file": "jcet.pdf",
+      "physicalPage": 55,
+      "id": "claim:factory.857c84de78a07c95de47c8493c9c7850879b8583da58ba9f3ac9cbf510822381",
+      "statement": "The National Engineering Laboratory provides core and enabling technological support for the industrialization\nof advanced electronic packaging technologies, including high-density\nintegrated circuit packaging",
+      "correct": true,
+      "sourceSupportsCore": true,
+      "visualSourceReopen": true,
+      "quoteInFlatLayoutStream": false,
+      "boxCentipoints": [
+        25949,
+        51194,
+        51432,
+        59052
+      ],
+      "timeExpanded": false,
+      "seriousError": false,
+      "verdict": "correct_unique_new_match",
+      "goldRelated": "b:55:A20",
+      "matchedGoldRef": "b:55:A20",
+      "reason": "国家工程实验室在原表被明确指认为先进电子封装技术产业化的支持主体。候选保留了高密度集成电路封装这一原文示例。既有其他候选并未表达该职能。"
+    },
+    {
+      "file": "jcet.pdf",
+      "physicalPage": 55,
+      "id": "claim:factory.818506d26c90781e6477216985f82cfdceac12c86552f8a8ef625c3f43e07cc1",
+      "statement": "The National Engineering Laboratory plays a leading role in driving\nbreakthroughs in several core packaging technologies and critical\nprocesses",
+      "correct": true,
+      "sourceSupportsCore": true,
+      "visualSourceReopen": true,
+      "quoteInFlatLayoutStream": false,
+      "boxCentipoints": [
+        25949,
+        51194,
+        51432,
+        59052
+      ],
+      "timeExpanded": false,
+      "seriousError": false,
+      "verdict": "correct_outside_old_gold",
+      "goldRelated": null,
+      "matchedGoldRef": null,
+      "reason": "同一表行前句的 National Engineering Laboratory 是 The platform 的可确定指代，领先作用的措辞可从原文复核。与提供产业化技术支持的旧标签不同。该技术突破作用未列入本页旧标签。"
+    },
+    {
+      "file": "jcet.pdf",
+      "physicalPage": 55,
+      "id": "claim:factory.d14ee4a9318a134030009e283fd319cc4491fc20c74af8e7767f65a402b6cf0e",
+      "statement": "JCET Led this engineering R&D platform for integrated circuit\npackaging and testing",
+      "correct": false,
+      "sourceSupportsCore": true,
+      "visualSourceReopen": true,
+      "quoteInFlatLayoutStream": false,
+      "boxCentipoints": [
+        15179,
+        64122,
+        51434,
+        71130
+      ],
+      "timeExpanded": false,
+      "seriousError": false,
+      "verdict": "incomplete_unresolved_referent",
+      "goldRelated": "a:55:A23",
+      "matchedGoldRef": null,
+      "reason": "页面视觉检查确认，右栏 Led by JCET 与同一行左栏的江苏省集成电路封测工程技术研究中心对应。候选主体 JCET 正确，但客体为 this engineering R&D platform，需要靠外部整行读取才能确定其正式身份。候选引文取自右侧，并混入中间审批列，未在候选本身明确绑定命名对象。"
+    }
+  ]
+}

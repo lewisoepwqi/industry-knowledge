@@ -1,0 +1,243 @@
+{
+  "developmentOnly": true,
+  "file": "unisem.pdf",
+  "page": 66,
+  "rawHash": "sha256:c35acb05fd2787f107e57d5a8614db2579944ce2227987208eb70558bbfa0516",
+  "model": {
+    "provider": "ali-bailian",
+    "model": "deepseek-v4.1-flash-1017"
+  },
+  "sourceVersion": {
+    "sourceSha256": "991a373f024239ee767aa43d64cfbdf367bbb1efb269a2e3bbb0c8487f0c8418",
+    "scopeSha256": "df00d5dd38baad926de96b9a6e9c8b54aed7d7109b4d968624cd9ec6e4c27695",
+    "parserVersion": "pdftotext version 24.02.0"
+  },
+  "inputsManifestSha256": "63f7f55bbbf313cb69731db223baba2379e25d6c663651cbfc95eb8cc7b2a22b",
+  "compiledOutputSha256": "362898609274bef51dbb0fca5c6eb1f3d6f3b5228065b1d7e03e3a669ac9a24a",
+  "originalFullPageLive": {
+    "elapsedMs": 100041,
+    "error": {
+      "code": "DEADLINE_EXCEEDED",
+      "message": "调用超时"
+    },
+    "candidates": 0
+  },
+  "segmentedLive": {
+    "elapsedMs": 232965,
+    "sections": {
+      "total": 3,
+      "attempted": 3,
+      "failures": [
+        {
+          "section": 3,
+          "evidenceId": "ev:k02.blind.1",
+          "code": "DEADLINE_EXCEEDED"
+        }
+      ]
+    },
+    "candidates": 0,
+    "drafts": 1,
+    "accountedCalls": 3
+  },
+  "fixedProposalReplay": {
+    "networkCalls": 0,
+    "draftProposals": 9,
+    "before": 1,
+    "after": 9,
+    "reopened": 9,
+    "candidatesProduced": 0,
+    "draftAnchors": [
+      {
+        "id": "draft:factory.54745a5f72556c9ac997e66d0e3e8bc9242469292b78215123f85a3034b72821",
+        "anchors": [
+          {
+            "locator": {
+              "kind": "pdf",
+              "page": 66
+            },
+            "quote": "Supported by continuing process\nqualifications, we are executing a gradual production shift from the Simpang Pulai Plant to the\nmore efficient Gopeng facility.",
+            "quoteHash": "sha256:544f8969cfe9312d76f28b2018bb4668b3ce8f7b3fd314baf63ba37830005e3e",
+            "boxCentipoints": [
+              4530,
+              37535,
+              37982,
+              42666
+            ],
+            "textHash": "sha256:3da9478ad52651bd17eeda39f9922a7482c7111a0e5343a319216c0dae42ec67"
+          }
+        ],
+        "publishable": false,
+        "reviewStatus": "pending"
+      },
+      {
+        "id": "draft:factory.815ba8ea910a16d1d14a6f4a1c8e99d4a60de693c5e8d8cfc58a3429104489d1",
+        "anchors": [
+          {
+            "locator": {
+              "kind": "pdf",
+              "page": 66
+            },
+            "quote": "The Gopeng Plant achieved a symbolic milestone this year by initiating its revenue\ncontribution to the Group.",
+            "quoteHash": "sha256:a23724f85d6afdeab3b6f5260f3ee8e5d1564bab09b41704f6059242e0413bcc",
+            "boxCentipoints": [
+              4530,
+              37535,
+              37982,
+              42666
+            ],
+            "textHash": "sha256:3da9478ad52651bd17eeda39f9922a7482c7111a0e5343a319216c0dae42ec67"
+          }
+        ],
+        "publishable": false,
+        "reviewStatus": "pending"
+      },
+      {
+        "id": "draft:factory.50696047e1e50fafd28f8b865eee6b00ff45bd45edadfabe0105c8f627dfdbc6",
+        "anchors": [
+          {
+            "locator": {
+              "kind": "pdf",
+              "page": 66
+            },
+            "quote": "On the other hand, Unisem Chengdu reported a notable increase in revenue and delivered\na strong profit contribution to the Group, supported by the additional capacity from its\nPhase 3 expansion.",
+            "quoteHash": "sha256:6370912de417efff36698127c1458f0bcf8f254b9d46a647a72424f527ff5ce6",
+            "boxCentipoints": [
+              4530,
+              43833,
+              37982,
+              46865
+            ],
+            "textHash": "sha256:64da35d013ef19220a5e0cc630a8b27c0bf1dadf93fff592f6d18f9812612c27"
+          }
+        ],
+        "publishable": false,
+        "reviewStatus": "pending"
+      },
+      {
+        "id": "draft:factory.4b5a554f860a77277dcb80a11670e267a152ed7e71183fb2f92117b7bfdfa909",
+        "anchors": [
+          {
+            "locator": {
+              "kind": "pdf",
+              "page": 66
+            },
+            "quote": "We continue to focus on driving utilisation at Chengdu Phase 3 Building and the Gopeng Plant,\nincreasing process qualification and our order books.",
+            "quoteHash": "sha256:301de21e7a4a84dc85e15a26f8826c1756b3ddf3e4281ccf1e01a84042024cb2"
+          }
+        ],
+        "publishable": false,
+        "reviewStatus": "pending"
+      },
+      {
+        "id": "draft:factory.d64ca7d2f1d08715a7c4dff779b1653fcd32115533f54697bd4525ef9f853fea",
+        "anchors": [
+          {
+            "locator": {
+              "kind": "pdf",
+              "page": 66
+            },
+            "quote": "Meanwhile, the Group’s overall profit margin is expected to continue to be suboptimal until\neconomies of scale is achieved.",
+            "quoteHash": "sha256:d923f9a3e2121c714c6f79fdd592d641aed35602ec7c8ab5afc211fdddaf28a3",
+            "boxCentipoints": [
+              4534,
+              25988,
+              37984,
+              31119
+            ],
+            "textHash": "sha256:3d45da0571f8e1fa62458944df31fc746ea423220a948a5a51f5faefb172dc6e"
+          }
+        ],
+        "publishable": false,
+        "reviewStatus": "pending"
+      },
+      {
+        "id": "draft:factory.10ba9d034ad110537c37b8359745cc480547ef34cd36f03645b097293575145c",
+        "anchors": [
+          {
+            "locator": {
+              "kind": "pdf",
+              "page": 66
+            },
+            "quote": "At the desired levels of utilisation of\nboth facilities, the Group will be able to achieve greater operational and resource efficiency.",
+            "quoteHash": "sha256:8f89454be9366558816c0227a8e0de61ec18d31777708922eb9b46d877e195e0",
+            "boxCentipoints": [
+              4534,
+              25988,
+              37984,
+              31119
+            ],
+            "textHash": "sha256:3d45da0571f8e1fa62458944df31fc746ea423220a948a5a51f5faefb172dc6e"
+          }
+        ],
+        "publishable": false,
+        "reviewStatus": "pending"
+      },
+      {
+        "id": "draft:factory.cd42ebe9ef9ed5e50a5af8a8a4dfa98942fd31e8a22b2f898b0fa08fc24d9e5c",
+        "anchors": [
+          {
+            "locator": {
+              "kind": "pdf",
+              "page": 66
+            },
+            "quote": "Gopeng Plant and Chengdu Phase 3 Building are equipped with advanced automation tehcnologies and designed with efficient process layout considerations.",
+            "quoteHash": "sha256:a3e3e6eef346dddb992b594160637af0935d621876c534cc5704cf8f1963505e",
+            "boxCentipoints": [
+              4532,
+              53281,
+              37981,
+              57363
+            ],
+            "textHash": "sha256:9561ef2bd1dcf6f7b40417d338ac8bf7297b8c6276ac1aadea9ee5c0aa7516e6"
+          }
+        ],
+        "publishable": false,
+        "reviewStatus": "pending"
+      },
+      {
+        "id": "draft:factory.92b76f8010a06d989c40807006e066fa325a7a29d687bbad4ea99bbebb20ab1c",
+        "anchors": [
+          {
+            "locator": {
+              "kind": "pdf",
+              "page": 66
+            },
+            "quote": "Gopeng Plant and Chengdu Phase 3 Building are equipped with advanced automation tehcnologies and designed with efficient process layout considerations.",
+            "quoteHash": "sha256:a3e3e6eef346dddb992b594160637af0935d621876c534cc5704cf8f1963505e",
+            "boxCentipoints": [
+              4532,
+              53281,
+              37981,
+              57363
+            ],
+            "textHash": "sha256:9561ef2bd1dcf6f7b40417d338ac8bf7297b8c6276ac1aadea9ee5c0aa7516e6"
+          }
+        ],
+        "publishable": false,
+        "reviewStatus": "pending"
+      },
+      {
+        "id": "draft:factory.b16c369c861f1c1e26f5c3338d9501a6e949823199ae3260923860acb4ecd7d3",
+        "anchors": [
+          {
+            "locator": {
+              "kind": "pdf",
+              "page": 66
+            },
+            "quote": "They are expected to enhance the Group’s overall operational efficiency and quality as utilisation is driven to a desired level.",
+            "quoteHash": "sha256:13b4717974ce26d7a167ae720fade3147912d9a852174c11480909b4047cb4a0",
+            "boxCentipoints": [
+              4532,
+              53281,
+              37981,
+              57363
+            ],
+            "textHash": "sha256:9561ef2bd1dcf6f7b40417d338ac8bf7297b8c6276ac1aadea9ee5c0aa7516e6"
+          }
+        ],
+        "publishable": false,
+        "reviewStatus": "pending"
+      }
+    ]
+  }
+}

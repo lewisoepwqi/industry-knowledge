@@ -1,0 +1,420 @@
+{
+  "mode": "counterfactual: only two post-extraction business-scope admission checks bypassed",
+  "sealedSha256": "6b8f47a1faff711b1a9281ff78991ba216202a04349159033957c2ebaaa33873",
+  "networkCalls": 0,
+  "checkedPages": 21,
+  "unchangedBaselineTotal": 12,
+  "counterfactualTotal": 67,
+  "freshInputCandidateTotal": 12,
+  "fixedProposalOutputsChangedOnRefreshedInput": [],
+  "newCandidates": 55,
+  "looseRecallUpperBound": {
+    "n": 67,
+    "denominator": 175
+  },
+  "upperBoundWithinDocument": {
+    "n": 59,
+    "denominator": 175
+  },
+  "countsByDoc": {
+    "unisem.pdf": {
+      "labels": 40,
+      "before": 1,
+      "after": 15
+    },
+    "utac.pdf": {
+      "labels": 47,
+      "before": 0,
+      "after": 24
+    },
+    "inari.pdf": {
+      "labels": 0,
+      "before": 0,
+      "after": 3
+    },
+    "globetronics.pdf": {
+      "labels": 20,
+      "before": 0,
+      "after": 5
+    },
+    "hana.pdf": {
+      "labels": 5,
+      "before": 2,
+      "after": 6
+    },
+    "shinko.pdf": {
+      "labels": 1,
+      "before": 0,
+      "after": 0
+    },
+    "jcet.pdf": {
+      "labels": 62,
+      "before": 6,
+      "after": 10
+    },
+    "tonghsing.pdf": {
+      "labels": 0,
+      "before": 3,
+      "after": 4
+    }
+  },
+  "rows": [
+    {
+      "key": "unisem.pdf:152",
+      "target": 14,
+      "before": 0,
+      "refreshedInputCount": 0,
+      "refreshedInputChanges": false,
+      "after": 9,
+      "newCandidates": 9,
+      "remainingReasons": {},
+      "rawModel": {
+        "facts": 1,
+        "statistics": 8,
+        "technical": 0
+      }
+    },
+    {
+      "key": "unisem.pdf:66",
+      "target": 26,
+      "before": 1,
+      "refreshedInputCount": 1,
+      "refreshedInputChanges": false,
+      "after": 6,
+      "newCandidates": 5,
+      "remainingReasons": {
+        "统计值缺少单位、时点或原文数值依据": 16,
+        "技术披露缺少原文动作、实体、范围或模态依据": 2
+      },
+      "rawModel": {
+        "facts": 3,
+        "statistics": 19,
+        "technical": 2
+      }
+    },
+    {
+      "key": "unisem.pdf:223",
+      "target": 0,
+      "missingTrace": "DEADLINE_EXCEEDED"
+    },
+    {
+      "key": "utac.pdf:70",
+      "target": 9,
+      "before": 0,
+      "refreshedInputCount": 0,
+      "refreshedInputChanges": false,
+      "after": 2,
+      "newCandidates": 2,
+      "remainingReasons": {
+        "缺少企业行业归类的明确原句": 2,
+        "统计值缺少单位、时点或原文数值依据": 7,
+        "缺少分部名称与数值同一表行的依据": 5,
+        "技术披露缺少原文动作、实体、范围或模态依据": 3
+      },
+      "rawModel": {
+        "facts": 4,
+        "statistics": 12,
+        "technical": 3
+      }
+    },
+    {
+      "key": "utac.pdf:29",
+      "target": 30,
+      "before": 0,
+      "refreshedInputCount": 0,
+      "refreshedInputChanges": false,
+      "after": 22,
+      "newCandidates": 22,
+      "remainingReasons": {
+        "统计值缺少单位、时点或原文数值依据": 3
+      },
+      "rawModel": {
+        "facts": 1,
+        "statistics": 24,
+        "technical": 0
+      }
+    },
+    {
+      "key": "utac.pdf:40",
+      "target": 8,
+      "before": 0,
+      "refreshedInputCount": 0,
+      "refreshedInputChanges": false,
+      "after": 0,
+      "newCandidates": 0,
+      "remainingReasons": {},
+      "rawModel": {
+        "facts": 0,
+        "statistics": 0,
+        "technical": 0
+      }
+    },
+    {
+      "key": "inari.pdf:231",
+      "target": 0,
+      "before": 0,
+      "refreshedInputCount": 0,
+      "refreshedInputChanges": false,
+      "after": 1,
+      "newCandidates": 1,
+      "remainingReasons": {
+        "缺少分部名称与数值同一表行的依据": 2
+      },
+      "rawModel": {
+        "facts": 1,
+        "statistics": 2,
+        "technical": 0
+      }
+    },
+    {
+      "key": "inari.pdf:286",
+      "target": 0,
+      "before": 0,
+      "refreshedInputCount": 0,
+      "refreshedInputChanges": false,
+      "after": 0,
+      "newCandidates": 0,
+      "remainingReasons": {},
+      "rawModel": {
+        "facts": 0,
+        "statistics": 0,
+        "technical": 0
+      }
+    },
+    {
+      "key": "inari.pdf:180",
+      "target": 0,
+      "before": 0,
+      "refreshedInputCount": 0,
+      "refreshedInputChanges": false,
+      "after": 2,
+      "newCandidates": 2,
+      "remainingReasons": {
+        "缺少分部名称与数值同一表行的依据": 2,
+        "技术披露缺少原文动作、实体、范围或模态依据": 1
+      },
+      "rawModel": {
+        "facts": 2,
+        "statistics": 2,
+        "technical": 1
+      }
+    },
+    {
+      "key": "globetronics.pdf:23",
+      "target": 20,
+      "before": 0,
+      "refreshedInputCount": 0,
+      "refreshedInputChanges": false,
+      "after": 1,
+      "newCandidates": 1,
+      "remainingReasons": {
+        "缺少企业行业归类的明确原句": 2,
+        "统计值缺少单位、时点或原文数值依据": 3,
+        "技术披露缺少原文动作、实体、范围或模态依据": 4
+      },
+      "rawModel": {
+        "facts": 3,
+        "statistics": 3,
+        "technical": 4
+      }
+    },
+    {
+      "key": "globetronics.pdf:73",
+      "target": 0,
+      "before": 0,
+      "refreshedInputCount": 0,
+      "refreshedInputChanges": false,
+      "after": 0,
+      "newCandidates": 0,
+      "remainingReasons": {},
+      "rawModel": {
+        "facts": 0,
+        "statistics": 0,
+        "technical": 0
+      }
+    },
+    {
+      "key": "globetronics.pdf:96",
+      "target": 0,
+      "before": 0,
+      "refreshedInputCount": 0,
+      "refreshedInputChanges": false,
+      "after": 4,
+      "newCandidates": 4,
+      "remainingReasons": {
+        "缺少企业行业归类的明确原句": 1,
+        "统计值缺少单位、时点或原文数值依据": 3
+      },
+      "rawModel": {
+        "facts": 5,
+        "statistics": 3,
+        "technical": 0
+      }
+    },
+    {
+      "key": "hana.pdf:71",
+      "target": 1,
+      "before": 0,
+      "refreshedInputCount": 0,
+      "refreshedInputChanges": false,
+      "after": 4,
+      "newCandidates": 4,
+      "remainingReasons": {
+        "缺少企业行业归类的明确原句": 1,
+        "缺少分部名称与数值同一表行的依据": 1,
+        "技术披露缺少原文动作、实体、范围或模态依据": 2
+      },
+      "rawModel": {
+        "facts": 5,
+        "statistics": 1,
+        "technical": 2
+      }
+    },
+    {
+      "key": "hana.pdf:238",
+      "target": 4,
+      "before": 2,
+      "refreshedInputCount": 2,
+      "refreshedInputChanges": false,
+      "after": 2,
+      "newCandidates": 0,
+      "remainingReasons": {},
+      "rawModel": {
+        "facts": 2,
+        "statistics": 0,
+        "technical": 0
+      }
+    },
+    {
+      "key": "hana.pdf:172",
+      "target": 0,
+      "before": 0,
+      "refreshedInputCount": 0,
+      "refreshedInputChanges": false,
+      "after": 0,
+      "newCandidates": 0,
+      "remainingReasons": {},
+      "rawModel": {
+        "facts": 0,
+        "statistics": 0,
+        "technical": 0
+      }
+    },
+    {
+      "key": "shinko.pdf:92",
+      "target": 0,
+      "before": 0,
+      "refreshedInputCount": 0,
+      "refreshedInputChanges": false,
+      "after": 0,
+      "newCandidates": 0,
+      "remainingReasons": {},
+      "rawModel": {
+        "facts": 0,
+        "statistics": 0,
+        "technical": 0
+      }
+    },
+    {
+      "key": "shinko.pdf:20",
+      "target": 1,
+      "before": 0,
+      "refreshedInputCount": 0,
+      "refreshedInputChanges": false,
+      "after": 0,
+      "newCandidates": 0,
+      "remainingReasons": {},
+      "rawModel": {
+        "facts": 0,
+        "statistics": 0,
+        "technical": 0
+      }
+    },
+    {
+      "key": "shinko.pdf:99",
+      "target": 0,
+      "before": 0,
+      "refreshedInputCount": 0,
+      "refreshedInputChanges": false,
+      "after": 0,
+      "newCandidates": 0,
+      "remainingReasons": {},
+      "rawModel": {
+        "facts": 0,
+        "statistics": 0,
+        "technical": 0
+      }
+    },
+    {
+      "key": "jcet.pdf:7",
+      "target": 9,
+      "before": 2,
+      "refreshedInputCount": 2,
+      "refreshedInputChanges": false,
+      "after": 2,
+      "newCandidates": 0,
+      "remainingReasons": {
+        "统计值缺少单位、时点或原文数值依据": 1,
+        "技术披露缺少原文动作、实体、范围或模态依据": 2
+      },
+      "rawModel": {
+        "facts": 2,
+        "statistics": 1,
+        "technical": 2
+      }
+    },
+    {
+      "key": "jcet.pdf:55",
+      "target": 21,
+      "before": 4,
+      "refreshedInputCount": 4,
+      "refreshedInputChanges": false,
+      "after": 8,
+      "newCandidates": 4,
+      "remainingReasons": {
+        "统计值缺少单位、时点或原文数值依据": 3
+      },
+      "rawModel": {
+        "facts": 8,
+        "statistics": 3,
+        "technical": 0
+      }
+    },
+    {
+      "key": "jcet.pdf:43",
+      "target": 32,
+      "before": 0,
+      "refreshedInputCount": 0,
+      "refreshedInputChanges": false,
+      "after": 0,
+      "newCandidates": 0,
+      "remainingReasons": {
+        "统计值缺少单位、时点或原文数值依据": 9,
+        "缺少分部名称与数值同一表行的依据": 3
+      },
+      "rawModel": {
+        "facts": 0,
+        "statistics": 12,
+        "technical": 0
+      }
+    },
+    {
+      "key": "tonghsing.pdf:115",
+      "target": 0,
+      "before": 3,
+      "refreshedInputCount": 3,
+      "refreshedInputChanges": false,
+      "after": 4,
+      "newCandidates": 1,
+      "remainingReasons": {
+        "缺少企业行业归类的明确原句": 2,
+        "统计值缺少单位、时点或原文数值依据": 15
+      },
+      "rawModel": {
+        "facts": 5,
+        "statistics": 16,
+        "technical": 0
+      }
+    }
+  ]
+}

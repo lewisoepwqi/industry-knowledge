@@ -1,0 +1,149 @@
+{
+  "sealedOutputSha256": "6b8f47a1faff711b1a9281ff78991ba216202a04349159033957c2ebaaa33873",
+  "goldSha256": "c62d159546423d9694220260cda85add62d627bbfa4cd43e30fa64caf3228925",
+  "candidates": 12,
+  "reviewedCandidates": 12,
+  "coverageComplete": true,
+  "scores": {
+    "fact": {
+      "correct": 8,
+      "total": 12,
+      "rate": 0.6666666666666666
+    },
+    "identity": {
+      "correct": 8,
+      "total": 12,
+      "rate": 0.6666666666666666
+    },
+    "relation": {
+      "correct": 8,
+      "total": 12,
+      "rate": 0.6666666666666666
+    },
+    "evidence": {
+      "correct": 7,
+      "total": 12,
+      "rate": 0.5833333333333334
+    },
+    "scope": {
+      "correct": 8,
+      "total": 12,
+      "rate": 0.6666666666666666
+    }
+  },
+  "recall": {
+    "correct": 1,
+    "total": 175,
+    "rate": 0.005714285714285714,
+    "lowerBound": false
+  },
+  "seriousErrors": 4,
+  "releaseSample": {
+    "evidence": 0,
+    "scope": 0,
+    "inspected": 0,
+    "seriousErrors": 0,
+    "expected": 0,
+    "complete": false
+  },
+  "byMedium": {
+    "narrative": {
+      "precision": {
+        "correct": 7,
+        "total": 10,
+        "rate": 0.7
+      },
+      "recall": {
+        "correct": 1,
+        "total": 108,
+        "rate": 0.009259259259259259
+      },
+      "identity": {
+        "correct": 8,
+        "total": 10,
+        "rate": 0.8
+      },
+      "relation": {
+        "correct": 7,
+        "total": 10,
+        "rate": 0.7
+      },
+      "evidence": {
+        "correct": 7,
+        "total": 10,
+        "rate": 0.7
+      },
+      "scope": {
+        "correct": 8,
+        "total": 10,
+        "rate": 0.8
+      }
+    },
+    "table": {
+      "precision": {
+        "correct": 1,
+        "total": 2,
+        "rate": 0.5
+      },
+      "recall": {
+        "correct": 0,
+        "total": 64,
+        "rate": 0
+      },
+      "identity": {
+        "correct": 0,
+        "total": 2,
+        "rate": 0
+      },
+      "relation": {
+        "correct": 1,
+        "total": 2,
+        "rate": 0.5
+      },
+      "evidence": {
+        "correct": 0,
+        "total": 2,
+        "rate": 0
+      },
+      "scope": {
+        "correct": 0,
+        "total": 2,
+        "rate": 0
+      }
+    },
+    "figure": {
+      "precision": {
+        "correct": 0,
+        "total": 0,
+        "rate": null
+      },
+      "recall": {
+        "correct": 0,
+        "total": 3,
+        "rate": 0
+      },
+      "identity": {
+        "correct": 0,
+        "total": 0,
+        "rate": null
+      },
+      "relation": {
+        "correct": 0,
+        "total": 0,
+        "rate": null
+      },
+      "evidence": {
+        "correct": 0,
+        "total": 0,
+        "rate": null
+      },
+      "scope": {
+        "correct": 0,
+        "total": 0,
+        "rate": null
+      }
+    }
+  },
+  "candidateThresholdsMet": false,
+  "measuredThresholdsMet": false
+}
