@@ -1,0 +1,414 @@
+{
+  "releaseId": "release:workspacek01.r2",
+  "workspaceId": "workspace:k01",
+  "runId": "run:k01",
+  "commitSha": "1d8901232398097be662cfeab61cf1bfa3401e16",
+  "idempotencyKey": "idem:k01-formal-v05-r1",
+  "byteEqualExport": true,
+  "exportRightsNote": "Public discovery snapshots were ingested with use_scope=local_copy; exportKnowledgePack fail-closed on operation=export (0 exported claims), while all 28 published claims are 100% queryAccessible inside the workspace and 100% physically reopened.",
+  "publishedClaimsCount": 28,
+  "publishedEntitiesCount": 3,
+  "skippedCount": 23,
+  "queryAccessibleCount": 28,
+  "physicalReopenedCount": 28,
+  "compileUsage": {
+    "elapsedMs": 771029,
+    "compileCalls": 31,
+    "totalTokens": 275279
+  },
+  "slotsCount": 9,
+  "publishedClaims": [
+    {
+      "claimId": "claim:factory.12ec8b6bae4dd34c6acf6350fd1a272209b18e8f9d7b3c1e6f8f55539211c4f7",
+      "enterprise": "佛山市国星光电股份有限公司",
+      "reportedTime": "2025 年 1-9 月",
+      "statement": "佛山市国星光电股份有限公司 有所提升 集成电路封测业务毛利率 (主要系经过此前的低迷与调整)",
+      "evidenceId": "ev:draft:fe8b835dc8fed275706e83b413f08fe9ee375abc3076750162e8b4a5c68f7127",
+      "queryAccessible": true,
+      "physicalReopened": true
+    },
+    {
+      "claimId": "claim:factory.e1c7be0624b0702fe53ae9a5174c1a5cfd8fbd22b7e7c7e2a980ffbdb95a5f48",
+      "enterprise": "通富微电子股份有限公司",
+      "reportedTime": "2025 年末",
+      "statement": "通富微电子股份有限公司 建设完毕 前次相关募投项目",
+      "evidenceId": "ev:draft:abba950711527de435a586cb28eeaf0c5c934f0eab507f74294e329b3da1830a",
+      "queryAccessible": true,
+      "physicalReopened": true
+    },
+    {
+      "claimId": "claim:factory.f7f6c4f8b5be430f8d4a2c7239bf73719cd70d3bbc63e434ca1b34d63a8777ce",
+      "enterprise": "佛山市国星光电股份有限公司",
+      "reportedTime": "2024年度",
+      "statement": "华天科技 2024年度 毛利率 12.29% %",
+      "evidenceId": "ev:draft:fe8b835dc8fed275706e83b413f08fe9ee375abc3076750162e8b4a5c68f7127",
+      "queryAccessible": true,
+      "physicalReopened": true
+    },
+    {
+      "claimId": "claim:factory.6f0ac52d372637d596078633fe795366df40b19843c2a3303144d8637381c581",
+      "enterprise": "佛山市国星光电股份有限公司",
+      "reportedTime": "2023年度",
+      "statement": "华天科技 2023年度 毛利率 9. 16% %",
+      "evidenceId": "ev:draft:fe8b835dc8fed275706e83b413f08fe9ee375abc3076750162e8b4a5c68f7127",
+      "queryAccessible": true,
+      "physicalReopened": true
+    },
+    {
+      "claimId": "claim:factory.029cefda703c1f2a7ba8cf8b9f0500e551a60dda58c5b916e4c57e10493884dd",
+      "enterprise": "佛山市国星光电股份有限公司",
+      "reportedTime": "2022年度",
+      "statement": "华天科技 2022年度 毛利率 17.26% %",
+      "evidenceId": "ev:draft:fe8b835dc8fed275706e83b413f08fe9ee375abc3076750162e8b4a5c68f7127",
+      "queryAccessible": true,
+      "physicalReopened": true
+    },
+    {
+      "claimId": "claim:factory.dc54ae3251f84118a8d6d4a5f44ca4210469753045e71a6d1dc8ecfe52392f59",
+      "enterprise": "佛山市国星光电股份有限公司",
+      "reportedTime": "2024年度",
+      "statement": "富满微 2024年度 毛利率 10.46% %",
+      "evidenceId": "ev:draft:fe8b835dc8fed275706e83b413f08fe9ee375abc3076750162e8b4a5c68f7127",
+      "queryAccessible": true,
+      "physicalReopened": true
+    },
+    {
+      "claimId": "claim:factory.27f722dab058cb457fc8c934b4b258f2780e10c0ad9d695742b0a95bb3f68350",
+      "enterprise": "佛山市国星光电股份有限公司",
+      "reportedTime": "2023年度",
+      "statement": "富满微 2023年度 毛利率 7.62% %",
+      "evidenceId": "ev:draft:fe8b835dc8fed275706e83b413f08fe9ee375abc3076750162e8b4a5c68f7127",
+      "queryAccessible": true,
+      "physicalReopened": true
+    },
+    {
+      "claimId": "claim:factory.d80b2cbb475f0f219afd6a9c472c9c789add8fb1997039c08aead1e6046b05a2",
+      "enterprise": "佛山市国星光电股份有限公司",
+      "reportedTime": "2022年度",
+      "statement": "富满微 2022年度 毛利率 19.61% %",
+      "evidenceId": "ev:draft:fe8b835dc8fed275706e83b413f08fe9ee375abc3076750162e8b4a5c68f7127",
+      "queryAccessible": true,
+      "physicalReopened": true
+    },
+    {
+      "claimId": "claim:factory.1ccf5a7767d05bfbd243d8e2d9fd1dd44877c8283ee77e00f37de7c3b5754aa1",
+      "enterprise": "佛山市国星光电股份有限公司",
+      "reportedTime": "2024年度",
+      "statement": "蓝箭电子 2024年度 毛利率 6.45% %",
+      "evidenceId": "ev:draft:fe8b835dc8fed275706e83b413f08fe9ee375abc3076750162e8b4a5c68f7127",
+      "queryAccessible": true,
+      "physicalReopened": true
+    },
+    {
+      "claimId": "claim:factory.1b4ee718c0f46a98cb299f9b342f7e6d8bbcb2fba525824d369811d856d7ce37",
+      "enterprise": "佛山市国星光电股份有限公司",
+      "reportedTime": "2023年度",
+      "statement": "蓝箭电子 2023年度 毛利率 14.63% %",
+      "evidenceId": "ev:draft:fe8b835dc8fed275706e83b413f08fe9ee375abc3076750162e8b4a5c68f7127",
+      "queryAccessible": true,
+      "physicalReopened": true
+    },
+    {
+      "claimId": "claim:factory.c7be172b1e0c7fd3a67048d8b592c4078a1083a034581ba76e5572e425421365",
+      "enterprise": "佛山市国星光电股份有限公司",
+      "reportedTime": "2022年度",
+      "statement": "蓝箭电子 2022年度 毛利率 19.63% %",
+      "evidenceId": "ev:draft:fe8b835dc8fed275706e83b413f08fe9ee375abc3076750162e8b4a5c68f7127",
+      "queryAccessible": true,
+      "physicalReopened": true
+    },
+    {
+      "claimId": "claim:factory.a0ce124b521421903d820eb3afe801e60a63923d314210835d05b7279766ff8b",
+      "enterprise": "佛山市国星光电股份有限公司",
+      "reportedTime": "2024年",
+      "statement": "气派科技 2024年 可比公司毛利率变化情况 -5.56% % (集成电路封装测试)",
+      "evidenceId": "ev:draft:fe8b835dc8fed275706e83b413f08fe9ee375abc3076750162e8b4a5c68f7127",
+      "queryAccessible": true,
+      "physicalReopened": true
+    },
+    {
+      "claimId": "claim:factory.6be7ee0a12fec72f92760b1879279c76b33b3d1a2b015b972b2a8cfecc4a681c",
+      "enterprise": "佛山市国星光电股份有限公司",
+      "reportedTime": "2023年",
+      "statement": "气派科技 2023年 可比公司毛利率变化情况 -16.94% % (集成电路封装测试)",
+      "evidenceId": "ev:draft:fe8b835dc8fed275706e83b413f08fe9ee375abc3076750162e8b4a5c68f7127",
+      "queryAccessible": true,
+      "physicalReopened": true
+    },
+    {
+      "claimId": "claim:factory.e46d611a0b679fc3418ae9f85c10acbe0c575fd23341044558cfc412783aedac",
+      "enterprise": "佛山市国星光电股份有限公司",
+      "reportedTime": "2022年",
+      "statement": "气派科技 2022年 可比公司毛利率变化情况 1.04% % (集成电路封装测试)",
+      "evidenceId": "ev:draft:fe8b835dc8fed275706e83b413f08fe9ee375abc3076750162e8b4a5c68f7127",
+      "queryAccessible": true,
+      "physicalReopened": true
+    },
+    {
+      "claimId": "claim:factory.f5abea9e9fae224003b0078a383916d412932a4fab802cd7bab3956576fdfc15",
+      "enterprise": "佛山市国星光电股份有限公司",
+      "reportedTime": "2024年",
+      "statement": "苏州固锝 2024年 可比公司毛利率变化情况 -12.56% % (集成电路封测)",
+      "evidenceId": "ev:draft:fe8b835dc8fed275706e83b413f08fe9ee375abc3076750162e8b4a5c68f7127",
+      "queryAccessible": true,
+      "physicalReopened": true
+    },
+    {
+      "claimId": "claim:factory.ae444e6b42b5b8f6c0e8f09045a708144a9c5d70e848077a278260de0f208d98",
+      "enterprise": "佛山市国星光电股份有限公司",
+      "reportedTime": "2023年",
+      "statement": "苏州固锝 2023年 可比公司毛利率变化情况 -2.57% % (集成电路封测)",
+      "evidenceId": "ev:draft:fe8b835dc8fed275706e83b413f08fe9ee375abc3076750162e8b4a5c68f7127",
+      "queryAccessible": true,
+      "physicalReopened": true
+    },
+    {
+      "claimId": "claim:factory.d2ce3eb2f767dc6dec1a2608a00e7e2a145ae4a7b056be54bddc5b6e7436e7e2",
+      "enterprise": "佛山市国星光电股份有限公司",
+      "reportedTime": "2022年",
+      "statement": "苏州固锝 2022年 可比公司毛利率变化情况 8.01% % (集成电路封测)",
+      "evidenceId": "ev:draft:fe8b835dc8fed275706e83b413f08fe9ee375abc3076750162e8b4a5c68f7127",
+      "queryAccessible": true,
+      "physicalReopened": true
+    },
+    {
+      "claimId": "claim:factory.abf231772903554cb76ce69712550f9b1f2212a0b6ac520ca63739a4c086a893",
+      "enterprise": "佛山市国星光电股份有限公司",
+      "reportedTime": "2024年",
+      "statement": "可比公司平均值 2024年 可比公司毛利率变化情况 2.22% %",
+      "evidenceId": "ev:draft:fe8b835dc8fed275706e83b413f08fe9ee375abc3076750162e8b4a5c68f7127",
+      "queryAccessible": true,
+      "physicalReopened": true
+    },
+    {
+      "claimId": "claim:factory.512d908ea1976533ebb97d230027ffa76cf016b9a30df6b4fa975cef2cbdd8c9",
+      "enterprise": "佛山市国星光电股份有限公司",
+      "reportedTime": "2023年",
+      "statement": "可比公司平均值 2023年 可比公司毛利率变化情况 2.38% %",
+      "evidenceId": "ev:draft:fe8b835dc8fed275706e83b413f08fe9ee375abc3076750162e8b4a5c68f7127",
+      "queryAccessible": true,
+      "physicalReopened": true
+    },
+    {
+      "claimId": "claim:factory.429ba3c5a19da7404b95b8b4b9bdb7cc750eb263f1dd4b3db393a547897201f9",
+      "enterprise": "佛山市国星光电股份有限公司",
+      "reportedTime": "2022年",
+      "statement": "可比公司平均值 2022年 可比公司毛利率变化情况 13. 11% %",
+      "evidenceId": "ev:draft:fe8b835dc8fed275706e83b413f08fe9ee375abc3076750162e8b4a5c68f7127",
+      "queryAccessible": true,
+      "physicalReopened": true
+    },
+    {
+      "claimId": "claim:factory.01d65fcce0dca5e9529df2ca13cf83f10b4c237d840dc15d63e2274f558b0c3d",
+      "enterprise": "佛山市国星光电股份有限公司",
+      "reportedTime": "2025年1-9月",
+      "statement": "国星光电 2025年1-9月 毛利率变化情况 7.91% % (集成电路封装测试)",
+      "evidenceId": "ev:draft:fe8b835dc8fed275706e83b413f08fe9ee375abc3076750162e8b4a5c68f7127",
+      "queryAccessible": true,
+      "physicalReopened": true
+    },
+    {
+      "claimId": "claim:factory.250c0fd96afacc9478ee770c48bce3f7b44481b906c619974c7679664159e678",
+      "enterprise": "佛山市国星光电股份有限公司",
+      "reportedTime": "2024年度",
+      "statement": "国星光电 2024年度 毛利率变化情况 -0.25% % (集成电路封装测试)",
+      "evidenceId": "ev:draft:fe8b835dc8fed275706e83b413f08fe9ee375abc3076750162e8b4a5c68f7127",
+      "queryAccessible": true,
+      "physicalReopened": true
+    },
+    {
+      "claimId": "claim:factory.bcb4a6b0e0bb10ab27a5d58fde1375d58952bc88ae2e98351b494afb27bff8bc",
+      "enterprise": "佛山市国星光电股份有限公司",
+      "reportedTime": "2023年度",
+      "statement": "国星光电 2023年度 毛利率变化情况 3.39% % (集成电路封装测试)",
+      "evidenceId": "ev:draft:fe8b835dc8fed275706e83b413f08fe9ee375abc3076750162e8b4a5c68f7127",
+      "queryAccessible": true,
+      "physicalReopened": true
+    },
+    {
+      "claimId": "claim:factory.7fc3ff1f916d63c7f1087ed048f30ff84b6287297f91a1c0b2fee1ac98b49bb1",
+      "enterprise": "佛山市国星光电股份有限公司",
+      "reportedTime": "2022年度",
+      "statement": "国星光电 2022年度 毛利率变化情况 21.32% % (集成电路封装测试)",
+      "evidenceId": "ev:draft:fe8b835dc8fed275706e83b413f08fe9ee375abc3076750162e8b4a5c68f7127",
+      "queryAccessible": true,
+      "physicalReopened": true
+    },
+    {
+      "claimId": "claim:factory.a81d86751f2f9d4e3cad27e62bc4999a2765ff181cffdd4d8ee79bd6620d382f",
+      "enterprise": "合肥颀中科技股份有限公司",
+      "reportedTime": "2025",
+      "statement": "载板覆晶封装（制程） 2025 审厂计划完成时间 计划2025年三季度完成审厂",
+      "evidenceId": "ev:draft:96b0563c8249871e19f832d600a0d0f57091368851673707f1727edde09de5b7",
+      "queryAccessible": true,
+      "physicalReopened": true
+    },
+    {
+      "claimId": "claim:factory.78901be4b925e049edbb601a2bf2fab62847d8174a825aeb85f321e0bce71c01",
+      "enterprise": "合肥颀中科技股份有限公司",
+      "reportedTime": "2025",
+      "statement": "载板覆晶封装（制程） 2025 量产计划时间 计划2025年底量产",
+      "evidenceId": "ev:draft:96b0563c8249871e19f832d600a0d0f57091368851673707f1727edde09de5b7",
+      "queryAccessible": true,
+      "physicalReopened": true
+    },
+    {
+      "claimId": "claim:factory.d18bc25457988d3649d8c1300bc32925e5501440879e09710251aefc75dac98c",
+      "enterprise": "合肥颀中科技股份有限公司",
+      "reportedTime": "2025",
+      "statement": "载板覆晶封装（制程） 2025 客户验证开展计划 部分客户计划于2025年三季度开展客户验证",
+      "evidenceId": "ev:draft:96b0563c8249871e19f832d600a0d0f57091368851673707f1727edde09de5b7",
+      "queryAccessible": true,
+      "physicalReopened": true
+    },
+    {
+      "claimId": "claim:factory.1f3496f1a43d3936b7ed05b387660364a13c1cfe33c8ee1fe703112836851c0f",
+      "enterprise": "合肥颀中科技股份有限公司",
+      "reportedTime": "2026",
+      "statement": "BGBM/FSM、Cu Clip（制程） 2026 导入验证计划时间 计划2026年导入验证",
+      "evidenceId": "ev:draft:96b0563c8249871e19f832d600a0d0f57091368851673707f1727edde09de5b7",
+      "queryAccessible": true,
+      "physicalReopened": true
+    }
+  ],
+  "skipped": [
+    {
+      "claimId": "claim:factory.1e17217665bc67a14b4f231469600ea188599a667fb913a24b8a8f3fdf8b61dc",
+      "enterprise": "深圳市深科达智能装备股份有限公司",
+      "reason": "unresolved_time_requires_review",
+      "statement": "深圳市深科达智能装备股份有限公司 掌握了 涵盖半导体后段封测、OLED 和 LCD 显示器件后段制程主要工序和工艺适用设备的能力"
+    },
+    {
+      "claimId": "claim:factory.fb01b6c27e8bf548ced06d7d12c3cc1e650421e4538280ab2c1ee986892686d3",
+      "enterprise": "深圳市深科达智能装备股份有限公司",
+      "reason": "unresolved_time_requires_review",
+      "statement": "深圳市深科达智能装备股份有限公司 培育了 一支由研发技术人员、销售服务人员及核心管理人员组成的高度稳定的人才队伍"
+    },
+    {
+      "claimId": "claim:factory.962b3f526644fb46d4813fb3fbf09915386c40fc00b40928c2ff95ffce5fca33",
+      "enterprise": "深圳市深科达智能装备股份有限公司",
+      "reason": "unresolved_time_requires_review",
+      "statement": "深圳市深科达智能装备股份有限公司 确定了 联合培养模式 (与中国科学院深圳先进技术研究院)"
+    },
+    {
+      "claimId": "claim:factory.c97d010558c1b67b3bc5441ea70624f33da2883625ae555cc087b5ba1e5e8ffd",
+      "enterprise": "深圳市深科达智能装备股份有限公司",
+      "reason": "unresolved_time_requires_review",
+      "statement": "深圳市深科达智能装备股份有限公司 设立 博士后创新实践基地（市级） (经深圳市人力资源和社会保障局批准)"
+    },
+    {
+      "claimId": "claim:factory.7b51732fd01bdc8c8d0a49954bc8648bd8fa9c2c853a28ec1dbe3fd15b3dc0fa",
+      "enterprise": "珠海航宇微科技股份有限公司",
+      "reason": "unresolved_time_requires_review",
+      "statement": "航宇微 已成为 我国高端宇航 SPARC V8 处理器 SoC 的旗杆企业、 立体封装 SiP 宇 航模块/系统的开拓者 (深耕二十余年)"
+    },
+    {
+      "claimId": "claim:factory.a65e6847d631a7eea9b7f1ae8c3b58ba202a1b6719eacd0c0fb95ff904149b52",
+      "enterprise": "广东利扬芯片测试股份有限公司",
+      "reason": "unresolved_time_requires_review",
+      "statement": "广东利扬芯片测试股份有限公司 提供 集成电路测试及晶圆磨切技术服务 (向集成电路行业中的芯片设计企业)"
+    },
+    {
+      "claimId": "claim:factory.285c3d7c993d0dae1c562e853aeffe387333b5aa5e2a981dc01d1f697e9bc868",
+      "enterprise": "广东利扬芯片测试股份有限公司",
+      "reason": "unresolved_time_requires_review",
+      "statement": "广东利扬芯片测试股份有限公司 持续投入 主营业务相关产能 (由于产能爬坡需要 一 定的时间周期)"
+    },
+    {
+      "claimId": "claim:factory.044c5c37c795edae1215d80d3782e32cbf5c32e817159e7f0b1895c6984ba57a",
+      "enterprise": "合肥颀中科技股份有限公司",
+      "reason": "unresolved_time_requires_review",
+      "statement": "载板覆晶封装 进入 试产阶段"
+    },
+    {
+      "claimId": "claim:factory.a678dae4332a7799769a023e1884525d9cac3527ae17748b1af25333713811bb",
+      "enterprise": "佛山市国星光电股份有限公司",
+      "reason": "unresolved_time_requires_review",
+      "statement": "华天科技 业务类型 集成电路"
+    },
+    {
+      "claimId": "claim:factory.7238b41c1b05a05de5c2ff47486c224fd234a3f464c4e8869031ef37758db815",
+      "enterprise": "佛山市国星光电股份有限公司",
+      "reason": "decision_contradicted",
+      "statement": "华天科技 2025年1-9月 毛利率 10.89% %"
+    },
+    {
+      "claimId": "claim:factory.bcd5076b0026282174ff6bd265221026b7125caf4555c56b9cbd2398abb0e2ec",
+      "enterprise": "佛山市国星光电股份有限公司",
+      "reason": "unresolved_time_requires_review",
+      "statement": "富满微 业务类型 集成电路"
+    },
+    {
+      "claimId": "claim:factory.82cba1b8bfee13ec5b1cb437197d2bd9e825155ca610ea6b1b72eecbb524a4f2",
+      "enterprise": "佛山市国星光电股份有限公司",
+      "reason": "decision_contradicted",
+      "statement": "富满微 2025年1-9月 毛利率 10.76% %"
+    },
+    {
+      "claimId": "claim:factory.a180cce92924199cbff82e424c7091d16e256490092b23fbdd22149caa07ac7c",
+      "enterprise": "佛山市国星光电股份有限公司",
+      "reason": "unresolved_time_requires_review",
+      "statement": "蓝箭电子 业务类型 半导体封装测试"
+    },
+    {
+      "claimId": "claim:factory.4342ababa748f86c503f9fec1cff06f042f85455850b0f93efd1c15646631d7c",
+      "enterprise": "佛山市国星光电股份有限公司",
+      "reason": "decision_contradicted",
+      "statement": "蓝箭电子 2025年1-9月 毛利率 3.68% %"
+    },
+    {
+      "claimId": "claim:factory.169b4e1b0bf9362fd8cd64a8504595e0d5677e4df700f89bd50b4206a5ff19cd",
+      "enterprise": "佛山市国星光电股份有限公司",
+      "reason": "unresolved_time_requires_review",
+      "statement": "气派科技 业务类型 集成电路封装测试"
+    },
+    {
+      "claimId": "claim:factory.7ef46be0ab0bdebee9e54b3ddb9791943851afa94a0ed75182416ad9c809d078",
+      "enterprise": "佛山市国星光电股份有限公司",
+      "reason": "decision_contradicted",
+      "statement": "气派科技 2025年1-9月 可比公司毛利率变化情况 -5.78% % (集成电路封装测试)"
+    },
+    {
+      "claimId": "claim:factory.c66cfb4669faa83e1ed625be2519009e81efad4b0156c303f5f727f9eff24cd2",
+      "enterprise": "佛山市国星光电股份有限公司",
+      "reason": "unresolved_time_requires_review",
+      "statement": "苏州固锝 业务类型 集成电路封测"
+    },
+    {
+      "claimId": "claim:factory.5c76177a4a2cd7221c40bdf66d6b0a74c3da8a7052bc56eb8e296f9e3a95bedf",
+      "enterprise": "佛山市国星光电股份有限公司",
+      "reason": "decision_contradicted",
+      "statement": "苏州固锝 2025年1-9月 可比公司毛利率变化情况 -0.34% % (集成电路封测)"
+    },
+    {
+      "claimId": "claim:factory.95c98170e15b3f84735fe6737d1ff90c3473ec4f7d0b419e323c1ee584440869",
+      "enterprise": "佛山市国星光电股份有限公司",
+      "reason": "decision_contradicted",
+      "statement": "可比公司平均值 2025年1-9月 可比公司毛利率变化情况 3.84% %"
+    },
+    {
+      "claimId": "claim:factory.e258044684d490ada8587ddca0015c3f7d3459507d79328dd7fc1fb3e0a4686f",
+      "enterprise": "合肥颀中科技股份有限公司",
+      "reason": "unresolved_time_requires_review",
+      "statement": "载板覆晶封装（制程） 客户验证进展 部分客户已通过客户验证"
+    },
+    {
+      "claimId": "claim:factory.d2469abfe11fb0b012d1f60c07f5f1f11d81248d66f4600e5e61650310231654",
+      "enterprise": "合肥颀中科技股份有限公司",
+      "reason": "unresolved_time_requires_review",
+      "statement": "载板覆晶封装（制程） 客户需求预测 客户已提供需求预测"
+    },
+    {
+      "claimId": "claim:factory.4deffeabeaf182d1c4bb18ab013aef837e0e5a22e84946d7789830e4ab248709",
+      "enterprise": "合肥颀中科技股份有限公司",
+      "reason": "unresolved_time_requires_review",
+      "statement": "BGBM/FSM、Cu Clip（制程） 客户合作意向 部分客户已表达明确合作意向"
+    },
+    {
+      "claimId": "claim:factory.05b3f51e5497824479166bb609a49db8296bdcaa494286e5221c58fdf1f2be14",
+      "enterprise": "合肥颀中科技股份有限公司",
+      "reason": "unresolved_time_requires_review",
+      "statement": "BGBM/FSM、Cu Clip（制程） 规格客户确认状态 相关规格已经过客户确认"
+    }
+  ]
+}

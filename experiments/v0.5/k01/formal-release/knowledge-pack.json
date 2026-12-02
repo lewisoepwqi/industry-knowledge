@@ -1,0 +1,207 @@
+{
+  "releaseId": "release:workspacek01.r2",
+  "manifestHash": "sha256:89db28a4d4376c97d056c770ed0553d461e56739fd0f7fd58aebb53cdc8b32cb",
+  "publishedAt": "2026-12-02T13:26:28.096Z",
+  "claims": [],
+  "entities": [
+    {
+      "entityId": "ent:factory.78222ff1470a07bc572d9b09bbe1f9e68ed5c28caaba710ef71c8542ec5f8ee1",
+      "revision": 1,
+      "entityType": "Enterprise",
+      "canonicalName": "合肥颀中科技股份有限公司"
+    },
+    {
+      "entityId": "ent:factory.845a31a782b0d67f80b31bdd1ada07d4ffa55154d27e474c05c59bb1ca013a0e",
+      "revision": 1,
+      "entityType": "Enterprise",
+      "canonicalName": "通富微电子股份有限公司"
+    },
+    {
+      "entityId": "ent:factory.b837f01ab347a52c856b677f155303c70bd5f681beacc048c55b13c831d116fe",
+      "revision": 1,
+      "entityType": "Enterprise",
+      "canonicalName": "佛山市国星光电股份有限公司"
+    }
+  ],
+  "evidenceIndex": [],
+  "gaps": [
+    {
+      "slotId": "S-1",
+      "status": "missing",
+      "hasEvidence": false,
+      "hasCandidate": false,
+      "hasVerified": false
+    },
+    {
+      "slotId": "S-2",
+      "status": "missing",
+      "hasEvidence": false,
+      "hasCandidate": false,
+      "hasVerified": false
+    },
+    {
+      "slotId": "S-3",
+      "status": "missing",
+      "hasEvidence": false,
+      "hasCandidate": false,
+      "hasVerified": false
+    },
+    {
+      "slotId": "S-4",
+      "status": "missing",
+      "hasEvidence": false,
+      "hasCandidate": false,
+      "hasVerified": false
+    },
+    {
+      "slotId": "S-5",
+      "status": "missing",
+      "hasEvidence": false,
+      "hasCandidate": false,
+      "hasVerified": false
+    },
+    {
+      "slotId": "S-6",
+      "status": "missing",
+      "hasEvidence": false,
+      "hasCandidate": false,
+      "hasVerified": false
+    },
+    {
+      "slotId": "S-7",
+      "status": "missing",
+      "hasEvidence": false,
+      "hasCandidate": false,
+      "hasVerified": false
+    },
+    {
+      "slotId": "S-8",
+      "status": "missing",
+      "hasEvidence": false,
+      "hasCandidate": false,
+      "hasVerified": false
+    },
+    {
+      "slotId": "S-9",
+      "status": "missing",
+      "hasEvidence": false,
+      "hasCandidate": false,
+      "hasVerified": false
+    }
+  ],
+  "coverages": {
+    "evidenceCoverage": {
+      "covered": 0,
+      "total": 9,
+      "ratio": 0
+    },
+    "candidateCoverage": {
+      "covered": 0,
+      "total": 9,
+      "ratio": 0
+    },
+    "verifiedCoverage": {
+      "covered": 0,
+      "total": 9,
+      "ratio": 0
+    },
+    "publishedCoverage": {
+      "covered": 0,
+      "total": 9,
+      "ratio": 0
+    },
+    "details": [
+      {
+        "slotId": "S-1",
+        "evidence": false,
+        "candidate": false,
+        "verified": false,
+        "published": false,
+        "relevant": false,
+        "applicable": false,
+        "sufficient": false
+      },
+      {
+        "slotId": "S-2",
+        "evidence": false,
+        "candidate": false,
+        "verified": false,
+        "published": false,
+        "relevant": false,
+        "applicable": false,
+        "sufficient": false
+      },
+      {
+        "slotId": "S-3",
+        "evidence": false,
+        "candidate": false,
+        "verified": false,
+        "published": false,
+        "relevant": false,
+        "applicable": false,
+        "sufficient": false
+      },
+      {
+        "slotId": "S-4",
+        "evidence": false,
+        "candidate": false,
+        "verified": false,
+        "published": false,
+        "relevant": false,
+        "applicable": false,
+        "sufficient": false
+      },
+      {
+        "slotId": "S-5",
+        "evidence": false,
+        "candidate": false,
+        "verified": false,
+        "published": false,
+        "relevant": false,
+        "applicable": false,
+        "sufficient": false
+      },
+      {
+        "slotId": "S-6",
+        "evidence": false,
+        "candidate": false,
+        "verified": false,
+        "published": false,
+        "relevant": false,
+        "applicable": false,
+        "sufficient": false
+      },
+      {
+        "slotId": "S-7",
+        "evidence": false,
+        "candidate": false,
+        "verified": false,
+        "published": false,
+        "relevant": false,
+        "applicable": false,
+        "sufficient": false
+      },
+      {
+        "slotId": "S-8",
+        "evidence": false,
+        "candidate": false,
+        "verified": false,
+        "published": false,
+        "relevant": false,
+        "applicable": false,
+        "sufficient": false
+      },
+      {
+        "slotId": "S-9",
+        "evidence": false,
+        "candidate": false,
+        "verified": false,
+        "published": false,
+        "relevant": false,
+        "applicable": false,
+        "sufficient": false
+      }
+    ]
+  },
+  "markdown": "# Industry Knowledge Pack (release:workspacek01.r2)\n\n- Manifest Hash: `sha256:89db28a4d4376c97d056c770ed0553d461e56739fd0f7fd58aebb53cdc8b32cb`\n- Published At: 2026-12-02T13:26:28.096Z\n- Published Claims: 0\n- Evidence Items: 0\n- Gaps: 9\n\n## Coverage Summary (Four Independent Metrics)\n- Evidence Coverage: 0/9\n- Candidate Coverage: 0/9\n- Verified Coverage: 0/9\n- Published Coverage: 0/9\n\n## Published Claims\n\n## Knowledge Gaps\n- `S-1`: missing (evidence=false, candidate=false, verified=false)\n- `S-2`: missing (evidence=false, candidate=false, verified=false)\n- `S-3`: missing (evidence=false, candidate=false, verified=false)\n- `S-4`: missing (evidence=false, candidate=false, verified=false)\n- `S-5`: missing (evidence=false, candidate=false, verified=false)\n- `S-6`: missing (evidence=false, candidate=false, verified=false)\n- `S-7`: missing (evidence=false, candidate=false, verified=false)\n- `S-8`: missing (evidence=false, candidate=false, verified=false)\n- `S-9`: missing (evidence=false, candidate=false, verified=false)"
+}

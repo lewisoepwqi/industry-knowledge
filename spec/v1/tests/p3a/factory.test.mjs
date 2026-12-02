@@ -2561,3 +2561,115 @@ test('runFactoryCompiler 支持从 factory_plan 注入 researchFocus、启用 Do
   assert.equal(calls, callsAfterFirst)
   assert.equal(res2.candidateDigest, res1.candidateDigest)
 })
+
+test('publishFactoryCandidates 过滤并正式发布 supported 候选、导出 byte-equal 知识包且支持幂等重放', async t => {
+  const { publishFactoryCandidates } = await import('../../../../src/core/factory-publish.mjs')
+  const { exportKnowledgePack } = await import('../../../../src/core/knowledge-pack.mjs')
+  const { H } = await import('../../../../src/core/hashes.mjs')
+  const { createHash } = await import('node:crypto')
+  const workspaceDir = mkdtempSync(join(tmpdir(), 'factory-publish-test-'))
+  const store = openStore(join(workspaceDir, 'test.sqlite'))
+  t.after(() => { store.close(); rmSync(workspaceDir, { recursive: true }) })
+  const { db } = store
+  const workspace = { workspaceDir, db, workspaceId: 'workspace:pub', runId: 'run:pub' }
+  bootstrapGenesis(db, {
+    ...workspace,
+    taskId: 'task:pub',
+    now: '2026-12-02T00:00:00Z',
+    spec: { original_request: '半导体封装测试', budget_json: '{}' },
+  })
+  const text = 'Example OSAT operates wafer bumping in Suzhou.'
+  const rights = JSON.stringify({ access_level: 'public', use_scope: 'redistributable', retention: 'full_text' })
+  db.prepare(`INSERT INTO sources(source_id,workspace_id,source_family_id,origin,role,rights_json,created_at) VALUES(?,?,?,?,?,?,?)`)
+    .run('src:pub1', workspace.workspaceId, 'fam:pub', 'public', 'primary', rights, '2026-12-02T00:00:00Z')
+  db.prepare(`INSERT INTO snapshots(snapshot_id,workspace_id,source_id,retrieved_at,content_hash,mime,parser_name,parser_version,storage_ref,rights_snapshot_json) VALUES(?,?,?,?,?,?,?,?,?,?)`)
+    .run('snap:pub1', workspace.workspaceId, 'src:pub1', '2026-12-02T00:00:00Z', H('body', text), 'text/plain', 'fixture', '1.0', 'snapshots/pub1', rights)
+  db.prepare(`INSERT INTO evidence(evidence_id,workspace_id,snapshot_id,locator_kind,locator_json,quote_hash,original_text,extraction_method,research_run_id,status,requires_visual_review,created_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)`)
+    .run('ev:pub1', workspace.workspaceId, 'snap:pub1', 'pdf', '{"kind":"pdf","page":1}', 'sha256:' + createHash('sha256').update(text).digest('hex'), text, 'manual', workspace.runId, 'candidate', 0, '2026-12-02T00:00:00Z')
+
+  const ent = { entity_id: 'ent:factory.example_osat', name: 'Example OSAT', entity_type: 'Enterprise' }
+  const candidates = [
+    {
+      id: 'claim:factory.ok',
+      enterprise: ent,
+      expression: { kind: 'template', template_id: 'reported_operational_disclosure', slots: { slot_id: 'S-1', actor: 'Example OSAT', action: 'operates', object: 'wafer bumping' } },
+      scope: { reportedTime: '2025', enterpriseId: ent.entity_id },
+      claimType: 'descriptive',
+      polarity: 'positive',
+      modality: 'actual',
+      evidenceIds: ['ev:pub1'],
+      statements: [text],
+    },
+    {
+      id: 'claim:factory.insuff',
+      enterprise: ent,
+      expression: { kind: 'template', template_id: 'reported_operational_disclosure' },
+      scope: { reportedTime: '2025', enterpriseId: ent.entity_id },
+      claimType: 'descriptive',
+      evidenceIds: ['ev:pub1'],
+      statements: ['insufficient'],
+    },
+    {
+      id: 'claim:factory.causal',
+      enterprise: ent,
+      expression: { kind: 'template', template_id: 'reported_operational_disclosure' },
+      scope: { reportedTime: '2025', enterpriseId: ent.entity_id },
+      claimType: 'descriptive',
+      causalClaim: true,
+      humanReviewRequired: true,
+      evidenceIds: ['ev:pub1'],
+      statements: ['causal'],
+    },
+    {
+      id: 'claim:factory.notime',
+      enterprise: ent,
+      expression: { kind: 'template', template_id: 'reported_operational_disclosure' },
+      scope: { reportedTime: null, enterpriseId: ent.entity_id },
+      claimType: 'descriptive',
+      evidenceIds: ['ev:pub1'],
+      statements: ['no time'],
+    },
+  ]
+  const decisions = [
+    { id: 'claim:factory.ok', outcome: 'supported', scopeReviewRequired: false },
+    { id: 'claim:factory.insuff', outcome: 'insufficient', scopeReviewRequired: false },
+    { id: 'claim:factory.causal', outcome: 'supported', scopeReviewRequired: false },
+    { id: 'claim:factory.notime', outcome: 'supported', scopeReviewRequired: true },
+  ]
+
+  const res = publishFactoryCandidates({
+    db,
+    workspaceId: workspace.workspaceId,
+    runId: workspace.runId,
+    candidates,
+    decisions,
+    idempotencyKey: 'idem:k01-test-1',
+    clock: () => '2026-12-02T01:00:00Z',
+  })
+  assert.equal(res.published, true)
+  assert.equal(res.replayed, false)
+  assert.ok(res.releaseId)
+  assert.deepEqual(res.publishedClaimIds, ['claim:factory.ok'])
+  assert.deepEqual(res.publishedEntityIds, ['ent:factory.example_osat'])
+  assert.equal(res.skipped.length, 3)
+
+  const replay = publishFactoryCandidates({
+    db,
+    workspaceId: workspace.workspaceId,
+    runId: workspace.runId,
+    candidates,
+    decisions,
+    idempotencyKey: 'idem:k01-test-1',
+    clock: () => '2026-12-02T01:00:00Z',
+  })
+  assert.equal(replay.published, true)
+  assert.equal(replay.replayed, true)
+  assert.equal(replay.releaseId, res.releaseId)
+
+  const pack1 = exportKnowledgePack({ db, workspaceId: workspace.workspaceId, releaseId: res.releaseId, slots: [{ slotId: 'S-1', required: true }] })
+  const pack2 = exportKnowledgePack({ db, workspaceId: workspace.workspaceId, releaseId: res.releaseId, slots: [{ slotId: 'S-1', required: true }] })
+  assert.equal(JSON.stringify(pack1), JSON.stringify(pack2))
+  assert.equal(pack1.markdown, pack2.markdown)
+  assert.equal(pack1.claims.length, 1)
+  assert.equal(pack1.claims[0].claimId, 'claim:factory.ok')
+})

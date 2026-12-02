@@ -171,8 +171,9 @@ export async function runFactoryCompiler({ workspace, executor, parent, signal, 
   }
   const evidence = [...inputs.values()]
   if (!evidence.length) return { authoritative: false, drafts: [], draftDecisions: [], candidates: [], decisions: [], deferred: [{ reason: '无可复核证据' }] }
+  const digestEvidence = evidence.map(({ doclingDoc: _docling, ...rest }) => rest)
   const digest = H('factory_compile_evidence', [visual ? 'scoped-draft-v54-visual' : 'scoped-draft-v54',
-    registryVersion, evidence, targetScope ?? null, groundedNarratives, segmentedExtraction,
+    registryVersion, digestEvidence, targetScope ?? null, groundedNarratives, segmentedExtraction,
     ...(skipLegacyFreeExtraction ? ['skip-legacy'] : []),
     ...(useDocumentProfile ? ['doc-profile'] : []),
     ...(visual ? [visual.model, visual.diagramRelations === true] : [])])
