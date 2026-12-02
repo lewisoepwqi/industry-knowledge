@@ -7,6 +7,7 @@ import { verifyQuote } from '../providers/parser.mjs'
 import { H } from './hashes.mjs'
 import { createFactoryScopeLookup, readFactoryTextBlocks } from './factory-text-blocks.mjs'
 import { hasRuledTableHeader, readRuledTable } from './factory-ruled-table.mjs'
+import { extractDocumentProfile } from './factory-document-profile.mjs'
 
 const reviewSchema = {
   type: 'object', required: ['decisions'], additionalProperties: false,
@@ -62,16 +63,34 @@ export async function verifyFactoryDrafts({ drafts, executor, parent, signal, ca
 }
 
 export async function runFactoryCompiler({ workspace, executor, parent, signal, targetScope, visual,
-  groundedNarratives = false, segmentedExtraction = false }) {
+  groundedNarratives = false, segmentedExtraction = false, skipLegacyFreeExtraction = false, useDocumentProfile = false, doclingLoader = null }) {
   const { db, workspaceId, runId } = workspace
   const version = db.prepare('SELECT predicate_registry_version FROM workspaces WHERE workspace_id=?').get(workspaceId)
   if (!version) throw new Error('未找到工作区的谓词注册表版本')
   const registryVersion = version.predicate_registry_version
   const store = createArtifactStore(workspace)
+  const planRow = db.prepare(`SELECT artifact_id FROM stage_artifacts WHERE workspace_id=? AND run_id=?
+    AND artifact_kind='factory_plan' ORDER BY artifact_id DESC LIMIT 1`).get(workspaceId, runId)
+  const slotById = new Map()
+  if (planRow) {
+    const plan = JSON.parse(store.getArtifact(planRow.artifact_id).payload)
+    for (const slot of plan?.slots ?? []) {
+      if (slot?.slotId && slot?.question) {
+        slotById.set(slot.slotId, {
+          slotId: slot.slotId,
+          ...(slot.domain ? { domain: slot.domain } : {}),
+          question: slot.question,
+          ...(slot.acceptance ? { acceptance: slot.acceptance } : {}),
+          ...(slot.counterQuestion ? { counterQuestion: slot.counterQuestion } : {}),
+        })
+      }
+    }
+  }
   const rounds = db.prepare(`SELECT artifact_id FROM stage_artifacts WHERE workspace_id=? AND run_id=?
     AND artifact_kind='factory_discovery_round' ORDER BY artifact_id`).all(workspaceId, runId)
   const inputs = new Map()
   const snapshots = new Map()
+  const profiles = new Map()
   const documents = new Map()
   const scopeLookups = new Map()
   for (const row of rounds) {
@@ -101,17 +120,62 @@ export async function runFactoryCompiler({ workspace, executor, parent, signal, 
       ? readFactoryTextBlocks(snapshot.raw, snapshot.rawHash, locator.page) : null
     if (groundedNarratives && locator.kind === 'pdf') scopeLookups.set(round.evidenceId,
       createFactoryScopeLookup(snapshot.raw, snapshot.rawHash, snapshot.parsed.pages ?? [], targetScope))
+    let documentProfile
+    if (useDocumentProfile && locator.kind === 'pdf') {
+      if (!profiles.has(round.snapshotId)) {
+        const profileArtId = 'art:factory-profile:' + runId + ':' + H('factory_document_profile', [round.snapshotId, targetScope ?? null]).slice(7)
+        const cachedProfile = db.prepare('SELECT 1 FROM stage_artifacts WHERE workspace_id=? AND run_id=? AND artifact_id=?')
+          .get(workspaceId, runId, profileArtId)
+        if (cachedProfile) {
+          profiles.set(round.snapshotId, JSON.parse(store.getArtifact(profileArtId).payload))
+        } else {
+          try {
+            const extracted = await extractDocumentProfile({
+              pages: snapshot.parsed.pages ?? [],
+              issuerName: issuer?.name ?? '',
+              targetScope,
+              executor,
+              parent,
+              signal,
+              callKey: 'factory-profile:' + round.snapshotId,
+            })
+            store.putArtifact({
+              artifactId: profileArtId,
+              artifactType: 'factory_document_profile',
+              stage: 'compiling',
+              payload: JSON.stringify(extracted),
+              producer: { role: 'compiler' },
+            })
+            profiles.set(round.snapshotId, extracted)
+          } catch (error) {
+            if (signal?.aborted || !['DEADLINE_EXCEEDED', 'AGENT_PROVIDER_FAILED', 'INVALID_SCHEMA', 'BUDGET_EXHAUSTED', 'PROVIDER_RECONCILIATION_REQUIRED'].includes(error.code)) throw error
+            profiles.set(round.snapshotId, { aliases: [], businessActivities: [], reportingBoundaries: [] })
+          }
+        }
+      }
+      documentProfile = profiles.get(round.snapshotId)
+    }
+    const doclingDoc = typeof doclingLoader === 'function' ? doclingLoader(snapshot, locator) : null
+    const researchFocus = round.slotId ? slotById.get(round.slotId) : undefined
     if (visual && locator.kind === 'pdf') documents.set(round.evidenceId, snapshot.raw)
     inputs.set(round.evidenceId, { evidenceId: round.evidenceId, issuer, locator, quote: evidence.original_text,
       textViews: locator.kind === 'pdf' ? buildFactoryTextViews(evidence.original_text) : [],
       context: buildFactoryContext(snapshot.parsed.pages ?? [], locator, evidence.original_text, targetScope),
       documentContext: snapshot.parsed.pages?.[0]?.text.slice(0, 1600) ?? snapshot.parsed.title ?? '',
-      rawHash: snapshot.rawHash, parsedHash: snapshot.parsedHash, quoteHash: evidence.quote_hash, ...(tableEvidence ? { tableEvidence } : {}), ...(groundedTextBlocks ? { groundedTextBlocks } : {}) })
+      rawHash: snapshot.rawHash, parsedHash: snapshot.parsedHash, quoteHash: evidence.quote_hash,
+      ...(tableEvidence ? { tableEvidence } : {}),
+      ...(groundedTextBlocks ? { groundedTextBlocks } : {}),
+      ...(documentProfile ? { documentProfile } : {}),
+      ...(doclingDoc ? { doclingDoc } : {}),
+      ...(researchFocus ? { researchFocus } : {}) })
   }
   const evidence = [...inputs.values()]
   if (!evidence.length) return { authoritative: false, drafts: [], draftDecisions: [], candidates: [], decisions: [], deferred: [{ reason: '无可复核证据' }] }
   const digest = H('factory_compile_evidence', [visual ? 'scoped-draft-v54-visual' : 'scoped-draft-v54',
-    registryVersion, evidence, targetScope ?? null, groundedNarratives, segmentedExtraction, ...(visual ? [visual.model, visual.diagramRelations === true] : [])])
+    registryVersion, evidence, targetScope ?? null, groundedNarratives, segmentedExtraction,
+    ...(skipLegacyFreeExtraction ? ['skip-legacy'] : []),
+    ...(useDocumentProfile ? ['doc-profile'] : []),
+    ...(visual ? [visual.model, visual.diagramRelations === true] : [])])
   const step = async (name, execute) => {
     const artifactId = 'art:factory-' + name + ':' + runId + ':' + digest.slice(7)
     const existing = db.prepare('SELECT 1 FROM stage_artifacts WHERE workspace_id=? AND run_id=? AND artifact_id=?')
@@ -123,7 +187,8 @@ export async function runFactoryCompiler({ workspace, executor, parent, signal, 
     return value
   }
   const compiled = await step('compile', callKey => compileFactoryInputs({ evidence, executor, parent, signal, callKey,
-    targetScope, registryVersion, groundedNarratives, segmentedExtraction, lookupScope: (id, actor) => scopeLookups.get(id)?.(actor) },
+    targetScope, registryVersion, groundedNarratives, segmentedExtraction, skipLegacyFreeExtraction,
+    lookupScope: (id, actor) => scopeLookups.get(id)?.(actor) },
     visual && { ...visual, documentFor: source => documents.get(source.evidenceId) }))
   const textCandidates = compiled.candidates.filter(row => row.modalityOfEvidence !== 'figure')
   const candidateDigest = H('factory_compiled_candidates', compiled)

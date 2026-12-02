@@ -2363,3 +2363,201 @@ test('doclingToTableGrids 与 compileGenericTables 传播垂直合并单元格�
   assert.equal(narResult.candidates.length, 0)
   assert.equal(narResult.stages[0].bindingRefusals.incomplete_spans, 7)
 })
+
+test('compileGroundedNarratives 支持 researchFocus 问题驱动定向抽取并保留严格校验', async () => {
+  const { compileGroundedNarratives } = await import('../../../../src/core/factory-grounded-narrative.mjs')
+  const { H } = await import('../../../../src/core/hashes.mjs')
+  const { readFileSync } = await import('node:fs')
+  const registry = JSON.parse(readFileSync(new URL('../../../../spec/v1/ontology/template-registry.json', import.meta.url), 'utf8'))
+  const template = registry.templates.find(t => t.template_id === 'reported_operational_disclosure')
+  const rawHash = H('raw', 'research-focus-test')
+  const validQuote = 'Example Tech performs wafer probing and final package testing for automotive IC customers.'
+  const bareQuote = 'In 2025, total testing volume reached 1,200 million units.'
+  const seenPayloads = []
+  const result = await compileGroundedNarratives({
+    evidence: [{
+      evidenceId: 'ev:focus',
+      issuer: { name: 'Example Tech' },
+      locator: { kind: 'pdf', page: 12 },
+      rawHash,
+      quote: `${validQuote}\n${bareQuote}\nExample Tech provides semiconductor assembly and test services.`,
+      context: [{ id: 'ctx-1', kind: 'document-profile-business', summary: 'OSAT', locator: { kind: 'pdf', page: 2 }, quote: 'Example Tech provides semiconductor assembly and test services.' }],
+    }],
+    targetScope: { name: '封测', terms: ['assembly and test', 'wafer probing', 'package testing'] },
+    researchFocus: {
+      slotId: 'S-1',
+      domain: '价值链与业务能力',
+      question: '封测企业实际承担哪些测试环节？',
+      acceptance: '定位到具体测试工序',
+      counterQuestion: '是否全部外包',
+    },
+    callKey: 'focus-test',
+    template,
+    makeEntity: (name, type) => ({ entity_id: 'ent:' + name, name, type }),
+    executor: {
+      async invoke(call) {
+        if (call.role === 'compiler') {
+          assert.ok(call.prompt.startsWith('【问题驱动定向抽取】'))
+          const payload = JSON.parse(call.prompt.slice(call.prompt.indexOf('{')))
+          seenPayloads.push(payload)
+          return {
+            structured: {
+              proposals: [
+                { category: 'technical_capability', actor: 'Example Tech', action: 'performs', object: 'wafer probing and final package testing for automotive IC customers', modality: 'actual', quote: validQuote, period: '' },
+                { category: 'operation_event', actor: 'Example Tech', action: 'reached', object: '1,200 million units', modality: 'actual', quote: bareQuote, period: '2025' },
+              ],
+            },
+          }
+        }
+        const payload = JSON.parse(call.prompt.slice(call.prompt.indexOf('{')))
+        assert.equal(payload.researchFocus[0].slotId, 'S-1')
+        return {
+          structured: {
+            decisions: payload.rows.map(r => ({ index: r.index, support: 'supported', scope: 'supported', reason: '原文直接说明发行人执行晶圆测试与成品测试。' })),
+          },
+        }
+      },
+    },
+  })
+  assert.equal(seenPayloads.length, 1)
+  assert.equal(seenPayloads[0].researchFocus[0].slotId, 'S-1')
+  assert.equal(seenPayloads[0].researchFocus[0].question, '封测企业实际承担哪些测试环节？')
+  assert.equal(result.candidates.length, 1)
+  assert.equal(result.stages[0].bindingRefusals.incomplete_spans, 1)
+})
+
+test('runFactoryCompiler 支持从 factory_plan 注入 researchFocus、启用 DocumentProfile 并结合 skipLegacyFreeExtraction 编译与重放', async t => {
+  const { runFactoryCompiler } = await import('../../../../src/core/factory-compile-entry.mjs')
+  const workspaceDir = mkdtempSync(join(tmpdir(), 'factory-compile-focus-'))
+  const store = openStore(join(workspaceDir, 'test.sqlite'))
+  t.after(() => { store.close(); rmSync(workspaceDir, { recursive: true }) })
+  const { db } = store
+  const workspace = { workspaceDir, db, workspaceId: 'workspace:focus', runId: 'run:focus' }
+  bootstrapGenesis(db, {
+    ...workspace,
+    taskId: 'task:focus',
+    now: new Date().toISOString(),
+    spec: {
+      original_request: '半导体封装测试能力',
+      budget_json: JSON.stringify({ max_search_calls: 2, max_fetch_attempts: 2, max_model_calls: 12, max_agent_invocations: 12, max_units: 6 }),
+    },
+  })
+  const unit = {
+    domain: '流程体系',
+    question: '发行人如何执行晶圆测试与封装流程？',
+    query: 'Example OSAT wafer bumping testing',
+    sourceStrategy: '发行人披露',
+    acceptance: '说明测试工序',
+    counterQuestion: '是否仅做设计',
+  }
+  const plan = await planFactoryRun({
+    ...workspace,
+    executor: { async invoke() { return { structured: { units: [unit] } } } },
+  })
+  const fullText = 'Example OSAT operates wafer bumping, wire bonding, and final IC testing lines in Suzhou for semiconductor assembly and test services.'
+  const esc = s => s.replace(/\\/g, '\\\\').replace(/\(/g, '\\(').replace(/\)/g, '\\)')
+  const line1 = 'Example OSAT operates wafer bumping, wire bonding, and final IC'
+  const line2 = 'testing lines in Suzhou for semiconductor assembly and test services.'
+  const streamContent = `BT /F1 10 Tf 72 720 Td (${esc(line1)}) Tj 0 -14 Td (${esc(line2)}) Tj ET`
+  const objs = [
+    '1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj\n',
+    '2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj\n',
+    '3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >> endobj\n',
+    `4 0 obj << /Length ${Buffer.byteLength(streamContent, 'ascii')} >> stream\n${streamContent}\nendstream endobj\n`,
+    '5 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj\n',
+  ]
+  let pdf = '%PDF-1.4\n'
+  const offsets = [0]
+  for (const obj of objs) { offsets.push(Buffer.byteLength(pdf, 'ascii')); pdf += obj }
+  const xrefPos = Buffer.byteLength(pdf, 'ascii')
+  pdf += `xref\n0 ${objs.length + 1}\n0000000000 65535 f \n`
+  for (let i = 1; i < offsets.length; i++) pdf += String(offsets[i]).padStart(10, '0') + ' 00000 n \n'
+  pdf += `trailer << /Size ${objs.length + 1} /Root 1 0 R >>\nstartxref\n${xrefPos}\n%%EOF\n`
+  const pdfBuf = Buffer.from(pdf, 'ascii')
+  await discoverFactoryEvidence({
+    workspace,
+    plan,
+    budget: createBudgetLedger(workspace),
+    policy: { domains: ['example.org'], rights: { access_level: 'public', use_scope: 'local_copy', retention: 'full_text' } },
+    searchTransport: async () => [{ title: 'Example OSAT', url: 'https://example.org/osat.pdf' }],
+    fetchTransport: async () => ({ status: 200, mime: 'application/pdf', body: pdfBuf }),
+    screen: options => screenFactoryPassages({
+      ...options,
+      executor: {
+        async invoke() {
+          return {
+            structured: {
+              disposition: 'sufficient',
+              passage: 0,
+              issuerExcerpt: 'Example OSAT',
+              reason: '原文直接说明发行人执行晶圆凸块与封装测试工序。',
+              followUpTerms: [],
+            },
+          }
+        },
+      },
+    }),
+  })
+  let calls = 0
+  const executor = {
+    async invoke(call) {
+      calls++
+      if (call.callKey?.startsWith('factory-profile:')) {
+        return {
+          structured: {
+            aliases: [{ alias: 'Example OSAT', page: 1, quote: fullText }],
+            businessActivities: [{ summary: 'Semiconductor assembly and test services', page: 1, quote: fullText }],
+            reportingBoundaries: [],
+          },
+        }
+      }
+      if (call.role === 'compiler') {
+        const payload = JSON.parse(call.prompt.slice(call.prompt.indexOf('{')))
+        assert.equal(payload.researchFocus[0].slotId, plan.slots[0].slotId)
+        assert.equal(payload.researchFocus[0].question, unit.question)
+        return {
+          structured: {
+            proposals: [{
+              category: 'operation_event',
+              actor: 'Example OSAT',
+              action: 'operates',
+              object: 'wafer bumping, wire bonding, and final IC testing lines in Suzhou',
+              modality: 'actual',
+              quote: fullText,
+              period: '',
+            }],
+          },
+        }
+      }
+      if (call.role === 'verifier' && call.prompt.includes('独立核查每条披露')) {
+        const payload = JSON.parse(call.prompt.slice(call.prompt.indexOf('{')))
+        return { structured: { decisions: payload.rows.map(r => ({ index: r.index, support: 'supported', scope: 'supported', reason: '原文明确陈述封测产线与测试工序。' })) } }
+      }
+      const payload = JSON.parse(call.prompt.slice(call.prompt.indexOf('{')))
+      return { structured: { decisions: payload.candidates.map(c => ({ id: c.id, outcome: 'supported', reason: '事实与封测产线原文一致。' })) } }
+    },
+  }
+  const res1 = await runFactoryCompiler({
+    workspace,
+    executor,
+    targetScope: { name: '封测', terms: ['semiconductor assembly and test', 'wafer bumping', 'IC testing'] },
+    groundedNarratives: true,
+    skipLegacyFreeExtraction: true,
+    useDocumentProfile: true,
+  })
+  assert.equal(res1.candidates.length, 1)
+  assert.equal(res1.decisions.length, 1)
+  assert.equal(res1.decisions[0].outcome, 'supported')
+  const callsAfterFirst = calls
+  assert.ok(callsAfterFirst >= 4)
+  const res2 = await runFactoryCompiler({
+    workspace,
+    executor,
+    targetScope: { name: '封测', terms: ['semiconductor assembly and test', 'wafer bumping', 'IC testing'] },
+    groundedNarratives: true,
+    skipLegacyFreeExtraction: true,
+    useDocumentProfile: true,
+  })
+  assert.equal(calls, callsAfterFirst)
+  assert.equal(res2.candidateDigest, res1.candidateDigest)
+})

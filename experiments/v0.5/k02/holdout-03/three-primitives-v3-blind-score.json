@@ -1,0 +1,146 @@
+{
+  "batch": "k02-holdout-03-three-primitives-v3-blind",
+  "blindRun": true,
+  "commitSha": "b4e76d5b8dfc5ea58fd4fcaab208982a57ac7e85",
+  "sealedOutputSha256": "4b8dd19892d12ce1338bd2ad8fa090cf65013b24ac9a8bb430d0a6f25eb1f2e7",
+  "goldSha256": "3208389f63f517af10603865aaa39e4561f1d8021970931f3b7800549810f27e",
+  "sampledPages": 17,
+  "pageErrors": 0,
+  "totalGold": 268,
+  "totalCandidates": 76,
+  "candidatesCorrectAllDimensions": 75,
+  "factTrue": 75,
+  "factAccuracy": 0.9868,
+  "evidenceTrue": 76,
+  "evidenceReopenRate": 1,
+  "identityTrue": 76,
+  "identityAccuracy": 1,
+  "relationTrue": 75,
+  "relationAccuracy": 0.9868,
+  "scopeTrue": 76,
+  "scopeAccuracy": 1,
+  "seriousErrors": 0,
+  "uniqueGoldMatched": 63,
+  "recallRate": 0.2351,
+  "byMedium": {
+    "narrative": {
+      "uniqueGoldMatched": 9,
+      "goldTotal": 115
+    },
+    "table": {
+      "uniqueGoldMatched": 51,
+      "goldTotal": 133
+    },
+    "figure": {
+      "uniqueGoldMatched": 3,
+      "goldTotal": 20
+    }
+  },
+  "byFile": {
+    "amkor.pdf": {
+      "goldTotal": 15,
+      "candidatesCount": 0,
+      "factTrue": 0,
+      "evidenceTrue": 0,
+      "identityTrue": 0,
+      "relationTrue": 0,
+      "scopeTrue": 0,
+      "seriousErrors": 0,
+      "uniqueGoldMatched": 0
+    },
+    "advantest.pdf": {
+      "goldTotal": 0,
+      "candidatesCount": 0,
+      "factTrue": 0,
+      "evidenceTrue": 0,
+      "identityTrue": 0,
+      "relationTrue": 0,
+      "scopeTrue": 0,
+      "seriousErrors": 0,
+      "uniqueGoldMatched": 0
+    },
+    "besi.pdf": {
+      "goldTotal": 120,
+      "candidatesCount": 20,
+      "factTrue": 19,
+      "evidenceTrue": 20,
+      "identityTrue": 20,
+      "relationTrue": 19,
+      "scopeTrue": 20,
+      "seriousErrors": 0,
+      "uniqueGoldMatched": 19
+    },
+    "chipbond.pdf": {
+      "goldTotal": 28,
+      "candidatesCount": 7,
+      "factTrue": 7,
+      "evidenceTrue": 7,
+      "identityTrue": 7,
+      "relationTrue": 7,
+      "scopeTrue": 7,
+      "seriousErrors": 0,
+      "uniqueGoldMatched": 12
+    },
+    "cohu.pdf": {
+      "goldTotal": 4,
+      "candidatesCount": 6,
+      "factTrue": 6,
+      "evidenceTrue": 6,
+      "identityTrue": 6,
+      "relationTrue": 6,
+      "scopeTrue": 6,
+      "seriousErrors": 0,
+      "uniqueGoldMatched": 0
+    },
+    "formfactor.pdf": {
+      "goldTotal": 44,
+      "candidatesCount": 10,
+      "factTrue": 10,
+      "evidenceTrue": 10,
+      "identityTrue": 10,
+      "relationTrue": 10,
+      "scopeTrue": 10,
+      "seriousErrors": 0,
+      "uniqueGoldMatched": 10
+    },
+    "kyec.pdf": {
+      "goldTotal": 40,
+      "candidatesCount": 33,
+      "factTrue": 33,
+      "evidenceTrue": 33,
+      "identityTrue": 33,
+      "relationTrue": 33,
+      "scopeTrue": 33,
+      "seriousErrors": 0,
+      "uniqueGoldMatched": 22
+    },
+    "technoprobe.pdf": {
+      "goldTotal": 17,
+      "candidatesCount": 0,
+      "factTrue": 0,
+      "evidenceTrue": 0,
+      "identityTrue": 0,
+      "relationTrue": 0,
+      "scopeTrue": 0,
+      "seriousErrors": 0,
+      "uniqueGoldMatched": 0
+    }
+  },
+  "usage": {
+    "agentInvocations": 127,
+    "modelCalls": 128,
+    "inputTokens": 187727,
+    "outputTokens": 200306,
+    "cacheReadTokens": 169600,
+    "totalTokens": 557633
+  },
+  "elapsedMs": 376988,
+  "minorErrors": [
+    {
+      "file": "besi.pdf",
+      "page": 43,
+      "candidateIndex": 0,
+      "reason": "Table column \"% 2025/2024\" shows 56% (366 MWh in 2025 / 653 MWh in 2024, i.e., a 44% decrease), which is a 2025/2024 ratio rather than a 56% year-on-year change."
+    }
+  ]
+}
