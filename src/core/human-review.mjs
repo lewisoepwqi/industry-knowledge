@@ -125,7 +125,9 @@ export function decideHumanReview({
       if (entityTargets.has(entityId)) continue
       const entity = db.prepare('SELECT entity_id, entity_type, canonical_name, status, current_revision FROM entities WHERE workspace_id=? AND entity_id=?')
         .get(workspaceId, entityId)
-      if (entity && entity.status === 'provisional') entityTargets.set(entityId, entity)
+        ?? db.prepare('SELECT entity_id, entity_type, canonical_name, status, current_revision FROM entities WHERE workspace_id=? AND canonical_name=? LIMIT 1')
+          .get(workspaceId, entityId)
+      if (entity && entity.status === 'provisional') entityTargets.set(entity.entity_id, entity)
     }
   }
   const entityOps = [...entityTargets.values()].map((entity, index) => {
