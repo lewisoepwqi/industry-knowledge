@@ -369,10 +369,51 @@ export function createKnowledgeApiHandler({
       }
 
       const candidates = latestCompile?.candidates ?? []
-      const decisions = latestVerify?.decisions ?? []
-      const verifySummary = { supported: 0, contradicted: 0, insufficient: 0 }
+      let decisions = latestVerify?.decisions ?? []
+      let verifySummary = { supported: 0, contradicted: 0, insufficient: 0 }
       for (const d of decisions) {
         if (verifySummary[d.outcome] !== undefined) verifySummary[d.outcome]++
+      }
+
+      let slotsCount = slots.length
+      let candidatesCount = candidates.length
+      if (arts.length === 0 && r.run_id.startsWith('run:ir.')) {
+        slotsCount = safeJson(r.questions_json, []).length || 1
+        const evRows = db.prepare(`
+          SELECT e.evidence_id, e.snapshot_id, e.locator_json, sn.uri
+            FROM evidence e
+            JOIN snapshots sn ON sn.workspace_id=e.workspace_id AND sn.snapshot_id=e.snapshot_id
+           WHERE e.workspace_id=? AND e.research_run_id=?
+           ORDER BY e.created_at ASC, e.evidence_id ASC
+        `).all(workspaceId, r.run_id)
+        for (const ev of evRows) {
+          const loc = safeJson(ev.locator_json, {})
+          discoveryRounds.push({
+            artifactId: ev.evidence_id,
+            slotId: 'ir-q-1',
+            query: r.original_request,
+            hits: null,
+            selected: { url: snUri(ev.uri), title: loc?.title ?? '' },
+            evidenceId: ev.evidence_id,
+            snapshotId: ev.snapshot_id,
+            disposition: loc?.quoteVerified ? 'admitted' : 'unverified_quote',
+            rejection: null,
+            issuer: null,
+          })
+        }
+        const revRows = db.prepare(`
+          SELECT claim_id FROM claim_revisions
+           WHERE workspace_id=? AND created_by_run_id=?
+           ORDER BY claim_id ASC
+        `).all(workspaceId, r.run_id)
+        candidatesCount = revRows.length
+        decisions = revRows.map(row => ({
+          id: row.claim_id,
+          outcome: 'insufficient',
+          scopeReviewRequired: true,
+          reason: '历史对话研究沉淀（未抓取原网页快照，请点击原文链接核对）',
+        }))
+        verifySummary = { supported: 0, contradicted: 0, insufficient: revRows.length }
       }
 
       return {
@@ -387,11 +428,11 @@ export function createKnowledgeApiHandler({
         domains: safeJson(r.knowledge_domains_json, []),
         questions: safeJson(r.questions_json, []),
         budget: safeJson(r.budget_json, {}),
-        slotsCount: slots.length,
+        slotsCount,
         slots,
         discoveryRounds,
         compileSummary: {
-          candidatesCount: candidates.length,
+          candidatesCount,
           narrativeCount: candidates.filter(c => c.expression?.template_id === 'reported_operational_disclosure' && !c.id?.startsWith('table:')).length,
           tableCount: candidates.filter(c => c.id?.startsWith('table:')).length,
           deferredCount: latestCompile?.deferred?.length ?? 0,
@@ -410,12 +451,15 @@ export function createKnowledgeApiHandler({
     return sendJson(res, 200, { workspaceId, runs })
   }
 
+  function snUri(uri) {
+    return typeof uri === 'string' ? uri : ''
+  }
+
   function handleGaps(res, url) {
     const workspaceId = getWorkspaceId?.() ?? 'workspace:default'
     const db = getDb()
     const releaseId = resolveActiveReleaseId(db, workspaceId, url.searchParams.get('releaseId'))
-    const slots = loadPlanSlots(db, workspaceId, null)
-    const coverages = computeFourCoverages({ db, workspaceId, releaseId, slots, operation: 'query' })
+    let slots = loadPlanSlots(db, workspaceId, null)
 
     const view = createReleaseView({ db, workspaceId })
     const state = view.stateAt(releaseId)
@@ -432,6 +476,44 @@ export function createKnowledgeApiHandler({
       if (!roundsBySlot.has(p.slotId)) roundsBySlot.set(p.slotId, [])
       roundsBySlot.get(p.slotId).push(p)
     }
+
+    if (slots.length === 0) {
+      const specs = db.prepare(`
+        SELECT task_id, original_request, target_scope_json, questions_json
+          FROM research_specs
+         WHERE workspace_id=?
+         ORDER BY created_at DESC LIMIT 20
+      `).all(workspaceId)
+      const taskEvStmt = db.prepare(`
+        SELECT e.evidence_id
+          FROM evidence e
+          JOIN runs r ON r.workspace_id=e.workspace_id AND r.run_id=e.research_run_id
+         WHERE e.workspace_id=? AND r.task_id=?
+      `)
+      slots = []
+      for (const spec of specs) {
+        const scope = safeJson(spec.target_scope_json, {})
+        const domain = scope?.summary || '对话研究'
+        const questions = safeJson(spec.questions_json, [])
+        const qList = Array.isArray(questions) && questions.length ? questions : [spec.original_request]
+        const evIds = taskEvStmt.all(workspaceId, spec.task_id).map(r => r.evidence_id)
+        qList.forEach((qText, idx) => {
+          const slotId = `${spec.task_id}:q${idx + 1}`
+          if (idx === 0 && evIds.length > 0) {
+            roundsBySlot.set(slotId, evIds.map(evidenceId => ({ evidenceId })))
+          }
+          slots.push({
+            slotId,
+            domain,
+            question: qText,
+            acceptance: '',
+            counterQuestion: '',
+          })
+        })
+      }
+    }
+
+    const coverages = computeFourCoverages({ db, workspaceId, releaseId, slots, operation: 'query' })
 
     const slotDetails = slots.map(s => {
       const slotRounds = roundsBySlot.get(s.slotId) ?? []
@@ -493,11 +575,27 @@ export function createKnowledgeApiHandler({
         pageText = snap.parsed.fullText ?? null
       }
       verified = verifyQuote(snap.parsed, locator, row.original_text).matched
+    } else {
+      const workspaceId = getWorkspaceId?.() ?? 'workspace:default'
+      const db = getDb()
+      const irRow = db.prepare(`
+        SELECT artifact_json FROM stage_artifacts
+         WHERE workspace_id=? AND artifact_kind='ir_snapshot_text'
+           AND json_extract(artifact_json, '$.snapshotId')=?
+         ORDER BY created_at DESC LIMIT 1
+      `).get(workspaceId, row.snapshot_id)
+      const irPayload = safeJson(irRow?.artifact_json, null)
+      if (irPayload?.pageText) {
+        pageText = irPayload.pageText
+        verified = verifyQuote({ fullText: pageText }, { kind: 'text' }, row.original_text).matched
+      }
     }
     return sendJson(res, 200, {
       evidenceId: row.evidence_id,
       snapshotId: row.snapshot_id,
       uri: row.uri,
+      sourceTitle: locator?.title || '',
+      fetchStatus: locator?.fetchStatus || null,
       retrievedAt: row.retrieved_at,
       locatorKind: row.locator_kind,
       locator,

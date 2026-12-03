@@ -29,6 +29,7 @@ import { computeReleaseDiff, KNOWLEDGE_DIFF_INPUT_SCHEMA } from '../core/release
 import { buildDeliverableCard, DELIVERABLE_CARD_INPUT_SCHEMA } from '../core/deliverable-card.mjs'
 import {
   executeInteractiveResearch,
+  fetchAndVerifyFindings,
   KNOWLEDGE_RESEARCH_INPUT_SCHEMA,
   previewInteractiveResearch,
 } from '../core/interactive-research.mjs'
@@ -290,8 +291,8 @@ export function apply(ctx, rawConfig = {}) {
         properties: {
           targetReleaseId: { type: 'string' },
           baseReleaseId: { type: 'string' },
-          targetPublishedAt: { type: ['string', 'null'] },
-          basePublishedAt: { type: ['string', 'null'] },
+          targetPublishedAt: { type: 'string' },
+          basePublishedAt: { type: 'string' },
           pendingClaimsCount: { type: 'integer' },
           recentReleases: { type: 'array' },
           counts: { type: 'object' },
@@ -454,7 +455,7 @@ export function apply(ctx, rawConfig = {}) {
 
   const registerKnowledgeResearch = () => registerDisposer(ctx.tools.register({
     name: 'knowledge_research',
-    description: 'When a knowledge gap exists or user asks to research a topic: first call mode="preview" and wait for user confirmation, then gather grounded quotes/URLs and call mode="execute" with confirmed=true to persist pending_review claims.',
+    description: 'When a knowledge gap exists or user asks to research a topic: first call mode="preview" and wait for user confirmation, then gather 3–6 high-value, non-redundant findings (each with verifiable sourceUrl and verbatim quote; record unanswered questions in gaps) and call mode="execute" with confirmed=true to persist pending_review claims.',
     parameters: KNOWLEDGE_RESEARCH_INPUT_SCHEMA,
     output: {
       schema: {
@@ -494,12 +495,20 @@ export function apply(ctx, rawConfig = {}) {
       }
       let store = null
       try {
+        activeRunProgress = {
+          ...activeRunProgress,
+          stage: 'verifying',
+          stages: [...activeRunProgress.stages, { stage: 'verifying', detail: '抓取来源网页并核验原文', at: new Date().toISOString() }],
+          updatedAt: new Date().toISOString(),
+        }
+        const verifiedSnapshots = await fetchAndVerifyFindings({ findings: args.findings })
         store = openStore(dbPath)
         const result = executeInteractiveResearch({
           db: store.db,
           workspaceId,
           releaseId: config.releaseId.get() || null,
           input: args,
+          verifiedSnapshots,
           onStage(stage, detail) {
             const at = new Date().toISOString()
             activeRunProgress = {

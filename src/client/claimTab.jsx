@@ -19,6 +19,7 @@ export function ClaimTabTitle({ t, useTabInfo }) {
 export function ReviewControls({ t, claim, onDecided }) {
   const [busy, setBusy] = useState('')
   const [note, setNote] = useState('')
+  const [showNote, setShowNote] = useState(false)
   const [reviewError, setReviewError] = useState('')
   const [feedback, setFeedback] = useState('')
 
@@ -38,6 +39,7 @@ export function ReviewControls({ t, claim, onDecided }) {
       })
       setFeedback(t(decision === 'reject' ? 'review.rejected' : 'review.approved'))
       setNote('')
+      setShowNote(false)
       onDecided?.(result, decision)
     } catch (error) {
       setReviewError(String(error?.message ?? error))
@@ -48,9 +50,6 @@ export function ReviewControls({ t, claim, onDecided }) {
 
   return (
     <div className="ik-review-controls">
-      <input className="ik-input ik-review-note" value={note} maxLength={500}
-        placeholder={t('artifactTab.reviewNote')} aria-label={t('review.note')}
-        onChange={event => setNote(event.target.value)} />
       <div className="ik-review-actions">
         <Btn disabled={Boolean(busy)} onClick={() => decide('approve')}>
           {busy === 'approve' ? t('review.submitting') : t('review.approve')}
@@ -58,7 +57,15 @@ export function ReviewControls({ t, claim, onDecided }) {
         <Btn ghost disabled={Boolean(busy)} onClick={() => decide('reject')}>
           {busy === 'reject' ? t('review.submitting') : t('review.reject')}
         </Btn>
+        <Btn ghost onClick={() => setShowNote(v => !v)} aria-expanded={showNote}>
+          {t('review.addNote')}
+        </Btn>
       </div>
+      {showNote ? (
+        <input className="ik-input ik-review-note" value={note} maxLength={500}
+          placeholder={t('artifactTab.reviewNote')} aria-label={t('review.note')}
+          onChange={event => setNote(event.target.value)} autoFocus />
+      ) : null}
       {feedback ? <span className="ik-review-feedback" role="status">{feedback}</span> : null}
       {reviewError ? <span className="ik-field-error" role="alert">{reviewError}</span> : null}
     </div>

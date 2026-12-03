@@ -11,6 +11,9 @@ export function EvidenceCard({ evidence, t }) {
   const page = pageState.data
   const segments = highlightSegments(page?.pageText, evidence.quote)
   const verified = page?.verified === true
+  const sourceUri = page?.uri || evidence.uri || ''
+  const hasWebUri = /^https?:\/\//i.test(sourceUri)
+  const sourceTitle = page?.sourceTitle || evidence.locator?.title || ''
   const copyQuote = () => {
     if (!evidence.quote || typeof navigator === 'undefined' || !navigator.clipboard?.writeText) return
     void navigator.clipboard.writeText(evidence.quote)
@@ -24,7 +27,7 @@ export function EvidenceCard({ evidence, t }) {
           {verified ? t('evidence.verified') : pageState.loading ? t('evidence.checking') : t('evidence.unverified')}
         </Chip>
         <Chip>{evidence.relationship || t('evidence.binding')}</Chip>
-        <span title={evidence.evidenceId}>{t('evidence.binding')}</span>
+        {sourceTitle ? <Chip title={sourceUri}>{sourceTitle}</Chip> : <span title={evidence.evidenceId}>{t('evidence.binding')}</span>}
       </div>
       <blockquote className="ik-quote">{evidence.quote}</blockquote>
       <div className="ik-detail-meta">
@@ -35,6 +38,11 @@ export function EvidenceCard({ evidence, t }) {
           <Btn ghost onClick={copyQuote}>
             {copied ? t('evidence.copied') : t('evidence.copyQuote')}
           </Btn>
+        ) : null}
+        {hasWebUri ? (
+          <a className="ik-link" href={sourceUri} target="_blank" rel="noopener noreferrer" title={sourceUri}>
+            {t('evidence.openSource')}
+          </a>
         ) : null}
         {page?.pageText ? (
           <Btn ghost onClick={() => setOpenPage(value => !value)}>

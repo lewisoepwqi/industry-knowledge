@@ -8,7 +8,7 @@ import * as plugin from '../../../../src/plugin/index.mjs'
 import { openStore, bootstrapGenesis } from '../../../../src/core/store.mjs'
 import { createRetrieval } from '../../../../src/core/retrieval.mjs'
 import { buildJudgmentCard } from '../../../../src/core/judgment-card.mjs'
-import { executeInteractiveResearch, previewInteractiveResearch } from '../../../../src/core/interactive-research.mjs'
+import { executeInteractiveResearch, fetchAndVerifyFindings, previewInteractiveResearch } from '../../../../src/core/interactive-research.mjs'
 import { T0, WS, TASK, RUN } from '../p2a1/fixture.mjs'
 
 function makeHostCtx() {
@@ -178,6 +178,111 @@ test('PoC closed loop: dialogue research -> pending_review persistence -> reuse 
     assert.equal(apiClaims.body.claims.length, 1)
     assert.equal(apiClaims.body.claims[0].claimId, newClaimId)
     assert.equal(apiClaims.body.claims[0].lifecycleStatus, 'pending_review')
+  } finally {
+    dispose()
+    rmSync(dir, { recursive: true, force: true })
+  }
+})
+
+test('fetchAndVerifyFindings verifies HTML quotes, handles unreachable URLs, and wires Pipeline/Gaps/Evidence APIs', async () => {
+  const htmlBody = Buffer.from('<html><head><title>中大咨询官网</title></head><body><p>坚持总部直营，所有项目组均由总部直接管理，确保实效和质量。</p></body></html>', 'utf8')
+  const findings = [
+    {
+      statement: '中大咨询坚持总部直营管理。',
+      quote: '坚持总部直营，所有项目组均由总部直接管理，确保实效和质量。',
+      sourceUrl: 'https://www.mpgroup.cn/about.html',
+      sourceTitle: '关于中大咨询',
+      entityName: '中大咨询',
+    },
+    {
+      statement: '某不匹配引文测试。',
+      quote: '这段话不在网页原文里',
+      sourceUrl: 'https://www.mpgroup.cn/about.html',
+      sourceTitle: '关于中大咨询',
+    },
+    {
+      statement: '不可达网页测试。',
+      quote: '任意摘录',
+      sourceUrl: 'https://unreachable.example.invalid/page',
+    },
+  ]
+  const verifiedSnapshots = await fetchAndVerifyFindings({
+    findings,
+    transport: async (url) => {
+      if (url.includes('mpgroup.cn')) return { status: 200, mime: 'text/html; charset=utf-8', body: htmlBody }
+      throw new Error('ENOTFOUND')
+    },
+  })
+  assert.equal(verifiedSnapshots.length, 3)
+  assert.equal(verifiedSnapshots[0].verified, true)
+  assert.equal(verifiedSnapshots[0].fetchStatus, 'fetched')
+  assert.ok(verifiedSnapshots[0].pageText.includes('坚持总部直营'))
+  assert.equal(verifiedSnapshots[1].verified, false)
+  assert.equal(verifiedSnapshots[1].fetchStatus, 'fetched')
+  assert.equal(verifiedSnapshots[2].verified, false)
+  assert.equal(verifiedSnapshots[2].fetchStatus, 'unreachable')
+
+  const dir = mkdtempSync(join(tmpdir(), 'ik-ir-pipe-'))
+  const dbPath = join(dir, 'ik.sqlite')
+  const store = openStore(dbPath)
+  bootstrapGenesis(store.db, { workspaceId: WS, taskId: TASK, runId: RUN, now: T0, spec: { budget_json: '{}' } })
+
+  const res = executeInteractiveResearch({
+    db: store.db,
+    workspaceId: WS,
+    verifiedSnapshots,
+    input: {
+      mode: 'execute',
+      question: '中大咨询组织模式是什么？',
+      scopeHint: '中大咨询 · 2025',
+      confirmed: true,
+      findings,
+      gaps: [{ question: '中大咨询 2024 年实际净利率是多少？', domain: '财务表现' }],
+    },
+  })
+  assert.equal(res.persistedCount, 3)
+  assert.equal(res.gapsCount, 1)
+  assert.equal(res.claims[0].quoteVerified, true)
+  assert.equal(res.claims[1].quoteVerified, false)
+  store.close()
+
+  const { ctx, getWebHandler, dispose } = makeHostCtx()
+  plugin.apply(ctx, { mode: 'host', dbPath, workspaceId: WS })
+  try {
+    const handler = getWebHandler()
+
+    const runsRes = await callApi(handler, '/api/ik/runs')
+    assert.equal(runsRes.statusCode, 200)
+    const irRun = runsRes.body.runs.find(r => r.runId === res.runId)
+    assert.ok(irRun, 'interactive research run must appear in /api/ik/runs')
+    assert.equal(irRun.discoveryRounds.length, 3)
+    assert.equal(irRun.compileSummary.candidatesCount, 3)
+    assert.equal(irRun.verifySummary.supported, 1)
+    assert.equal(irRun.verifySummary.insufficient, 2)
+
+    const gapsRes = await callApi(handler, '/api/ik/gaps')
+    assert.equal(gapsRes.statusCode, 200)
+    assert.equal(gapsRes.body.slots.length, 2)
+    assert.equal(gapsRes.body.slots[1].question, '中大咨询 2024 年实际净利率是多少？')
+
+    const evPage = await callApi(handler, `/api/ik/evidence/${encodeURIComponent(res.claims[0].evidenceId)}/page`)
+    assert.equal(evPage.statusCode, 200)
+    assert.equal(evPage.body.verified, true)
+    assert.equal(evPage.body.sourceTitle, '关于中大咨询')
+    assert.ok(evPage.body.pageText.includes('坚持总部直营'))
+
+    // Legacy fallback: clear stage_artifacts and confirm /api/ik/runs & /api/ik/gaps still populate from ir tables
+    const wStore = openStore(dbPath)
+    wStore.db.prepare('DELETE FROM stage_artifacts WHERE workspace_id=?').run(WS)
+    wStore.close()
+
+    const legacyRuns = await callApi(handler, '/api/ik/runs')
+    const legacyIr = legacyRuns.body.runs.find(r => r.runId === res.runId)
+    assert.equal(legacyIr.discoveryRounds.length, 3)
+    assert.equal(legacyIr.compileSummary.candidatesCount, 3)
+
+    const legacyGaps = await callApi(handler, '/api/ik/gaps')
+    assert.ok(legacyGaps.body.slots.length >= 2)
   } finally {
     dispose()
     rmSync(dir, { recursive: true, force: true })

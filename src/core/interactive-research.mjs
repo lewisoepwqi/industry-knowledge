@@ -9,9 +9,132 @@
 import { createHash, randomUUID } from 'node:crypto'
 import { appendEvent } from './store.mjs'
 import { createRetrieval } from './retrieval.mjs'
+import { requestPublicDocument } from '../providers/http-transport.mjs'
+import { parseHtml, parsePdfBuffer, verifyQuote } from '../providers/parser.mjs'
 
 const err = (code, message) => Object.assign(new Error(message), { code })
 const sha256 = value => `sha256:${createHash('sha256').update(String(value)).digest('hex')}`
+
+function trimPageText(fullText, quote) {
+  const text = String(fullText ?? '').trim()
+  if (!text) return null
+  const limit = 32768
+  if (text.length <= limit) return text
+  const snippet = String(quote ?? '').trim().slice(0, 40)
+  if (snippet) {
+    const idx = text.indexOf(snippet)
+    if (idx >= 0) {
+      const start = Math.max(0, idx - 8000)
+      return text.slice(start, start + limit)
+    }
+  }
+  return text.slice(0, limit)
+}
+
+function extractFallbackHtmlText(htmlText) {
+  return String(htmlText ?? '')
+    .replace(/<!--[\s\S]*?-->/g, ' ')
+    .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, ' ')
+    .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, ' ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&nbsp;/gi, ' ')
+    .replace(/&amp;/gi, '&')
+    .replace(/&lt;/gi, '<')
+    .replace(/&gt;/gi, '>')
+    .replace(/&quot;/gi, '"')
+    .replace(/&#39;/gi, "'")
+    .replace(/\s+/g, ' ')
+    .trim()
+}
+
+export async function fetchAndVerifyFindings({
+  findings = [],
+  transport = requestPublicDocument,
+  timeoutMs = 5000,
+  maxBytes = 2 * 1024 * 1024,
+} = {}) {
+  if (!Array.isArray(findings) || findings.length === 0) return []
+  const uniqueUrls = [...new Set(
+    findings.map(item => String(item?.sourceUrl ?? '').trim()).filter(u => /^https?:\/\//i.test(u)),
+  )]
+
+  const fetchedByUrl = new Map()
+  await Promise.all(uniqueUrls.map(async url => {
+    const controller = new AbortController()
+    let timer = null
+    try {
+      const resp = await Promise.race([
+        Promise.resolve().then(() => transport(url, { signal: controller.signal, maxBytes })),
+        new Promise((_, reject) => {
+          timer = setTimeout(() => {
+            const timeoutErr = err('DEADLINE_EXCEEDED', 'fetch timeout')
+            controller.abort(timeoutErr)
+            reject(timeoutErr)
+          }, timeoutMs)
+        }),
+      ])
+      if (!resp || resp.status < 200 || resp.status >= 300 || !resp.body) {
+        fetchedByUrl.set(url, {
+          fetchStatus: 'unreachable',
+          fetchError: `HTTP ${resp?.status ?? 'unavailable'}`,
+          parsed: null,
+        })
+        return
+      }
+      const mime = String(resp.mime ?? '').toLowerCase()
+      const isPdf = mime.includes('application/pdf') || /\.pdf(?:$|\?)/i.test(url)
+      let parsed = isPdf
+        ? parsePdfBuffer(resp.body)
+        : parseHtml(Buffer.isBuffer(resp.body) ? resp.body.toString('utf8') : String(resp.body))
+      if (!isPdf && parsed?.ok && !parsed.fullText) {
+        const fallback = extractFallbackHtmlText(Buffer.isBuffer(resp.body) ? resp.body.toString('utf8') : String(resp.body))
+        if (fallback.length >= 20) {
+          parsed = { ...parsed, textAvailable: true, fullText: fallback }
+        }
+      }
+      if (!parsed?.ok || !parsed.fullText) {
+        fetchedByUrl.set(url, {
+          fetchStatus: 'parse_failed',
+          fetchError: parsed?.errorCode ?? 'EMPTY_TEXT',
+          parsed: null,
+        })
+        return
+      }
+      fetchedByUrl.set(url, { fetchStatus: 'fetched', fetchError: null, parsed })
+    } catch (e) {
+      fetchedByUrl.set(url, {
+        fetchStatus: 'unreachable',
+        fetchError: String(e?.message ?? e),
+        parsed: null,
+      })
+    } finally {
+      if (timer) clearTimeout(timer)
+    }
+  }))
+
+  return findings.map(item => {
+    const url = String(item?.sourceUrl ?? '').trim()
+    if (!/^https?:\/\//i.test(url)) {
+      return { verified: false, fetchStatus: 'skipped', fetchError: null, pageText: null }
+    }
+    const entry = fetchedByUrl.get(url)
+    if (!entry || !entry.parsed) {
+      return {
+        verified: false,
+        fetchStatus: entry?.fetchStatus ?? 'unreachable',
+        fetchError: entry?.fetchError ?? null,
+        pageText: null,
+      }
+    }
+    const check = verifyQuote(entry.parsed, { kind: 'text' }, item.quote)
+    return {
+      verified: Boolean(check.matched),
+      fetchStatus: 'fetched',
+      fetchError: null,
+      pageText: trimPageText(entry.parsed.fullText, item.quote),
+    }
+  })
+}
 
 export const KNOWLEDGE_RESEARCH_INPUT_SCHEMA = {
   type: 'object',
@@ -39,7 +162,8 @@ export const KNOWLEDGE_RESEARCH_INPUT_SCHEMA = {
     },
     findings: {
       type: 'array',
-      description: 'mode=execute 时必填，每条必须包含接地原文 quote 与来源 sourceUrl',
+      maxItems: 8,
+      description: 'mode=execute 时必填。请提炼 3–6 条高价值、互不重复的核心结论（避免拆成十几条细碎描述），每条必须包含可验证原始网页 sourceUrl 与逐字原文 quote',
       items: {
         type: 'object',
         required: ['statement', 'quote', 'sourceUrl'],
@@ -59,6 +183,20 @@ export const KNOWLEDGE_RESEARCH_INPUT_SCHEMA = {
             type: 'string',
             enum: ['actual', 'possible', 'required', 'permitted', 'recommended'],
           },
+        },
+      },
+    },
+    gaps: {
+      type: 'array',
+      description: '本次研究中发现的公开资料缺口或需后续访谈确认的问题',
+      items: {
+        type: 'object',
+        required: ['question'],
+        additionalProperties: false,
+        properties: {
+          question: { type: 'string', minLength: 1 },
+          domain: { type: 'string' },
+          counterQuestion: { type: 'string' },
         },
       },
     },
@@ -106,7 +244,7 @@ export function previewInteractiveResearch({ db, workspaceId, releaseId = null, 
   }
 }
 
-export function executeInteractiveResearch({ db, workspaceId, releaseId = null, input, onStage } = {}) {
+export function executeInteractiveResearch({ db, workspaceId, releaseId = null, input, onStage, verifiedSnapshots = null } = {}) {
   const emitStage = (stage, detail = '') => {
     try { onStage?.(stage, detail) } catch { /* ignore */ }
   }
@@ -126,6 +264,7 @@ export function executeInteractiveResearch({ db, workspaceId, releaseId = null, 
       throw err('UNGROUNDED_FINDING', `findings[${idx}] 缺少 statement、quote 或 sourceUrl`)
     }
   }
+  const gaps = Array.isArray(input?.gaps) ? input.gaps.filter(g => g?.question?.trim()) : []
 
   const shortUid = () => randomUUID().replace(/-/g, '').slice(0, 12)
   const now = new Date().toISOString()
@@ -144,21 +283,36 @@ export function executeInteractiveResearch({ db, workspaceId, releaseId = null, 
   const scopeSummary = String(input.scopeHint ?? '').trim() || '对话研究沉淀'
 
   const persistedClaims = []
+  const discoveryPayloads = []
+  const snapshotTextPayloads = []
 
   db.exec('BEGIN IMMEDIATE')
   try {
+    const insertStageArtifact = db.prepare(`
+      INSERT INTO stage_artifacts(artifact_id,workspace_id,run_id,unit_id,stage,attempt,artifact_kind,schema_name,schema_version,artifact_json,content_hash,blob_id,parent_artifact_ids_json,json_repair_attempts,created_at,validated_at)
+      VALUES(?,?,?,NULL,?,1,?,?, '1.0.0',?,?,NULL,'[]',0,?,?)
+    `)
+    const writeArtifact = (artifactKind, stage, schemaName, payloadObj) => {
+      const artifactJson = JSON.stringify(payloadObj)
+      insertStageArtifact.run(
+        `art:ir.${shortUid()}`, workspaceId, runId, stage, artifactKind, schemaName,
+        artifactJson, sha256(artifactJson), now, now,
+      )
+    }
+
     db.prepare(`
       INSERT INTO tasks(task_id,workspace_id,title,original_request,decision_context_json,trigger_type,trigger_ref,base_release_id,status,created_at,updated_at)
       VALUES(?,?,?,?,?,?,?,?,?,?,?)
     `).run(taskId, workspaceId, question.slice(0, 120), question, JSON.stringify({ scopeSummary }), 'demand', null, baseReleaseId, 'active', now, now)
 
+    const allQuestions = [question, ...gaps.map(g => g.question.trim())]
     db.prepare(`
       INSERT INTO research_specs(task_id,spec_revision,workspace_id,schema_version,trigger_type,trigger_ref,original_request,decision_context_json,target_scope_json,knowledge_domains_json,questions_json,eligibility_json,source_policy_id,budget_json,review_policy_id,output_requirements_json,base_release_id,created_at)
       VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
     `).run(
       taskId, 1, workspaceId, '1.0.0', 'demand', null, question,
       JSON.stringify({ scopeSummary }), JSON.stringify({ summary: scopeSummary }), '[]',
-      JSON.stringify([question]), '{}', 'policy:public', '{}', 'policy:human_review', '{}',
+      JSON.stringify(allQuestions), '{}', 'policy:public', '{}', 'policy:human_review', '{}',
       baseReleaseId, now,
     )
 
@@ -172,7 +326,7 @@ export function executeInteractiveResearch({ db, workspaceId, releaseId = null, 
 
     const rightsJson = JSON.stringify({ access_level: 'public', use_scope: 'cite_only', retention: 'full_text' })
 
-    for (const item of findings) {
+    for (const [idx, item] of findings.entries()) {
       const uid = shortUid()
       const sourceId = `src:ir.${uid}`
       const snapshotId = `snap:ir.${uid}`
@@ -184,6 +338,10 @@ export function executeInteractiveResearch({ db, workspaceId, releaseId = null, 
       const quote = item.quote.trim()
       const statement = item.statement.trim()
       const sourceUrl = item.sourceUrl.trim()
+      const sourceTitle = item.sourceTitle ?? ''
+      const snapInfo = Array.isArray(verifiedSnapshots) ? verifiedSnapshots[idx] : null
+      const fetchStatus = snapInfo?.fetchStatus ?? 'not_fetched'
+      const quoteVerified = Boolean(snapInfo?.verified)
       const quoteHash = sha256(quote)
       const contentHash = sha256(statement)
       const depHash = sha256(`${claimId}:${evidenceId}:${quoteHash}`)
@@ -191,7 +349,7 @@ export function executeInteractiveResearch({ db, workspaceId, releaseId = null, 
       db.prepare(`
         INSERT INTO sources(source_id,workspace_id,source_family_id,publisher,origin,role,canonical_uri,rights_json,created_at)
         VALUES(?,?,?,?,?,?,?,?,?)
-      `).run(sourceId, workspaceId, `sf:${uid}`, item.sourceTitle ?? null, 'public', 'primary', sourceUrl, rightsJson, now)
+      `).run(sourceId, workspaceId, `sf:${uid}`, sourceTitle || null, 'public', 'primary', sourceUrl, rightsJson, now)
 
       db.prepare(`
         INSERT INTO snapshots(snapshot_id,workspace_id,source_id,uri,published_at,retrieved_at,content_hash,mime,parser_name,parser_version,storage_ref,rights_snapshot_json,text_available)
@@ -203,7 +361,7 @@ export function executeInteractiveResearch({ db, workspaceId, releaseId = null, 
         VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)
       `).run(
         evidenceId, workspaceId, snapshotId, 'text',
-        JSON.stringify({ url: sourceUrl, title: item.sourceTitle ?? '' }),
+        JSON.stringify({ url: sourceUrl, title: sourceTitle, fetchStatus, quoteVerified }),
         quoteHash, quote, quote, 'text_extraction', runId, 0, 'admitted', now, now,
       )
 
@@ -267,8 +425,65 @@ export function executeInteractiveResearch({ db, workspaceId, releaseId = null, 
         lifecycleStatus: 'pending_review',
         evidenceId,
         sourceUrl,
+        sourceTitle,
+        quoteVerified,
+        fetchStatus,
       })
+
+      discoveryPayloads.push({
+        slotId: 'ir-q-1',
+        query: question,
+        selected: { url: sourceUrl, title: sourceTitle },
+        evidenceId,
+        snapshotId,
+        issuer: { name: item.entityName ?? '' },
+        assessment: { disposition: quoteVerified ? 'admitted' : 'unverified_quote' },
+      })
+
+      if (snapInfo?.pageText) {
+        snapshotTextPayloads.push({
+          snapshotId,
+          evidenceId,
+          uri: sourceUrl,
+          title: sourceTitle,
+          pageText: snapInfo.pageText,
+        })
+      }
     }
+
+    const slots = [
+      { slotId: 'ir-q-1', domain: scopeSummary, question, acceptance: '', counterQuestion: '' },
+      ...gaps.map((g, idx) => ({
+        slotId: `ir-gap-${idx + 1}`,
+        domain: String(g.domain ?? '').trim() || scopeSummary,
+        question: g.question.trim(),
+        acceptance: '',
+        counterQuestion: String(g.counterQuestion ?? '').trim(),
+      })),
+    ]
+    writeArtifact('factory_plan', 'planning', 'ir_plan', { slots })
+    for (const d of discoveryPayloads) {
+      writeArtifact('factory_discovery_round', 'researching', 'ir_discovery_round', d)
+    }
+    for (const s of snapshotTextPayloads) {
+      writeArtifact('ir_snapshot_text', 'researching', 'ir_snapshot_text', s)
+    }
+    writeArtifact('factory_compile', 'compiling', 'ir_compile', {
+      candidates: persistedClaims.map(c => ({ id: c.claimId, statement: c.statement })),
+      deferred: [],
+    })
+    writeArtifact('factory_verify', 'verifying', 'ir_verify', {
+      decisions: persistedClaims.map(c => ({
+        id: c.claimId,
+        outcome: c.quoteVerified ? 'supported' : 'insufficient',
+        scopeReviewRequired: !c.quoteVerified,
+        reason: c.quoteVerified
+          ? '原文快照逐字比对通过'
+          : (c.fetchStatus === 'unreachable'
+              ? '原网页暂不可达，需人工打开链接核对'
+              : '摘录未在抓取网页正文中逐字匹配，需人工核对'),
+      })),
+    })
 
     appendEvent(db, {
       workspaceId,
@@ -276,7 +491,7 @@ export function executeInteractiveResearch({ db, workspaceId, releaseId = null, 
       eventType: 'interactive_research_completed',
       actor: 'agent',
       actorType: 'agent',
-      payload: { question, persistedCount: persistedClaims.length, claimIds: persistedClaims.map(c => c.claimId) },
+      payload: { question, persistedCount: persistedClaims.length, gapsCount: gaps.length, claimIds: persistedClaims.map(c => c.claimId) },
       now,
     })
 
@@ -296,6 +511,7 @@ export function executeInteractiveResearch({ db, workspaceId, releaseId = null, 
     status: 'awaiting_review',
     willAutoPublish: false,
     persistedCount: persistedClaims.length,
+    gapsCount: gaps.length,
     claims: persistedClaims,
   }
 }

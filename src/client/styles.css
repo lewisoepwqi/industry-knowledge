@@ -551,3 +551,38 @@
   margin-top: 8px;
 }
 @media (prefers-reduced-motion: reduce) { .ik-switch::after { transition: none; } }
+
+/* ─── 核对台（Review Desk） ─── */
+.ik-desk { display: flex; flex-direction: column; gap: 12px; outline: none; }
+.ik-desk-header { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.ik-desk-progress { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 120px; }
+.ik-desk-count { font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ik-desk-progress .ik-bar { flex: 1; height: 5px; }
+.ik-desk-hint { margin: 0; }
+.ik-desk-card {
+  display: flex; flex-direction: column; gap: 10px;
+  padding: 14px 16px;
+  border: 0.5px solid var(--dsw-alias-border-l2);
+  border-radius: 12px;
+  background: var(--dsw-alias-bg-base);
+}
+.ik-desk-statement { font-size: 14px; line-height: 23px; }
+.ik-desk-source { font-size: 11.5px; max-width: 260px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ik-desk-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.ik-desk-keys { font-size: 11px; color: var(--dsw-alias-label-secondary); display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+.ik-desk-keys kbd {
+  display: inline-block; padding: 1px 5px; border-radius: 4px;
+  border: 0.5px solid var(--dsw-alias-border-l2);
+  background: var(--dsw-alias-bg-layer-2);
+  font-family: var(--dsw-font-mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
+  font-size: 10.5px; line-height: 15px;
+}
+.ik-desk-done {
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  padding: 32px 24px; text-align: center;
+  color: var(--dsw-alias-state-success-primary);
+}
+.ik-desk-done strong { font-size: 15px; }
+.ik-desk-history { border-top: 0.5px solid var(--dsw-alias-border-l1); padding-top: 8px; }
+.ik-desk-history summary { cursor: pointer; user-select: none; }
+.ik-desk-history .ik-tool-rows { margin-top: 6px; }

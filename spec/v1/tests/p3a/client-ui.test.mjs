@@ -514,10 +514,66 @@ test('artifact locale copy is complete for both languages', () => {
   const { ctx, record } = fakeContext()
   module.apply(ctx)
   const locale = record.locales.find(row => row.ns === 'dsh-ik')
-  for (const key of ['artifactTab.title', 'artifactTab.autoFollow', 'artifactTab.back', 'artifactTab.reviewNote', 'tool.openArtifact', 'review.approved', 'review.rejected', 'detail.claimId']) {
+  for (const key of ['artifactTab.title', 'artifactTab.autoFollow', 'artifactTab.back', 'artifactTab.reviewNote', 'tool.openArtifact', 'review.approved', 'review.rejected', 'detail.claimId', 'evidence.openSource']) {
     assert.ok(locale.dicts.zh[key], `missing zh artifact copy: ${key}`)
     assert.ok(locale.dicts.en[key], `missing en artifact copy: ${key}`)
   }
   assert.equal(locale.dicts.zh['tool.supported'], '有原文依据（可直接引用）')
   assert.equal(locale.dicts.en['tool.supported'], 'Verified quote (ready to cite)')
+})
+
+test('research_result artifact pre-seeds verified claims for batch approve and exposes source link', () => {
+  const definition = loadClientArtifact()
+  const states = []
+  let cursor = 0
+  const react = {
+    createElement: () => null,
+    useState: initial => {
+      const index = cursor++
+      if (!(index in states)) states[index] = typeof initial === 'function' ? initial() : initial
+      return [states[index], value => { states[index] = typeof value === 'function' ? value(states[index]) : value }]
+    },
+    useEffect: () => {},
+    useId: () => 'ik-test',
+    useMemo: fn => fn(),
+    useRef: value => ({ current: value }),
+    useCallback: fn => fn,
+  }
+  const module = definition.factory(specifier => specifier === 'react' ? react : fakeRequire(specifier))
+  const { ctx, record } = fakeContext()
+  module.apply(ctx)
+  const body = record.registrations.find(row => row.options.name === 'sidebar.right.pane.tab' && row.options.key === 'dsh-ik-artifact')
+  const tab = {
+    id: 'artifact-research-tab',
+    navigation: {
+      params: {
+        kind: 'research_result',
+        title: '研究结果',
+        callId: 'research-call',
+        payload: {
+          mode: 'execute',
+          claims: [
+            {
+              claimId: 'claim:ir.v1',
+              statement: '中大咨询坚持总部直营',
+              sourceUrl: 'https://www.mpgroup.cn/about.html',
+              evidenceId: 'ev:ir.v1',
+              quoteVerified: true,
+              lifecycleStatus: 'pending_review',
+            },
+          ],
+        },
+      },
+    },
+  }
+  const collect = node => {
+    if (!node || typeof node !== 'object') return []
+    if (Array.isArray(node)) return node.flatMap(collect)
+    if (typeof node.type === 'function') return collect(node.type(node.props))
+    const children = Array.isArray(node.props?.children) ? node.props.children : [node.props?.children]
+    return [node, ...children.flatMap(collect)]
+  }
+  const tree = body.component({ useTabInfo: () => ({ tab }), t: key => key, openPanel: () => {} })
+  const nodes = collect(tree.type(tree.props))
+  assert.ok(nodes.some(node => node.type === 'a' && node.props?.href === 'https://www.mpgroup.cn/about.html'), 'must render clickable source URL')
 })

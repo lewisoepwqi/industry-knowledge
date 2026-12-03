@@ -1,10 +1,14 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { ClaimTab, ReviewControls } from './claimTab.jsx'
 import { readArtifact, readAutoFollow, writeArtifactBinding, writeAutoFollow } from './surface.js'
 import {
   ComparisonMatrixBody, DeliverableCardBody, DiffCardBody, JudgmentCardBody,
 } from './toolViews.jsx'
-import { Btn, Chip, Empty } from './ui.jsx'
+import { Btn, Chip, Empty, Icon } from './ui.jsx'
+import { api, postJson } from './data.js'
+import {
+  normalizeQueue, partitionQueue, planBatchApprove, queueProgress, nextFocusIndex, sourceLabel,
+} from './reviewQueue.js'
 
 export function ArtifactTabTitle({ t, useTabInfo }) {
   const info = typeof useTabInfo === 'function' ? useTabInfo() : null
@@ -12,40 +16,233 @@ export function ArtifactTabTitle({ t, useTabInfo }) {
   return <span>{artifact?.title || t('artifactTab.title')}</span>
 }
 
-function ResearchArtifact({ t, value, onOpenClaim, openPanel }) {
+/* ─── 核对台：逐条聚焦 + 原文对照 + 键盘流 + 批量签字 ─── */
+
+function ReviewDesk({ t, value, onOpenClaim, openPanel }) {
+  const items = useMemo(() => normalizeQueue(value?.claims), [value])
   const [decisions, setDecisions] = useState({})
-  const claims = Array.isArray(value?.claims) ? value.claims : []
-  const pending = claims.filter(claim => !decisions[claim.claimId]
-    && claim.lifecycleStatus !== 'published' && claim.lifecycleStatus !== 'verified')
+  const [focusIdx, setFocusIdx] = useState(0)
+  const [checkedIds, setCheckedIds] = useState(() => new Set(items.filter(i => i.quoteVerified).map(i => i.claimId)))
+  const [checking, setChecking] = useState(true)
+  const [batchBusy, setBatchBusy] = useState(false)
+  const [batchError, setBatchError] = useState('')
+  const [showNote, setShowNote] = useState(false)
+  const [note, setNote] = useState('')
+  const [singleBusy, setSingleBusy] = useState('')
+  const [feedback, setFeedback] = useState('')
+  const deskRef = useRef(null)
+
+  // 启动时并发核验所有证据页，标记「原文已命中」
+  useEffect(() => {
+    const preVerified = new Set(items.filter(i => i.quoteVerified).map(i => i.claimId))
+    if (items.length === 0) { setCheckedIds(preVerified); setChecking(false); return }
+    let alive = true
+    const controller = new AbortController()
+    Promise.all(items.map(async item => {
+      if (!item.evidenceId) return item.quoteVerified ? item.claimId : null
+      try {
+        const page = await api(`/api/ik/evidence/${encodeURIComponent(item.evidenceId)}/page`, controller.signal)
+        return page?.verified === true ? item.claimId : null
+      } catch { return item.quoteVerified ? item.claimId : null }
+    })).then(results => {
+      if (!alive) return
+      setCheckedIds(new Set(results.filter(Boolean)))
+      setChecking(false)
+    })
+    return () => { alive = false; controller.abort() }
+  }, [items])
+
+  // 反馈自动消失
+  useEffect(() => {
+    if (!feedback) return undefined
+    const timer = setTimeout(() => setFeedback(''), 2500)
+    return () => clearTimeout(timer)
+  }, [feedback])
+
+  const progress = queueProgress(items, decisions)
+  const { ready, attention } = partitionQueue(items, checkedIds)
+  const pendingItems = items.filter(i => i.lifecycleStatus === 'pending_review' && !decisions[i.claimId])
+  const focused = pendingItems[focusIdx] ?? pendingItems[0] ?? null
+
+  // 焦点推进
+  const advance = useCallback((direction = 1) => {
+    const next = nextFocusIndex(items, decisions, focusIdx, direction)
+    if (next !== null) setFocusIdx(next)
+  }, [items, decisions, focusIdx])
+
+  // 单条决策
+  const decideSingle = async (decision) => {
+    if (!focused || singleBusy) return
+    setSingleBusy(decision)
+    try {
+      const result = await postJson('/api/ik/reviews/decide', {
+        claimIds: [focused.claimId], decision, reviewer: 'human', note: note.trim(),
+      })
+      setDecisions(prev => ({ ...prev, [focused.claimId]: decision }))
+      setFeedback(t(decision === 'reject' ? 'review.rejected' : 'review.approved'))
+      setNote('')
+      setShowNote(false)
+      advance(1)
+    } catch (error) {
+      setFeedback(String(error?.message ?? error))
+    } finally {
+      setSingleBusy('')
+    }
+  }
+
+  // 跳过（不提交服务端，仅本地标记）
+  const skip = () => {
+    if (!focused) return
+    setDecisions(prev => ({ ...prev, [focused.claimId]: 'skip' }))
+    advance(1)
+  }
+
+  // 批量签字：只签「原文已命中」组
+  const batchApprove = async () => {
+    const ids = planBatchApprove(ready, decisions)
+    if (ids.length === 0 || batchBusy) return
+    setBatchBusy(true)
+    setBatchError('')
+    try {
+      const result = await postJson('/api/ik/reviews/decide', {
+        claimIds: ids, decision: 'approve', reviewer: 'human', note: '',
+      })
+      setDecisions(prev => {
+        const next = { ...prev }
+        for (const id of ids) next[id] = 'approve'
+        return next
+      })
+      setFeedback(t('review.batchApproved', { count: ids.length }))
+    } catch (error) {
+      setBatchError(String(error?.message ?? error))
+    } finally {
+      setBatchBusy(false)
+    }
+  }
+
+  // 键盘快捷键
+  useEffect(() => {
+    const handler = (event) => {
+      if (event.target.tagName === 'INPUT' || event.target.tagName === 'TEXTAREA') return
+      if (event.key === 'a' || event.key === 'A') { event.preventDefault(); decideSingle('approve') }
+      else if (event.key === 'r' || event.key === 'R') { event.preventDefault(); decideSingle('reject') }
+      else if (event.key === 's' || event.key === 'S') { event.preventDefault(); skip() }
+      else if (event.key === 'ArrowDown' || event.key === 'j') { event.preventDefault(); advance(1) }
+      else if (event.key === 'ArrowUp' || event.key === 'k') { event.preventDefault(); advance(-1) }
+      else if (event.key === 'n' || event.key === 'N') { event.preventDefault(); setShowNote(v => !v) }
+    }
+    const el = deskRef.current
+    if (el) el.addEventListener('keydown', handler)
+    return () => { if (el) el.removeEventListener('keydown', handler) }
+  }, [focused, singleBusy, note, decisions, focusIdx])
+
+  // 全部完成
+  if (progress.remaining === 0 && progress.total > 0) {
+    const approved = Object.values(decisions).filter(d => d === 'approve').length
+    const rejected = Object.values(decisions).filter(d => d === 'reject').length
+    const skipped = Object.values(decisions).filter(d => d === 'skip').length
+    return (
+      <div className="ik-desk-done" role="status">
+        <Icon name="check" size={24} />
+        <strong>{t('review.deskDone')}</strong>
+        <span className="ik-sub">{t('review.deskSummary', { approved, rejected, skipped })}</span>
+      </div>
+    )
+  }
+
+  if (items.length === 0) {
+    return <span className="ik-sub">{t('artifactTab.reviewEmpty')}</span>
+  }
+
   return (
-    <div className="ik-artifact-research">
-      <p className="ik-sub">{t('artifactTab.reviewHint')}</p>
-      {pending.length === 0 ? <span className="ik-sub">{t('artifactTab.reviewEmpty')}</span> : pending.map(claim => (
-        <article key={claim.claimId} className="ik-artifact-review-row">
-          <div className="ik-detail-meta">
-            <Chip tone="warn">{t('status.pending_review')}</Chip>
-          </div>
-          <p className="ik-statement">{claim.statement}</p>
-          <div className="ik-tool-actions">
-            <Btn ghost onClick={() => onOpenClaim(claim)} title={claim.claimId}>{t('judgment.verifySource')}</Btn>
-            <Btn ghost onClick={() => openPanel?.(claim.claimId)}>{t('tool.openPanel')}</Btn>
-          </div>
-          <ReviewControls t={t} claim={claim} onDecided={(_result, decision) => {
-            setDecisions(previous => ({ ...previous, [claim.claimId]: decision }))
-          }} />
-        </article>
-      ))}
-      {claims.filter(claim => decisions[claim.claimId]).map(claim => (
-        <div key={claim.claimId} className="ik-artifact-reviewed" role="status">
-          <Chip tone={decisions[claim.claimId] === 'approve' ? 'success' : 'warn'}>
-            {t(decisions[claim.claimId] === 'approve' ? 'review.approved' : 'review.rejected')}
-          </Chip>
-          <span className="ik-sub">{claim.statement}</span>
+    <div className="ik-desk" ref={deskRef} tabIndex={-1} data-ik="review-desk">
+      {/* 进度条 + 批量操作 */}
+      <div className="ik-desk-header">
+        <div className="ik-desk-progress">
+          <span className="ik-desk-count">{progress.done}/{progress.total}</span>
+          <div className="ik-bar"><div className="ik-bar-fill" style={{ width: `${progress.total ? (progress.done / progress.total) * 100 : 0}%` }} /></div>
         </div>
-      ))}
+        {ready.length > 0 && !checking ? (
+          <Btn disabled={batchBusy} onClick={batchApprove}>
+            {batchBusy ? t('review.submitting') : t('review.batchApprove', { count: planBatchApprove(ready, decisions).length })}
+          </Btn>
+        ) : null}
+        {checking ? <span className="ik-sub">{t('review.checkingEvidence')}</span> : null}
+      </div>
+      {batchError ? <span className="ik-field-error" role="alert">{batchError}</span> : null}
+      {feedback ? <span className="ik-review-feedback" role="status">{feedback}</span> : null}
+
+      {/* 分组提示 */}
+      {!checking && attention.length > 0 && ready.length > 0 ? (
+        <p className="ik-sub ik-desk-hint">{t('review.partitionHint', { ready: ready.length, attention: attention.length })}</p>
+      ) : null}
+
+      {/* 聚焦卡片 */}
+      {focused ? (
+        <article className="ik-desk-card" data-claim-id={focused.claimId}>
+          <div className="ik-detail-meta">
+            <Chip tone={checkedIds.has(focused.claimId) ? 'success' : 'warn'}>
+              {checkedIds.has(focused.claimId) ? t('evidence.verified') : t('evidence.unverified')}
+            </Chip>
+            {focused.sourceUrl ? (
+              <a className="ik-link ik-desk-source" href={focused.sourceUrl} target="_blank" rel="noopener noreferrer">
+                {sourceLabel(focused.sourceUrl)}
+              </a>
+            ) : null}
+          </div>
+          <p className="ik-statement ik-desk-statement">{focused.statement}</p>
+
+          {/* 操作区 */}
+          <div className="ik-desk-actions">
+            <Btn disabled={Boolean(singleBusy)} onClick={() => decideSingle('approve')}>
+              {singleBusy === 'approve' ? t('review.submitting') : t('review.approve')}
+            </Btn>
+            <Btn ghost disabled={Boolean(singleBusy)} onClick={() => decideSingle('reject')}>
+              {singleBusy === 'reject' ? t('review.submitting') : t('review.reject')}
+            </Btn>
+            <Btn ghost onClick={skip}>{t('review.skip')}</Btn>
+            <span className="ik-spacer" />
+            <Btn ghost iconOnly aria-label={t('judgment.verifySource')} title={t('judgment.verifySource')}
+              onClick={() => onOpenClaim(focused)}>
+              <Icon name="external" />
+            </Btn>
+            <Btn ghost iconOnly aria-label={t('review.note')} title={t('review.note')}
+              onClick={() => setShowNote(v => !v)}>
+              <Icon name="search" />
+            </Btn>
+          </div>
+          {showNote ? (
+            <input className="ik-input ik-review-note" value={note} maxLength={500}
+              placeholder={t('artifactTab.reviewNote')} aria-label={t('review.note')}
+              onChange={event => setNote(event.target.value)} autoFocus />
+          ) : null}
+          <div className="ik-desk-keys">
+            <kbd>A</kbd> {t('review.approve')} · <kbd>R</kbd> {t('review.reject')} · <kbd>S</kbd> {t('review.skip')} · <kbd>↑↓</kbd> {t('review.navigate')} · <kbd>N</kbd> {t('review.note')}
+          </div>
+        </article>
+      ) : null}
+
+      {/* 已处理列表（折叠） */}
+      {progress.done > 0 ? (
+        <details className="ik-desk-history">
+          <summary className="ik-sub">{t('review.historyToggle', { count: progress.done })}</summary>
+          <div className="ik-tool-rows">
+            {items.filter(i => decisions[i.claimId]).map(item => (
+              <div key={item.claimId} className="ik-tool-row">
+                <Chip tone={decisions[item.claimId] === 'approve' ? 'success' : decisions[item.claimId] === 'reject' ? 'error' : 'warn'}>
+                  {t(decisions[item.claimId] === 'approve' ? 'review.approved' : decisions[item.claimId] === 'reject' ? 'review.rejected' : 'review.skipped')}
+                </Chip>
+                <span className="ik-tool-stmt">{item.statement.slice(0, 80)}</span>
+              </div>
+            ))}
+          </div>
+        </details>
+      ) : null}
     </div>
   )
 }
+
+/* ─── ArtifactTab 主壳（保持原有产物路由不变） ─── */
 
 export function ArtifactTab({ t, useTabInfo, openClaim, openPanel }) {
   const info = typeof useTabInfo === 'function' ? useTabInfo() : null
@@ -113,7 +310,7 @@ export function ArtifactTab({ t, useTabInfo, openClaim, openPanel }) {
           ) : null}
           {artifact.kind === 'judgment_card' ? <JudgmentCardBody {...shared} /> : null}
           {artifact.kind === 'research_result' ? (
-            <ResearchArtifact t={t} value={value} onOpenClaim={openInlineClaim} openPanel={openPanel} />
+            <ReviewDesk t={t} value={value} onOpenClaim={openInlineClaim} openPanel={openPanel} />
           ) : null}
         </div>
       )}
