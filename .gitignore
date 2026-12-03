@@ -42,3 +42,6 @@ experiments/exp1/run-*/cache/
 /docs/deliverables/
 /experiments/sources/*
 !/experiments/sources/README.md
+
+# 本地研究临时文件
+/.tmp/
