@@ -304,7 +304,7 @@ CREATE TABLE research_requests(
 
 ## W6 衡量与文档（部分完成）
 
-**实施记录（2026-12-03）**：STATUS 压到 60 行并归档历史；CONTEXT 补全 11 个核心术语；新增 `docs/README.md` 导读与首轮指标。本体侧由 ADR-0013 启用 Metric/Risk/Control/PracticeCase/ManagementPattern/ManagementProblem 及 8 个谓词，CQ13 转 ready。K02 召回基线与成本/采纳指标仍待后续。
+**实施记录（2026-12-03）**：STATUS 压到 60 行并归档历史；CONTEXT 补全 11 个核心术语；新增 `docs/README.md` 导读与首轮指标。本体侧由 ADR-0013 启用 Metric/Risk/Control/PracticeCase/ManagementPattern/ManagementProblem 及 8 个谓词，CQ13 转 ready；真实样本已发布 Metric/Control 各 1 个（r7，15 条已发布、8 个实体）。K02 召回基线与成本/采纳指标仍待后续。
 
 
 

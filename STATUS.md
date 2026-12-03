@@ -15,10 +15,10 @@
 | 路径 | `~/.dsh/data/industry-knowledge/web/knowledge.sqlite` |
 | schema | v11 |
 | 当前版本 | `release:workspacedefault.r6` |
-| 已发布主张 | 13 |
+| 已发布主张 | 15 |
 | 待审 | 0 |
 | 已驳回 | 4 |
-| 已发布实体 | 6 |
+| 已发布实体 | 8（6 企业 + Metric + Control） |
 | 交付物 | `deliv:c378ef3a4420` v2，引用 13 条主张 |
 
 ## 优化批次

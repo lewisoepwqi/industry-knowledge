@@ -13,11 +13,20 @@
 | 已发布 | 13 | `lifecycle_status='published'` |
 | 已驳回 | 4 | `lifecycle_status='rejected'` |
 | 发布率 | 76.5% | 13 / 17 |
-| 已发布实体 | 6 | `entities.status='published'` |
+| 已发布实体 | 8 | 6 企业 + 1 Metric + 1 Control |
 | 证据快照 | 17 | sources / snapshots / evidence 各 17 |
-| 人工审核批准记录 | 13 | 9 条历史 `unverified` + 4 条本地 TTY `verified_human` |
+| 人工审核批准记录 | 15 | 9 条历史 `unverified` + 6 条本地 TTY `verified_human` |
 | 交付物 | 1 个，2 版 | `deliv:c378ef3a4420` v2 |
-| 交付物引用 | 13 条主张 | 当前版本引用全部已发布主张 |
+| 交付物引用 | 13 条主张 | 当前版本引用 13/15 条已发布主张 |
+
+## 追加实体样本（2026-12-03）
+
+| 类型 | 实体 | 主张 | 状态 |
+|---|---|---|---|
+| Metric | 合源生物天津基地满产年产能 | 2000 名患者/年 | 已发布 |
+| Control | 合源生物全流程闭环追溯系统 | 行业标杆 | 已发布 |
+
+Metric 口径（definition/unit/period/scope/source）已写入 `entity_revisions.attributes_json`。这证明新实体类型可以走完“研究 → 待审 → 人工签字 → 发布”的完整链路。
 
 ## 复用
 
