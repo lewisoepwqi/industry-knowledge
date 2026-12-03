@@ -14,6 +14,21 @@ import { parseHtml, parsePdfBuffer, verifyQuote } from '../providers/parser.mjs'
 import { assertResearchOwnership, completeResearchRequest, newPreviewRequestKey } from './research-requests.mjs'
 
 const err = (code, message) => Object.assign(new Error(message), { code })
+
+const ENTITY_TYPES = {
+  Enterprise: { group: 'organization', label: '企业主体' },
+  Metric: { group: 'performance', label: '指标' },
+  Risk: { group: 'risk', label: '风险' },
+  Control: { group: 'risk', label: '控制措施' },
+  PracticeCase: { group: 'practice', label: '实践案例' },
+  ManagementPattern: { group: 'practice', label: '管理模式' },
+  ManagementProblem: { group: 'practice', label: '管理问题' },
+  Process: { group: 'process', label: '流程' },
+  Function: { group: 'organization', label: '组织职能' },
+  OrganizationUnit: { group: 'organization', label: '组织单元' },
+  Role: { group: 'workforce', label: '角色' },
+  Position: { group: 'workforce', label: '岗位' },
+}
 const sha256 = value => `sha256:${createHash('sha256').update(String(value)).digest('hex')}`
 
 function trimPageText(fullText, quote) {
@@ -206,6 +221,7 @@ export const KNOWLEDGE_RESEARCH_INPUT_SCHEMA = {
           sourceUrl: { type: 'string', minLength: 1 },
           sourceTitle: { type: 'string' },
           entityName: { type: 'string' },
+          entityType: { type: 'string', description: '实体类型：Enterprise/Metric/Risk/Control/PracticeCase/ManagementPattern/ManagementProblem/Process/Function/OrganizationUnit/Role/Position' },
           subject: { type: 'string' },
           predicate: { type: 'string' },
           value: { type: ['string', 'number'] },
@@ -383,26 +399,30 @@ export function executeInteractiveResearch({ db, workspaceId, releaseId = null, 
     const findEntity = db.prepare('SELECT entity_id FROM entities WHERE workspace_id=? AND entity_id=?')
     const insertEntityType = db.prepare(`INSERT OR IGNORE INTO entity_type_registry
       (type_id, registry_version, domain_group, label_zh, status, mvp_enabled, snapshot_at)
-      VALUES ('Enterprise', ?, 'organization', 'Enterprise', 'active', 1, ?)`)
+      VALUES (?, ?, ?, ?, 'active', 1, ?)`)
     const insertEntity = db.prepare(`INSERT INTO entities
       (entity_id, workspace_id, entity_type, entity_type_registry_version, canonical_name, identity_key,
        status, current_revision, published_in_release_id, provisional_reason, merged_into_entity_id, created_at, updated_at)
-      VALUES (?, ?, 'Enterprise', ?, ?, NULL, 'provisional', 1, NULL, 'interactive_research', NULL, ?, ?)`)
+      VALUES (?, ?, ?, ?, ?, NULL, 'provisional', 1, NULL, 'interactive_research', NULL, ?, ?)`)
     const insertEntityRevision = db.prepare(`INSERT INTO entity_revisions
       (entity_id, revision, workspace_id, entity_type, canonical_name, attributes_json, aliases_json,
        valid_from, valid_to, content_hash, ontology_version, recorded_at, created_by_run_id)
-      VALUES (?, 1, ?, 'Enterprise', ?, '{}', '[]', NULL, NULL, ?, ?, ?, ?)`)
-    const ensureEntity = (name) => {
+      VALUES (?, 1, ?, ?, ?, '{}', '[]', NULL, NULL, ?, ?, ?, ?)`)
+    const ensureEntity = (name, entityType = 'Enterprise') => {
       const entityName = String(name ?? '').trim()
       if (!entityName) return null
-      if (entityIds.has(entityName)) return entityIds.get(entityName)
-      const entityId = `ent:ir.${sha256(entityName).slice(7, 19)}`
+      const type = ENTITY_TYPES[entityType] ? entityType : null
+      if (!type) throw err('INVALID_ARGUMENT', `不支持的实体类型: ${entityType}`)
+      const cacheKey = `${type}:${entityName}`
+      if (entityIds.has(cacheKey)) return entityIds.get(cacheKey)
+      const entityId = `ent:ir.${sha256(type === 'Enterprise' ? entityName : `${type}:${entityName}`).slice(7, 19)}`
       if (!findEntity.get(workspaceId, entityId)) {
-        insertEntityType.run(ws.ontology_version, now)
-        insertEntity.run(entityId, workspaceId, ws.ontology_version, entityName, now, now)
-        insertEntityRevision.run(entityId, workspaceId, entityName, sha256(entityName), ws.ontology_version, now, runId)
+        const meta = ENTITY_TYPES[type]
+        insertEntityType.run(type, ws.ontology_version, meta.group, meta.label, now)
+        insertEntity.run(entityId, workspaceId, type, ws.ontology_version, entityName, now, now)
+        insertEntityRevision.run(entityId, workspaceId, type, entityName, sha256(entityName), ws.ontology_version, now, runId)
       }
-      entityIds.set(entityName, entityId)
+      entityIds.set(cacheKey, entityId)
       return entityId
     }
 
@@ -445,7 +465,8 @@ export function executeInteractiveResearch({ db, workspaceId, releaseId = null, 
         quoteHash, quote, quote, 'text_extraction', runId, 0, 'admitted', now, now,
       )
 
-      const entityId = ensureEntity(item.subject ?? item.entityName)
+      const entityType = item.entityType ?? 'Enterprise'
+      const entityId = ensureEntity(item.subject ?? item.entityName, entityType)
       const dims = entityId
         ? { enterprise: { status: 'specified', values: [entityId] } }
         : {}
@@ -458,7 +479,7 @@ export function executeInteractiveResearch({ db, workspaceId, releaseId = null, 
         INSERT INTO scopes(scope_id,workspace_id,schema_version,scope_kind,dimensions_json,conditions_json,valid_time_json,scope_hash,recorded_at,recorded_by_run_id)
         VALUES(?,?,?,?,?,?,?,?,?,?)
       `).run(
-        scopeId, workspaceId, '1.0.0', entityId ? 'enterprise' : null,
+        scopeId, workspaceId, '1.0.0', entityId && entityType === 'Enterprise' ? 'enterprise' : null,
         JSON.stringify(dims), '{}', JSON.stringify(validTime), scopeHash, now, runId,
       )
 
@@ -468,7 +489,7 @@ export function executeInteractiveResearch({ db, workspaceId, releaseId = null, 
         text: statement,
         statements: [statement],
         slots: {
-          ...(entityId ? { issuer: entityId } : {}),
+          ...(entityId ? { issuer: entityId, issuer_type: entityType } : {}),
           ...(item.predicate ? { predicate: item.predicate } : {}),
           ...(item.value !== undefined ? { value: item.value } : {}),
           ...(item.unit ? { unit: item.unit } : {}),

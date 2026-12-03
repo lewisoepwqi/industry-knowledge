@@ -6,11 +6,36 @@
   "registry_version": "1.0.0",
   "generated_from": "spec/industry-knowledge-complete-v0.2/02-domain-ontology.md",
   "freeze_status": "proposed",
-  "pending_decisions": ["DR-A14", "DR-A15", "DR-A17", "DR-A19", "DR-A35"],
-  "decisions_honored": ["PD02", "PD03", "D01", "D02", "D08"],
+  "pending_decisions": [
+    "DR-A14",
+    "DR-A15",
+    "DR-A17",
+    "DR-A19",
+    "DR-A35"
+  ],
+  "decisions_honored": [
+    "PD02",
+    "PD03",
+    "D01",
+    "D02",
+    "D08"
+  ],
   "enums": {
-    "domain_group": ["industry", "value_chain", "process", "organization", "workforce", "performance", "risk", "practice"],
-    "status": ["active", "proposed", "deferred"]
+    "domain_group": [
+      "industry",
+      "value_chain",
+      "process",
+      "organization",
+      "workforce",
+      "performance",
+      "risk",
+      "practice"
+    ],
+    "status": [
+      "active",
+      "proposed",
+      "deferred"
+    ]
   },
   "types": [
     {
@@ -254,25 +279,27 @@
       "label_zh": "指标",
       "domain_group": "performance",
       "definition": "有口径的绩效/经营指标。",
-      "status": "proposed",
-      "mvp_enabled": false,
-      "notes": "P1；若启用须同时提供 metric 口径字段契约。"
+      "status": "active",
+      "mvp_enabled": true,
+      "notes": "P1；若启用须同时提供 metric 口径字段契约。 2026-12-03 激活；Metric 口径见 metric-contract.md。"
     },
     {
       "id": "Risk",
       "label_zh": "风险",
       "domain_group": "risk",
       "definition": "风险。",
-      "status": "proposed",
-      "mvp_enabled": false
+      "status": "active",
+      "mvp_enabled": true,
+      "notes": "2026-12-03 激活；Metric 口径见 metric-contract.md。"
     },
     {
       "id": "Control",
       "label_zh": "控制措施",
       "domain_group": "risk",
       "definition": "控制措施。",
-      "status": "proposed",
-      "mvp_enabled": false
+      "status": "active",
+      "mvp_enabled": true,
+      "notes": "2026-12-03 激活；Metric 口径见 metric-contract.md。"
     },
     {
       "id": "Requirement",
@@ -288,25 +315,29 @@
       "label_zh": "管理模式",
       "domain_group": "practice",
       "definition": "可复用管理解决模式（Context/Problem/Forces/Solution/Preconditions/Consequences/Anti-patterns/Evidence）。",
-      "status": "proposed",
-      "mvp_enabled": false,
-      "notes": "CQ13 需要时启用；与 OrganizationPattern 的边界见 DR-A19。"
+      "status": "active",
+      "mvp_enabled": true,
+      "notes": "CQ13 需要时启用；与 OrganizationPattern 的边界见 DR-A19。 2026-12-03 激活；Metric 口径见 metric-contract.md。"
     },
     {
       "id": "ManagementProblem",
       "label_zh": "管理问题",
       "domain_group": "practice",
       "definition": "管理问题。",
-      "status": "deferred",
-      "mvp_enabled": false
+      "status": "active",
+      "mvp_enabled": true,
+      "notes": "2026-12-03 激活；Metric 口径见 metric-contract.md。"
     },
     {
       "id": "PracticeCase",
       "label_zh": "实践案例",
       "domain_group": "practice",
       "definition": "具体情境与观察。",
-      "status": "proposed",
-      "mvp_enabled": false
+      "status": "active",
+      "mvp_enabled": true,
+      "notes": "2026-12-03 激活；Metric 口径见 metric-contract.md。"
     }
-  ]
+  ],
+  "activation_revision": "2026-12-03",
+  "activation_note": "W6：在原 16 类基础上启用 Metric/Risk/Control/PracticeCase/ManagementPattern/ManagementProblem；其余 proposed/deferred 不变。"
 }

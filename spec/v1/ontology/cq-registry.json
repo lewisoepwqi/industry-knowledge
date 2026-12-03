@@ -238,7 +238,7 @@
     {
       "cq_id": "CQ13",
       "question": "管理模式有哪些实践案例？",
-      "status": "deferred",
+      "status": "ready",
       "predicates": [
         "illustrates_pattern",
         "addresses_problem"
@@ -252,8 +252,8 @@
       "tests": [
         "L1-CQ13"
       ],
-      "notes": "依赖 Q2（ManagementPattern 是否入 P0）",
-      "status_note": "Q2：ManagementPattern 延后完整实现；PracticeCase/illustrates_pattern 随之延期"
+      "notes": "2026-12-03：ManagementPattern/PracticeCase/ManagementProblem 与 illustrates_pattern/addresses_problem 已启用",
+      "status_note": "W6 本体激活；CQ13 可答"
     },
     {
       "cq_id": "CQ14",

@@ -6,8 +6,8 @@
 
 | Q | 裁决（要点） | 落地 | 延期/保留 |
 |---|---|---|---|
-| **Q1** | 批准 **16 类**首期本体；统一 Entity/Claim/Predicate 机制，不开发 16 套专用模块；未启用类型对应 CQ 延期或标部分支持 | `entity-types.json`（16 类 mvp=1）；`cq-registry.json`（CQ11/13 deferred、CQ12 partial） | Skill/KnowledgeArea/Qualification/Metric/TalentProfile 等保持未启用 |
-| **Q2** | 批准 OrganizationPattern 与 ManagementPattern 的语义区分；首期启用 OrganizationPattern，ManagementPattern 延后 | `entity-types.json`；`predicates.json`（`realized_via`/`implemented_by` 启用）；CQ07/CQ08 ready | ManagementPattern/PracticeCase 完整实现延期（CQ13 deferred） |
+| **Q1** | 批准 **16 类**首期本体；统一 Entity/Claim/Predicate 机制，不开发 16 套专用模块；未启用类型对应 CQ 延期或标部分支持 | `entity-types.json`（16 类 mvp=1）；`cq-registry.json`（CQ11/13 deferred、CQ12 partial） | Skill/KnowledgeArea/Qualification/Metric/TalentProfile 等保持未启用；**2026-12-03 由 ADR-0013 追加启用 Metric/Risk/Control/PracticeCase/ManagementPattern/ManagementProblem** |
+| **Q2** | 批准 OrganizationPattern 与 ManagementPattern 的语义区分；首期启用 OrganizationPattern，ManagementPattern 延后 | `entity-types.json`；`predicates.json`（`realized_via`/`implemented_by` 启用）；CQ07/CQ08 ready | ManagementPattern/PracticeCase 完整实现延期（CQ13 deferred）；**2026-12-03 由 ADR-0013 启用并由 CQ13 转为 ready** |
 | **Q3** | 批准指导性谓词；**首期只允许生成 advisory 草稿**，与正式知识、staging 三者区分；不进默认事实检索；完整 advisory 发布延后 | `claim.release_kind`；`release_advisory_claims`；`release-model.md §6`；schema allOf 禁 advisory→published | advisory 发布通道（指针/审核流程）延后 |
 | **Q4** | 批准 **Published ≥ K1**；成熟度、生命周期、发布通道、可应用范围**分别判断** | `state-machines.md §3.1`；`claim.schema.json` allOf | — |
 | **Q5** | 批准显式分配向量 + 原子预留结算；`60/60/60/400k/12` 仅为**候选上限**，不作每次任务默认；首次实验 1–2 Unit 校准 | `budget.md §1/§2`；EXP1 预算 16/16/12/120k/6 | 默认值校准结果待 P2a/EXP1 之后写回 |

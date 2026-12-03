@@ -208,6 +208,43 @@ test('交互研究创建实体，人工批准时随主张一起发布', () => {
   }
 })
 
+test('交互研究支持 Metric/Process 等已激活实体类型', () => {
+  const { dir, store } = fixture()
+  try {
+    const acquired = acquireResearchRequest(store.db, requestFor('s1', 'req:metric', { question: '指标实体' }))
+    executeInteractiveResearch({
+      db: store.db,
+      workspaceId: WS,
+      input: {
+        mode: 'execute',
+        confirmed: true,
+        question: '指标实体',
+        findings: [{
+          statement: '松鹤免疫 2024 年员工数为 32 人。',
+          quote: '参保人数 32人',
+          sourceUrl: 'https://example.com/metric',
+          entityName: '员工数',
+          entityType: 'Metric',
+          subject: '员工数',
+          predicate: '数值',
+          value: 32,
+          unit: '人',
+          period: '2024',
+        }],
+      },
+      request: { sessionId: 's1', requestKey: 'req:metric', attempt: acquired.attempt, runId: acquired.runId, baseReleaseId: acquired.baseReleaseId },
+    })
+    const entity = store.db.prepare("SELECT entity_type, canonical_name FROM entities WHERE canonical_name='员工数'").get()
+    assert.equal(entity.entity_type, 'Metric')
+    assert.ok(store.db.prepare("SELECT 1 FROM entity_type_registry WHERE type_id='Metric' AND status='active' AND mvp_enabled=1").get())
+    const expr = JSON.parse(store.db.prepare("SELECT expression_json FROM claim_revisions WHERE claim_id LIKE 'claim:ir.%'").get().expression_json)
+    assert.equal(expr.slots.issuer_type, 'Metric')
+  } finally {
+    store.close()
+    rmSync(dir, { recursive: true, force: true })
+  }
+})
+
 test('锁定历史 release 时 search/get 排除待审项；latest 可包含', () => {
   const { dir, store } = fixture()
   try {
