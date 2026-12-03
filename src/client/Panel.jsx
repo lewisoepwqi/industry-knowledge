@@ -50,9 +50,9 @@ export function Panel({ t, backToChat, onOpenConfiguration }) {
       <header className="ik-header">
         <div className="ik-header-text">
           <h1 className="ik-title">{t('panel.title')}</h1>
-          <p className="ik-sub" title={status?.dbPath ?? undefined}>
+          <p className="ik-sub" title={status?.activeReleaseId ?? undefined}>
             {configured
-              ? `${status.workspaceId} · ${status.activeReleaseId ?? '—'}`
+              ? t('panel.summary', { claims: status.claimsCount ?? 0, entities: status.entitiesCount ?? 0 })
               : t('panel.subtitle')}
           </p>
         </div>

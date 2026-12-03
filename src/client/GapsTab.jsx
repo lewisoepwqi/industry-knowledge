@@ -16,7 +16,7 @@ export function GapsTab({ t, reloadToken }) {
     <div className="ik-body">
       <div className="ik-scroll">
         <div className="ik-card">
-          <h3 className="ik-section-title">{t('gaps.coverageTitle')} · <span className="ik-mono">{gaps.releaseId}</span></h3>
+          <h3 className="ik-section-title" title={gaps.releaseId}>{t('gaps.coverageTitle')}</h3>
           <div className="ik-coverage">
             {cards.map(card => (
               <div key={card.key} className="ik-coverage-card">

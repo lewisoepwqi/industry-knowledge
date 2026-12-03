@@ -62,6 +62,9 @@ export { Config }
 
 const err = (code, message) => Object.assign(new Error(message), { code })
 
+const RESEARCH_GUARDRAIL = '业务问题只使用 knowledge_* 工具和外部网页；不要读取插件仓库的 spec/experiments、不要直接打开 SQLite。回答只讲业务结论；releaseId、workspaceId、dbPath、pending_review 等内部字段只放在卡片的可展开详情，不写进正文。'
+const guard = text => `${RESEARCH_GUARDRAIL}\n${text}`
+
 const FALLBACK_CANDIDATES = [
   ...DANGEROUS_TOOLS,
   'read', 'read_image', 'glob', 'grep',
@@ -265,8 +268,8 @@ export function apply(ctx, rawConfig = {}) {
   const registerKnowledgeSearch = (lockedRelease) => registerDisposer(ctx.tools.register({
     name: 'knowledge_search',
     description: lockedRelease
-      ? 'Search published industry knowledge claims in the active release (pass includePending=true to include pending_review drafts).'
-      : 'Search industry knowledge first before answering domain questions (includes published claims and pending_review drafts by default; pass includePending=false for published only). Trust the returned results directly instead of scanning local files.',
+      ? guard('Search published industry knowledge claims in the active release (pass includePending=true to include pending_review drafts).')
+      : guard('Search industry knowledge first before answering domain questions (includes published claims and pending_review drafts by default; pass includePending=false for published only). Trust the returned results directly instead of scanning local files.'),
     parameters: {
       type: 'object',
       required: ['query'],
@@ -427,7 +430,7 @@ export function apply(ctx, rawConfig = {}) {
 
   const registerIndustryKnowledge = () => registerDisposer(ctx.tools.register({
     name: 'industry_knowledge',
-    description: 'Search published industry knowledge, trace a claim, inspect gaps, import an approved source, plan and discover evidence for a factory run, or execute an approved research draft.',
+    description: guard('Search published industry knowledge, trace a claim, inspect gaps, import an approved source, plan and discover evidence for a factory run, or execute an approved research draft.'),
     parameters: {
       type: 'object',
       required: ['action'],
@@ -598,7 +601,7 @@ export function apply(ctx, rawConfig = {}) {
 
   const registerKnowledgeResearch = () => registerDisposer(ctx.tools.register({
     name: 'knowledge_research',
-    description: 'Research a topic and persist pending_review claims. Default: call mode="execute" with high-value findings (each with verifiable sourceUrl and verbatim quote; record unanswered questions in gaps), no preview needed. If the result status is "needs_confirmation", explain the listed contradictions or quota to the user, then call again with confirmConflicts=true. Use mode="preview" only when the user explicitly asks for a plan first.',
+    description: guard('Research a topic and persist pending_review claims. Default: call mode="execute" with high-value findings (each with verifiable sourceUrl and verbatim quote; record unanswered questions in gaps), no preview needed. If the result status is "needs_confirmation", explain the listed contradictions or quota to the user, then call again with confirmConflicts=true. Use mode="preview" only when the user explicitly asks for a plan first.'),
     parameters: KNOWLEDGE_RESEARCH_INPUT_SCHEMA,
     output: {
       schema: {
@@ -931,7 +934,7 @@ export function apply(ctx, rawConfig = {}) {
 
     registerDisposer(ctx.tools.register({
       name: 'knowledge_get',
-      description: 'Get a claim and its evidence bindings. Pending drafts are included only when includePending=true and no fixed historical release is configured.',
+      description: guard('Get a claim and its evidence bindings. Pending drafts are included only when includePending=true and no fixed historical release is configured.'),
       parameters: {
         type: 'object',
         required: ['claimId'],
@@ -953,7 +956,7 @@ export function apply(ctx, rawConfig = {}) {
 
     registerDisposer(ctx.tools.register({
       name: 'knowledge_coverage',
-      description: 'Compute four diagnostic coverage metrics for the active release.',
+      description: guard('Compute four diagnostic coverage metrics for the active release.'),
       parameters: {
         type: 'object',
         properties: {
@@ -977,7 +980,7 @@ export function apply(ctx, rawConfig = {}) {
 
     registerDisposer(ctx.tools.register({
       name: 'knowledge_reuse',
-      description: 'Generate a read-only gap report for a ResearchSpec against the active release.',
+      description: guard('Generate a read-only gap report for a ResearchSpec against the active release.'),
       parameters: {
         type: 'object',
         required: ['spec'],

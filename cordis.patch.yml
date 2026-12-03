@@ -28,6 +28,7 @@
                 When evidence is missing, call render_judgment_card with status: "gap" and a concrete suggestedPrompt so the user can trigger research.
                 Call knowledge_research(mode="execute") directly with high-value findings (verifiable sourceUrl and verbatim quote; record unresolved questions in gaps). Only if it returns status="needs_confirmation", explain the contradictions or quota to the user and retry with confirmConflicts=true after approval.
                 In prose, cite claims with [K]/[I]/[G]/[P]/[H] tags only.
+                Never mention releaseId, workspaceId, dbPath, pending_review, or claim IDs in prose; keep them in the structured card/sidebar details. Do not read the plugin repository, spec/, experiments/, or SQLite files; use knowledge_* tools and public web pages only.
           - id: dsh-ik-consulting
             name: dsh-industry-knowledge
             config:

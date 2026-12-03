@@ -109,7 +109,7 @@ function GapsBody({ t, value, openPanel }) {
   return (
     <ResultFrame
       t={t}
-      title={<><span>{t('tool.gaps')}</span>{value?.releaseId ? <Chip>{value.releaseId}</Chip> : null}</>}
+      title={<><span>{t('tool.gaps')}</span></>}
       actions={<PanelButton t={t} openPanel={openPanel} />}
     >
       <div className="ik-tool-rows">

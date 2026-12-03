@@ -194,6 +194,12 @@ export function KnowledgeTab({ t, status, releases, reloadToken, onRefreshAll })
   const shown = visible.slice(0, limit)
   const selected = visible.find(claim => claim.claimId === selectedClaimId) ?? null
 
+  const releaseLabel = release => t('filter.releaseOption', {
+    seq: release.seq,
+    date: (release.publishedAt ?? '').slice(0, 10),
+    claims: release.claimCount,
+  })
+
   return (
     <div className="ik-body">
       <div className="ik-toolbar">
@@ -207,7 +213,7 @@ export function KnowledgeTab({ t, status, releases, reloadToken, onRefreshAll })
           }}>
             {releases.map(release => (
               <option key={release.releaseId} value={release.releaseId}>
-                {release.releaseId} ({release.claimCount})
+                {releaseLabel(release)}
               </option>
             ))}
           </select>
@@ -218,7 +224,7 @@ export function KnowledgeTab({ t, status, releases, reloadToken, onRefreshAll })
             <option value="">{t('filter.compareNone')}</option>
             {releases.filter(release => release.releaseId !== releaseId).map(release => (
               <option key={release.releaseId} value={release.releaseId}>
-                {release.releaseId} ({release.claimCount})
+                {releaseLabel(release)}
               </option>
             ))}
           </select>
