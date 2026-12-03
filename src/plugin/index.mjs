@@ -9,8 +9,11 @@ import { randomUUID } from 'node:crypto'
 
 import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { openQueryStore, openStore } from '../core/store.mjs'
+import { openQueryStore, openReadyStore } from '../core/store.mjs'
 import { createKnowledgeApiHandler } from './http-api.mjs'
+import { defaultWorkspacePath, ensureWorkspace, assertNoMaintenanceError } from './workspace-init.mjs'
+import { markEffectiveUnavailable, readEffectiveConfig, writeEffectiveConfig } from './effective-config.mjs'
+import { resolveEffectiveConfig } from './config.mjs'
 import { createArtifactStore } from '../core/artifact-store.mjs'
 import { createImporter } from '../providers/importer.mjs'
 import { createBudgetLedger } from '../core/budget.mjs'
@@ -33,7 +36,7 @@ import {
   previewInteractiveResearch,
 } from '../core/interactive-research.mjs'
 import { createConsultingAgent } from '../agents/consulting-agent.mjs'
-import { Config, countActiveRuns } from './config.mjs'
+import { Config, countActiveRuns, toPlainConfig } from './config.mjs'
 import { IkConfigService } from './config-service.mjs'
 import {
   DANGEROUS_TOOLS,
@@ -78,6 +81,18 @@ export function apply(ctx, rawConfig = {}) {
   }
   const setAutoSetupState = value => { autoSetupState = { ...autoSetupState, ...value } }
 
+  const hostDefaultPath = () => defaultWorkspacePath()
+  const publishEffective = (state, target = {}) => {
+    try {
+      writeEffectiveConfig({
+        dbPath: target.dbPath ?? dbPath ?? join(hostDefaultPath(), '..', 'knowledge.sqlite'),
+        workspaceId: target.workspaceId ?? workspaceId,
+        releaseSelector: config.releaseId.get() ?? 'latest',
+        state,
+      })
+    } catch { /* pointer publication must not crash the host */ }
+  }
+
   const modelBudget = mode === 'host' && config.research ? createModelBudget() : null
   if (modelBudget) ctx.on('llm/stream', modelBudget.stream)
   let discoveryWeb = null
@@ -94,8 +109,9 @@ export function apply(ctx, rawConfig = {}) {
   }
 
   if (mode === 'host') {
+    let hostService = null
     ctx.inject(['configEditor', 'typert'], scoped => {
-      const service = new IkConfigService(scoped, {
+      hostService = new IkConfigService(scoped, {
         entry: ctx.fiber?.entry,
         getConfig: () => config,
         getActiveRuns: () => Math.max(activeRuns, countActiveRuns(dbPath, workspaceId)),
@@ -104,29 +120,74 @@ export function apply(ctx, rawConfig = {}) {
         applyAutoSetup: value => {
           dbPath = value.dbPath
           workspaceId = value.workspaceId
-          config.dbPath = value.dbPath
-          config.workspaceId = value.workspaceId
         },
       })
-      if (!dbPath && config.autoSetup) {
-        const timer = setTimeout(() => {
-          void service.autoSetupInternal().catch(cause => {
-            setAutoSetupState({
-              status: 'error',
-              code: cause?.code ?? 'ikConfig/auto-setup-failed',
-              message: String(cause?.message ?? cause),
-            })
-          })
-        }, 0)
-        scoped.on('dispose', () => clearTimeout(timer))
-      }
+      scoped.on('dispose', () => { if (hostService) hostService = null })
     })
+
+    // Startup initialization does not depend on configEditor/typert. It retries a
+    // few times with backoff so a transient permission problem can recover.
+    let attempts = 0
+    const timers = []
+    const runStartupInit = () => {
+      if (!config.autoSetup && !dbPath) {
+        setAutoSetupState({ status: 'disabled', code: null, message: null })
+        markEffectiveUnavailable('disabled')
+        return
+      }
+      const effective = resolveEffectiveConfig(toPlainConfig(config), { defaultPath: hostDefaultPath() })
+      try {
+        const result = ensureWorkspace({ dbPath: effective.dbPath, workspaceId: effective.workspaceId })
+        dbPath = effective.dbPath
+        workspaceId = effective.workspaceId
+        publishEffective('ready', { dbPath, workspaceId })
+        setAutoSetupState({ status: 'ready', code: null, message: null })
+        attempts = 0
+        return result
+      } catch (cause) {
+        const code = cause?.code ?? 'ikConfig/auto-setup-failed'
+        setAutoSetupState({ status: 'error', code, message: String(cause?.message ?? cause) })
+        try { markEffectiveUnavailable(code === 'ikConfig/auto-setup-failed' ? 'error' : 'error') } catch { /* ignore */ }
+        attempts += 1
+        if (attempts < 3) {
+          const timer = setTimeout(() => { try { runStartupInit() } catch { /* recorded above */ } }, 500 * 2 ** attempts)
+          timers.push(timer)
+        }
+        throw cause
+      }
+    }
+    const timer = setTimeout(() => { try { runStartupInit() } catch { /* recorded in state */ } }, 0)
+    timers.push(timer)
+    ctx.on?.('dispose', () => { for (const handle of timers) clearTimeout(handle) })
   }
 
   let openedStore = null
+  let effectiveHash = null
+  let effectiveReleaseSelector = null
+  const syncRoleTarget = () => {
+    if (mode === 'host' || config.dbPath) return
+    const pointer = readEffectiveConfig()
+    if (!pointer || pointer.corrupt) {
+      throw err('ikConfig/effective-unknown', '只读角色尚未收到 Host 的有效知识库位置，请确认 Host 已启用并完成初始化')
+    }
+    if (pointer.state !== 'ready') {
+      throw err('ikConfig/effective-unknown', `Host 的知识库状态为 ${pointer.state}，暂不可查询`)
+    }
+    if (pointer.contentHash !== effectiveHash) {
+      try { openedStore?.close() } catch { /* ignore */ }
+      openedStore = null
+      dbPath = pointer.dbPath
+      workspaceId = pointer.workspaceId
+      effectiveReleaseSelector = pointer.releaseSelector === 'latest' ? null : pointer.releaseSelector
+      effectiveHash = pointer.contentHash
+    }
+  }
+
   const getDb = () => {
-    if (!dbPath) throw err('WORKSPACE_NOT_CONFIGURED', '插件未配置 dbPath（只读查询需指向已初始化的 SQLite 库）')
+    syncRoleTarget()
+    if (!dbPath) throw err('WORKSPACE_NOT_CONFIGURED', '插件尚未完成自动初始化，请稍后重试')
     if (!existsSync(dbPath)) throw err('NOT_FOUND', `SQLite 库不存在: ${dbPath}`)
+    assertNoMaintenanceError(dbPath)
     if (!openedStore) {
       openedStore = openQueryStore(dbPath)
       ctx.on?.('dispose', () => {
@@ -137,8 +198,21 @@ export function apply(ctx, rawConfig = {}) {
     return openedStore.db
   }
 
+  const openWriteStore = () => {
+    if (!dbPath) throw err('WORKSPACE_NOT_CONFIGURED', '插件尚未完成自动初始化，请稍后重试')
+    assertNoMaintenanceError(dbPath)
+    const store = openReadyStore(dbPath)
+    const version = store.db.prepare('PRAGMA user_version').get()?.user_version
+    const workspace = store.db.prepare('SELECT workspace_id FROM workspaces WHERE workspace_id=?').get(workspaceId)
+    if (workspace?.workspace_id !== workspaceId) {
+      store.close()
+      throw err('ikConfig/workspace-id-mismatch', `知识库中不存在工作区 ${workspaceId}`)
+    }
+    return { ...store, version }
+  }
+
   const resolveActiveReleaseId = (db) => {
-    const configuredReleaseId = config.releaseId.get()
+    const configuredReleaseId = config.releaseId.get() || effectiveReleaseSelector
     if (configuredReleaseId) return configuredReleaseId
     const row = db.prepare('SELECT release_id FROM current_release WHERE workspace_id=?').get(workspaceId)
     if (!row) throw err('NO_CURRENT_RELEASE', `workspace ${workspaceId} 无 current_release`)
@@ -372,7 +446,7 @@ export function apply(ctx, rawConfig = {}) {
         let store = null
         try {
           getDb() // Verify the existing database before acquiring a writing connection.
-          store = openStore(dbPath)
+          store = openWriteStore()
           const { db } = store
           const workspace = { db, workspaceId, workspaceDir: pilot.workspaceDir, runId: pilot.runId }
           if (args.action === 'import') {
@@ -501,7 +575,7 @@ export function apply(ctx, rawConfig = {}) {
           updatedAt: new Date().toISOString(),
         }
         const verifiedSnapshots = await fetchAndVerifyFindings({ findings: args.findings })
-        store = openStore(dbPath)
+        store = openWriteStore()
         const result = executeInteractiveResearch({
           db: store.db,
           workspaceId,

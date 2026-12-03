@@ -2,6 +2,7 @@ import { accessSync, constants, existsSync, statSync } from 'node:fs'
 import { isAbsolute } from 'node:path'
 import z from '@deepseek-ai/schemastery'
 import { openQueryStore } from '../core/store.mjs'
+import { inspectStore } from './workspace-init.mjs'
 import { permitsEvidence, permitsLocalCopy } from '../core/evidence-access.mjs'
 
 const Id = z.string().min(1)
@@ -94,6 +95,18 @@ export function configFingerprint(current, inherited) {
   return JSON.stringify([current ?? {}, inherited ?? {}])
 }
 
+/** Resolve the target the Host actually uses; a blank dbPath means the per-profile default. */
+export function resolveEffectiveConfig(raw = {}, { defaultPath = null } = {}) {
+  const candidate = resolveRawConfig(raw)
+  const dbPath = candidate.dbPath || defaultPath || null
+  return {
+    ...candidate,
+    dbPath,
+    workspaceId: candidate.workspaceId || 'workspace:default',
+    configured: Boolean(dbPath),
+  }
+}
+
 function error(path, message) {
   return { path, message }
 }
@@ -172,7 +185,7 @@ function checkResearch(candidate, errors) {
   }
 }
 
-export function validateRawConfig(raw = {}) {
+export function validateRawConfig(raw = {}, { effective = null } = {}) {
   let candidate
   try {
     candidate = resolveRawConfig(raw)
@@ -180,39 +193,28 @@ export function validateRawConfig(raw = {}) {
     return { ok: false, errors: [error('$', String(cause?.message ?? cause))] }
   }
   const errors = []
+  const target = effective
+    ? { ...candidate, dbPath: candidate.dbPath || effective.dbPath, workspaceId: candidate.workspaceId || effective.workspaceId }
+    : candidate
   if (typeof candidate.workspaceId !== 'string' || candidate.workspaceId.trim() === '') {
     errors.push(error('workspaceId', '工作区 id 不能为空'))
   }
-  if (candidate.releaseId && !candidate.dbPath) errors.push(error('releaseId', '固定发布版本需要先配置 dbPath'))
-  checkPath(candidate, 'dbPath', errors)
-  checkDatabase(candidate, errors)
-  checkResearch(candidate, errors)
+  if (candidate.releaseId && !target.dbPath) errors.push(error('releaseId', '固定发布版本需要先配置 dbPath'))
+  const derivedDefault = !candidate.dbPath && Boolean(effective?.dbPath)
+  if (!derivedDefault) checkPath(target, 'dbPath', errors)
+  if (!derivedDefault || (target.dbPath && existsSync(target.dbPath))) checkDatabase(target, errors)
+  checkResearch(target, errors)
   return errors.length ? { ok: false, errors } : { ok: true, value: candidate }
 }
 
 export function countActiveRuns(dbPath, workspaceId) {
   if (!dbPath || !existsSync(dbPath)) return 0
-  let store
-  try {
-    store = openQueryStore(dbPath)
-    const row = store.db.prepare(`SELECT count(*) AS n FROM runs r
-      WHERE r.workspace_id=? AND r.state NOT IN ('completed','canceled','failed')
-        AND NOT (
-          r.state='created'
-          AND EXISTS (
-            SELECT 1 FROM patches p
-            WHERE p.workspace_id=r.workspace_id AND p.patch_id='patch:genesis' AND p.run_id=r.run_id
-          )
-          AND NOT EXISTS (SELECT 1 FROM events e WHERE e.workspace_id=r.workspace_id AND e.run_id=r.run_id)
-          AND NOT EXISTS (SELECT 1 FROM stage_artifacts a WHERE a.workspace_id=r.workspace_id AND a.run_id=r.run_id)
-          AND NOT EXISTS (SELECT 1 FROM units u WHERE u.workspace_id=r.workspace_id AND u.run_id=r.run_id)
-        )`).get(workspaceId)
-    return Number(row?.n ?? 0)
-  } catch {
-    return 0
-  } finally {
-    try { store?.close() } catch { /* ignore */ }
+  const info = inspectStore(dbPath)
+  if (info.state !== 'ok') {
+    throw Object.assign(new Error(`无法检查知识库活动任务：${info.state}`), { code: 'ikWorkspace/inspect-failed', detail: info })
   }
+  const running = info.activeRuns.filter(row => row.workspace_id === workspaceId).length
+  return running + (info.researchRunning > 0 ? 1 : 0)
 }
 
 function maskPath(value) {

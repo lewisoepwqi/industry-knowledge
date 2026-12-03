@@ -37,33 +37,44 @@ const pragmaVersion = (db) => db.prepare('PRAGMA user_version').get().user_versi
  * - 每个迁移后 PRAGMA foreign_key_check 必须 0 行，user_version 必须等于该迁移编号。
  * 注意：生产执行前必须先 VACUUM INTO 备份（README 规则 2）；:memory: 与测试库无需备份。
  */
-export function migrate(db, targetVersion = LATEST_VERSION) {
-  const cur = pragmaVersion(db)
+function pendingMigrations(cur, targetVersion) {
   if (cur > LATEST_VERSION) {
     throw Object.assign(new Error(`user_version ${cur} > 代码预期 ${LATEST_VERSION}：禁止降级（fail-closed）`), { code: 'MIGRATION_DOWNGRADE_BLOCKED' })
   }
   if (cur > targetVersion) {
     throw Object.assign(new Error(`user_version ${cur} > 目标 ${targetVersion}：禁止降级`), { code: 'MIGRATION_DOWNGRADE_BLOCKED' })
   }
-  for (const m of MIGRATIONS) {
-    if (m.version <= cur || m.version > targetVersion) continue
-    const raw = readFileSync(join(MIG_DIR, m.file), 'utf8')
-    // 连接级 PRAGMA（journal_mode/foreign_keys/busy_timeout/synchronous）不能在事务内执行
-    // （SQLite: "Safety level may not be changed inside a transaction"）——事务前执行；
-    // 其余 DDL 与 PRAGMA user_version（可事务化）保持在单事务内（README 规则 3）。
-    const connLines = []
-    const txLines = []
-    for (const line of raw.split('\n')) {
-      if (/^\s*PRAGMA\s+(journal_mode|foreign_keys|busy_timeout|synchronous)\b/i.test(line)) connLines.push(line)
-      else txLines.push(line)
-    }
+  return MIGRATIONS.filter(m => m.version > cur && m.version <= targetVersion)
+}
+
+function migrationParts(m) {
+  const raw = readFileSync(join(MIG_DIR, m.file), 'utf8')
+  // 连接级 PRAGMA（journal_mode/foreign_keys/busy_timeout/synchronous）不能在事务内执行
+  // （SQLite: "Safety level may not be changed inside a transaction"）——事务前执行；
+  // 其余 DDL 与 PRAGMA user_version（可事务化）保持在事务内（README 规则 3）。
+  const connLines = []
+  const txLines = []
+  for (const line of raw.split('\n')) {
+    if (/^\s*PRAGMA\s+(journal_mode|foreign_keys|busy_timeout|synchronous)\b/i.test(line)) connLines.push(line)
+    else txLines.push(line)
+  }
+  return { connLines, sql: txLines.join('\n') }
+}
+
+function assertForeignKeys(db, label) {
+  const fk = db.prepare('PRAGMA foreign_key_check').all()
+  if (fk.length > 0) throw new Error(`${label} 后 foreign_key_check 非空：${JSON.stringify(fk)}`)
+}
+
+export function migrate(db, targetVersion = LATEST_VERSION) {
+  const cur = pragmaVersion(db)
+  for (const m of pendingMigrations(cur, targetVersion)) {
+    const { connLines, sql } = migrationParts(m)
     for (const l of connLines) db.exec(l)
-    const sql = txLines.join('\n')
     db.exec('BEGIN IMMEDIATE')
     try {
       db.exec(sql)
-      const fk = db.prepare('PRAGMA foreign_key_check').all()
-      if (fk.length > 0) throw new Error(`迁移 ${m.file} 后 foreign_key_check 非空：${JSON.stringify(fk)}`)
+      assertForeignKeys(db, `迁移 ${m.file}`)
       db.exec('COMMIT')
     } catch (e) {
       try { db.exec('ROLLBACK') } catch { /* 已回滚 */ }
@@ -71,6 +82,74 @@ export function migrate(db, targetVersion = LATEST_VERSION) {
     }
     const v = pragmaVersion(db)
     if (v !== m.version) throw new Error(`迁移 ${m.file} 后 user_version=${v}，预期 ${m.version}`)
+  }
+}
+
+/**
+ * 升级多个版本时使用：全部待执行迁移共用一个排他事务，避免升级中途出现
+ * 半套 schema 或第二个写者在版本间写入。调用方负责在此之前完成备份。
+ */
+export function applyMigrationsInTransaction(db, targetVersion = LATEST_VERSION) {
+  const cur = pragmaVersion(db)
+  const pending = pendingMigrations(cur, targetVersion)
+  for (const m of pending) {
+    const { sql } = migrationParts(m)
+    db.exec(sql)
+    assertForeignKeys(db, `迁移 ${m.file}`)
+  }
+  const v = pragmaVersion(db)
+  const expected = pending.length ? pending[pending.length - 1].version : cur
+  if (v !== expected) throw new Error(`迁移后 user_version=${v}，预期 ${expected}`)
+  return { fromVersion: cur, toVersion: v, applied: pending.map(m => m.file) }
+}
+
+export function migrateExclusive(db, targetVersion = LATEST_VERSION) {
+  const cur = pragmaVersion(db)
+  const pending = pendingMigrations(cur, targetVersion)
+  if (pending.length === 0) return { fromVersion: cur, toVersion: cur, applied: [] }
+  for (const m of pending) {
+    const { connLines } = migrationParts(m)
+    for (const l of connLines) db.exec(l)
+  }
+  db.exec('BEGIN IMMEDIATE')
+  try {
+    const result = applyMigrationsInTransaction(db, targetVersion)
+    db.exec('COMMIT')
+    return result
+  } catch (e) {
+    try { db.exec('ROLLBACK') } catch { /* 已回滚 */ }
+    throw e
+  }
+}
+
+/** 连接级 PRAGMA：升级前由维护连接执行。 */
+export function prepareConnection(db) {
+  db.exec('PRAGMA foreign_keys=ON')
+  db.exec('PRAGMA busy_timeout=5000')
+  db.exec('PRAGMA synchronous=FULL')
+  db.exec('PRAGMA journal_mode=WAL')
+}
+
+/**
+ * 业务写入口使用：只接受版本已匹配的库，绝不自动迁移。
+ * 取得连接后调用方仍应在写事务内复核版本与工作区。
+ */
+export function openReadyStore(path) {
+  if (!path || path === ':memory:') throw Object.assign(new Error('业务写连接必须指向文件型知识库'), { code: 'SCHEMA_NOT_READY' })
+  const db = new DatabaseSync(path)
+  try {
+    db.exec('PRAGMA foreign_keys=ON')
+    db.exec('PRAGMA busy_timeout=5000')
+    db.exec('PRAGMA synchronous=FULL')
+    db.exec('PRAGMA journal_mode=WAL')
+    const version = pragmaVersion(db)
+    if (version !== LATEST_VERSION) {
+      throw Object.assign(new Error(`库版本 ${version}，需要 ${LATEST_VERSION}；请完成升级后再写入`), { code: 'SCHEMA_NOT_READY', version, expected: LATEST_VERSION })
+    }
+    return { db, close: () => db.close() }
+  } catch (cause) {
+    try { db.close() } catch { /* ignore */ }
+    throw cause
   }
 }
 

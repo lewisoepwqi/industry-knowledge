@@ -1,5 +1,6 @@
 import { existsSync } from 'node:fs'
-import { openQueryStore, openStore } from '../core/store.mjs'
+import { openQueryStore, openReadyStore } from '../core/store.mjs'
+import { assertNoMaintenanceError } from './workspace-init.mjs'
 import { createReleaseView } from '../core/release-view.mjs'
 import { claimEvidence } from '../core/evidence-access.mjs'
 import { computeFourCoverages } from '../core/coverage-v3.mjs'
@@ -58,6 +59,7 @@ export function createKnowledgeApiHandler({
         status: 404,
       })
     }
+    assertNoMaintenanceError(dbPath)
     if (!cachedStore || cachedPath !== dbPath) {
       try { cachedStore?.close() } catch { /* ignore */ }
       cachedStore = openQueryStore(dbPath)
@@ -103,49 +105,74 @@ export function createKnowledgeApiHandler({
     return { status: state?.status ?? 'idle', code: state?.code ?? null }
   }
 
+  function statusState() {
+    const setupStatus = getAutoSetupState()?.status ?? 'idle'
+    if (setupStatus === 'ready') return 'ready'
+    if (setupStatus === 'disabled') return 'disabled'
+    if (setupStatus === 'error') return 'error'
+    const dbPath = getDbPath?.()
+    if (setupStatus === 'idle' && dbPath && existsSync(dbPath)) return 'ready'
+    return 'initializing'
+  }
+
+  function emptyStatus(state, extra = {}) {
+    const setup = getAutoSetupState()
+    return {
+      configured: state === 'ready',
+      state,
+      exists: false,
+      mode: getMode(),
+      autoSetup: { status: setup?.status ?? 'idle', code: setup?.code ?? null, message: setup?.message ?? null },
+      workspaceId: getWorkspaceId?.() ?? 'workspace:default',
+      dbPath: maskPath(getDbPath?.() ?? null),
+      activeReleaseId: null,
+      releasesCount: 0,
+      claimsCount: 0,
+      pendingClaimsCount: 0,
+      entitiesCount: 0,
+      runsCount: 0,
+      snapshotsCount: 0,
+      ...extra,
+    }
+  }
+
   function handleStatus(res) {
+    const state = statusState()
     const dbPath = getDbPath?.() ?? null
-    const workspaceId = getWorkspaceId?.() ?? 'workspace:default'
-    if (!dbPath || !existsSync(dbPath)) {
+    if (state !== 'ready' || !dbPath || !existsSync(dbPath)) {
+      return sendJson(res, 200, emptyStatus(state))
+    }
+    try {
+      const workspaceId = getWorkspaceId?.() ?? 'workspace:default'
+      const db = getDb()
+      const activeReleaseId = resolveActiveReleaseId(db, workspaceId, null)
+      const view = createReleaseView({ db, workspaceId }).stateAt(activeReleaseId)
+      const releasesCount = db.prepare('SELECT count(*) AS n FROM releases WHERE workspace_id=?').get(workspaceId)?.n ?? 0
+      const pendingClaimsCount = db.prepare(`SELECT count(*) AS n FROM claims WHERE workspace_id=? AND lifecycle_status='pending_review'`).get(workspaceId)?.n ?? 0
+      const runsCount = db.prepare('SELECT count(*) AS n FROM runs WHERE workspace_id=?').get(workspaceId)?.n ?? 0
+      const snapshotsCount = db.prepare('SELECT count(*) AS n FROM snapshots WHERE workspace_id=?').get(workspaceId)?.n ?? 0
       return sendJson(res, 200, {
-        configured: false,
-        exists: false,
+        configured: true,
+        state: 'ready',
+        exists: true,
         mode: getMode(),
         autoSetup: autoSetupPublicState(),
         workspaceId,
         dbPath: maskPath(dbPath),
-        activeReleaseId: null,
-        releasesCount: 0,
-        claimsCount: 0,
-        pendingClaimsCount: 0,
-        entitiesCount: 0,
-        runsCount: 0,
-        snapshotsCount: 0,
+        workspaceDir: maskPath(getWorkspaceDir?.() ?? null),
+        activeReleaseId,
+        releasesCount,
+        claimsCount: Object.keys(view.claims).length,
+        pendingClaimsCount,
+        entitiesCount: view.entities.filter(e => e.state === 'published').length,
+        runsCount,
+        snapshotsCount,
       })
+    } catch (cause) {
+      return sendJson(res, 200, emptyStatus('error', {
+        error: { code: cause?.code ?? 'ikWorkspace/read-failed', message: String(cause?.message ?? cause) },
+      }))
     }
-    const db = getDb()
-    const activeReleaseId = resolveActiveReleaseId(db, workspaceId, null)
-    const state = createReleaseView({ db, workspaceId }).stateAt(activeReleaseId)
-    const releasesCount = db.prepare('SELECT count(*) AS n FROM releases WHERE workspace_id=?').get(workspaceId)?.n ?? 0
-    const pendingClaimsCount = db.prepare(`SELECT count(*) AS n FROM claims WHERE workspace_id=? AND lifecycle_status='pending_review'`).get(workspaceId)?.n ?? 0
-    const runsCount = db.prepare('SELECT count(*) AS n FROM runs WHERE workspace_id=?').get(workspaceId)?.n ?? 0
-    const snapshotsCount = db.prepare('SELECT count(*) AS n FROM snapshots WHERE workspace_id=?').get(workspaceId)?.n ?? 0
-    return sendJson(res, 200, {
-      configured: true,
-      exists: true,
-      mode: getMode(),
-      autoSetup: autoSetupPublicState(),
-      workspaceId,
-      dbPath: maskPath(dbPath),
-      workspaceDir: maskPath(getWorkspaceDir?.() ?? null),
-      activeReleaseId,
-      releasesCount,
-      claimsCount: Object.keys(state.claims).length,
-      pendingClaimsCount,
-      entitiesCount: state.entities.filter(e => e.state === 'published').length,
-      runsCount,
-      snapshotsCount,
-    })
   }
 
   function handleReleases(res) {
@@ -638,7 +665,7 @@ export function createKnowledgeApiHandler({
     const workspaceId = getWorkspaceId?.() ?? 'workspace:default'
     let store = null
     try {
-      store = openStore(getDbPath())
+      store = openReadyStore(getDbPath())
       const result = decideHumanReview({
         db: store.db,
         workspaceId,

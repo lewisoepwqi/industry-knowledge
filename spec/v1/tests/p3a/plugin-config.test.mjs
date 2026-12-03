@@ -15,6 +15,7 @@ import {
 import { IkConfigService } from '../../../../src/plugin/config-service.mjs'
 import { openStore, bootstrapGenesis, openQueryStore } from '../../../../src/core/store.mjs'
 import { initializeWorkspace, ensureWorkspace, defaultWorkspacePath } from '../../../../src/plugin/workspace-init.mjs'
+import { readEffectiveConfig } from '../../../../src/plugin/effective-config.mjs'
 import { IK_CONFIG_REMOTE } from '../../../../src/shared/ik-config-remote.js'
 
 function ownerContext(overrides = {}) {
@@ -157,7 +158,7 @@ test('default workspace path is stable per profile and ensureWorkspace reuses a 
   }
 })
 
-test('ikConfig autoSetup creates the default workspace and persists it through configEditor', async () => {
+test('ikConfig autoSetup creates the default workspace without writing profile config', async () => {
   const dir = mkdtempSync(join(tmpdir(), 'ik-auto-setup-'))
   const previousHome = process.env.DSH_HOME
   const previousProfile = process.env.DSH_PROFILE
@@ -165,13 +166,13 @@ test('ikConfig autoSetup creates the default workspace and persists it through c
     process.env.DSH_HOME = dir
     process.env.DSH_PROFILE = 'ik-auto-test'
     const entry = { options: { id: 'dsh-ik-host', config: { mode: 'host' } } }
-    let saved
+    let edits = 0
     let applied
     const states = []
     const ctx = ownerContext({
       configEditor: {
         configuration: () => [{ entry, inherited: {}, override: {} }],
-        edit: async (_entry, change) => { saved = change(entry.options.config, {}) },
+        edit: async (_entry, change) => { edits += 1; return change(entry.options.config, {}) },
       },
     })
     const service = serviceFor(ctx, {
@@ -187,11 +188,14 @@ test('ikConfig autoSetup creates the default workspace and persists it through c
     assert.equal(result.created, true)
     assert.equal(result.configured, true)
     assert.deepEqual(states.map(state => state.status), ['running', 'ready'])
-    assert.equal(applied.dbPath, saved.dbPath)
-    assert.equal(applied.workspaceId, saved.workspaceId)
-    assert.equal(saved.dbPath, join(dir, 'data', 'industry-knowledge', 'ik-auto-test', 'knowledge.sqlite'))
-    assert.equal(saved.workspaceId, 'workspace:default')
-    const query = openQueryStore(saved.dbPath)
+    assert.equal(edits, 0, 'auto setup must not write the profile config')
+    const expectedPath = join(dir, 'data', 'industry-knowledge', 'ik-auto-test', 'knowledge.sqlite')
+    assert.equal(applied.dbPath, expectedPath)
+    assert.equal(applied.workspaceId, 'workspace:default')
+    const effective = readEffectiveConfig()
+    assert.equal(effective.state, 'ready')
+    assert.equal(effective.dbPath, expectedPath)
+    const query = openQueryStore(expectedPath)
     assert.equal(query.db.prepare("SELECT count(*) AS n FROM releases WHERE release_id='release:genesis'").get().n, 1)
     query.close()
   } finally {
@@ -227,6 +231,17 @@ test('active run count includes non-terminal database runs', () => {
     store.db.prepare("UPDATE runs SET state='completed' WHERE run_id='run:real'").run()
     assert.equal(countActiveRuns(dbPath, 'workspace:test'), 0)
     store.close()
+  } finally {
+    rmSync(dir, { recursive: true, force: true })
+  }
+})
+
+test('countActiveRuns 在无法检查时抛错而不是当作 0', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'ik-active-corrupt-'))
+  const dbPath = join(dir, 'bad.sqlite')
+  try {
+    writeFileSync(dbPath, 'not a database')
+    assert.throws(() => countActiveRuns(dbPath, 'workspace:test'), /无法检查|inspect/i)
   } finally {
     rmSync(dir, { recursive: true, force: true })
   }

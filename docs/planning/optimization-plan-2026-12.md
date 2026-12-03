@@ -1,6 +1,6 @@
 # 优化计划（2026-12）
 
-- 状态：修订版 r4，待复审；W0 已实施
+- 状态：修订版 r5（r4 聚焦复审意见已并入）；W0 已提交
 - r1 → r2：第一轮审查（3 Blocker / 8 Major / 3 Minor）。
 - r2 → r3：放弃自建文件锁与临时文件挂载，改用 SQLite 事务；回滚改整库快照。
 - r3 → r4：按第三轮复审修订。W1 的备份、预检与升级统一到同一维护锁；补齐执行态与预留后崩溃窗口；`effective.json` 增加代次、状态与固定版本；W2 用 attempt 代号做提交所有权校验，重放键改用稳定的 release 选择语义，进度按 requestKey 查询。
@@ -19,9 +19,9 @@
 
 | 阶段 | 主题 | 依赖 | 放行方式 | 状态 |
 |---|---|---|---|---|
-| W0 | 仓库清理与 `/ik` 页面下线 | 无 | 本轮连续实施 | ✅ 已实施，待成组提交 |
-| W1 | 正式库零参与（含安全升级与恢复） | W0 | 本轮连续实施 | 待复审通过 |
-| W2 | 工具入口对齐与服务端幂等 | W1 | 本轮连续实施 | 待复审通过 |
+| W0 | 仓库清理与 `/ik` 页面下线 | 无 | 本轮连续实施 | ✅ 已提交 7213020 |
+| W1 | 正式库零参与（含安全升级与恢复） | W0 | 本轮连续实施 | ✅ 已实施 |
+| W2 | 工具入口对齐与服务端幂等 | W1 | 本轮连续实施 | 待实施 |
 | W1b | 历史资产（K01/K03 r3）导入 | W1 | 单独放行 | 待定 |
 | W3a | 真人审核边界 | W2 | 单独放行 | 待定 |
 | W3b | 默认沉淀闭环 | W2、W3a | 单独放行 | 待定 |
@@ -29,6 +29,8 @@
 | W4 | 路由护栏与去内部化 | W2 | 后续 | 待定 |
 | W5 | 抓取与检索增强 | W3b | 后续 | 待定 |
 | W6 | 衡量与文档 | W3c | 后续 | 待定 |
+
+**W1 实施记录（2026-12-03）**：维护协议、预检、备份、排他升级、`effective.json`、`openReadyStore`、状态四态与启动自动重试已落地；新增 `workspace-maintenance.test.mjs` 与 `effective-config.test.mjs`。验证：373/373 测试、110/110 spec、打包 132 文件。
 
 **通用验收**：每项用固定夹具（空库、v6、v7、未来版本、损坏库各一份独立文件），明确角色，断言返回值、错误码和数据库差量。并发与崩溃用例写成可重复的测试，不靠人工观察。
 
@@ -71,7 +73,8 @@
   "releaseSelector": "latest|release:…", "updatedAt": "…" }
 ```
   - Host 在每次有效配置变化时写：初始化成功、切换自定义/默认、禁用、进入错误态、固定 release 变化，`generation` 递增。
-  - 只读角色的优先级：自己的显式 `dbPath` > `effective.json`（仅 `state=ready`）> 无指针且默认库存在且 workspace 匹配时用默认库 > 否则报 `ikConfig/effective-unknown`，**不静默回退**。
+  - 只读角色的优先级：自己的显式 `dbPath` > `effective.json`（仅 `state=ready`）> 否则报 `ikConfig/effective-unknown`。**没有指针时不回退默认库**（避免默认库与自定义库同名 workspace 串库）；只有用户显式指定默认库时才使用。
+  - 同一 profile 只允许一个 Host 发布指针。发布时持有 `effective.lock`（O_EXCL + 陈旧接管），写入后校验内容；读者按**完整内容哈希**判断变化，不只比较 generation。两个 Host 同时发布视为部署错误，后发布者失败并保留原指针。
   - 只读角色记录已加载的 `generation`；发现变化时关闭旧连接、重解目标。固定 release 从 `releaseSelector` 读取，自己的显式 `releaseId` 优先。
   - 指针损坏或目标未知：停止查询并给出诊断，不用默认库顶替。
 - **workspace 身份**：以 `dbPath + workspaceId` 共同确认，不只看名字。
@@ -93,31 +96,36 @@
 **维护权**：同一时刻只有一个 Host 维护者。维护连接先取得 `BEGIN IMMEDIATE` 写事务，**在锁内**完成全部检查与动作：
 1. 重读 `user_version`、workspace 列表、`current_release`、执行中的 run、`research_requests.running`。
 2. 版本已是最新 → 校验后结束，不迁移。
-3. 版本更旧 → 在同一连接持有写事务期间，用**独立只读连接**执行 `VACUUM INTO` 备份（同一连接不能在事务内 VACUUM；独立连接因写入被锁而看到同一一致状态）。验证备份：只读打开、`integrity_check`、版本等于旧版本、workspace 与 `current_release` 一致。
+3. 版本更旧 → 在同一连接持有写事务期间，用**独立连接**执行 `VACUUM INTO` 备份（同一连接不能在事务内 VACUUM；独立连接因写入被锁而看到同一一致状态）。备份连接必须能打开旧版本，**不能复用 `openQueryStore`**（它要求版本完全相等），改用只读 `DatabaseSync` + `integrity_check`。验证备份：版本等于旧版本、workspace 与 `current_release` 一致。
 4. 在同一事务内执行全部待升级迁移（一次升级一个排他事务），更新 `user_version`，做 `foreign_key_check`，提交前断言必备不变量（workspace 数、指针、关键表行数）。
 5. 提交后只读复核：版本、完整性、指针。
-6. 失败：事务回滚，旧库可用，备份保留。
+6. 迁移失败：事务回滚，旧库可用，备份保留。
+7. 提交后复核失败（版本、完整性或指针不符）：进入 `maintenance-error` 状态并写标记文件，`openReadyStore` 拒绝所有新业务写入；保留备份，按 W1 回滚流程整库恢复。补一个「提交成功但复核失败」的夹具用例。
+
+**业务写者**：取得写事务后必须复核 `user_version` 与 workspace 身份，再执行写入；不能在升级前通过开库检查、升级后才拿到写事务。
 
 - 连接级 PRAGMA 留在事务外；`busy_timeout` 在维护期间放宽到 60 秒。WAL 下 `IMMEDIATE` 已阻塞其它写者，读者仍可读；维护结束前业务写入口会收到忙或版本不匹配。
-- **执行态白名单**（阻止升级）：`created`（非 genesis 占位）、`scoping`、`checking_existing`、`planning`、`researching`、`compiling`、`verifying`、`assessing`、`committing`；再检查 `research_requests.status='running'`。`awaiting_review` 允许升级。
+- **执行态白名单**（阻止升级）：`created`（非 genesis 占位）、`scoping`、`checking_existing`、`planning`、`researching`、`compiling`、`verifying`、`assessing`、`committing`。`awaiting_review` 允许升级。
+- **按版本判定 schema**：`research_requests` 到 v8 才存在。预检先读版本，v6/v7 只查 `runs`；v8 起才查 `research_requests.status='running'`。预期存在的表缺失才报「结构不完整」，不能因为旧版本没有新表而误报。
 - 预检自身失败（打不开、损坏）→ 报错停止，**绝不返回 0**；`countActiveRuns` 改为基于 `inspectStore`，检查失败向上抛。
 
 **新建与崩溃恢复**
-- 新建：写 `knowledge.sqlite.init.json` 标记（pid、workspace、时间）→ `O_EXCL` 预留 → 建 schema → genesis 单事务 → 删除标记。标记用于证明零字节文件是本插件预留的。
+- 新建：`O_EXCL` 预留成功 → 写 `knowledge.sqlite.init.json` 标记（pid、workspace、时间、规范路径、`dev`/`ino` 文件身份）→ 建 schema → genesis 单事务 → 删除标记。标记在独占创建**之后**写；仅凭「标记存在」不能证明文件归属，必须同时匹配文件身份。
 - 预检分类（先看文件与版本，再看 schema）：
 
 | 文件状态 | 处理 |
 |---|---|
 | 不存在 | 新建 |
-| 零字节 / 无业务表，且默认受管路径或存在匹配的 init 标记 | 认领为新库：建 schema + genesis |
-| 零字节 / 无业务表，自定义路径且无标记 | `ikWorkspace/unrecognized`，保留文件并报错 |
+| 零字节 / 无业务表，默认受管路径 | 认领为新库：建 schema + genesis |
+| 零字节 / 无业务表，自定义路径且标记与 `dev`/`ino` 匹配 | 认领为新库 |
+| 零字节 / 无业务表，自定义路径且无标记或身份不符 | `ikWorkspace/unrecognized`，保留文件并报错 |
 | 完整 IK schema、无 workspace | 在单事务内补 genesis |
 | 部分 schema 或含外来表 | `ikWorkspace/partial-schema`，不修改 |
 | 有 workspace 但缺 `current_release` | `ikWorkspace/pointer-missing`，不再合成 genesis |
 | 版本更高 | `ikWorkspace/version-too-new` |
 | 损坏 | `ikWorkspace/corrupt` |
 
-- 并发初始化：后到者遇到忙或主键冲突 → 重新预检；若胜出者 workspace 已存在则 `ready`，否则返回可重试错误。**任何失败都不删除库文件。**
+- 并发初始化：后到者遇到忙或主键冲突 → 重新预检；必须核实请求的 workspace 与真实 `current_release` 才能返回 `ready`，不能只看「有 workspace」。两个初始化者使用不同 workspace 时，后到者报身份不符。**任何失败都不删除库文件。**
 - 现有代码在查不到指针时合成 `release:genesis` 的行为要移除。
 
 ### W1.3 状态、重试与引导
@@ -169,7 +177,7 @@
 - 修复：`knowledge_get` 增加 `includePending`；`releaseId` 允许 null；增加 `lifecycleStatus`；同步说明。
 - **可见性规则**：
   - 未锁定（latest）：search/get 都可以按 `includePending` 看待审项。
-  - 锁定历史 release：**只返回该 release 的已发布主张，待审项一律排除**（保守规则，避免草稿被后续修改后泄露新内容）。以后若需要历史待审，另立 revision 截止规则。
+  - 锁定历史 release：**只返回该 release 的已发布主张，待审项一律排除**（保守规则，避免草稿被后续修改后泄露新内容）。实现时把原始选择语义（latest / exact）传到底层，不能先解析成 ID 再一律按 exact 处理；search 与 get 共用判断，并保留受证据限制条目的过滤。以后若需要历史待审，另立 revision 截止规则。
   - 跨 workspace 不可见；已驳回记录本轮不可见，不提供参数。
   - search 与 get 共用同一判断函数。
 - **gaps**：显式 `query` → 单 question spec；不做隐式推断；报错附可照抄示例。
@@ -209,10 +217,11 @@ CREATE TABLE research_requests(
   - `failed` → 重试，`attempt+1`。
 - **所有权校验**：续租、标失败、业务提交都执行
   `UPDATE research_requests SET ... WHERE workspace_id=? AND session_id=? AND request_key=? AND status='running' AND attempt=?`，要求影响行数 = 1，否则整笔回滚。旧执行者（attempt 过期）不能提交业务，也不能把 `completed` 改成 `failed`。
+- **到期不等于失权**：租约到期只是允许他人接管；所有权在接管事务提交时转移。到期但无人接管时，原执行者仍可续租和提交。验收补「已到期、尚未接管」一例，固定该语义。
 - **业务与回执同事务**：`executeInteractiveResearch` 接受外部 `runId`/`requestKey`/`attempt`，在现有 `BEGIN IMMEDIATE` 开头做所有权校验，业务写入与 `status='completed' + receipt_json` 一起提交。
 - 外部抓取在事务外，允许重复；验收断言业务记录恰好一组，并记录抓取次数。
 - `confirmed` 缺失 → `CONFIRMATION_REQUIRED`，不占请求、不抓取；已确认重放返回原回执。
-- **进度关联**：`research_requests` 是权威来源。新增 `/api/ik/runs/active?requestKey=…`（可带 `sessionId`），返回该请求的 `runId/status/attempt`；预览卡用已知 `requestKey` 轮询；直接 execute 无预览时只显示「研究中」，不承诺细粒度进度。两个会话、两张卡同时运行互不串题。内存 `activeRuns` 仅作展示缓存。
+- **进度关联**：`research_requests` 是权威来源。新增 `/api/ik/runs/active?requestKey=…&sessionId=…`，服务端用可信会话与有效 workspace 绑定完整主键查询；不传或无法确认会话时不返回其它会话的记录。返回 `runId/status/attempt`；预览卡用已知 `requestKey` 轮询；直接 execute 无预览时只显示「研究中」。两个会话故意使用同一个 key 时，各自只能看到自己的记录。卡片若保留阶段进度，需按同一请求与 attempt 提供阶段数据；否则同步简化为请求状态。内存 `activeRuns` 仅作展示缓存。
 
 **migration v8 清单**
 - `src/core/store.mjs` 的 `MIGRATIONS` 增加 `{ version: 8, file: '008_research_requests.sql' }`。
@@ -297,5 +306,13 @@ CREATE TABLE research_requests(
 | M5 进度卡拿不到 runId | 服务端以 research_requests 为权威，新增按 requestKey 查询；直接执行不承诺细粒度进度 |
 | M4 历史待审可见性 | 锁定历史 release 时待审一律排除；search/get 共用判断 |
 | B3 分类重叠 | 先比期间/单位/范围，再判值；同期间不可换算 → 无法判定；确认时重查新增比较对象 |
-| M1 W0 需成组提交 | W0 增加收口清单：成组提交、重挂载测试、包断言、文档残留 |
+| M1 W0 需成组提交 | W0 已提交 `7213020`；重挂载测试、包内断言、文档残留作为 W1 首个提交的前置小项完成 |
+| r4 B1 备份连接读不了旧版本 | 备份改用只读 `DatabaseSync`，不复用 `openQueryStore` |
+| r4 B1 提交后复核失败无恢复 | 增加 `maintenance-error` 标记、拒绝写入与整库恢复分支及用例 |
+| r4 B1 旧版本预检查不存在的表 | 预检按 `user_version` 决定是否查询 `research_requests` |
+| r4 B3 init 标记证明力 | 标记改为 `O_EXCL` 成功后写，并记录 `dev`/`ino`；自定义空文件无标记走保守分支 |
+| r4 M2 冷启动串库与并发发布 | 无指针不回退默认库；单 Host 发布 + `effective.lock`；读者按内容哈希重载 |
+| r4 M5 到期未接管语义 | 明确到期只开放接管，所有权转移以接管提交为准 |
+| r4 M5 进度键跨会话 | 完整键 + 可信会话绑定；两会话同 key 验收 |
+| r4 M4 release 选择语义 | 原始 latest/exact 传到核心，共用可见性判断 |
 | M8 阶段顺序 | W1 用 v6→v7；W2 用真实 v7→v8 与最终安装包；修正 verify-spec 的 v7 显示 |

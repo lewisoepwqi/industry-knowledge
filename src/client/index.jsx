@@ -4,7 +4,6 @@ import { createConfigAccessStore } from './configAccess.js'
 import { CONFIG_NAMESPACE, CONFIG_ROW_KEY, createRemoteNamespaceFacade } from './configForm.js'
 import { PluginBundleConfigPage, PluginRowConfigPage } from './config.jsx'
 import { Panel } from './Panel.jsx'
-import { ActivationGuide } from './SetupGuide.jsx'
 import { HeaderStatus, PluginDetailSection } from './integrations.jsx'
 import { SettingsPage } from './settings.jsx'
 import { setPendingClaim, writeArtifactBinding } from './surface.js'
@@ -256,11 +255,7 @@ export function apply(ctx) {
     inject: () => ({ openPanel }),
   }, props => <HeaderStatus {...props} t={t} />))
 
-  // 官方启用引导与 Bundle 详情配置：安装后直接进入“创建/连接知识库”流程。
-  ctx.slots.inject('plugins.bundle.activation', () => ctx.slots.register({
-    name: 'plugins.bundle.activation',
-    key: PACKAGE_NAME,
-  }, props => <ActivationGuide {...props} t={t} configAccessStore={configAccess} />))
+  // Bundle 详情配置：安装后直接进入知识库状态与高级设置。
   ctx.slots.inject('plugins.bundle.config', () => ctx.slots.register({
     name: 'plugins.bundle.config',
     key: PACKAGE_NAME,

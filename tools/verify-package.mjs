@@ -50,7 +50,7 @@ const [artifact] = JSON.parse(pack.stdout)
 const paths = new Set(artifact.files.map(file => file.path))
 for (const required of [
   'package.json', 'README.md', 'cordis.patch.yml', 'cordis.registry.patch.yml',
-  'src/plugin/index.mjs', 'src/plugin/config.mjs', 'src/plugin/config-service.mjs',
+  'src/plugin/index.mjs', 'src/plugin/config.mjs', 'src/plugin/config-service.mjs', 'src/plugin/http-api.mjs',
   'lib/client.js', 'locale/en.json', 'locale/zh.json', 'icon.svg', 'docs/INSTALL.md',
   'spec/v1/migrations/001_init.sql', 'spec/v1/migrations/007_receipt_run_lifecycle.sql',
   'spec/v1/ontology/entity-types.json', 'spec/v1/ontology/predicates.json',
@@ -67,5 +67,6 @@ const client = readFileSync(join(root, 'lib/client.js'), 'utf8')
 assert.match(client, /id: 'dsh-industry-knowledge'/)
 assert.doesNotMatch(client, /require\(['"]@deepseek-ai\/dsh-client-/)
 assert.equal(artifact.files.some(file => file.path.startsWith('node_modules/')), false)
+assert.equal(artifact.files.some(file => file.path.startsWith('src/ui/')), false, 'legacy /ik assets must not be packed')
 assert.equal(artifact.files.some(file => /(?:^|\/)\.env/.test(file.path)), false)
 console.log(`verify:package: ${artifact.entryCount} files, ${artifact.size} bytes; metadata and runtime resources are packed`)

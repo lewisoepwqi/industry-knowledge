@@ -172,11 +172,10 @@ test('P1 client registers the sidebar icon and main panel under one id', () => {
   const detailSection = record.registrations.find(row => row.options.name === 'plugins.detail.section')
   assert.equal(headerChip.options.id, 'dsh-ik:status')
   assert.equal(detailSection.options.id, 'dsh-ik:status')
-  const activation = record.registrations.find(row => row.options.name === 'plugins.bundle.activation')
   const bundleConfig = record.registrations.find(row => row.options.name === 'plugins.bundle.config')
-  assert.equal(activation.options.key, 'dsh-industry-knowledge')
   assert.equal(bundleConfig.options.key, 'dsh-industry-knowledge')
-  assert.ok(record.injected.includes('plugins.bundle.activation'))
+  assert.equal(record.registrations.some(row => row.options.name === 'plugins.bundle.activation'), false)
+  assert.equal(record.injected.includes('plugins.bundle.activation'), false)
   assert.ok(record.injected.includes('plugins.bundle.config'))
   const wrapper = detailSection.component({ subject: { kind: 'bundle', pkg: { name: 'other-package' } } })
   const rendered = wrapper && wrapper.type ? wrapper.type(wrapper.props) : wrapper

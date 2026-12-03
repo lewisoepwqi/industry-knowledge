@@ -11,7 +11,8 @@
 计划：[docs/planning/optimization-plan-2026-12.md](docs/planning/optimization-plan-2026-12.md)（Codex 复审 r2 后修订，W0–W2 为连续实施范围，W1b/W3+ 单独放行）。
 
 - **W0 完成**：下线 `/ik` 旧版静态页与路由，`src/ui/api.mjs` 迁至 `src/plugin/http-api.mjs`（`/api/ik/*` 不变）；根目录 `esg.pdf`/`leg.htm`/`esg.txt` 移至 `experiments/sources/` 且不入库；`docs/deliverables/`、`.tmp-research/` 不入库；`lib/client.js` 标记为生成文件。验证：`npm run check` 360/360 测试、110/110 spec、打包 131 文件且不含 `src/ui/`。未提交。
-- **W1 / W2**：待实施，按复审意见先补齐升级恢复、配置解析、幂等占用与 v7→v8 验收。
+- **W1 完成**：零点击自动建库/升级；`effective.json` 跨实例传递有效配置；维护协议（只读预检、锁内备份、单事务升级、提交后复核、失败进入维护错误态）；`openReadyStore` 禁止业务写自动迁移；状态四态、后台退避重试与旧版入口移除。验证：373/373 测试、110/110 spec、打包 132 文件。未提交。
+- **W2**：待实施（服务端幂等、工具入口、v8 迁移）。
 
 ---
 

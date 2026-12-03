@@ -162,7 +162,7 @@ test('createKnowledgeApiHandler 提供只读状态、版本对比、Run 漏斗�
   assert.equal(evRes.json().quote, text)
 })
 
-test('dsh-industry-knowledge 插件仅在 host 模式向 webServer 注册 /api/ik 路由并支持清理', () => {
+test('dsh-industry-knowledge 插件仅在 host 模式向 webServer 注册 /api/ik 路由并支持清理', async t => {
   const registered = []
   const disposers = []
   const ctx = {
@@ -192,10 +192,24 @@ test('dsh-industry-knowledge 插件仅在 host 模式向 webServer 注册 /api/i
     },
   }
 
+  const previousHome = process.env.DSH_HOME
+  const previousProfile = process.env.DSH_PROFILE
+  const home = mkdtempSync(join(tmpdir(), 'ik-plugin-ui-home-'))
+  process.env.DSH_HOME = home
+  process.env.DSH_PROFILE = 'ik-plugin-ui'
+  t.after(() => {
+    if (previousHome === undefined) delete process.env.DSH_HOME
+    else process.env.DSH_HOME = previousHome
+    if (previousProfile === undefined) delete process.env.DSH_PROFILE
+    else process.env.DSH_PROFILE = previousProfile
+    rmSync(home, { recursive: true, force: true })
+  })
+
   applyPlugin(ctx, { mode: 'consulting', dbPath: '/tmp/none.sqlite' })
   assert.equal(registered.length, 0)
 
   applyPlugin(ctx, { mode: 'host', workspaceId: 'workspace:k01' })
+  await new Promise(resolve => setTimeout(resolve, 50))
   assert.equal(registered.length, 1)
   assert.deepEqual(registered.map(r => r.path), ['/api/ik'])
   assert.ok(!registered.some(r => r.path === '/ik'))
@@ -203,4 +217,28 @@ test('dsh-industry-knowledge 插件仅在 host 模式向 webServer 注册 /api/i
 
   for (const fn of disposers) fn()
   assert.ok(registered.every(r => r.disposed))
+
+  registered.length = 0
+  disposers.length = 0
+  applyPlugin(ctx, { mode: 'host', workspaceId: 'workspace:k01' })
+  assert.deepEqual(registered.map(r => r.path), ['/api/ik'])
+  for (const fn of disposers) fn()
+  assert.ok(registered.every(r => r.disposed))
+})
+
+test('status 在非 ready 状态不查询业务表，configured 与 state 保持同一契约', async () => {
+  const api = createKnowledgeApiHandler({
+    getDbPath: () => '/tmp/does-not-exist-ik.sqlite',
+    getWorkspaceId: () => 'workspace:test',
+    getAutoSetupState: () => ({ status: 'error', code: 'ikConfig/permission-denied', message: 'denied' }),
+  })
+  const res = mockRes()
+  await api.handler({ method: 'GET', url: '/api/ik/status' }, res)
+  assert.equal(res.status, 200)
+  const body = res.json()
+  assert.equal(body.state, 'error')
+  assert.equal(body.configured, false)
+  assert.equal(body.state === 'ready', body.configured)
+  assert.equal(body.autoSetup.code, 'ikConfig/permission-denied')
+  api.dispose()
 })

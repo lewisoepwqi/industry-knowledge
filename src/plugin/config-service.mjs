@@ -1,8 +1,10 @@
 import { RemoteError, TypertRemoteService } from '@deepseek-ai/dsh-typert-protocol'
 import { IK_CONFIG_REMOTE } from '../shared/ik-config-remote.js'
 import { initializeWorkspace, ensureWorkspace, defaultWorkspacePath } from './workspace-init.mjs'
+import { writeEffectiveConfig } from './effective-config.mjs'
 import {
   configFingerprint,
+  resolveEffectiveConfig,
   resolveRawConfig,
   toPlainConfig,
   validateRawConfig,
@@ -40,10 +42,14 @@ export class IkConfigService extends TypertRemoteService {
 
   describe() {
     ownerOnly(this.ctx)
+    let activeRuns = null
+    try {
+      activeRuns = this.hooks.getActiveRuns()
+    } catch { /* diagnostics must remain available even when the database is unreadable */ }
     return {
       config: toPlainConfig(this.hooks.getConfig()),
       revision: this.revision(),
-      activeRuns: this.hooks.getActiveRuns(),
+      activeRuns,
       writable: true,
       saving: this.saving,
       autoSetupError: this.autoSetupError,
@@ -52,7 +58,8 @@ export class IkConfigService extends TypertRemoteService {
 
   validate(config) {
     ownerOnly(this.ctx)
-    return validateRawConfig(config)
+    const effective = resolveEffectiveConfig(config, { defaultPath: defaultWorkspacePath() })
+    return validateRawConfig(config, { effective })
   }
 
   initializeWorkspace(request, signal) {
@@ -75,37 +82,30 @@ export class IkConfigService extends TypertRemoteService {
     this.hooks.setAutoSetupState?.({ status: 'running', code: null, message: null })
     try {
       const current = toPlainConfig(this.hooks.getConfig())
-      if (current.dbPath) {
-        const validation = validateRawConfig(current)
-        if (validation.ok) {
-          this.hooks.setAutoSetupState?.({ status: 'ready', code: null, message: null })
-          return { ok: true, configured: true, created: false, config: current }
-        }
-      }
-      if (this.hooks.getActiveRuns() > 0) {
-        throw new RemoteError('ikConfig/run-active', 'Cannot configure a workspace while a research operation is active', {})
+      if (!current.dbPath && current.autoSetup === false) {
+        this.hooks.setAutoSetupState?.({ status: 'disabled', code: null, message: null })
+        return { ok: true, configured: false, status: 'disabled', config: current }
       }
       if (this.saving) {
         this.hooks.setAutoSetupState?.({ status: 'running', code: null, message: null })
         return { ok: true, configured: false, status: 'running' }
       }
-      const dbPath = current.dbPath || defaultWorkspacePath()
-      const workspaceId = current.workspaceId || 'workspace:default'
+      const effective = resolveEffectiveConfig(current, { defaultPath: defaultWorkspacePath() })
+      const dbPath = effective.dbPath
+      const workspaceId = effective.workspaceId
+      if (this.hooks.getActiveRuns() > 0) {
+        throw new RemoteError('ikConfig/run-active', 'Cannot configure a workspace while a research operation is active', {})
+      }
       let result
       try {
         result = ensureWorkspace({ dbPath, workspaceId })
       } catch (cause) {
         const code = cause?.code === 'EACCES'
           ? 'ikConfig/permission-denied'
-          : cause?.code === 'QUERY_SCHEMA_UNSUPPORTED'
-            ? 'ikConfig/database-incompatible'
-            : cause?.code === 'ikConfig/workspace-missing'
-              ? cause.code
-              : 'ikConfig/auto-setup-failed'
+          : cause?.code ?? 'ikConfig/auto-setup-failed'
         throw new RemoteError(code, String(cause?.message ?? cause), {})
       }
-      const candidate = resolveRawConfig({ ...current, dbPath, workspaceId })
-      const validation = validateRawConfig(candidate)
+      const validation = validateRawConfig(current, { effective })
       if (!validation.ok) {
         this.hooks.setAutoSetupState?.({
           status: 'error',
@@ -114,19 +114,16 @@ export class IkConfigService extends TypertRemoteService {
         })
         return validation
       }
-      const saved = await this.saveInternal(candidate, this.revision(), signal)
-      if (saved?.ok) {
-        this.autoSetupError = null
-        this.hooks.applyAutoSetup?.({ dbPath, workspaceId })
-        this.hooks.setAutoSetupState?.({ status: 'ready', code: null, message: null })
-        return { ...saved, configured: true, created: result.created, dbPath, workspaceId, releaseId: result.releaseId }
-      }
-      this.hooks.setAutoSetupState?.({
-        status: 'error',
-        code: saved?.error?.code ?? 'ikConfig/auto-setup-failed',
-        message: saved?.error?.message ?? 'Automatic setup did not complete',
+      this.autoSetupError = null
+      writeEffectiveConfig({
+        dbPath,
+        workspaceId,
+        releaseSelector: current.releaseId ?? 'latest',
+        state: 'ready',
       })
-      return saved
+      this.hooks.applyAutoSetup?.({ dbPath, workspaceId })
+      this.hooks.setAutoSetupState?.({ status: 'ready', code: null, message: null })
+      return { ok: true, configured: true, created: result.created, dbPath, workspaceId, releaseId: result.releaseId, config: current, requiresRemount: false }
     } catch (cause) {
       this.autoSetupError = String(cause?.message ?? cause)
       this.hooks.setAutoSetupState?.({
@@ -145,12 +142,17 @@ export class IkConfigService extends TypertRemoteService {
 
   async saveInternal(config, revision, signal) {
     signal?.throwIfAborted()
-    const validation = validateRawConfig(config)
+    const effective = resolveEffectiveConfig(config, { defaultPath: defaultWorkspacePath() })
+    const validation = validateRawConfig(config, { effective })
     if (!validation.ok) return validation
     if (config.mode !== this.hooks.getConfig().mode) {
       return { ok: false, errors: [{ path: 'mode', message: 'mode is a deployment policy and must be changed in the profile patch' }] }
     }
-    if (this.hooks.getActiveRuns() > 0) {
+    let activeRuns = 0
+    try {
+      activeRuns = this.hooks.getActiveRuns()
+    } catch { /* allow fixing an unreadable path from the settings form */ }
+    if (activeRuns > 0) {
       throw new RemoteError('ikConfig/run-active', 'Cannot change deployment configuration while a research operation is active', {})
     }
     if (this.saving) {
