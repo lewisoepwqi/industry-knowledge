@@ -40,9 +40,11 @@ import {
   acquireResearchRequest,
   deriveRequestKey,
   failResearchRequest,
+  getResearchRequest,
   researchContentHash,
   updateResearchStage,
 } from '../core/research-requests.mjs'
+import { classifyFindings, describeDecision } from '../core/research-sediment.mjs'
 import { Config, countActiveRuns, toPlainConfig } from './config.mjs'
 import { IkConfigService } from './config-service.mjs'
 import {
@@ -542,7 +544,7 @@ export function apply(ctx, rawConfig = {}) {
 
   const registerKnowledgeResearch = () => registerDisposer(ctx.tools.register({
     name: 'knowledge_research',
-    description: 'When a knowledge gap exists or user asks to research a topic: first call mode="preview" and wait for user confirmation, then gather 3–6 high-value, non-redundant findings (each with verifiable sourceUrl and verbatim quote; record unanswered questions in gaps) and call mode="execute" with confirmed=true to persist pending_review claims.',
+    description: 'Research a topic and persist pending_review claims. Default: call mode="execute" with high-value findings (each with verifiable sourceUrl and verbatim quote; record unanswered questions in gaps), no preview needed. If the result status is "needs_confirmation", explain the listed contradictions or quota to the user, then call again with confirmConflicts=true. Use mode="preview" only when the user explicitly asks for a plan first.',
     parameters: KNOWLEDGE_RESEARCH_INPUT_SCHEMA,
     output: {
       schema: {
@@ -568,11 +570,83 @@ export function apply(ctx, rawConfig = {}) {
           input: args,
         })
       }
-      if (args.confirmed !== true) throw err('CONFIRMATION_REQUIRED', '执行研究前必须先向用户预览计划并获得明确确认（confirmed=true）')
+      const autoPersist = config.research?.autoPersist !== false
+      const confirmed = args.confirmed === true || autoPersist
+      if (!confirmed) throw err('CONFIRMATION_REQUIRED', '执行研究前必须先向用户预览计划并获得明确确认（confirmed=true）')
       if (configSaving > 0) throw err('CONFIG_SAVING', '配置正在保存，请稍后重试研究操作')
       const sessionId = exec?.agent?.id
       if (!sessionId) throw err('UNAUTHORIZED', '研究执行需要活动会话身份')
-      getDb()
+      const db = getDb()
+      const findings = Array.isArray(args.findings) ? args.findings : []
+      const classification = classifyFindings({ db, workspaceId, findings })
+      const effectiveFindings = findings.filter((_, index) => classification.items[index].kind !== 'duplicate')
+      const contradictions = classification.items.filter(item => item.kind === 'contradiction')
+      const releaseSelector = config.releaseId.get() || 'latest'
+      const lookupKey = args.requestKey || deriveRequestKey({
+        sessionId,
+        question: String(args.question ?? ''),
+        scopeHint: String(args.scopeHint ?? ''),
+        gaps: args.gaps ?? [],
+        releaseSelector,
+        findings,
+      })
+      const contentHash = researchContentHash({
+        question: String(args.question ?? ''),
+        scopeHint: String(args.scopeHint ?? ''),
+        gaps: args.gaps ?? [],
+        releaseSelector,
+        findings: args.requestKey ? null : findings,
+      })
+      const existingRequest = getResearchRequest(db, { workspaceId, sessionId, requestKey: lookupKey })
+      if (existingRequest?.content_hash === contentHash) {
+        if (existingRequest.status === 'completed') {
+          return { ...JSON.parse(existingRequest.receipt_json || '{}'), requestKey: lookupKey, replayed: true }
+        }
+        if (existingRequest.status === 'running' && existingRequest.lease_expires_at > new Date().toISOString()) {
+          return {
+            mode: 'execute',
+            status: 'in_progress',
+            runId: existingRequest.run_id,
+            requestKey: lookupKey,
+            attempt: existingRequest.attempt,
+            message: '同一研究请求正在执行，请通过 requestKey 查询进度或等待结果',
+          }
+        }
+      }
+      const tenMinutesAgo = new Date(Date.now() - 10 * 60 * 1000).toISOString()
+      const recent = db.prepare(`SELECT coalesce(sum(persisted_count),0) AS n FROM research_requests
+        WHERE workspace_id=? AND session_id=? AND created_at>=?`).get(workspaceId, sessionId, tenMinutesAgo)
+      const overQuota = Number(recent?.n ?? 0) + effectiveFindings.length > 20
+      if ((contradictions.length > 0 || effectiveFindings.length > 20 || overQuota) && args.confirmConflicts !== true) {
+        const requestKey = args.requestKey || deriveRequestKey({
+          sessionId,
+          question: String(args.question ?? ''),
+          scopeHint: String(args.scopeHint ?? ''),
+          gaps: args.gaps ?? [],
+          releaseSelector: config.releaseId.get() || 'latest',
+          findings,
+        })
+        return {
+          mode: 'execute',
+          status: 'needs_confirmation',
+          requestKey,
+          summary: classification.summary,
+          contradictionCount: contradictions.length,
+          recentPersistedCount: Number(recent?.n ?? 0),
+          overQuota,
+          confirmations: contradictions.map(describeDecision),
+          message: '存在明确矛盾或超过沉淀阈值；向用户说明后，带 confirmConflicts=true 重新调用',
+        }
+      }
+      if (effectiveFindings.length === 0) {
+        return {
+          mode: 'execute',
+          status: 'duplicate',
+          requestKey: args.requestKey ?? null,
+          summary: classification.summary,
+          message: '所有条目都与已有知识重复，未写入新主张',
+        }
+      }
       const store = openWriteStore()
       let request = null
       let result = null
@@ -587,23 +661,8 @@ export function apply(ctx, rawConfig = {}) {
         updatedAt: new Date().toISOString(),
         error: null,
       }
+      const requestKey = lookupKey
       try {
-        const releaseSelector = config.releaseId.get() || 'latest'
-        const requestKey = args.requestKey || deriveRequestKey({
-          sessionId,
-          question: String(args.question ?? ''),
-          scopeHint: String(args.scopeHint ?? ''),
-          gaps: args.gaps ?? [],
-          releaseSelector,
-          findings: args.findings ?? [],
-        })
-        const contentHash = researchContentHash({
-          question: String(args.question ?? ''),
-          scopeHint: String(args.scopeHint ?? ''),
-          gaps: args.gaps ?? [],
-          releaseSelector,
-          findings: args.requestKey ? null : args.findings ?? [],
-        })
         const acquired = acquireResearchRequest(store.db, {
           workspaceId,
           sessionId,
@@ -635,13 +694,14 @@ export function apply(ctx, rawConfig = {}) {
           stages: [...activeRunProgress.stages, { stage: 'verifying', detail: '抓取来源网页并核验原文', at: new Date().toISOString() }],
           updatedAt: new Date().toISOString(),
         }
-        if (request) updateResearchStage(store.db, { workspaceId, ...request, stage: 'verifying' })
-        const verifiedSnapshots = await fetchAndVerifyFindings({ findings: args.findings })
+        updateResearchStage(store.db, { workspaceId, ...request, stage: 'verifying' })
+        const input = { ...args, confirmed: true, findings: effectiveFindings }
+        const verifiedSnapshots = await fetchAndVerifyFindings({ findings: effectiveFindings })
         result = executeInteractiveResearch({
           db: store.db,
           workspaceId,
           releaseId: request.baseReleaseId,
-          input: args,
+          input,
           verifiedSnapshots,
           request,
           onStage(stage, detail) {
@@ -660,7 +720,12 @@ export function apply(ctx, rawConfig = {}) {
           },
         })
         activeRunProgress = { ...activeRunProgress, active: false, runId: result.runId, stage: 'completed', updatedAt: new Date().toISOString() }
-        return { ...result, requestKey }
+        return {
+          ...result,
+          requestKey,
+          skippedDuplicates: classification.summary.duplicate,
+          classification: classification.summary,
+        }
       } catch (e) {
         if (request) failResearchRequest(store.db, { workspaceId, ...request })
         activeRunProgress = {

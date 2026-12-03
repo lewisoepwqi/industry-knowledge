@@ -55,6 +55,7 @@ export const Config = z.object({
 
   research: z.object({
     workflow: z.union(['reference', 'factory']),
+    autoPersist: z.boolean().default(true),
     runId: Id,
     sessionId: Id,
     workspaceDir: z.string(),
@@ -242,6 +243,7 @@ export function summarizeConfig(config) {
     search: { defaultLimit: plain.search?.defaultLimit },
     research: research ? {
       workflow: research.workflow ?? null,
+      autoPersist: research.autoPersist !== false,
       runId: research.runId ?? null,
       sessionId: maskId(research.sessionId),
       workspaceDir: maskPath(research.workspaceDir),

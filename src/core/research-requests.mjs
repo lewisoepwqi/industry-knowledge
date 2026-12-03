@@ -114,11 +114,13 @@ export function assertResearchOwnership(db, { workspaceId, sessionId, requestKey
   return renewResearchLease(db, { workspaceId, sessionId, requestKey, attempt, now })
 }
 
-export function completeResearchRequest(db, { workspaceId, sessionId, requestKey, attempt, receipt, now = new Date().toISOString() }) {
+export function completeResearchRequest(db, {
+  workspaceId, sessionId, requestKey, attempt, receipt, persistedCount = 0, now = new Date().toISOString(),
+}) {
   const result = db.prepare(`UPDATE research_requests SET status='completed', stage='completed',
-    receipt_json=?, lease_expires_at=?, updated_at=?
+    receipt_json=?, persisted_count=?, lease_expires_at=?, updated_at=?
     WHERE workspace_id=? AND session_id=? AND request_key=? AND status='running' AND attempt=?`)
-    .run(JSON.stringify(receipt ?? {}), leaseFrom(now), now, workspaceId, sessionId, requestKey, attempt)
+    .run(JSON.stringify(receipt ?? {}), Number(persistedCount) || 0, leaseFrom(now), now, workspaceId, sessionId, requestKey, attempt)
   return Number(result.changes) === 1
 }
 

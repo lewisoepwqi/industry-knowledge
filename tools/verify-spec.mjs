@@ -155,6 +155,7 @@ check('migration-exec', () => {
     '006_gate_bindings.sql',
     '007_receipt_run_lifecycle.sql',
     '008_research_requests.sql',
+    '009_research_request_quota.sql',
   ]
   const versions = []
   for (const f of migFiles) {
@@ -180,7 +181,7 @@ check('migration-exec', () => {
   assert(colNames('patches').includes('policy_hash'), 'patches 缺 policy_hash')
   assert(colNames('receipts').includes('run_id'), 'receipts 缺 run_id')
   assert(db.prepare("select 1 from sqlite_master where type='table' and name='release_lifecycle_changes'").get(), '缺 release_lifecycle_changes 表')
-  return `${tables} tables, v8`
+  return `${tables} tables, v9`
 })
 
 // ---------- 8. fixture sha256 复算 ----------
@@ -302,7 +303,7 @@ check('exp1-budget-sum', () => {
 
 // ---------- 13. schema ↔ migration 枚举一致性（关键列） ----------
 check('enum-vs-db', () => {
-  const sql = ['001_init.sql', '002_p1_1_revisions.sql', '003_run_resume_target.sql', '004_budget_ledger_v2_gates.sql', '005_gate_verdict.sql', '006_gate_bindings.sql', '007_receipt_run_lifecycle.sql', '008_research_requests.sql']
+  const sql = ['001_init.sql', '002_p1_1_revisions.sql', '003_run_resume_target.sql', '004_budget_ledger_v2_gates.sql', '005_gate_verdict.sql', '006_gate_bindings.sql', '007_receipt_run_lifecycle.sql', '008_research_requests.sql', '009_research_request_quota.sql']
     .map(f => readFileSync(`spec/v1/migrations/${f}`, 'utf8')).join('\n')
   const pairs = [
     ['claim_type', 'definition\',\'descriptive', 'claims.claim_type'],

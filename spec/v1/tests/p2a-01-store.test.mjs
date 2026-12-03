@@ -70,11 +70,11 @@ test('MIG-01 001 空库执行：41 表 / 23 触发器 / 3 视图 / 103 索引 / 
   db.close()
 })
 
-test('MIG-02 文件型库 PRAGMA：v8（001..008）/ foreign_keys=1 / busy_timeout=5000 / wal / synchronous=FULL', () => {
+test('MIG-02 文件型库 PRAGMA：v9（001..009）/ foreign_keys=1 / busy_timeout=5000 / wal / synchronous=FULL', () => {
   const dir = mkdtempSync(join(tmpdir(), 'ik-p2a01-'))
   const store = openStore(join(dir, 'test.sqlite'))
   const g = (p) => store.db.prepare(`PRAGMA ${p}`).get()
-  assert.equal(g('user_version').user_version, 8)
+  assert.equal(g('user_version').user_version, 9)
   assert.equal(g('foreign_keys').foreign_keys, 1)
   assert.equal(g('busy_timeout').timeout, 5000)
   assert.equal(g('journal_mode').journal_mode, 'wal')

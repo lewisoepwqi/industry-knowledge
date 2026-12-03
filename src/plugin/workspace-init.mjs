@@ -154,10 +154,15 @@ export function inspectStore(dbPath) {
       WHERE state IN (${placeholders})
         AND NOT (
           state='created'
-          AND EXISTS (SELECT 1 FROM patches p WHERE p.workspace_id=runs.workspace_id AND p.patch_id='patch:genesis' AND p.run_id=runs.run_id)
-          AND NOT EXISTS (SELECT 1 FROM events e WHERE e.workspace_id=runs.workspace_id AND e.run_id=runs.run_id)
-          AND NOT EXISTS (SELECT 1 FROM stage_artifacts a WHERE a.workspace_id=runs.workspace_id AND a.run_id=runs.run_id)
-          AND NOT EXISTS (SELECT 1 FROM units u WHERE u.workspace_id=runs.workspace_id AND u.run_id=runs.run_id)
+            AND (
+              runs.run_id LIKE 'run:genesis:%'
+              OR (
+                EXISTS (SELECT 1 FROM patches p WHERE p.workspace_id=runs.workspace_id AND p.patch_id='patch:genesis' AND p.run_id=runs.run_id)
+                AND NOT EXISTS (SELECT 1 FROM events e WHERE e.workspace_id=runs.workspace_id AND e.run_id=runs.run_id)
+                AND NOT EXISTS (SELECT 1 FROM stage_artifacts a WHERE a.workspace_id=runs.workspace_id AND a.run_id=runs.run_id)
+                AND NOT EXISTS (SELECT 1 FROM units u WHERE u.workspace_id=runs.workspace_id AND u.run_id=runs.run_id)
+              )
+            )
         )`).all(...ACTIVE_RUN_STATES)
     const researchRunning = tables.has('research_requests')
       ? Number(db.prepare("SELECT count(*) AS n FROM research_requests WHERE status='running'").get()?.n ?? 0)
@@ -283,10 +288,15 @@ export function upgradeWorkspace(dbPath, { workspaceId = null } = {}) {
         WHERE state IN (${placeholders})
           AND NOT (
             state='created'
-            AND EXISTS (SELECT 1 FROM patches p WHERE p.workspace_id=runs.workspace_id AND p.patch_id='patch:genesis' AND p.run_id=runs.run_id)
-            AND NOT EXISTS (SELECT 1 FROM events e WHERE e.workspace_id=runs.workspace_id AND e.run_id=runs.run_id)
-            AND NOT EXISTS (SELECT 1 FROM stage_artifacts a WHERE a.workspace_id=runs.workspace_id AND a.run_id=runs.run_id)
-            AND NOT EXISTS (SELECT 1 FROM units u WHERE u.workspace_id=runs.workspace_id AND u.run_id=runs.run_id)
+            AND (
+              runs.run_id LIKE 'run:genesis:%'
+              OR (
+                EXISTS (SELECT 1 FROM patches p WHERE p.workspace_id=runs.workspace_id AND p.patch_id='patch:genesis' AND p.run_id=runs.run_id)
+                AND NOT EXISTS (SELECT 1 FROM events e WHERE e.workspace_id=runs.workspace_id AND e.run_id=runs.run_id)
+                AND NOT EXISTS (SELECT 1 FROM stage_artifacts a WHERE a.workspace_id=runs.workspace_id AND a.run_id=runs.run_id)
+                AND NOT EXISTS (SELECT 1 FROM units u WHERE u.workspace_id=runs.workspace_id AND u.run_id=runs.run_id)
+              )
+            )
           )`).all(...ACTIVE_RUN_STATES)
       const tables = new Set(db.prepare("SELECT name FROM sqlite_master WHERE type='table'").all().map(row => row.name))
       const runningResearch = tables.has('research_requests')

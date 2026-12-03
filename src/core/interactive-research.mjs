@@ -167,8 +167,8 @@ export const KNOWLEDGE_RESEARCH_INPUT_SCHEMA = {
     },
     findings: {
       type: 'array',
-      maxItems: 8,
-      description: 'mode=execute 时必填。请提炼 3–6 条高价值、互不重复的核心结论（避免拆成十几条细碎描述），每条必须包含可验证原始网页 sourceUrl 与逐字原文 quote',
+      maxItems: 50,
+      description: 'mode=execute 时必填。请提炼高价值、互不重复的核心结论，每条必须包含可验证原始网页 sourceUrl 与逐字原文 quote。可选结构化字段 subject/predicate/value/unit/period 用于冲突检测与去重',
       items: {
         type: 'object',
         required: ['statement', 'quote', 'sourceUrl'],
@@ -179,6 +179,12 @@ export const KNOWLEDGE_RESEARCH_INPUT_SCHEMA = {
           sourceUrl: { type: 'string', minLength: 1 },
           sourceTitle: { type: 'string' },
           entityName: { type: 'string' },
+          subject: { type: 'string' },
+          predicate: { type: 'string' },
+          value: { type: ['string', 'number'] },
+          unit: { type: 'string' },
+          period: { type: 'string' },
+          disclosedAt: { type: 'string' },
           reportedTime: { type: 'string' },
           claimType: {
             type: 'string',
@@ -190,6 +196,10 @@ export const KNOWLEDGE_RESEARCH_INPUT_SCHEMA = {
           },
         },
       },
+    },
+    confirmConflicts: {
+      type: 'boolean',
+      description: '服务端返回 status=needs_confirmation 时，用户确认后再次调用并置为 true',
     },
     gaps: {
       type: 'array',
@@ -408,7 +418,7 @@ export function executeInteractiveResearch({ db, workspaceId, releaseId = null, 
         quoteHash, quote, quote, 'text_extraction', runId, 0, 'admitted', now, now,
       )
 
-      const entityId = ensureEntity(item.entityName)
+      const entityId = ensureEntity(item.subject ?? item.entityName)
       const dims = entityId
         ? { enterprise: { status: 'specified', values: [entityId] } }
         : {}
@@ -432,6 +442,11 @@ export function executeInteractiveResearch({ db, workspaceId, releaseId = null, 
         statements: [statement],
         slots: {
           ...(entityId ? { issuer: entityId } : {}),
+          ...(item.predicate ? { predicate: item.predicate } : {}),
+          ...(item.value !== undefined ? { value: item.value } : {}),
+          ...(item.unit ? { unit: item.unit } : {}),
+          ...(item.period ? { period: item.period } : {}),
+          ...(item.disclosedAt ? { disclosed_at: item.disclosedAt } : {}),
           source_url: sourceUrl,
         },
       }
@@ -557,6 +572,7 @@ export function executeInteractiveResearch({ db, workspaceId, releaseId = null, 
         requestKey: request.requestKey,
         attempt: request.attempt,
         receipt,
+        persistedCount: persistedClaims.length,
         now,
       })
       if (!completed) throw err('REQUEST_LEASE_LOST', '研究请求已被其他执行者接管，本次结果不写入')

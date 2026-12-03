@@ -1,6 +1,6 @@
 # migrations — 纪律与版本
 
-- 当前版本：`user_version = 8`（`001_init.sql` → `002_p1_1_revisions.sql` → `003_run_resume_target.sql` → `004_budget_ledger_v2_gates.sql` → `005_gate_verdict.sql` → `006_gate_bindings.sql` → `007_receipt_run_lifecycle.sql` → `008_research_requests.sql`）
+- 当前版本：`user_version = 9`（`001_init.sql` → ... → `008_research_requests.sql` → `009_research_request_quota.sql`）
 - 目标运行时：Node 24 内建 `node:sqlite`（`DatabaseSync`），SQLite 3.x
 
 ## 版本历史
@@ -15,6 +15,7 @@
 | 6 | `006_gate_bindings.sql` | 门禁绑定的增量表/列 | additive |
 | 7 | `007_receipt_run_lifecycle.sql` | `receipts.run_id` 与 run 生命周期回执 | additive |
 | 8 | `008_research_requests.sql` | 交互研究请求键、租约、attempt 与回执（+1 表 +2 索引） | additive；服务端幂等；旧库 v7 → v8 |
+| 9 | `009_research_request_quota.sql` | `research_requests.persisted_count` | additive；按会话统计沉淀额度；旧库 v8 → v9 |
 
 ## 规则
 
