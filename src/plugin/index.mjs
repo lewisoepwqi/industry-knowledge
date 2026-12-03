@@ -285,7 +285,7 @@ export function apply(ctx, rawConfig = {}) {
         type: 'object',
         required: ['releaseId', 'items'],
         properties: {
-          releaseId: { type: ['string', 'null'] },
+          releaseId: { oneOf: [{ type: 'string' }, { type: 'null' }] },
           items: { type: 'array' },
           groups: { type: 'array' },
           queryCount: { type: 'integer' },
@@ -986,7 +986,7 @@ export function apply(ctx, rawConfig = {}) {
       },
       output: {
         schema: { type: 'object', required: ['claimId', 'releaseId', 'revision', 'lifecycleStatus'], properties: {
-          claimId: { type: 'string' }, releaseId: { type: ['string', 'null'] }, revision: { type: 'integer' }, lifecycleStatus: { type: 'string' },
+          claimId: { type: 'string' }, releaseId: { oneOf: [{ type: 'string' }, { type: 'null' }] }, revision: { type: 'integer' }, lifecycleStatus: { type: 'string' },
         } },
         render: (_a, v) => [{ type: 'text', text: JSON.stringify(v) }],
       },
