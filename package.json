@@ -64,7 +64,7 @@
     "check": "npm run verify && npm test && npm run probes && npm run exp2:sample -- --if-present && npm run build:client -- --check && npm run verify:package",
     "build:client": "node tools/build-client.mjs",
     "verify:package": "node tools/verify-package.mjs",
-    "prepack": "npm run build:client"
+    "pack:release": "npm run build:client && npm pack --pack-destination dist"
   },
   "dependencies": {
     "@deepseek-ai/cordis": "~4.1.0",

@@ -19,7 +19,8 @@ assert.notEqual(manifest.private, true, 'the bundle must be publishable/installa
 assert.equal(manifest.repository?.url, 'git+https://github.com/lewisoepwqi/industry-knowledge.git')
 assert.equal(manifest.engines?.dsh, '>=0.2.2-rc.5 <0.3.0')
 assert.equal(manifest.scripts?.prepare, undefined, 'Git installs must use the committed Client artifact without build-script approval')
-assert.ok(manifest.scripts?.prepack?.includes('build:client'), 'packing must refresh the browser artifact')
+assert.equal(manifest.scripts?.prepack, undefined, 'pnpm treats prepack as a Git install build script')
+assert.ok(manifest.scripts?.['pack:release']?.includes('build:client'), 'release packing must explicitly refresh the browser artifact')
 
 for (const language of ['en', 'zh']) {
   const locale = JSON.parse(readFileSync(join(root, 'locale', `${language}.json`), 'utf8'))

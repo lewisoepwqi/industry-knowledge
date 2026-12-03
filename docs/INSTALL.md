@@ -16,7 +16,7 @@
 
 4. 确认安装来源与风险说明，选择 **Install**。
 
-Git 安装直接使用仓库中已提交的 `lib/client.js`，因此没有 `prepare` 脚本，不要求 pnpm 构建授权。不要只写仓库地址或分支名：固定 commit 才能保证安装内容可复核、可复现。
+Git 安装直接使用仓库中已提交的 `lib/client.js`，因此没有 `prepare` 或 `prepack` 脚本，不要求 pnpm 构建授权。不要只写仓库地址或分支名：固定 commit 才能保证安装内容可复核、可复现。
 
 更新时先移除旧版，再安装新 commit；安装后仍按下方步骤完成首次配置。
 
@@ -27,10 +27,10 @@ Git 安装直接使用仓库中已提交的 `lib/client.js`，因此没有 `prep
 ```bash
 npm ci
 npm run verify:package
-npm pack
+npm run pack:release
 ```
 
-得到 `dsh-industry-knowledge-0.3.1-poc.tgz`。`prepack` 会自动重建 Client；`verify:package` 会校验产物新鲜度与打包内容。请分发这个 tarball，而不是整个开发仓库。
+得到 `dsh-industry-knowledge-0.3.1-poc.tgz`。`pack:release` 会先显式重建 Client 再打包；`verify:package` 会校验产物新鲜度与打包内容。包不声明 `prepare` 或 `prepack`，避免 pnpm 在 Git 安装时要求构建授权。请分发这个 tarball，而不是整个开发仓库。
 
 已发布到 npm 时，可直接使用包名 `dsh-industry-knowledge@0.3.1-poc`。
 
