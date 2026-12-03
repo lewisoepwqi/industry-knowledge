@@ -266,6 +266,41 @@ test('ikConfig revision uses the same entry config that configEditor.edit receiv
   assert.equal(saved.search.defaultLimit, 7)
 })
 
+test('ikConfig save returns success after edit remounts and retires its context', async () => {
+  const entry = { options: { id: 'dsh-ik-host', config: { mode: 'host' } } }
+  const inherited = { mode: 'host' }
+  const ctx = ownerContext()
+  const editor = ctx.configEditor
+  let inactive = false
+  let saved
+  Object.defineProperty(ctx, 'configEditor', {
+    get() {
+      if (inactive) throw new Error('cannot get required service "configEditor" in inactive context')
+      return editor
+    },
+  })
+  editor.configuration = () => [{ entry, inherited, override: {} }]
+  editor.edit = async (_entry, change) => {
+    saved = change(entry.options.config, inherited)
+    inactive = true
+  }
+  const service = serviceFor(ctx, {
+    entry,
+    getConfig: () => Config({ mode: 'host' }),
+    getActiveRuns: () => 0,
+    setConfigSaving: () => {},
+  })
+  const revision = service.revision()
+  const result = await service.save(
+    { mode: 'host', search: { defaultLimit: 9 } },
+    revision,
+    new AbortController().signal,
+  )
+  assert.equal(result.ok, true)
+  assert.equal(saved.search.defaultLimit, 9)
+  assert.equal(result.revision, configFingerprint(saved, inherited))
+})
+
 test('config summary is a strict allowlist and never echoes unknown secret keys', () => {
   const summary = summarizeConfig(resolveRawConfig({
     search: { defaultLimit: 20, debugToken: 'search-secret' },

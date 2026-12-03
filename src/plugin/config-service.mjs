@@ -69,17 +69,24 @@ export class IkConfigService extends TypertRemoteService {
 
     this.saving = true
     this.hooks.setConfigSaving(true)
+    const candidate = resolveRawConfig(config)
+    let savedConfig = candidate
+    let savedInherited = {}
     try {
       await this.ctx.configEditor.edit(this.hooks.entry, (current, inherited) => {
         if (configFingerprint(current, inherited) !== revision) {
           throw new RemoteError('ikConfig/conflict', 'Configuration changed after it was opened; reload before saving', {})
         }
-        return resolveRawConfig(config)
+        savedConfig = candidate
+        savedInherited = inherited
+        return candidate
       })
     } finally {
       this.saving = false
       this.hooks.setConfigSaving(false)
     }
-    return { ok: true, revision: this.revision(), requiresRemount: true, config: resolveRawConfig(config) }
+    // edit() remounts the plugin on success. The old context is retired by the
+    // time it resolves, so never read this.ctx.configEditor again here.
+    return { ok: true, revision: configFingerprint(savedConfig, savedInherited), requiresRemount: true, config: savedConfig }
   }
 }
