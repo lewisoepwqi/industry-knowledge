@@ -42,6 +42,17 @@ export const ADVANCED_FIELDS = [
 
 export const JSON_FIELDS = ADVANCED_FIELDS.filter(field => field.kind === 'json')
 
+// Cordis Reflect guards namespace properties by the caller's inject list and
+// throws instead of returning undefined. Optional UI contributions must treat
+// that throw as "namespace unavailable", never let it crash a slot render.
+export function safeRemoteNamespace(remote, name) {
+  try {
+    return remote?.[name] ?? null
+  } catch {
+    return null
+  }
+}
+
 export function pathKey(path) {
   return Array.isArray(path) ? path.join('.') : String(path)
 }

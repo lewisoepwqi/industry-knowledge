@@ -135,21 +135,22 @@ export function apply(ctx) {
     order: 120,
   }, props => <Glyph size={props?.size} />))
 
-  ctx.inject(['remote', 'configForms'], child => {
+  ctx.inject(['remote', 'remote.settings', 'configForms'], child => {
     child.effect(() => {
       let active = true
       let unmount
+      let namespaceInjection
       const canMount = typeof child.remote?.$mount === 'function'
-      configAccess.set({ remote: canMount ? null : child.remote, configForms: child.configForms, remoteError: null })
+      const settingsRemote = child.remote.settings
+      const publish = (remote, remoteError = null) => configAccess.set({
+        remote, configForms: child.configForms, settingsRemote, remoteError,
+      })
+      publish(canMount ? null : child.remote)
       let mounted
       try {
         mounted = child.remote?.$mount?.(IK_CONFIG_REMOTE)
       } catch (error) {
-        configAccess.set({
-          remote: child.remote,
-          configForms: child.configForms,
-          remoteError: String(error?.message ?? error),
-        })
+        publish(child.remote, String(error?.message ?? error))
       }
       if (typeof mounted === 'function') unmount = mounted
       else if (mounted && typeof mounted.then === 'function') {
@@ -159,19 +160,24 @@ export function apply(ctx) {
             return
           }
           unmount = dispose
-          configAccess.set({ remote: child.remote, configForms: child.configForms, remoteError: null })
-        }, error => {
-          if (active) configAccess.set({
-            remote: child.remote,
-            configForms: child.configForms,
-            remoteError: String(error?.message ?? error),
+          // The mounted namespace is not part of the parent's inject list.
+          // Enter a child scope that explicitly injects it before reading it.
+          namespaceInjection = child.inject(['remote.industryConfig'], namespaceChild => {
+            publish(namespaceChild.remote)
           })
+        }, error => {
+          if (active) publish(child.remote, String(error?.message ?? error))
         })
       }
       return () => {
         active = false
         configAccess.set(null)
-        if (typeof unmount === 'function') unmount()
+        const release = injection => {
+          if (typeof injection === 'function') injection()
+          else if (injection && typeof injection.dispose === 'function') injection.dispose()
+        }
+        release(namespaceInjection)
+        release(unmount)
       }
     }, 'dsh-ik: configuration Remote')
 

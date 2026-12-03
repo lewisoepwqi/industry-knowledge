@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useConfigAccess } from './configAccess.js'
+import { safeRemoteNamespace, useConfigAccess } from './configAccess.js'
 import { ConfigSurface } from './config.jsx'
 import { useJson } from './data.js'
 import { Btn, Chip, ErrorBox, Skeleton } from './ui.jsx'
@@ -12,16 +12,17 @@ export function SettingsPage({ t, openPanel, configAccessStore }) {
   const status = statusState.data
   const configured = status?.configured === true
   const latestRelease = releasesState.data?.releases?.[0] ?? null
+  const settingsRemote = safeRemoteNamespace(configAccess?.remote, 'settings') ?? configAccess?.settingsRemote ?? null
+  const openSettingsDocument = settingsRemote?.openSettingsDocument
 
   const refresh = () => {
     reloadStatus()
     reloadReleases()
   }
   const openProfile = async () => {
-    const open = configAccess?.remote?.settings?.openSettingsDocument
-    if (typeof open !== 'function') return
+    if (typeof openSettingsDocument !== 'function') return
     try {
-      const result = await configAccess.remote.settings.openSettingsDocument()
+      const result = await openSettingsDocument()
       if (result?.ok === false) throw new Error(result.error?.message ?? 'open failed')
       setProfileNotice('opened')
     } catch {
@@ -82,12 +83,12 @@ export function SettingsPage({ t, openPanel, configAccessStore }) {
           <Btn onClick={openPanel}>{t('settings.openPanel')}</Btn>
           <a className="ik-link" href="/ik" target="_blank" rel="noopener noreferrer">{t('settings.openLegacy')}</a>
           <Btn
-            disabled={typeof configAccess?.remote?.settings?.openSettingsDocument !== 'function'}
+            disabled={typeof openSettingsDocument !== 'function'}
             onClick={openProfile}
           >
             {t('settings.openProfile')}
           </Btn>
-          {typeof configAccess?.remote?.settings?.openSettingsDocument !== 'function' ? (
+          {typeof openSettingsDocument !== 'function' ? (
             <span className="ik-field-hint">{t('config.profileUnavailable')}</span>
           ) : null}
         </div>

@@ -78,6 +78,7 @@ function fakeContext({ configForms, remote } = {}) {
       const child = {
         effect: ctx.effect,
         slots: ctx.slots,
+        inject: ctx.inject,
         sidebarRightTabs: {
           register(definition) {
             record.tabTypes.push(definition)
@@ -152,7 +153,7 @@ test('P1 client registers the sidebar icon and main panel under one id', () => {
   assert.equal(section.options.id, 'dsh-ik')
   assert.equal(sectionIcon.options.id, section.options.id)
   assert.equal(record.registrations.some(row => row.options.name === 'plugins.row.config'), false)
-  assert.ok(record.injected.includes('remote,configForms'), 'configuration services must be optional')
+  assert.ok(record.injected.includes('remote,remote.settings,configForms'), 'configuration services must be optional')
 
   const headerChip = record.registrations.find(row => row.options.name === 'conversation.session.header.utilities')
   const detailSection = record.registrations.find(row => row.options.name === 'plugins.detail.section')
@@ -161,6 +162,24 @@ test('P1 client registers the sidebar icon and main panel under one id', () => {
   const wrapper = detailSection.component({ subject: { kind: 'bundle', pkg: { name: 'other-package' } } })
   const rendered = wrapper && wrapper.type ? wrapper.type(wrapper.props) : wrapper
   assert.equal(rendered, null)
+})
+
+test('SettingsPage renders when Cordis guards an optional Remote namespace', () => {
+  const definition = loadClientArtifact()
+  const module = definition.factory(fakeRequire)
+  const { ctx, record } = fakeContext()
+  module.apply(ctx)
+  const section = record.registrations.find(row => row.options.name === 'settings.section')
+  const guardedRemote = new Proxy({}, {
+    get(_target, property) {
+      throw new Error(`cannot get property "remote.${String(property)}" without inject`)
+    },
+  })
+  const element = section.component()
+  assert.doesNotThrow(() => element.type({
+    ...element.props,
+    configAccessStore: { getSnapshot: () => ({ remote: guardedRemote, configForms: null }) },
+  }))
 })
 
 test('P3 client registers the plugin row config only when configForms is served', async () => {
@@ -212,7 +231,7 @@ test('P3 client registers the plugin row config only when configForms is served'
 
   const section = record.registrations.find(entry => entry.options.name === 'settings.section')
   assert.equal(section.options.id, 'dsh-ik')
-  assert.ok(record.injected.includes('remote,configForms'))
+  assert.ok(record.injected.includes('remote,remote.settings,configForms'))
 
   const artifact = readFileSync(artifactPath, 'utf8')
   assert.equal(artifact.includes('@deepseek-ai/dsh-client-ui-primitives'), false)

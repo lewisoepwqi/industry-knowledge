@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {
-  AdvancedConfigModel, ConfigFormModel, buildConfigOps, collectDirtyPaths, jsonEqual, pathKey, validateLimitText, validateNumberText,
+  AdvancedConfigModel, ConfigFormModel, buildConfigOps, collectDirtyPaths, jsonEqual, pathKey, safeRemoteNamespace, validateLimitText, validateNumberText,
 } from '../../../../src/client/configForm.js'
 
 function clone(value) {
@@ -92,6 +92,19 @@ function advancedRemote(overrides = {}) {
     ...overrides,
   }
 }
+
+test('optional Remote namespaces swallow Cordis inject-guard errors', () => {
+  const guarded = new Proxy({}, {
+    get(_target, property) {
+      throw new Error(`cannot get property "remote.${String(property)}" without inject`)
+    },
+  })
+  assert.equal(safeRemoteNamespace(guarded, 'settings'), null)
+  assert.equal(safeRemoteNamespace(guarded, 'industryConfig'), null)
+  assert.equal(safeRemoteNamespace(null, 'settings'), null)
+  const settings = { openSettingsDocument: () => {} }
+  assert.equal(safeRemoteNamespace({ settings }, 'settings'), settings)
+})
 
 test('volatile form stages ordered ops and saves with the opened revision', async () => {
   const scope = createScope()

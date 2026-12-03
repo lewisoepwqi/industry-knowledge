@@ -18,6 +18,11 @@ export function createConfigAccessStore() {
   }
 }
 
+// Cordis Reflect guards namespace properties by the caller's inject list and
+// throws instead of returning undefined. Optional UI contributions must treat
+// that throw as "namespace unavailable", never let it crash a slot render.
+export { safeRemoteNamespace } from './configForm.js'
+
 export function useConfigAccess(store) {
   const [value, setValue] = useState(() => store.getSnapshot())
   useEffect(() => {

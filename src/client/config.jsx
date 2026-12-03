@@ -1,5 +1,5 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react'
-import { useConfigAccess } from './configAccess.js'
+import { safeRemoteNamespace, useConfigAccess } from './configAccess.js'
 import {
   ADVANCED_FIELDS, CONFIG_NAMESPACE, ConfigFormModel, AdvancedConfigModel,
   getPath, pathKey,
@@ -489,7 +489,7 @@ export function ConfigSurface({ configAccess, releases, releasesError, onSaved, 
       return null
     }
   }, [configForms])
-  const remote = configAccess?.remote?.industryConfig ?? null
+  const remote = safeRemoteNamespace(configAccess?.remote, 'industryConfig')
   const volatileModel = useMemo(() => new ConfigFormModel(scope), [scope])
   const advancedModel = useMemo(() => new AdvancedConfigModel(remote), [remote])
 
