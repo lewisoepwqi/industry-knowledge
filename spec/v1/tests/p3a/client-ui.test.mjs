@@ -153,7 +153,7 @@ test('P1 client registers the sidebar icon and main panel under one id', () => {
     .filter(row => row.options.name === 'tool.call.toolview')
     .map(row => row.options.key)
     .sort()
-  assert.deepEqual(toolKeys, ['ik_iso_status', 'ik_search', 'industry_knowledge', 'knowledge_get', 'knowledge_research', 'knowledge_search', 'render_comparison_matrix', 'render_judgment_card'])
+  assert.deepEqual(toolKeys, ['ik_iso_status', 'ik_search', 'industry_knowledge', 'knowledge_diff', 'knowledge_get', 'knowledge_research', 'knowledge_search', 'render_comparison_matrix', 'render_deliverable_card', 'render_judgment_card'])
   const section = record.registrations.find(row => row.options.name === 'settings.section')
   const sectionIcon = record.registrations.find(row => row.options.name === 'settings.section.icon')
   assert.equal(section.options.id, 'dsh-ik')

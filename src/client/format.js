@@ -29,6 +29,9 @@ export function formatTokens(n) {
 
 export function diffLabel(status) {
   if (status === 'added') return '本版新增'
+  if (status === 'revised') return '本版修订'
+  if (status === 'retracted') return '本版撤回'
+  if (status === 'disputed') return '存在争议'
   if (status === 'removed') return '本版移除'
   return ''
 }

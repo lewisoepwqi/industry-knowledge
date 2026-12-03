@@ -25,6 +25,8 @@ import { createAgentExecutor } from '../providers/agent-executor.mjs'
 import { createRetrieval } from '../core/retrieval.mjs'
 import { buildJudgmentCard, JUDGMENT_CARD_INPUT_SCHEMA } from '../core/judgment-card.mjs'
 import { buildComparisonMatrix, COMPARISON_MATRIX_INPUT_SCHEMA } from '../core/comparison-matrix.mjs'
+import { computeReleaseDiff, KNOWLEDGE_DIFF_INPUT_SCHEMA } from '../core/release-diff.mjs'
+import { buildDeliverableCard, DELIVERABLE_CARD_INPUT_SCHEMA } from '../core/deliverable-card.mjs'
 import {
   executeInteractiveResearch,
   KNOWLEDGE_RESEARCH_INPUT_SCHEMA,
@@ -50,7 +52,7 @@ const FALLBACK_CANDIDATES = [
   ...DANGEROUS_TOOLS,
   'read', 'read_image', 'glob', 'grep',
   'ik_read_asset', 'ik_write_asset', 'ik_iso_status', 'ik_search', 'ik_fetch',
-  'knowledge_search', 'knowledge_get', 'knowledge_coverage', 'knowledge_reuse', 'research_request_create', 'render_judgment_card', 'render_comparison_matrix', 'knowledge_research',
+  'knowledge_search', 'knowledge_get', 'knowledge_coverage', 'knowledge_reuse', 'research_request_create', 'render_judgment_card', 'render_comparison_matrix', 'knowledge_diff', 'render_deliverable_card', 'knowledge_research',
 ]
 
 export function apply(ctx, rawConfig = {}) {
@@ -277,6 +279,67 @@ export function apply(ctx, rawConfig = {}) {
     },
   }))
 
+  const registerKnowledgeDiff = (lockedRelease) => registerDisposer(ctx.tools.register({
+    name: 'knowledge_diff',
+    description: 'Compute release differences (disputed / retracted / revised / added), a 30-second impact summary, release timestamps, recentReleases history, and pendingClaimsCount. Trust the returned JSON directly instead of probing local SQLite files.',
+    parameters: KNOWLEDGE_DIFF_INPUT_SCHEMA,
+    output: {
+      schema: {
+        type: 'object',
+        required: ['targetReleaseId', 'baseReleaseId', 'counts', 'impactSummary', 'changes'],
+        properties: {
+          targetReleaseId: { type: 'string' },
+          baseReleaseId: { type: 'string' },
+          targetPublishedAt: { type: ['string', 'null'] },
+          basePublishedAt: { type: ['string', 'null'] },
+          pendingClaimsCount: { type: 'integer' },
+          recentReleases: { type: 'array' },
+          counts: { type: 'object' },
+          impactSummary: { type: 'string' },
+          groups: { type: 'object' },
+          changes: { type: 'array' },
+        },
+      },
+      render: (_a, v) => [{ type: 'text', text: JSON.stringify(v) }],
+    },
+    async execute(args) {
+      const db = getDb()
+      const defaultTarget = lockedRelease ? resolveActiveReleaseId(db) : (config.releaseId.get() || null)
+      return computeReleaseDiff({
+        db,
+        workspaceId,
+        releaseId: args?.releaseId || defaultTarget,
+        compareReleaseId: args?.compareReleaseId || null,
+      })
+    },
+  }))
+
+  const registerRenderDeliverableCard = (lockedRelease) => registerDisposer(ctx.tools.register({
+    name: 'render_deliverable_card',
+    description: 'Build a client-ready deliverable brief with explicit [知识] / [推理] / [缺口] source tags, interview questions for gaps, and Markdown export.',
+    parameters: DELIVERABLE_CARD_INPUT_SCHEMA,
+    output: {
+      schema: {
+        type: 'object',
+        required: ['deliverableVersion', 'title', 'counts', 'items', 'markdown'],
+        properties: {
+          deliverableVersion: { type: 'string' },
+          title: { type: 'string' },
+          clientContext: { type: 'string' },
+          counts: { type: 'object' },
+          items: { type: 'array' },
+          markdown: { type: 'string' },
+        },
+      },
+      render: (_a, v) => [{ type: 'text', text: JSON.stringify(v) }],
+    },
+    async execute(args) {
+      const db = getDb()
+      const releaseId = lockedRelease ? resolveActiveReleaseId(db) : (config.releaseId.get() || null)
+      return buildDeliverableCard({ db, workspaceId, releaseId, input: args })
+    },
+  }))
+
   const registerIndustryKnowledge = () => registerDisposer(ctx.tools.register({
     name: 'industry_knowledge',
     description: 'Search published industry knowledge, trace a claim, inspect gaps, import an approved source, plan and discover evidence for a factory run, or execute an approved research draft.',
@@ -472,6 +535,8 @@ export function apply(ctx, rawConfig = {}) {
     registerKnowledgeSearch(false)
     registerRenderJudgmentCard(false)
     registerRenderComparisonMatrix(false)
+    registerKnowledgeDiff(false)
+    registerRenderDeliverableCard(false)
     registerKnowledgeResearch()
     registerIndustryKnowledge()
 
@@ -560,6 +625,8 @@ export function apply(ctx, rawConfig = {}) {
     registerKnowledgeSearch(true)
     registerRenderJudgmentCard(true)
     registerRenderComparisonMatrix(true)
+    registerKnowledgeDiff(true)
+    registerRenderDeliverableCard(true)
 
     registerDisposer(ctx.tools.register({
       name: 'knowledge_get',

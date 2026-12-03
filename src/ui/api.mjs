@@ -6,6 +6,7 @@ import { computeFourCoverages } from '../core/coverage-v3.mjs'
 import { createArtifactStore } from '../core/artifact-store.mjs'
 import { findFactorySnapshot } from '../core/factory-snapshot.mjs'
 import { decideHumanReview } from '../core/human-review.mjs'
+import { computeReleaseDiff } from '../core/release-diff.mjs'
 import { verifyQuote } from '../providers/parser.mjs'
 
 function sendJson(res, status, data) {
@@ -264,10 +265,17 @@ export function createKnowledgeApiHandler({
         retrievedAt: b.retrieved_at,
       }))
 
+      const prevEntry = compareState?.claims?.[claimId] ?? null
       const diffStatus = entry.isPending
         ? 'pending'
         : compareState
-          ? (compareState.claims[claimId] ? 'unchanged' : 'added')
+          ? (['disputed', 'conflicted'].includes(entry.lifecycleStatus)
+              ? 'disputed'
+              : !prevEntry
+                ? 'added'
+                : prevEntry.revision !== entry.revision
+                  ? 'revised'
+                  : 'unchanged')
           : 'unchanged'
 
       if (filterEntityId && enterpriseId !== filterEntityId) continue
@@ -564,6 +572,16 @@ export function createKnowledgeApiHandler({
       if (pathname === '/api/ik/status') return handleStatus(res)
       if (pathname === '/api/ik/releases') return handleReleases(res)
       if (pathname === '/api/ik/claims') return handleClaims(res, url)
+      if (pathname === '/api/ik/diff') {
+        const workspaceId = getWorkspaceId?.() ?? 'workspace:default'
+        const db = getDb()
+        return sendJson(res, 200, computeReleaseDiff({
+          db,
+          workspaceId,
+          releaseId: url.searchParams.get('releaseId') || null,
+          compareReleaseId: url.searchParams.get('compareReleaseId') || null,
+        }))
+      }
       if (pathname === '/api/ik/runs/active') return sendJson(res, 200, getActiveRun())
       if (pathname === '/api/ik/runs') return handleRuns(res)
       if (pathname === '/api/ik/gaps') return handleGaps(res, url)

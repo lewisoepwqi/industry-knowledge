@@ -15,7 +15,7 @@ import css from './styles.css'
 const PANEL_ID = 'dsh-ik'
 const TAB_ID = 'dsh-ik-claim'
 const PACKAGE_NAME = 'dsh-industry-knowledge'
-const TOOL_VIEW_KEYS = ['knowledge_search', 'knowledge_get', 'industry_knowledge', 'ik_search', 'ik_iso_status', 'render_judgment_card', 'render_comparison_matrix', 'knowledge_research']
+const TOOL_VIEW_KEYS = ['knowledge_search', 'knowledge_get', 'industry_knowledge', 'ik_search', 'ik_iso_status', 'render_judgment_card', 'render_comparison_matrix', 'knowledge_diff', 'render_deliverable_card', 'knowledge_research']
 
 function createTranslate(ctx) {
   const bound = ctx.locale.bind(NS)

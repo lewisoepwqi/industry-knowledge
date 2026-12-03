@@ -411,6 +411,112 @@ function ComparisonMatrixBody({ t, value, openClaim, openPanel }) {
   )
 }
 
+function DiffCardBody({ t, value, openClaim, openPanel }) {
+  const counts = value?.counts ?? {}
+  const changes = Array.isArray(value?.changes) ? value.changes : []
+  const changeTone = type => (type === 'disputed' || type === 'retracted' ? 'error' : type === 'revised' ? 'brand' : 'success')
+  return (
+    <ResultFrame
+      t={t}
+      title={(
+        <>
+          <span>{t('diff.title')}</span>
+          <Chip>{`${value?.baseReleaseId ?? '—'} → ${value?.targetReleaseId ?? '—'}`}</Chip>
+        </>
+      )}
+      actions={<PanelButton t={t} openPanel={openPanel} />}
+    >
+      <p className="ik-statement">{value?.impactSummary ?? ''}</p>
+      <div className="ik-detail-meta">
+        <Chip tone="error">{t('diff.disputed', { count: counts.disputed ?? 0 })}</Chip>
+        <Chip tone="warn">{t('diff.retracted', { count: counts.retracted ?? 0 })}</Chip>
+        <Chip tone="brand">{t('diff.revised', { count: counts.revised ?? 0 })}</Chip>
+        <Chip tone="success">{t('diff.added', { count: counts.added ?? 0 })}</Chip>
+        {value?.pendingClaimsCount > 0 ? (
+          <Chip tone="warn">{t('header.chipPending', { count: value.pendingClaimsCount })}</Chip>
+        ) : null}
+      </div>
+      {changes.length > 0 ? (
+        <div className="ik-tool-rows">
+          {changes.slice(0, 10).map(item => (
+            <div key={`${item.changeType}:${item.claimId}`} className="ik-tool-row">
+              <div className="ik-tool-row-main">
+                <span className="ik-detail-meta">
+                  <Chip tone={changeTone(item.changeType)}>{t(`diff.type.${item.changeType}`)}</Chip>
+                  <span className="ik-mono">{item.claimId}</span>
+                </span>
+                {item.changeType === 'revised' && item.previousStatement ? (
+                  <span className="ik-tool-stmt">{`${truncate(item.previousStatement, 60)} → ${truncate(item.currentStatement, 80)}`}</span>
+                ) : item.statement ? (
+                  <span className="ik-tool-stmt">{truncate(item.statement, 110)}</span>
+                ) : null}
+              </div>
+              <ClaimButton t={t} claimId={item.claimId} releaseId={item.releaseId} openClaim={openClaim} />
+            </div>
+          ))}
+        </div>
+      ) : null}
+    </ResultFrame>
+  )
+}
+
+function DeliverableCardBody({ t, value, openClaim, openPanel }) {
+  const [copiedMd, setCopiedMd] = useState(false)
+  const items = Array.isArray(value?.items) ? value.items : []
+  const counts = value?.counts ?? {}
+  const copyMarkdown = () => {
+    if (!value?.markdown || typeof navigator === 'undefined' || !navigator.clipboard?.writeText) return
+    void navigator.clipboard.writeText(value.markdown)
+    setCopiedMd(true)
+    setTimeout(() => setCopiedMd(false), 1800)
+  }
+  const tagTone = tag => (tag === '[知识]' ? 'success' : tag === '[推理]' ? 'brand' : 'warn')
+  return (
+    <ResultFrame
+      t={t}
+      title={(
+        <>
+          <span>{value?.title || t('deliverable.title')}</span>
+          <Chip tone="success">{t('deliverable.kCount', { count: counts.knowledge ?? 0 })}</Chip>
+          <Chip tone="brand">{t('deliverable.iCount', { count: counts.inference ?? 0 })}</Chip>
+          <Chip tone="warn">{t('deliverable.gCount', { count: counts.gap ?? 0 })}</Chip>
+        </>
+      )}
+      actions={(
+        <>
+          {value?.markdown ? (
+            <Btn ghost onClick={copyMarkdown}>
+              {copiedMd ? t('evidence.copied') : t('deliverable.copyMarkdown')}
+            </Btn>
+          ) : null}
+          <PanelButton t={t} openPanel={openPanel} />
+        </>
+      )}
+    >
+      {value?.clientContext ? <p className="ik-sub">{value.clientContext}</p> : null}
+      <div className="ik-tool-rows">
+        {items.map((item, idx) => (
+          <div key={idx} className="ik-tool-row">
+            <div className="ik-tool-row-main">
+              <span className="ik-detail-meta">
+                <Chip tone={tagTone(item.tag)}>{item.tag}</Chip>
+                {item.pendingReview ? <Chip tone="warn">{t('status.pending_review')}</Chip> : null}
+              </span>
+              <span className="ik-tool-stmt">{item.text}</span>
+              {item.interviewQuestion ? (
+                <span className="ik-sub">{t('deliverable.interviewQ', { q: item.interviewQuestion })}</span>
+              ) : null}
+            </div>
+            {Array.isArray(item.claims) && item.claims.length > 0 ? (
+              <ClaimButton t={t} claimId={item.claims[0].claimId} releaseId={item.claims[0].releaseId} openClaim={openClaim} />
+            ) : null}
+          </div>
+        ))}
+      </div>
+    </ResultFrame>
+  )
+}
+
 export function ToolView({ t, openClaim, openPanel, ...props }) {
   const phase = props.phase ?? 'unknown'
   const block = props.block ?? {}
@@ -441,6 +547,12 @@ export function ToolView({ t, openClaim, openPanel, ...props }) {
   }
   if (name === 'render_comparison_matrix') {
     return <ComparisonMatrixBody t={t} value={value} openClaim={openClaim} openPanel={openPanel} />
+  }
+  if (name === 'knowledge_diff') {
+    return <DiffCardBody t={t} value={value} openClaim={openClaim} openPanel={openPanel} />
+  }
+  if (name === 'render_deliverable_card') {
+    return <DeliverableCardBody t={t} value={value} openClaim={openClaim} openPanel={openPanel} />
   }
   if (name === 'knowledge_research') {
     if (value?.mode === 'preview') return <ResearchPreviewBody t={t} value={value} inputActions={props.inputActions} />

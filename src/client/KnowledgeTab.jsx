@@ -5,6 +5,12 @@ import { diffLabel, modalityKey, reportedTimeOf, scopeEntries, truncate } from '
 import { Btn, Chip, Empty, ErrorBox, Skeleton } from './ui.jsx'
 import { EvidenceCard } from './EvidenceCard.jsx'
 
+function diffBadgeTone(status) {
+  if (status === 'disputed' || status === 'retracted') return 'error'
+  if (status === 'revised') return 'brand'
+  return 'success'
+}
+
 function ClaimRow({ claim, active, onSelect, t }) {
   const time = reportedTimeOf(claim)
   return (
@@ -17,7 +23,7 @@ function ClaimRow({ claim, active, onSelect, t }) {
         {claim.lifecycleStatus === 'pending_review'
           ? <Chip tone="warn">{t('status.pending_review')}</Chip>
           : null}
-        {diffLabel(claim.diffStatus) ? <Chip tone="success">{t('claim.added')}</Chip> : null}
+        {diffLabel(claim.diffStatus) ? <Chip tone={diffBadgeTone(claim.diffStatus)}>{diffLabel(claim.diffStatus)}</Chip> : null}
       </span>
       <span className="ik-claim-text">{truncate(claim.statement, 180)}</span>
     </button>
@@ -58,7 +64,7 @@ function ClaimDetail({ claim, onBack, onReviewed, t }) {
           {claim.lifecycleStatus === 'pending_review'
             ? <Chip tone="warn">{t('status.pending_review')}</Chip>
             : <Chip tone="success">{t('status.verified')}</Chip>}
-          {diffLabel(claim.diffStatus) ? <Chip tone="success">{t('claim.added')}</Chip> : null}
+          {diffLabel(claim.diffStatus) ? <Chip tone={diffBadgeTone(claim.diffStatus)}>{diffLabel(claim.diffStatus)}</Chip> : null}
         </div>
         <h2 className="ik-detail-title">{claim.claimType || t('claim.type')}</h2>
         <span className="ik-mono">{claim.claimId}</span>
