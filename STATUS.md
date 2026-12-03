@@ -19,9 +19,9 @@
 - **W3a 完成**：HTTP 审核写入关闭（403）；新增本地 TTY 审核命令 `tools/ik-review.mjs`，只有它能写入 `verified_human`；publisher 只接受 `verified_human` 审核；页面签字按钮禁用并提示本地命令。验证：381/381 测试、110/110 spec、打包 135 文件。
 - **W3b 首版完成**：研究默认自动存待审；结构化 findings + 重复/矛盾/口径不同/无法判定分类；矛盾或超过 20 条（含 10 分钟会话累计）返回 `needs_confirmation`，确认后写入；migration v9 `persisted_count`。验证：384/384 测试、110/110 spec、打包 137 文件。收口：重复项对 pending_review 主张追加证据；migration v10 `reserved_count` 并发占额；published 重复项不改历史，仍跳过。验证：385/385 测试、110/110 spec、打包 139 文件。
 - **首轮审核完成**：人工批准 2 条（ICG318/华西海圻、科济董事会），驳回守衡 1 条；当前 `release:workspacedefault.r5`，11 条已发布、0 条待审、3 条驳回、5 个已发布实体。两条新批准通过本地 TTY 通道写入 `verified_human`。
-- **W3c 完成**：migration v11 交付物/版本/引用主张三表；新增 `deliverable_save` 工具、`tools/ik-deliverable.mjs` 与 `/api/ik/deliverables`；首份简报登记为 `deliv:c378ef3a4420` v1（11 条主张引用，内容哈希 `sha256:cc1d2c09…`）。验证：386/386 测试、110/110 spec、打包 142 文件。
-- **补证进展**：守衡（更正版，逐字 quote 已自动核验）与驯鹿（改用瑞财经原文，逐字核验通过）已生成待审；另有一条守衡 typo 草案待驳回。港澳台法人独资仍缺原始文件。当前 11 已发布 / 3 待审 / 3 驳回。
-- **下一步**：终端审核这 3 条；通过后把简报登记为 v2（13 条引用）；W1b 仍可选。
+- **W3c 完成**：migration v11 交付物/版本/引用主张三表；新增 `deliverable_save` 工具、`tools/ik-deliverable.mjs` 与 `/api/ik/deliverables`；首份简报登记为 `deliv:c378ef3a4420`：v1 后随补证更新为 v2（13 条主张引用，内容哈希 `sha256:e88b8a28…`）。验证：386/386 测试、110/110 spec、打包 142 文件。
+- **补证完成**：守衡更正版与驯鹿（瑞财经原文）已批准，typo 草案已驳回；当前 `release:workspacedefault.r6`，**13 已发布 / 0 待审 / 4 驳回 / 6 实体**；简报已登记为 v2（13 条引用）。港澳台法人独资仍是唯一未补证据。
+- **下一步**：W1b 历史资产导入可选；港澳台法人独资待工商原文。
 
 ---
 

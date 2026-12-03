@@ -274,7 +274,7 @@ CREATE TABLE research_requests(
 
 ## W3c 交付物资产化（已实施）
 
-**实施记录（2026-12-03）**：migration v11 新增 `deliverables` / `deliverable_versions` / `deliverable_claim_refs`；新增 Host-only `deliverable_save` 工具、`tools/ik-deliverable.mjs` 与 `/api/ik/deliverables` 只读接口；首份简报已登记为 `deliv:c378ef3a4420` v1，引用 11 条已发布主张。验证：386/386 测试、110/110 spec、打包 142 文件。
+**实施记录（2026-12-03）**：migration v11 新增 `deliverables` / `deliverable_versions` / `deliverable_claim_refs`；新增 Host-only `deliverable_save` 工具、`tools/ik-deliverable.mjs` 与 `/api/ik/deliverables` 只读接口；首份简报已登记为 `deliv:c378ef3a4420`：v1（11 条引用）后随补证更新为 v2（13 条引用，release r6）。验证：386/386 测试、110/110 spec、打包 142 文件。
 
 
 
