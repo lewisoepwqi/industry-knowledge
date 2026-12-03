@@ -24,7 +24,7 @@ export function EvidenceCard({ evidence, t }) {
           {verified ? t('evidence.verified') : pageState.loading ? t('evidence.checking') : t('evidence.unverified')}
         </Chip>
         <Chip>{evidence.relationship || t('evidence.binding')}</Chip>
-        <span className="ik-mono">{evidence.evidenceId}</span>
+        <span title={evidence.evidenceId}>{t('evidence.binding')}</span>
       </div>
       <blockquote className="ik-quote">{evidence.quote}</blockquote>
       <div className="ik-detail-meta">

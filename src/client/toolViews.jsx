@@ -2,6 +2,16 @@ import { useEffect, useState } from 'react'
 import { api } from './data.js'
 import { coverageCards, parseToolArgs, parseToolOutput, truncate } from './format.js'
 import { Btn, Chip } from './ui.jsx'
+import { markArtifactAutoOpened, readAutoFollow, wasArtifactAutoOpened } from './surface.js'
+
+export function artifactForResult(name, value) {
+  if (name === 'render_comparison_matrix') return { kind: 'comparison_matrix', title: value?.title, value }
+  if (name === 'render_deliverable_card') return { kind: 'deliverable_card', title: value?.title, value }
+  if (name === 'knowledge_research' && value?.mode === 'execute') return { kind: 'research_result', title: null, value }
+  if (name === 'knowledge_diff' && Number(value?.counts?.total ?? 0) > 0) return { kind: 'release_diff', title: null, value }
+  if (name === 'render_judgment_card' && readAutoFollow()) return { kind: 'judgment_card', title: null, value }
+  return null
+}
 
 const STATUS_TONE = {
   verified: 'success',
@@ -22,6 +32,11 @@ function ResultFrame({ t, title, children, actions }) {
   )
 }
 
+function OpenArtifactButton({ t, artifact, openArtifact }) {
+  if (!openArtifact) return null
+  return <Btn onClick={() => openArtifact(artifact)}>{t('tool.openArtifact')}</Btn>
+}
+
 function ClaimButton({ t, claimId, releaseId, openClaim }) {
   return (
     <Btn ghost onClick={() => openClaim(claimId, releaseId)} title={claimId}>
@@ -39,7 +54,7 @@ function SearchBody({ t, value, openClaim, openPanel }) {
   return (
     <ResultFrame
       t={t}
-      title={<><span>{t('tool.search')}</span><Chip>{value?.releaseId ?? '—'}</Chip><span className="ik-sub">{t('tool.hits', { count: items.length })}</span></>}
+      title={<><span>{t('tool.search')}</span><span className="ik-sub">{t('tool.hits', { count: items.length })}</span></>}
       actions={<PanelButton t={t} openPanel={openPanel} />}
     >
       {items.length === 0 ? <span className="ik-sub">{t('tool.noHits')}</span> : (
@@ -47,7 +62,6 @@ function SearchBody({ t, value, openClaim, openPanel }) {
           {items.slice(0, 8).map(item => (
             <div key={item.claimId} className="ik-tool-row">
               <div className="ik-tool-row-main">
-                <span className="ik-mono">{item.claimId}</span>
                 {item.statement ? <span className="ik-tool-stmt">{truncate(item.statement, 110)}</span> : null}
                 <span className="ik-detail-meta">
                   {(item.matchedEntities ?? []).map(entity => (
@@ -77,13 +91,12 @@ function TraceBody({ t, value, openClaim, openPanel }) {
   return (
     <ResultFrame
       t={t}
-      title={<><span>{t('tool.trace')}</span><span className="ik-mono">{value?.claimId ?? '—'}</span></>}
+      title={<><span>{t('tool.trace')}</span></>}
       actions={<PanelButton t={t} claimId={value?.claimId} openPanel={openPanel} />}
     >
       {statement ? <p className="ik-statement">{statement}</p> : <span className="ik-sub">{t('tool.noStatement')}</span>}
       <div className="ik-detail-meta">
         <Chip>{t('detail.evidence', { count: evidence.length })}</Chip>
-        {value?.releaseId ? <Chip>{value.releaseId}</Chip> : null}
         {value?.claimType ? <Chip>{value.claimType}</Chip> : null}
       </div>
       <ClaimButton t={t} claimId={value?.claimId} releaseId={value?.releaseId} openClaim={openClaim} />
@@ -131,7 +144,7 @@ function RawBody({ t, text }) {
   )
 }
 
-function JudgmentCardBody({ t, value, openClaim, openPanel, inputActions }) {
+export function JudgmentCardBody({ t, value, openClaim, openPanel, inputActions, openArtifact, callId }) {
   const [copiedGap, setCopiedGap] = useState('')
   const status = value?.status ?? 'pending_review'
   const claims = Array.isArray(value?.claims) ? value.claims : []
@@ -167,7 +180,12 @@ function JudgmentCardBody({ t, value, openClaim, openPanel, inputActions }) {
           ) : null}
         </>
       )}
-      actions={<PanelButton t={t} claimId={claims[0]?.claimId} openPanel={openPanel} />}
+      actions={(
+        <>
+          <OpenArtifactButton t={t} openArtifact={openArtifact} artifact={{ kind: 'judgment_card', title: t('judgment.title'), value, callId }} />
+          <PanelButton t={t} claimId={claims[0]?.claimId} openPanel={openPanel} />
+        </>
+      )}
     >
       <p className="ik-statement">{value?.conclusion ?? t('tool.noStatement')}</p>
 
@@ -182,7 +200,6 @@ function JudgmentCardBody({ t, value, openClaim, openPanel, inputActions }) {
           {claims.map(claim => (
             <div key={claim.claimId} className="ik-tool-row">
               <div className="ik-tool-row-main">
-                <span className="ik-mono">{claim.claimId}</span>
                 {claim.statement ? <span className="ik-tool-stmt">{truncate(claim.statement, 100)}</span> : null}
                 <span className="ik-detail-meta">
                   {claim.lifecycleStatus === 'pending_review'
@@ -245,14 +262,24 @@ function ResearchProgressBody({ t, phase }) {
     }
   }, [phase])
 
+  const stages = ['planning', 'discovering', 'compiling', 'verifying', 'persisting']
   const stage = progress?.stage && progress.stage !== 'idle' ? progress.stage : 'planning'
+  const current = stage === 'completed' ? stages.length : Math.max(0, stages.indexOf(stage))
   return (
     <ResultFrame
       t={t}
       title={<><span>{t('research.runningTitle')}</span><Chip tone="brand">{t(`research.stage.${stage}`)}</Chip></>}
     >
       {progress?.question ? <p className="ik-sub">{progress.question}</p> : null}
-      <span className="ik-sub">{t('research.runningHint')}</span>
+      <ol className="ik-research-steps" aria-label={t('research.runningTitle')}>
+        {stages.map((key, index) => (
+          <li key={key} data-state={index < current ? 'done' : index === current ? 'current' : 'pending'}>
+            <span className="ik-research-dot" aria-hidden="true" />
+            <span>{t(`research.stage.${key}`)}</span>
+          </li>
+        ))}
+      </ol>
+      <span className="ik-sub" role="status">{t('research.runningHint')}</span>
     </ResultFrame>
   )
 }
@@ -304,7 +331,7 @@ function ResearchPreviewBody({ t, value, inputActions }) {
   )
 }
 
-function ResearchResultBody({ t, value, openClaim, openPanel }) {
+export function ResearchResultBody({ t, value, openClaim, openPanel, openArtifact, callId }) {
   const claims = Array.isArray(value?.claims) ? value.claims : []
   return (
     <ResultFrame
@@ -316,14 +343,18 @@ function ResearchResultBody({ t, value, openClaim, openPanel }) {
           <Chip>{t('research.persistedCount', { count: value?.persistedCount ?? claims.length })}</Chip>
         </>
       )}
-      actions={<PanelButton t={t} claimId={claims[0]?.claimId} openPanel={openPanel} />}
+      actions={(
+        <>
+          <OpenArtifactButton t={t} openArtifact={openArtifact} artifact={{ kind: 'research_result', title: t('research.doneTitle'), value, callId }} />
+          <PanelButton t={t} claimId={claims[0]?.claimId} openPanel={openPanel} />
+        </>
+      )}
     >
       {claims.length === 0 ? <span className="ik-sub">{t('tool.noHits')}</span> : (
         <div className="ik-tool-rows">
           {claims.map(claim => (
             <div key={claim.claimId} className="ik-tool-row">
               <div className="ik-tool-row-main">
-                <span className="ik-mono">{claim.claimId}</span>
                 {claim.statement ? <span className="ik-tool-stmt">{truncate(claim.statement, 100)}</span> : null}
               </div>
               <ClaimButton t={t} claimId={claim.claimId} releaseId={null} openClaim={openClaim} />
@@ -335,7 +366,7 @@ function ResearchResultBody({ t, value, openClaim, openPanel }) {
   )
 }
 
-function ComparisonMatrixBody({ t, value, openClaim, openPanel }) {
+export function ComparisonMatrixBody({ t, value, openClaim, openPanel, openArtifact, callId }) {
   const [copiedMd, setCopiedMd] = useState(false)
   const dimensions = Array.isArray(value?.dimensions) ? value.dimensions : []
   const rows = Array.isArray(value?.rows) ? value.rows : []
@@ -361,6 +392,7 @@ function ComparisonMatrixBody({ t, value, openClaim, openPanel }) {
               {copiedMd ? t('evidence.copied') : t('matrix.copyMarkdown')}
             </Btn>
           ) : null}
+          <OpenArtifactButton t={t} openArtifact={openArtifact} artifact={{ kind: 'comparison_matrix', title: value?.title || t('matrix.title'), value, callId }} />
           <PanelButton t={t} openPanel={openPanel} />
         </>
       )}
@@ -411,7 +443,7 @@ function ComparisonMatrixBody({ t, value, openClaim, openPanel }) {
   )
 }
 
-function DiffCardBody({ t, value, openClaim, openPanel }) {
+export function DiffCardBody({ t, value, openClaim, openPanel, openArtifact, callId }) {
   const counts = value?.counts ?? {}
   const changes = Array.isArray(value?.changes) ? value.changes : []
   const changeTone = type => (type === 'disputed' || type === 'retracted' ? 'error' : type === 'revised' ? 'brand' : 'success')
@@ -421,10 +453,15 @@ function DiffCardBody({ t, value, openClaim, openPanel }) {
       title={(
         <>
           <span>{t('diff.title')}</span>
-          <Chip>{`${value?.baseReleaseId ?? '—'} → ${value?.targetReleaseId ?? '—'}`}</Chip>
+          <Chip>{t('diff.versionChange')}</Chip>
         </>
       )}
-      actions={<PanelButton t={t} openPanel={openPanel} />}
+      actions={(
+        <>
+          <OpenArtifactButton t={t} openArtifact={openArtifact} artifact={{ kind: 'release_diff', title: t('diff.title'), value, callId }} />
+          <PanelButton t={t} openPanel={openPanel} />
+        </>
+      )}
     >
       <p className="ik-statement">{value?.impactSummary ?? ''}</p>
       <div className="ik-detail-meta">
@@ -443,7 +480,6 @@ function DiffCardBody({ t, value, openClaim, openPanel }) {
               <div className="ik-tool-row-main">
                 <span className="ik-detail-meta">
                   <Chip tone={changeTone(item.changeType)}>{t(`diff.type.${item.changeType}`)}</Chip>
-                  <span className="ik-mono">{item.claimId}</span>
                 </span>
                 {item.changeType === 'revised' && item.previousStatement ? (
                   <span className="ik-tool-stmt">{`${truncate(item.previousStatement, 60)} → ${truncate(item.currentStatement, 80)}`}</span>
@@ -460,7 +496,7 @@ function DiffCardBody({ t, value, openClaim, openPanel }) {
   )
 }
 
-function DeliverableCardBody({ t, value, openClaim, openPanel }) {
+export function DeliverableCardBody({ t, value, openClaim, openPanel, openArtifact, callId }) {
   const [copiedMd, setCopiedMd] = useState(false)
   const items = Array.isArray(value?.items) ? value.items : []
   const counts = value?.counts ?? {}
@@ -489,6 +525,7 @@ function DeliverableCardBody({ t, value, openClaim, openPanel }) {
               {copiedMd ? t('evidence.copied') : t('deliverable.copyMarkdown')}
             </Btn>
           ) : null}
+          <OpenArtifactButton t={t} openArtifact={openArtifact} artifact={{ kind: 'deliverable_card', title: value?.title || t('deliverable.title'), value, callId }} />
           <PanelButton t={t} openPanel={openPanel} />
         </>
       )}
@@ -517,9 +554,24 @@ function DeliverableCardBody({ t, value, openClaim, openPanel }) {
   )
 }
 
-export function ToolView({ t, openClaim, openPanel, ...props }) {
+export function ToolView({ t, openClaim, openPanel, openArtifact, ...props }) {
   const phase = props.phase ?? 'unknown'
   const block = props.block ?? {}
+  const callId = props.callId ?? block.callId ?? null
+  const output = parseToolOutput(block)
+  const name = props.toolName ?? block.name ?? ''
+  const value = output.kind === 'object' ? output.value : null
+
+  useEffect(() => {
+    if (phase !== 'result' || block.isError || !openArtifact) return
+    const artifact = artifactForResult(name, value)
+    if (!artifact) return
+    const key = callId || `${name}:${JSON.stringify(value).slice(0, 80)}`
+    if (wasArtifactAutoOpened(key)) return
+    const result = openArtifact({ ...artifact, payload: value, callId })
+    if (result?.ok) markArtifactAutoOpened(key)
+  }, [phase, block.isError, name, value, callId, openArtifact])
+
   if (phase !== 'result') {
     if ((props.toolName ?? block.name) === 'knowledge_research' && phase === 'start') {
       return <ResearchProgressBody t={t} phase={phase} />
@@ -534,29 +586,26 @@ export function ToolView({ t, openClaim, openPanel, ...props }) {
     const text = (block.content ?? []).map(part => part?.text ?? '').join('')
     return <RawBody t={t} text={text || t('tool.failed')} />
   }
-  const output = parseToolOutput(block)
   if (output.kind === 'empty') return <RawBody t={t} text={t('tool.emptyResult')} />
   if (output.kind === 'text') return <RawBody t={t} text={output.text} />
 
-  const value = output.value
   const args = parseToolArgs(block)
-  const name = props.toolName ?? block.name ?? ''
 
   if (name === 'render_judgment_card') {
-    return <JudgmentCardBody t={t} value={value} openClaim={openClaim} openPanel={openPanel} inputActions={props.inputActions} />
+    return <JudgmentCardBody t={t} value={value} openClaim={openClaim} openPanel={openPanel} openArtifact={openArtifact} callId={callId} inputActions={props.inputActions} />
   }
   if (name === 'render_comparison_matrix') {
-    return <ComparisonMatrixBody t={t} value={value} openClaim={openClaim} openPanel={openPanel} />
+    return <ComparisonMatrixBody t={t} value={value} openClaim={openClaim} openPanel={openPanel} openArtifact={openArtifact} callId={callId} />
   }
   if (name === 'knowledge_diff') {
-    return <DiffCardBody t={t} value={value} openClaim={openClaim} openPanel={openPanel} />
+    return <DiffCardBody t={t} value={value} openClaim={openClaim} openPanel={openPanel} openArtifact={openArtifact} callId={callId} />
   }
   if (name === 'render_deliverable_card') {
-    return <DeliverableCardBody t={t} value={value} openClaim={openClaim} openPanel={openPanel} />
+    return <DeliverableCardBody t={t} value={value} openClaim={openClaim} openPanel={openPanel} openArtifact={openArtifact} callId={callId} />
   }
   if (name === 'knowledge_research') {
     if (value?.mode === 'preview') return <ResearchPreviewBody t={t} value={value} inputActions={props.inputActions} />
-    return <ResearchResultBody t={t} value={value} openClaim={openClaim} openPanel={openPanel} />
+    return <ResearchResultBody t={t} value={value} openClaim={openClaim} openPanel={openPanel} openArtifact={openArtifact} callId={callId} />
   }
   if (name === 'knowledge_search') return <SearchBody t={t} value={value} openClaim={openClaim} openPanel={openPanel} />
   if (name === 'knowledge_get') return <TraceBody t={t} value={value} openClaim={openClaim} openPanel={openPanel} />

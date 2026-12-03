@@ -1,3 +1,4 @@
+import { ArtifactTab, ArtifactTabTitle } from './artifactTab.jsx'
 import { ClaimTab, ClaimTabTitle } from './claimTab.jsx'
 import { createConfigAccessStore } from './configAccess.js'
 import { CONFIG_NAMESPACE, CONFIG_ROW_KEY, createRemoteNamespaceFacade } from './configForm.js'
@@ -6,7 +7,7 @@ import { Panel } from './Panel.jsx'
 import { ActivationGuide } from './SetupGuide.jsx'
 import { HeaderStatus, PluginDetailSection } from './integrations.jsx'
 import { SettingsPage } from './settings.jsx'
-import { setPendingClaim } from './surface.js'
+import { setPendingClaim, writeArtifactBinding } from './surface.js'
 import { ToolView } from './toolViews.jsx'
 import { IK_CONFIG_REMOTE } from '../shared/ik-config-remote.js'
 import { en, NS, zh } from './locales.js'
@@ -14,6 +15,7 @@ import css from './styles.css'
 
 const PANEL_ID = 'dsh-ik'
 const TAB_ID = 'dsh-ik-claim'
+const ARTIFACT_TAB_ID = 'dsh-ik-artifact'
 const PACKAGE_NAME = 'dsh-industry-knowledge'
 const TOOL_VIEW_KEYS = ['knowledge_search', 'knowledge_get', 'industry_knowledge', 'ik_search', 'ik_iso_status', 'render_judgment_card', 'render_comparison_matrix', 'knowledge_diff', 'render_deliverable_card', 'knowledge_research']
 
@@ -65,6 +67,18 @@ export function apply(ctx) {
       return { ok: true }
     } catch (error) {
       return { ok: false, error: String(error?.message ?? error) }
+    }
+  }
+  const openArtifact = ({ kind, title, payload, value, callId } = {}) => {
+    try {
+      const right = ctx.get('sidebarRight')
+      if (!right || typeof right.openTab !== 'function' || !kind) return { ok: false }
+      const artifact = { kind, title: title || t('artifactTab.title'), payload: payload ?? value ?? null, callId: callId ?? null }
+      writeArtifactBinding(ARTIFACT_TAB_ID, artifact)
+      right.openTab(ARTIFACT_TAB_ID, { params: artifact })
+      return { ok: true }
+    } catch {
+      return { ok: false }
     }
   }
   const openPanel = claimId => {
@@ -123,6 +137,19 @@ export function apply(ctx) {
         description: () => t('claimTab.emptyHint'),
       }],
     }), 'dsh-ik: claim tab type')
+    scope.effect(() => scope.sidebarRightTabs.register({
+      id: ARTIFACT_TAB_ID,
+      kind: ARTIFACT_TAB_ID,
+      multiple: false,
+      priority: 'extension',
+      title: () => t('artifactTab.title'),
+      guide: [{
+        id: 'artifact',
+        order: 110,
+        title: () => t('artifactTab.title'),
+        description: () => t('artifactTab.emptyHint'),
+      }],
+    }), 'dsh-ik: artifact tab type')
     scope.slots.inject('sidebar.right.pane.tab', () => scope.slots.register({
       name: 'sidebar.right.pane.tab',
       key: TAB_ID,
@@ -132,6 +159,15 @@ export function apply(ctx) {
       name: 'sidebar.right.pane.tab.title',
       key: TAB_ID,
     }, props => <ClaimTabTitle {...props} t={t} />))
+    scope.slots.inject('sidebar.right.pane.tab', () => scope.slots.register({
+      name: 'sidebar.right.pane.tab',
+      key: ARTIFACT_TAB_ID,
+      inject: () => ({ openPanel, openClaim }),
+    }, props => <ArtifactTab {...props} t={t} />))
+    scope.slots.inject('sidebar.right.pane.tab.title', () => scope.slots.register({
+      name: 'sidebar.right.pane.tab.title',
+      key: ARTIFACT_TAB_ID,
+    }, props => <ArtifactTabTitle {...props} t={t} />))
   })
 
   // 设置页状态与图标始终注册；配置能力按服务可用性挂载，不能拖垮侧栏等 UI。
@@ -243,7 +279,7 @@ export function apply(ctx) {
     ctx.slots.register({
       name: 'tool.call.toolview',
       key,
-      inject: () => ({ openClaim, openPanel }),
+      inject: () => ({ openClaim, openPanel, openArtifact }),
     }, props => <ToolView {...props} t={t} />)
   }
 }

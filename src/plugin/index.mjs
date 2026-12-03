@@ -224,7 +224,7 @@ export function apply(ctx, rawConfig = {}) {
 
   const registerRenderJudgmentCard = (lockedRelease) => registerDisposer(ctx.tools.register({
     name: 'render_judgment_card',
-    description: 'Present grounded domain answers as a Judgment Card citing real claimIds (or status="gap" with suggestedPrompt when evidence is missing). Never assert pending_review or inference_only claims as verified facts.',
+    description: 'Present grounded domain answers as a Judgment Card citing real claimIds (or status="gap" with suggestedPrompt when evidence is missing). Never assert pending_review or inference_only claims as verified facts. The complete structured Judgment Card is automatically presented in the right knowledge copilot sidebar; in the conversation body, give only a 2–3 sentence core introduction and next-step suggestion, without repeating the full card or its complete entries.',
     parameters: JUDGMENT_CARD_INPUT_SCHEMA,
     output: {
       schema: {
@@ -255,7 +255,7 @@ export function apply(ctx, rawConfig = {}) {
 
   const registerRenderComparisonMatrix = (lockedRelease) => registerDisposer(ctx.tools.register({
     name: 'render_comparison_matrix',
-    description: 'Validate cited claims across multiple entities/dimensions and render a grounded Comparison Matrix table.',
+    description: 'Validate cited claims across multiple entities/dimensions and render a grounded Comparison Matrix table. The complete structured table is automatically presented in the right knowledge copilot sidebar; in the conversation body, give only a 2–3 sentence core introduction and next-step suggestion, without repeating the full table or its complete entries.',
     parameters: COMPARISON_MATRIX_INPUT_SCHEMA,
     output: {
       schema: {
@@ -281,7 +281,7 @@ export function apply(ctx, rawConfig = {}) {
 
   const registerKnowledgeDiff = (lockedRelease) => registerDisposer(ctx.tools.register({
     name: 'knowledge_diff',
-    description: 'Compute release differences (disputed / retracted / revised / added), a 30-second impact summary, release timestamps, recentReleases history, and pendingClaimsCount. Trust the returned JSON directly instead of probing local SQLite files.',
+    description: 'Compute release differences (disputed / retracted / revised / added), a 30-second impact summary, release timestamps, recentReleases history, and pendingClaimsCount. Trust the returned JSON directly instead of probing local SQLite files. The complete structured release diff is automatically presented in the right knowledge copilot sidebar; in the conversation body, give only a 2–3 sentence core introduction and next-step suggestion, without repeating the full diff or its complete entries.',
     parameters: KNOWLEDGE_DIFF_INPUT_SCHEMA,
     output: {
       schema: {
@@ -316,7 +316,7 @@ export function apply(ctx, rawConfig = {}) {
 
   const registerRenderDeliverableCard = (lockedRelease) => registerDisposer(ctx.tools.register({
     name: 'render_deliverable_card',
-    description: 'Build a client-ready deliverable brief with explicit [知识] / [推理] / [缺口] source tags, interview questions for gaps, and Markdown export.',
+    description: 'Build a client-ready deliverable brief with explicit [知识] / [推理] / [缺口] source tags, interview questions for gaps, and Markdown export. The complete structured brief is automatically presented in the right knowledge copilot sidebar; in the conversation body, give only a 2–3 sentence core introduction and next-step suggestion, without repeating the full brief or its complete entries.',
     parameters: DELIVERABLE_CARD_INPUT_SCHEMA,
     output: {
       schema: {

@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { usePendingClaim } from './surface.js'
-import { buildClaimsPath, postJson, useJson } from './data.js'
+import { buildClaimsPath, useJson } from './data.js'
+import { ReviewControls } from './claimTab.jsx'
 import { diffLabel, modalityKey, reportedTimeOf, scopeEntries, truncate } from './format.js'
 import { Btn, Chip, Empty, ErrorBox, Skeleton } from './ui.jsx'
 import { EvidenceCard } from './EvidenceCard.jsx'
@@ -15,14 +16,14 @@ function ClaimRow({ claim, active, onSelect, t }) {
   const time = reportedTimeOf(claim)
   return (
     <button type="button" className="ik-claim" aria-current={active} role="option"
-      data-claim-id={claim.claimId} onClick={() => onSelect(claim.claimId)}>
+      data-claim-id={claim.claimId} title={claim.claimId} onClick={() => onSelect(claim.claimId)}>
       <span className="ik-claim-meta">
         <Chip tone="brand">{claim.enterpriseName || t('claim.noEntity')}</Chip>
         {time ? <Chip>{time}</Chip> : <Chip tone="warn">{t('claim.noTime')}</Chip>}
         <Chip>{t(`modality.${modalityKey(claim.modality)}`)}</Chip>
         {claim.lifecycleStatus === 'pending_review'
           ? <Chip tone="warn">{t('status.pending_review')}</Chip>
-          : null}
+          : <Chip tone="success">{t('status.verified')}</Chip>}
         {diffLabel(claim.diffStatus) ? <Chip tone={diffBadgeTone(claim.diffStatus)}>{diffLabel(claim.diffStatus)}</Chip> : null}
       </span>
       <span className="ik-claim-text">{truncate(claim.statement, 180)}</span>
@@ -30,27 +31,13 @@ function ClaimRow({ claim, active, onSelect, t }) {
   )
 }
 
-function ClaimDetail({ claim, onBack, onReviewed, t }) {
-  const [busy, setBusy] = useState('')
-  const [reviewError, setReviewError] = useState('')
+function ClaimDetail({ claim, onBack, onReviewed, reviewFeedback, t }) {
   if (!claim) {
     return (
       <aside className="ik-detail">
         <Empty title={t('detail.empty')} detail={t('detail.emptyHint')} />
       </aside>
     )
-  }
-  const decide = async decision => {
-    setBusy(decision)
-    setReviewError('')
-    try {
-      const result = await postJson('/api/ik/reviews/decide', { claimIds: [claim.claimId], decision })
-      onReviewed?.(result)
-    } catch (error) {
-      setReviewError(String(error?.message ?? error))
-    } finally {
-      setBusy('')
-    }
   }
   const scope = scopeEntries(claim.scope)
   return (
@@ -67,23 +54,15 @@ function ClaimDetail({ claim, onBack, onReviewed, t }) {
           {diffLabel(claim.diffStatus) ? <Chip tone={diffBadgeTone(claim.diffStatus)}>{diffLabel(claim.diffStatus)}</Chip> : null}
         </div>
         <h2 className="ik-detail-title">{claim.claimType || t('claim.type')}</h2>
-        <span className="ik-mono">{claim.claimId}</span>
       </div>
 
       <section className="ik-section">
         <h3 className="ik-section-title">{t('detail.statement')}</h3>
         <p className="ik-statement">{claim.statement}</p>
         {claim.lifecycleStatus === 'pending_review' ? (
-          <div className="ik-review-actions">
-            <Btn disabled={Boolean(busy)} onClick={() => decide('approve')}>
-              {busy === 'approve' ? t('review.submitting') : t('review.approve')}
-            </Btn>
-            <Btn ghost disabled={Boolean(busy)} onClick={() => decide('reject')}>
-              {busy === 'reject' ? t('review.submitting') : t('review.reject')}
-            </Btn>
-            {reviewError ? <span className="ik-field-error" role="alert">{reviewError}</span> : null}
-          </div>
+          <ReviewControls t={t} claim={claim} onDecided={result => onReviewed?.(result)} />
         ) : null}
+        {reviewFeedback ? <span className="ik-review-feedback" role="status">{reviewFeedback}</span> : null}
       </section>
 
       <section className="ik-section">
@@ -110,6 +89,7 @@ function ClaimDetail({ claim, onBack, onReviewed, t }) {
       <section className="ik-section">
         <h3 className="ik-section-title">{t('detail.provenance')}</h3>
         <dl className="ik-kv">
+          <dt>{t('detail.claimId')}</dt><dd><span className="ik-mono">{claim.claimId}</span></dd>
           <dt>{t('detail.release')}</dt><dd><span className="ik-mono">{claim.sinceRelease || '—'}</span></dd>
           <dt>{t('detail.revision')}</dt><dd>{claim.revision ?? '—'}</dd>
           <dt>{t('detail.polarity')}</dt><dd>{claim.polarity || '—'}</dd>
@@ -128,9 +108,20 @@ export function KnowledgeTab({ t, status, releases, reloadToken, onRefreshAll })
   const [onlyAdded, setOnlyAdded] = useState(false)
   const [statusFilter, setStatusFilter] = useState('all')
   const [selectedClaimId, setSelectedClaimId] = useState('')
+  const [reviewFeedback, setReviewFeedback] = useState('')
   const [drill, setDrill] = useState('list')
   const [limit, setLimit] = useState(100)
   const pendingClaimId = usePendingClaim()
+
+  useEffect(() => {
+    setReviewFeedback('')
+  }, [selectedClaimId])
+
+  useEffect(() => {
+    if (!reviewFeedback) return undefined
+    const timer = setTimeout(() => setReviewFeedback(''), 2500)
+    return () => clearTimeout(timer)
+  }, [reviewFeedback])
 
   useEffect(() => {
     if (releaseId || !releases.length) return
@@ -272,7 +263,10 @@ export function KnowledgeTab({ t, status, releases, reloadToken, onRefreshAll })
       ) : claimsState.loading ? (
         <div className="ik-knowledge">
           <div className="ik-list"><Skeleton rows={5} /></div>
-          <div className="ik-detail"><Skeleton rows={4} /></div>
+          <div className="ik-detail">
+            {reviewFeedback ? <span className="ik-review-feedback" role="status">{reviewFeedback}</span> : null}
+            <Skeleton rows={4} />
+          </div>
         </div>
       ) : (
         <div className="ik-knowledge" data-drill={drill}>
@@ -295,9 +289,11 @@ export function KnowledgeTab({ t, status, releases, reloadToken, onRefreshAll })
           </div>
           <ClaimDetail
             claim={selected}
+            reviewFeedback={reviewFeedback}
             t={t}
             onBack={() => setDrill('list')}
-            onReviewed={result => {
+            onReviewed={(result, decision) => {
+              setReviewFeedback(t(decision === 'reject' ? 'review.rejected' : 'review.approved'))
               if (result?.releaseId) setReleaseId(result.releaseId)
               onRefreshAll?.()
               reloadClaims()

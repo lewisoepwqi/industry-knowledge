@@ -16,22 +16,83 @@ export function ClaimTabTitle({ t, useTabInfo }) {
   return <span>{claimId ? `${t('claimTab.title')} · ${shortClaimId(claimId)}` : t('claimTab.title')}</span>
 }
 
-export function ClaimTab({ t, useTabInfo, openPanel }) {
+export function ReviewControls({ t, claim, onDecided }) {
+  const [busy, setBusy] = useState('')
+  const [note, setNote] = useState('')
+  const [reviewError, setReviewError] = useState('')
+  const [feedback, setFeedback] = useState('')
+
+  useEffect(() => {
+    if (!feedback) return undefined
+    const timer = setTimeout(() => setFeedback(''), 2500)
+    return () => clearTimeout(timer)
+  }, [feedback])
+
+  const decide = async decision => {
+    if (!claim || busy) return
+    setBusy(decision)
+    setReviewError('')
+    try {
+      const result = await postJson('/api/ik/reviews/decide', {
+        claimIds: [claim.claimId], decision, reviewer: 'human', note: note.trim(),
+      })
+      setFeedback(t(decision === 'reject' ? 'review.rejected' : 'review.approved'))
+      setNote('')
+      onDecided?.(result, decision)
+    } catch (error) {
+      setReviewError(String(error?.message ?? error))
+    } finally {
+      setBusy('')
+    }
+  }
+
+  return (
+    <div className="ik-review-controls">
+      <input className="ik-input ik-review-note" value={note} maxLength={500}
+        placeholder={t('artifactTab.reviewNote')} aria-label={t('review.note')}
+        onChange={event => setNote(event.target.value)} />
+      <div className="ik-review-actions">
+        <Btn disabled={Boolean(busy)} onClick={() => decide('approve')}>
+          {busy === 'approve' ? t('review.submitting') : t('review.approve')}
+        </Btn>
+        <Btn ghost disabled={Boolean(busy)} onClick={() => decide('reject')}>
+          {busy === 'reject' ? t('review.submitting') : t('review.reject')}
+        </Btn>
+      </div>
+      {feedback ? <span className="ik-review-feedback" role="status">{feedback}</span> : null}
+      {reviewError ? <span className="ik-field-error" role="alert">{reviewError}</span> : null}
+    </div>
+  )
+}
+
+export function ClaimTab({ t, useTabInfo, openPanel, claimId: overrideClaimId, releaseId: overrideReleaseId }) {
   const info = typeof useTabInfo === 'function' ? useTabInfo() : null
   const tab = info?.tab ?? null
   const params = tab?.navigation?.params ?? {}
   const [binding] = useState(() => readBinding(tab?.id))
-  const claimId = params.claimId ?? binding?.claimId ?? null
-  const releaseId = params.releaseId ?? binding?.releaseId ?? null
-  const [overrideReleaseId, setOverrideReleaseId] = useState(null)
+  const claimId = overrideClaimId ?? params.claimId ?? binding?.claimId ?? null
+  const releaseId = overrideReleaseId ?? params.releaseId ?? binding?.releaseId ?? null
+  const [publishedReleaseId, setPublishedReleaseId] = useState(null)
   const [rejectedDone, setRejectedDone] = useState(false)
+  const [reviewFeedback, setReviewFeedback] = useState('')
 
   useEffect(() => {
-    setOverrideReleaseId(null)
+    setPublishedReleaseId(null)
     setRejectedDone(false)
+    setReviewFeedback('')
   }, [claimId])
 
-  const effectiveReleaseId = overrideReleaseId ?? releaseId
+  useEffect(() => {
+    if (!reviewFeedback) return undefined
+    const timer = setTimeout(() => setReviewFeedback(''), 2500)
+    return () => clearTimeout(timer)
+  }, [reviewFeedback])
+
+  const reviewFeedbackView = reviewFeedback
+    ? <span className="ik-review-feedback" role="status">{reviewFeedback}</span>
+    : null
+
+  const effectiveReleaseId = publishedReleaseId ?? releaseId
 
   useEffect(() => {
     if (tab?.id && claimId) writeBinding(tab.id, { claimId, releaseId: effectiveReleaseId })
@@ -39,30 +100,7 @@ export function ClaimTab({ t, useTabInfo, openPanel }) {
 
   const path = claimId ? buildClaimsPath({ releaseId: effectiveReleaseId, claimId }) : ''
   const [state, reload] = useJson(path, { enabled: Boolean(claimId) && !rejectedDone })
-  const [busy, setBusy] = useState('')
-  const [reviewError, setReviewError] = useState('')
   const claim = state.data?.claims?.[0] ?? null
-  const decide = async decision => {
-    if (!claim) return
-    setBusy(decision)
-    setReviewError('')
-    try {
-      const result = await postJson('/api/ik/reviews/decide', { claimIds: [claim.claimId], decision })
-      if (decision === 'reject') {
-        setRejectedDone(true)
-        return
-      }
-      if (result?.releaseId) {
-        setOverrideReleaseId(result.releaseId)
-        if (tab?.id) writeBinding(tab.id, { claimId: claim.claimId, releaseId: result.releaseId })
-      }
-      reload()
-    } catch (error) {
-      setReviewError(String(error?.message ?? error))
-    } finally {
-      setBusy('')
-    }
-  }
 
   if (!claimId) {
     return (
@@ -81,7 +119,7 @@ export function ClaimTab({ t, useTabInfo, openPanel }) {
   }
 
   if (state.loading) {
-    return <section className="ik-claimtab" data-ik="claim-tab"><Skeleton rows={4} /></section>
+    return <section className="ik-claimtab" data-ik="claim-tab">{reviewFeedbackView}<Skeleton rows={4} /></section>
   }
 
   if (state.error) {
@@ -113,7 +151,6 @@ export function ClaimTab({ t, useTabInfo, openPanel }) {
           : <Chip tone="success">{t('status.verified')}</Chip>}
       </div>
       <div className="ik-detail-meta">
-        <span className="ik-mono">{claim.claimId}</span>
         <span className="ik-spacer" />
         <Btn ghost icon="refresh" iconOnly aria-label={t('common.refresh')} title={t('common.refresh')} onClick={reload} />
       </div>
@@ -121,16 +158,20 @@ export function ClaimTab({ t, useTabInfo, openPanel }) {
       <p className="ik-statement">{claim.statement}</p>
 
       {claim.lifecycleStatus === 'pending_review' ? (
-        <div className="ik-review-actions">
-          <Btn disabled={Boolean(busy)} onClick={() => decide('approve')}>
-            {busy === 'approve' ? t('review.submitting') : t('review.approve')}
-          </Btn>
-          <Btn ghost disabled={Boolean(busy)} onClick={() => decide('reject')}>
-            {busy === 'reject' ? t('review.submitting') : t('review.reject')}
-          </Btn>
-          {reviewError ? <span className="ik-field-error" role="alert">{reviewError}</span> : null}
-        </div>
+        <ReviewControls t={t} claim={claim} onDecided={(result, decision) => {
+          setReviewFeedback(t(decision === 'reject' ? 'review.rejected' : 'review.approved'))
+          if (decision === 'reject') {
+            setRejectedDone(true)
+            return
+          }
+          if (result?.releaseId) {
+            setPublishedReleaseId(result.releaseId)
+            if (tab?.id) writeBinding(tab.id, { claimId: claim.claimId, releaseId: result.releaseId })
+          }
+          reload()
+        }} />
       ) : null}
+      {reviewFeedbackView}
 
       {scope.length ? (
         <section className="ik-section">
@@ -156,6 +197,7 @@ export function ClaimTab({ t, useTabInfo, openPanel }) {
       <section className="ik-section">
         <h3 className="ik-section-title">{t('detail.provenance')}</h3>
         <dl className="ik-kv">
+          <dt>{t('detail.claimId')}</dt><dd><span className="ik-mono">{claim.claimId}</span></dd>
           <dt>{t('detail.release')}</dt><dd><span className="ik-mono">{claim.sinceRelease || '—'}</span></dd>
           <dt>{t('detail.revision')}</dt><dd>{claim.revision ?? '—'}</dd>
           <dt>{t('detail.polarity')}</dt><dd>{claim.polarity || '—'}</dd>

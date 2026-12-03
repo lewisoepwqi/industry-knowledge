@@ -19,12 +19,12 @@ function loadClientArtifact() {
   return definition
 }
 
-function fakeRequire(specifier) {
+function fakeRequire(specifier, effects = []) {
   if (specifier === 'react') {
     return {
       createElement: () => null,
       useState: value => [value, () => {}],
-      useEffect: () => {},
+      useEffect: callback => { effects.push(callback); return () => {} },
       useId: () => 'ik-test',
       useMemo: fn => fn(),
       useRef: value => ({ current: value }),
@@ -41,11 +41,14 @@ function fakeRequire(specifier) {
   throw new Error(`unexpected require: ${specifier}`)
 }
 
-function fakeContext({ configForms, remote } = {}) {
-  const record = { registrations: [], injected: [], locales: [], effects: 0, tabTypes: [] }
+function fakeContext({ configForms, remote, sidebarRight } = {}) {
+  const record = { registrations: [], injected: [], locales: [], effects: 0, tabTypes: [], toolInjects: [] }
   const slots = {
     register(options, component) {
       record.registrations.push({ options, component })
+      if (options.name === 'tool.call.toolview' && typeof options.inject === 'function') {
+        record.toolInjects.push({ key: options.key, services: options.inject() })
+      }
       return () => {}
     },
     inject(key, callback) {
@@ -69,7 +72,7 @@ function fakeContext({ configForms, remote } = {}) {
       },
     },
     get(name) {
-      if (name === 'sidebarRight') return { openTab: () => {} }
+      if (name === 'sidebarRight') return sidebarRight === null ? undefined : (sidebarRight ?? { openTab: () => {} })
       if (name === 'layout') return { selectPanel: () => {} }
       return undefined
     },
@@ -137,17 +140,21 @@ test('P1 client registers the sidebar icon and main panel under one id', () => {
   assert.ok(locales.dicts.zh['panel.title'])
   assert.ok(locales.dicts.en['panel.title'])
 
-  // P2：右栏类型 + body/title + 5 个工具卡；P3：设置状态页仍无条件注册。
-  assert.equal(record.tabTypes.length, 1)
-  assert.equal(record.tabTypes[0].id, 'dsh-ik-claim')
-  assert.equal(record.tabTypes[0].kind, 'dsh-ik-claim')
-  assert.equal(record.tabTypes[0].multiple, true)
-  assert.equal(record.tabTypes[0].guide.length, 1)
+  // P2/P3a：原文页签 + 知识产物副驾页签，二者均有正文与标题插槽。
+  assert.equal(record.tabTypes.length, 2)
+  const claimType = record.tabTypes.find(row => row.id === 'dsh-ik-claim')
+  const artifactType = record.tabTypes.find(row => row.id === 'dsh-ik-artifact')
+  assert.equal(claimType.kind, 'dsh-ik-claim')
+  assert.equal(claimType.multiple, true)
+  assert.equal(claimType.guide.length, 1)
+  assert.equal(artifactType.kind, 'dsh-ik-artifact')
+  assert.equal(artifactType.multiple, false)
+  assert.equal(artifactType.guide.length, 1)
 
-  const body = record.registrations.find(row => row.options.name === 'sidebar.right.pane.tab')
-  const title = record.registrations.find(row => row.options.name === 'sidebar.right.pane.tab.title')
-  assert.equal(body.options.key, 'dsh-ik-claim')
-  assert.equal(title.options.key, body.options.key)
+  const bodies = record.registrations.filter(row => row.options.name === 'sidebar.right.pane.tab')
+  const titles = record.registrations.filter(row => row.options.name === 'sidebar.right.pane.tab.title')
+  assert.deepEqual(bodies.map(row => row.options.key).sort(), ['dsh-ik-artifact', 'dsh-ik-claim'])
+  assert.deepEqual(titles.map(row => row.options.key).sort(), ['dsh-ik-artifact', 'dsh-ik-claim'])
 
   const toolKeys = record.registrations
     .filter(row => row.options.name === 'tool.call.toolview')
@@ -314,4 +321,203 @@ test('small formatters stay stable', () => {
   assert.equal(diffLabel('unchanged'), '')
   assert.equal(modalityKey('planned'), 'planned')
   assert.equal(modalityKey(null), 'other')
+})
+
+test('artifact auto-open eligibility covers all five artifact tools, excludes preview/search, and deduplicates replay', () => {
+  const definition = loadClientArtifact()
+  const effects = []
+  const module = definition.factory(specifier => fakeRequire(specifier, effects))
+  const previousLocal = globalThis.localStorage
+  const previousSession = globalThis.sessionStorage
+  const localValues = new Map()
+  const sessionValues = new Map()
+  globalThis.localStorage = { getItem: key => localValues.get(key) ?? null, setItem: (key, value) => localValues.set(key, value) }
+  globalThis.sessionStorage = { getItem: key => sessionValues.get(key) ?? null, setItem: (key, value) => sessionValues.set(key, value) }
+  try {
+    const { ctx, record } = fakeContext()
+    module.apply(ctx)
+    const cases = [
+      ['render_comparison_matrix', {}, 'comparison_matrix'],
+      ['render_deliverable_card', {}, 'deliverable_card'],
+      ['knowledge_research', { mode: 'execute' }, 'research_result'],
+      ['knowledge_research', { mode: 'preview' }, null],
+      ['knowledge_diff', { counts: { total: 1 } }, 'release_diff'],
+      ['knowledge_diff', { counts: { total: 0 } }, null],
+      ['render_judgment_card', {}, 'judgment_card'],
+      ...['knowledge_search', 'industry_knowledge', 'ik_iso_status', 'knowledge_get', 'ik_search'].map(name => [name, {}, null]),
+    ]
+    for (const [index, [name, value, expected]] of cases.entries()) {
+      effects.length = 0
+      const calls = []
+      const card = record.registrations.find(row => row.options.name === 'tool.call.toolview' && row.options.key === name)
+      const element = card.component({
+        toolName: name, phase: 'result', callId: `auto-${index}`,
+        block: { content: [{ type: 'text', text: JSON.stringify(value) }] },
+        openArtifact: artifact => { calls.push(artifact); return { ok: true } }, t: text => text,
+      })
+      element.type(element.props)
+      effects.forEach(effect => effect())
+      assert.equal(calls.length, expected ? 1 : 0, `${name} auto-open eligibility`)
+      if (expected) assert.equal(calls[0].kind, expected)
+    }
+    effects.length = 0
+    const matrix = record.registrations.find(row => row.options.name === 'tool.call.toolview' && row.options.key === 'render_comparison_matrix')
+    let replayOpens = 0
+    const replay = () => {
+      const element = matrix.component({
+        toolName: 'render_comparison_matrix', phase: 'result', callId: 'replayed-call',
+        block: { content: [{ type: 'text', text: '{}' }] },
+        openArtifact: () => {
+          replayOpens += 1
+          if (replayOpens > 1) throw new Error('must not reopen a replayed call')
+          return { ok: true }
+        }, t: text => text,
+      })
+      element.type(element.props)
+    }
+    replay()
+    effects.forEach(effect => effect())
+    replay()
+    effects.forEach(effect => effect())
+    localValues.set('dsh-ik.artifact-auto-follow.v1', 'false')
+    effects.length = 0
+    const judgment = record.registrations.find(row => row.options.name === 'tool.call.toolview' && row.options.key === 'render_judgment_card')
+    let judgmentOpened = false
+    const judgmentElement = judgment.component({
+      toolName: 'render_judgment_card', phase: 'result', callId: 'follow-off',
+      block: { content: [{ type: 'text', text: '{}' }] },
+      openArtifact: () => { judgmentOpened = true; return { ok: true } }, t: text => text,
+    })
+    judgmentElement.type(judgmentElement.props)
+    effects.forEach(effect => effect())
+    assert.equal(judgmentOpened, false)
+  } finally {
+    globalThis.localStorage = previousLocal
+    globalThis.sessionStorage = previousSession
+  }
+})
+
+test('every tool card receives a safe artifact opener and all artifact cards expose manual entry', () => {
+  const calls = []
+  const definition = loadClientArtifact()
+  const module = definition.factory(fakeRequire)
+  const { ctx, record } = fakeContext({ sidebarRight: { openTab: (...args) => calls.push(args) } })
+  module.apply(ctx)
+  const artifactTools = ['render_judgment_card', 'render_comparison_matrix', 'render_deliverable_card', 'knowledge_research', 'knowledge_diff']
+  for (const key of artifactTools) {
+    const injected = record.toolInjects.find(row => row.key === key)
+    assert.equal(typeof injected.services.openArtifact, 'function', `${key} must receive openArtifact`)
+    const result = injected.services.openArtifact({ kind: 'research_result', title: '研究结果', payload: { mode: 'execute' }, callId: key })
+    assert.equal(result.ok, true)
+    assert.equal(calls.at(-1)[0], 'dsh-ik-artifact')
+    assert.equal(calls.at(-1)[1].params.kind, 'research_result')
+  }
+  const { ctx: unavailable, record: unavailableRecord } = fakeContext({ sidebarRight: null })
+  module.apply(unavailable)
+  const opener = unavailableRecord.toolInjects[0].services.openArtifact
+  assert.deepEqual(opener({ kind: 'judgment_card' }), { ok: false })
+  assert.doesNotThrow(() => opener())
+})
+
+test('rendered artifact tool cards retain a visible manual sidebar action', () => {
+  const definition = loadClientArtifact()
+  const module = definition.factory(fakeRequire)
+  const { ctx, record } = fakeContext()
+  module.apply(ctx)
+  const values = {
+    render_judgment_card: { conclusion: '结论', claims: [], gaps: [] },
+    render_comparison_matrix: { dimensions: [], rows: [] },
+    render_deliverable_card: { items: [] },
+    knowledge_research: { mode: 'execute', claims: [] },
+    knowledge_diff: { counts: { total: 1 }, changes: [] },
+  }
+  const collect = node => {
+    if (!node || typeof node !== 'object') return []
+    if (typeof node.type === 'function') return collect(node.type(node.props))
+    const children = Array.isArray(node.props?.children) ? node.props.children : [node.props?.children]
+    return [node, ...children.flatMap(collect)]
+  }
+  for (const [key, value] of Object.entries(values)) {
+    const card = record.registrations.find(row => row.options.name === 'tool.call.toolview' && row.options.key === key)
+    const tree = card.component({
+      toolName: key, phase: 'result', callId: `manual-${key}`,
+      block: { content: [{ type: 'text', text: JSON.stringify(value) }] },
+      openArtifact: () => ({ ok: true }),
+      t: text => text,
+    })
+    const nodes = collect(tree)
+    assert.ok(nodes.some(node => node.type === 'button' && JSON.stringify(node.props.children).includes('tool.openArtifact')), `${key} must render its manual sidebar action`)
+  }
+})
+
+test('artifact comparison source drill accepts string ids and renders a back-to-artifact action', () => {
+  const definition = loadClientArtifact()
+  const states = []
+  let cursor = 0
+  const react = {
+    createElement: () => null,
+    useState: initial => {
+      const index = cursor++
+      if (!(index in states)) states[index] = typeof initial === 'function' ? initial() : initial
+      return [states[index], value => { states[index] = typeof value === 'function' ? value(states[index]) : value }]
+    },
+    useEffect: () => {},
+    useId: () => 'ik-test',
+    useMemo: fn => fn(),
+    useRef: value => ({ current: value }),
+    useCallback: fn => fn,
+  }
+  const module = definition.factory(specifier => specifier === 'react' ? react : fakeRequire(specifier))
+  const { ctx, record } = fakeContext()
+  module.apply(ctx)
+  const body = record.registrations.find(row => row.options.name === 'sidebar.right.pane.tab' && row.options.key === 'dsh-ik-artifact')
+  const tab = {
+    id: 'artifact-test-tab',
+    navigation: { params: {
+      kind: 'comparison_matrix', title: '对比', callId: 'matrix-call',
+      payload: {
+        dimensions: ['规模'], rows: [{ entity: '甲公司', cells: [{ dimension: '规模', status: 'verified', value: '第一', claims: [{ claimId: 'claim:ir.matrix', releaseId: 'release:r2' }] }] }],
+      },
+    } },
+  }
+  const props = { useTabInfo: () => ({ tab }), t: key => key, openPanel: () => {} }
+  const collect = node => {
+    if (!node || typeof node !== 'object') return []
+    if (Array.isArray(node)) return node.flatMap(collect)
+    if (typeof node.type === 'function') {
+      if (node.type.name === 'ClaimTab') return [node]
+      return collect(node.type(node.props))
+    }
+    const children = Array.isArray(node.props?.children) ? node.props.children : [node.props?.children]
+    return [node, ...children.flatMap(collect)]
+  }
+  const render = () => {
+    cursor = 0
+    const element = body.component(props)
+    return collect(element.type(element.props))
+  }
+  const initial = render()
+  const source = initial.find(node => node.type === 'button' && JSON.stringify(node.props.children).includes('judgment.verifySource'))
+  assert.ok(source, 'comparison artifact must render its source action')
+  source.props.onClick()
+  const drilled = render()
+  const claimTab = drilled.find(node => node.type?.name === 'ClaimTab')
+  assert.ok(claimTab, 'source action must drill into ClaimTab')
+  assert.equal(claimTab.props.claimId, 'claim:ir.matrix')
+  assert.equal(claimTab.props.releaseId, 'release:r2')
+  assert.ok(drilled.some(node => node.type === 'button' && JSON.stringify(node.props.children).includes('artifactTab.back')), 'drilled view must render the back-to-artifact action')
+})
+
+test('artifact locale copy is complete for both languages', () => {
+  const definition = loadClientArtifact()
+  const module = definition.factory(fakeRequire)
+  const { ctx, record } = fakeContext()
+  module.apply(ctx)
+  const locale = record.locales.find(row => row.ns === 'dsh-ik')
+  for (const key of ['artifactTab.title', 'artifactTab.autoFollow', 'artifactTab.back', 'artifactTab.reviewNote', 'tool.openArtifact', 'review.approved', 'review.rejected', 'detail.claimId']) {
+    assert.ok(locale.dicts.zh[key], `missing zh artifact copy: ${key}`)
+    assert.ok(locale.dicts.en[key], `missing en artifact copy: ${key}`)
+  }
+  assert.equal(locale.dicts.zh['tool.supported'], '有原文依据（可直接引用）')
+  assert.equal(locale.dicts.en['tool.supported'], 'Verified quote (ready to cite)')
 })

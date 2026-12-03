@@ -154,7 +154,7 @@
 .ik-kv { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px 12px; font-size: 12px; line-height: 18px; }
 .ik-kv dt { color: var(--dsw-alias-label-secondary); }
 .ik-kv dd { margin: 0; overflow-wrap: anywhere; }
-.ik-quote { margin: 0; padding: 2px 0 2px 10px; border-left: 2px solid var(--dsw-alias-border-l2); font-size: 12.5px; line-height: 20px; color: var(--dsw-alias-label-primary); white-space: pre-wrap; overflow-wrap: anywhere; }
+.ik-quote { margin: 0; padding: 2px 0 2px 10px; border-left: 1px solid var(--dsw-alias-border-l2); font-size: 12.5px; line-height: 20px; color: var(--dsw-alias-label-primary); white-space: pre-wrap; overflow-wrap: anywhere; }
 .ik-page { margin: 0; max-height: 220px; overflow: auto; padding: 10px 12px; border: 0.5px solid var(--dsw-alias-border-l1); border-radius: 8px; background: var(--dsw-alias-bg-layer-2); font-size: 12px; line-height: 19px; white-space: pre-wrap; overflow-wrap: anywhere; }
 .ik-page mark { background: color-mix(in srgb, var(--dsw-alias-brand-primary) 20%, transparent); color: inherit; border-radius: 3px; }
 .ik-link { color: var(--dsw-alias-brand-primary); text-decoration: none; font-weight: 500; }
@@ -451,11 +451,47 @@
 }
 
 .ik-tool-stmt {
-  font-size: 12px;
-  line-height: 17px;
-  color: var(--dsw-alias-label-secondary);
+  font-size: 12.5px;
+  line-height: 19px;
+  color: var(--dsw-alias-label-primary);
   overflow-wrap: anywhere;
 }
+.ik-tool-row:hover { background: var(--dsw-alias-bg-base); }
+.ik-btn { transition: background 120ms ease, color 120ms ease; }
+.ik-btn:active:not(:disabled) { transform: translateY(0.5px); }
+.ik-artifact-tab { gap: 12px; padding: 0; }
+.ik-artifact-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 12px;
+  border-bottom: 0.5px solid var(--dsw-alias-border-l1);
+  background: var(--dsw-alias-bg-layer-1);
+}
+.ik-artifact-heading { min-width: 0; font-size: 13px; line-height: 19px; font-weight: 600; overflow-wrap: anywhere; }
+.ik-artifact-body { flex: 1; min-width: 0; padding: 12px; overflow-x: auto; }
+.ik-artifact-body .ik-tool { min-width: 0; }
+.ik-artifact-body .ik-matrix-wrap { max-width: 100%; overscroll-behavior-inline: contain; }
+.ik-artifact-research { display: flex; flex-direction: column; gap: 10px; }
+.ik-artifact-review-row { display: flex; flex-direction: column; gap: 8px; padding: 10px; border-bottom: 0.5px solid var(--dsw-alias-border-l1); }
+.ik-artifact-reviewed { display: flex; flex-direction: column; gap: 4px; padding: 8px 10px; background: var(--dsw-alias-bg-layer-2); border-radius: 8px; }
+.ik-artifact-reviewed .ik-sub { white-space: normal; }
+.ik-review-controls { display: flex; flex-direction: column; gap: 7px; width: 100%; }
+.ik-review-note { width: 100%; max-width: none; box-sizing: border-box; }
+.ik-review-feedback { color: var(--dsw-alias-state-success-primary); font-size: 12px; line-height: 18px; animation: ik-feedback-in 160ms ease-out; }
+.ik-research-steps { display: flex; gap: 0; margin: 4px 0; padding: 0; list-style: none; }
+.ik-research-steps li { position: relative; flex: 1; display: flex; flex-direction: column; align-items: center; gap: 5px; color: var(--dsw-alias-label-secondary); font-size: 11.5px; line-height: 16px; text-align: center; }
+.ik-research-steps li:not(:last-child)::after { content: ''; position: absolute; top: 4px; left: calc(50% + 6px); width: calc(100% - 12px); height: 1px; background: var(--dsw-alias-border-l2); }
+.ik-research-dot { position: relative; z-index: 1; width: 9px; height: 9px; border: 1px solid var(--dsw-alias-border-l2); border-radius: 50%; background: var(--dsw-alias-bg-layer-2); }
+.ik-research-steps li[data-state='done'] .ik-research-dot { border-color: var(--dsw-alias-state-success-primary); background: var(--dsw-alias-state-success-primary); }
+.ik-research-steps li[data-state='current'] { color: var(--dsw-alias-label-primary); font-weight: 600; }
+.ik-research-steps li[data-state='current'] .ik-research-dot { border-color: var(--dsw-alias-brand-primary); background: var(--dsw-alias-brand-primary); box-shadow: 0 0 0 3px color-mix(in srgb, var(--dsw-alias-brand-primary) 18%, transparent); }
+@keyframes ik-feedback-in { from { opacity: 0; transform: translateY(2px); } to { opacity: 1; transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) { .ik-btn, .ik-review-feedback { transition: none; animation: none; } }
 .ik-judgment-list {
   margin: 0;
   padding-left: 16px;
