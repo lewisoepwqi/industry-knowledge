@@ -1,12 +1,11 @@
 import { existsSync } from 'node:fs'
-import { openQueryStore, openReadyStore } from '../core/store.mjs'
+import { openQueryStore } from '../core/store.mjs'
 import { assertNoMaintenanceError } from './workspace-init.mjs'
 import { createReleaseView } from '../core/release-view.mjs'
 import { claimEvidence } from '../core/evidence-access.mjs'
 import { computeFourCoverages } from '../core/coverage-v3.mjs'
 import { createArtifactStore } from '../core/artifact-store.mjs'
 import { findFactorySnapshot } from '../core/factory-snapshot.mjs'
-import { decideHumanReview } from '../core/human-review.mjs'
 import { computeReleaseDiff } from '../core/release-diff.mjs'
 import { verifyQuote } from '../providers/parser.mjs'
 
@@ -683,41 +682,14 @@ export function createKnowledgeApiHandler({
     res.end(snap.raw)
   }
 
-  async function readJsonBody(req) {
-    const chunks = []
-    for await (const chunk of req) chunks.push(typeof chunk === 'string' ? Buffer.from(chunk) : chunk)
-    const text = Buffer.concat(chunks).toString('utf8').trim()
-    if (!text) return {}
-    try {
-      return JSON.parse(text)
-    } catch {
-      throw Object.assign(new Error('请求体必须为合法 JSON'), { code: 'INVALID_ARGUMENT', status: 400 })
-    }
-  }
-
-  async function handleReviewDecide(req, res) {
-    getDb()
-    const body = await readJsonBody(req)
-    const workspaceId = getWorkspaceId?.() ?? 'workspace:default'
-    let store = null
-    try {
-      store = openReadyStore(getDbPath())
-      const result = decideHumanReview({
-        db: store.db,
-        workspaceId,
-        claimIds: body.claimIds,
-        decision: body.decision,
-        reviewer: body.reviewer || 'human',
-        note: body.note || '',
-      })
-      return sendJson(res, 200, result)
-    } catch (error) {
-      const status = error.status ?? (['INVALID_ARGUMENT', 'INVALID_REVIEW_TARGET', 'MISSING_EVIDENCE_FOR_STATUS'].includes(error.code) ? 400 : 500)
-      return sendJson(res, status, { error: error.code ?? 'INTERNAL_ERROR', message: error.message })
-    } finally {
-      try { store?.close() } catch { /* ignore */ }
-      dispose()
-    }
+  async function handleReviewDecide(_req, res) {
+    // HTTP review writes are disabled by default: a local HTTP request cannot
+    // prove that the decision came from a human owner rather than an agent.
+    // Use the interactive local operator command documented in docs/INSTALL.md.
+    return sendJson(res, 403, {
+      error: 'HUMAN_CHANNEL_REQUIRED',
+      message: '审核写入已关闭：请使用本地交互式审核命令（node tools/ik-review.mjs）完成人工签字',
+    })
   }
 
   async function handler(req, res) {

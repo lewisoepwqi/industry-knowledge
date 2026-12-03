@@ -30,6 +30,7 @@
     "cordis.registry.patch.yml",
     "locale/*.json",
     "docs/INSTALL.md",
+    "tools/ik-review.mjs",
     "icon.svg",
     "README.md"
   ],

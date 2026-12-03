@@ -145,9 +145,9 @@ export function gateAll(gates, patch, claims, { verdictsByOp = {} } = {}) {
 export function addReview(db, {
   workspaceId = WS, reviewId = 'review:1', patchId, patchHash: ph, baseReleaseId = 'release:genesis',
   decision = 'approve', opIds = [], policyHash = sha('policy'), dependencyHash = null,
-  channel = 'cli_command', reviewedAt = T0, expiresAt = null,
+  channel = 'cli_command', identityAssurance = 'verified_human', reviewedAt = T0, expiresAt = null,
 } = {}) {
-  db.prepare(`INSERT INTO human_reviews(review_id,workspace_id,patch_id,patch_hash,base_release_id,decision,reviewer_id,channel,policy_hash,policy_version,dependency_hash,approved_op_ids_json,reviewed_at,expires_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)`)
-    .run(reviewId, workspaceId, patchId, ph, baseReleaseId, decision, 'human:1', channel, policyHash, 'p1', dependencyHash, JSON.stringify(opIds), reviewedAt, expiresAt)
+  db.prepare(`INSERT INTO human_reviews(review_id,workspace_id,patch_id,patch_hash,base_release_id,decision,reviewer_id,channel,identity_assurance,policy_hash,policy_version,dependency_hash,approved_op_ids_json,reviewed_at,expires_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`)
+    .run(reviewId, workspaceId, patchId, ph, baseReleaseId, decision, 'human:1', channel, identityAssurance, policyHash, 'p1', dependencyHash, JSON.stringify(opIds), reviewedAt, expiresAt)
   return reviewId
 }

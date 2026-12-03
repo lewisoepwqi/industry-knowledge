@@ -51,11 +51,11 @@ export function ReviewControls({ t, claim, onDecided }) {
   return (
     <div className="ik-review-controls">
       <div className="ik-review-actions">
-        <Btn disabled={Boolean(busy)} onClick={() => decide('approve')}>
-          {busy === 'approve' ? t('review.submitting') : t('review.approve')}
+        <Btn disabled title={t('review.localOnly')}>
+          {t('review.approve')}
         </Btn>
-        <Btn ghost disabled={Boolean(busy)} onClick={() => decide('reject')}>
-          {busy === 'reject' ? t('review.submitting') : t('review.reject')}
+        <Btn ghost disabled title={t('review.localOnly')}>
+          {t('review.reject')}
         </Btn>
         <Btn ghost onClick={() => setShowNote(v => !v)} aria-expanded={showNote}>
           {t('review.addNote')}
@@ -66,6 +66,7 @@ export function ReviewControls({ t, claim, onDecided }) {
           placeholder={t('artifactTab.reviewNote')} aria-label={t('review.note')}
           onChange={event => setNote(event.target.value)} autoFocus />
       ) : null}
+      <span className="ik-field-hint">{t('review.localOnly')}</span>
       {feedback ? <span className="ik-review-feedback" role="status">{feedback}</span> : null}
       {reviewError ? <span className="ik-field-error" role="alert">{reviewError}</span> : null}
     </div>

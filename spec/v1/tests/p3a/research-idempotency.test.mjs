@@ -140,6 +140,7 @@ test('交互研究创建实体，人工批准时随主张一起发布', () => {
           quote: '有限责任公司（港澳台法人独资）',
           sourceUrl: 'https://example.com/songhe',
           entityName: '松鹤免疫生物医疗（深圳）有限公司',
+          claimType: 'prescriptive',
         }],
       },
       request: { sessionId: 's1', requestKey: 'req:entity', attempt: acquired.attempt, runId: acquired.runId, baseReleaseId: acquired.baseReleaseId },
@@ -152,12 +153,30 @@ test('交互研究创建实体，人工批准时随主张一起发布', () => {
     const scope = store.db.prepare('SELECT dimensions_json FROM scopes').get()
     assert.match(scope.dimensions_json, /ent:ir\./)
 
-    const approved = decideHumanReview({ db: store.db, workspaceId: WS, claimIds: [claimId], decision: 'approve', reviewer: 'test' })
+    assert.throws(
+      () => decideHumanReview({ db: store.db, workspaceId: WS, claimIds: [claimId], decision: 'approve', reviewer: 'test' }),
+      err => ['PUBLISHABLE_REQUIRED', 'HUMAN_REVIEW_REQUIRED'].includes(err.code),
+    )
+    assert.throws(
+      () => decideHumanReview({
+        db: store.db, workspaceId: WS, claimIds: [claimId], decision: 'approve', reviewer: 'test',
+        channel: 'host_approval', authMethod: 'session_principal', identityAssurance: 'verified_human',
+      }),
+      err => err.code === 'HUMAN_CHANNEL_REQUIRED',
+    )
+    const approved = decideHumanReview({
+      db: store.db, workspaceId: WS, claimIds: [claimId], decision: 'approve', reviewer: 'test',
+      channel: 'cli_command', authMethod: 'local_operator', identityAssurance: 'verified_human',
+    })
     assert.ok(approved.releaseId)
     assert.equal(store.db.prepare('SELECT status FROM entities WHERE entity_id=?').get(entity.entity_id).status, 'published')
     const view = createReleaseView({ db: store.db, workspaceId: WS }).stateAt(approved.releaseId)
     assert.ok(view.entities.some(row => row.id === entity.entity_id && row.state === 'published'))
     assert.ok(view.claims[claimId])
+    const review = store.db.prepare('SELECT identity_assurance, auth_method, channel FROM human_reviews ORDER BY rowid DESC LIMIT 1').get()
+    assert.equal(review.identity_assurance, 'verified_human')
+    assert.equal(review.auth_method, 'local_operator')
+    assert.equal(review.channel, 'cli_command')
   } finally {
     store.close()
     rmSync(dir, { recursive: true, force: true })

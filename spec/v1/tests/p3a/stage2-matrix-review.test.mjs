@@ -134,17 +134,38 @@ test('decideHumanReview approve promotes pending_review -> published release and
     getWorkspaceId: () => WS,
   })
   try {
-    // 1. Approve first claim via HTTP POST /api/ik/reviews/decide
-    const approveRes = await callApi(handler, 'POST', '/api/ik/reviews/decide', {
+    // 1. HTTP review writes are disabled: they cannot prove a human decision.
+    const httpRes = await callApi(handler, 'POST', '/api/ik/reviews/decide', {
       claimIds: [claimIds[0]],
       decision: 'approve',
       reviewer: 'consultant-1',
       note: '原文核对无误',
     })
-    assert.equal(approveRes.statusCode, 200)
-    assert.equal(approveRes.body.decision, 'approve')
-    assert.ok(approveRes.body.releaseId)
-    assert.deepEqual(approveRes.body.publishedClaimIds, [claimIds[0]])
+    assert.equal(httpRes.statusCode, 403)
+    assert.equal(httpRes.body.error, 'HUMAN_CHANNEL_REQUIRED')
+
+    // 1b. Approve through the trusted local operator core path.
+    const wStore = openStore(dbPath)
+    let approveRes
+    try {
+      approveRes = decideHumanReview({
+        db: wStore.db,
+        workspaceId: WS,
+        claimIds: [claimIds[0]],
+        decision: 'approve',
+        reviewer: 'local-operator',
+        reviewerRole: 'owner',
+        channel: 'cli_command',
+        authMethod: 'local_operator',
+        identityAssurance: 'verified_human',
+        note: '原文核对无误',
+      })
+    } finally {
+      wStore.close()
+    }
+    assert.equal(approveRes.decision, 'approve')
+    assert.ok(approveRes.releaseId)
+    assert.deepEqual(approveRes.publishedClaimIds, [claimIds[0]])
 
     // Regression: single claimId lookup with stale older releaseId still resolves the newly published claim
     const staleLookup = await callApi(handler, 'GET', `/api/ik/claims?releaseId=release%3Agenesis&claimId=${encodeURIComponent(claimIds[0])}`)
@@ -166,10 +187,10 @@ test('decideHumanReview approve promotes pending_review -> published release and
     }
 
     // 2. Reject second claim via core helper
-    const wStore = openStore(dbPath)
+    const wStore2 = openStore(dbPath)
     try {
       const rejRes = decideHumanReview({
-        db: wStore.db,
+        db: wStore2.db,
         workspaceId: WS,
         claimIds: [claimIds[1]],
         decision: 'reject',
@@ -180,7 +201,7 @@ test('decideHumanReview approve promotes pending_review -> published release and
 
       // 3. Verify strict retrieval (includePending: false) now returns the published claim,
       //    and includePending: true does NOT return the rejected claim
-      const retrieval = createRetrieval({ db: wStore.db, workspaceId: WS })
+      const retrieval = createRetrieval({ db: wStore2.db, workspaceId: WS })
       const strict = retrieval.search({ query: '气派科技 计划部' })
       assert.deepEqual(strict.items.map(i => i.claimId), [claimIds[0]])
       assert.equal(strict.items[0].lifecycleStatus, 'published')
@@ -189,7 +210,7 @@ test('decideHumanReview approve promotes pending_review -> published release and
       const allVisible = retrieval.search({ query: '通富微电 生产管理部', includePending: true })
       assert.equal(allVisible.items.some(i => i.claimId === claimIds[1]), false)
     } finally {
-      wStore.close()
+      wStore2.close()
     }
   } finally {
     handler.dispose()

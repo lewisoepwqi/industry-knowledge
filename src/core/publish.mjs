@@ -208,6 +208,7 @@ export function createPublisher({
                               WHERE workspace_id=? AND patch_id=? AND patch_hash=? AND base_release_id=?
                                 AND decision IN ('approve','approve_with_conditions')
                                 AND policy_hash=? AND dependency_hash=?
+                                AND identity_assurance='verified_human'
                                 AND reviewed_at<=? AND (expires_at IS NULL OR expires_at>?)
                               ORDER BY reviewed_at DESC, rowid DESC`).all(
       workspaceId, patch.patch_id, patch.content_hash, patch.base_release_id,

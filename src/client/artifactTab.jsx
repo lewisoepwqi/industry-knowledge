@@ -183,8 +183,8 @@ function ReviewDesk({ t, value, onOpenClaim, openPanel }) {
           <div className="ik-bar"><div className="ik-bar-fill" style={{ width: `${progress.total ? (progress.done / progress.total) * 100 : 0}%` }} /></div>
         </div>
         {ready.length > 0 && !checking ? (
-          <Btn disabled={batchBusy} onClick={batchApprove}>
-            {batchBusy ? t('review.submitting') : t('review.batchApprove', { count: planBatchApprove(ready, decisions).length })}
+          <Btn disabled title={t('review.localOnly')}>
+            {t('review.batchApprove', { count: planBatchApprove(ready, decisions).length })}
           </Btn>
         ) : null}
         {checking ? <span className="ik-sub">{t('review.checkingEvidence')}</span> : null}

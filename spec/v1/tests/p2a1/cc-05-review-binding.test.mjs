@@ -50,6 +50,17 @@ test('CC-05c 受信 channel + 五元组绑定 → 发布并写入 review_refs', 
   close()
 })
 
+test('CC-05e verified_human 之外的审核 → 不生效', () => {
+  const { db, close, p, publisher } = ctx()
+  addReview(db, {
+    reviewId: 'review:unverified', patchId: 'patch:p1', patchHash: p.patchHash, opIds: ['op:1'],
+    policyHash: p.policyHash, dependencyHash: sha('dep:claim:c1:1'), identityAssurance: 'agent_capable_channel',
+  })
+  assert.throws(() => publisher({ trustedReviewChannels: ['cli_command'] }).commit({ patchId: 'patch:p1', approvedOpIds: ['op:1'] }),
+    (e) => e.code === 'PUBLISHABLE_REQUIRED')
+  close()
+})
+
 test('CC-05d 审核属于别的 patch / 已过期 → 不生效', () => {
   {
     const { db, close, p, publisher } = ctx()

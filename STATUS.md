@@ -16,7 +16,8 @@
 - **真实宿主冒烟通过**：隔离 profile `ik-smoke-20261203` 零点击建库、六个 API 200、`/ik` 404、重启后库哈希不变；证据见 `experiments/ui-probe/evidence/ik-smoke-20261203.md`。浏览器点击与真实旧库升级未覆盖。
 - **首轮真实业务闭环完成**：主题「松鹤免疫及可比 CAR-T 企业的流程体系与组织治理」；2 次研究、14 条待审 → 人工批准 9 条发布为 `release:workspacedefault.r2`、驳回 2 条、保留待审 3 条；正式库切到 profile 默认路径，3080 已重启使用新库。简报：`docs/deliverables/2026-12-03-songhe-process-governance-formal.md`（本地，不入库）。已知缺口：交互研究未生成 entity 记录，面板实体数为 0。
 - **D0 实体归一完成**：交互研究创建 provisional 实体与 revision；人工批准时实体与主张同 patch 发布；旧库回填 4 个实体并发布 `release:workspacedefault.r3`；`/api/ik/claims` 支持按实体名回退解析。验证：380/380 测试、110/110 spec。
-- **下一步**：决定 W1b 与 W3a。
+- **W3a 完成**：HTTP 审核写入关闭（403）；新增本地 TTY 审核命令 `tools/ik-review.mjs`，只有它能写入 `verified_human`；publisher 只接受 `verified_human` 审核；页面签字按钮禁用并提示本地命令。验证：381/381 测试、110/110 spec、打包 135 文件。
+- **下一步**：3 条待审可在终端审核；2 条驳回需换原始文件补证；W1b 仍可选。
 
 ---
 

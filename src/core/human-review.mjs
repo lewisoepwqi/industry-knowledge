@@ -19,12 +19,21 @@ export function decideHumanReview({
   claimIds,
   decision,
   reviewer = 'human',
+  reviewerRole = 'consultant',
   note = '',
   channel = 'host_approval',
+  authMethod = 'session_principal',
+  identityAssurance = 'unverified',
   clock = () => new Date().toISOString(),
 }) {
   if (!['approve', 'reject'].includes(decision)) {
     throw err('INVALID_ARGUMENT', `decision 必须为 approve 或 reject，收到 ${decision}`)
+  }
+  if (!['unverified', 'verified_human', 'agent_capable_channel'].includes(identityAssurance)) {
+    throw err('INVALID_ARGUMENT', `未知的 identityAssurance: ${identityAssurance}`)
+  }
+  if (identityAssurance === 'verified_human' && authMethod !== 'local_operator') {
+    throw err('HUMAN_CHANNEL_REQUIRED', 'verified_human 只能由本地交互式操作员通道产生；Agent 可调用的会话或 Remote 不能自证真人')
   }
   if (!Array.isArray(claimIds) || claimIds.length === 0) {
     throw err('INVALID_ARGUMENT', 'claimIds 不能为空')
@@ -63,7 +72,7 @@ export function decideHumanReview({
         eventType: 'human_review_rejected',
         actor: reviewer,
         actorType: 'human',
-        payload: { claimIds: uniqueIds, channel, note },
+        payload: { claimIds: uniqueIds, channel, authMethod, identityAssurance, note },
         now,
       })
       db.exec('COMMIT')
@@ -189,8 +198,8 @@ export function decideHumanReview({
 
   const gates = createGateRunner({ db, workspaceId, clock: () => now })
   const reviewStmt = db.prepare(`INSERT INTO human_reviews
-    (review_id, workspace_id, patch_id, patch_hash, base_release_id, decision, conditions_json, reviewer_id, reviewer_role, channel, auth_method, policy_hash, policy_version, dependency_hash, approved_op_ids_json, rationale, reviewed_at)
-    VALUES (?, ?, ?, ?, ?, 'approve', '[]', ?, 'consultant', ?, 'session_principal', ?, ?, ?, ?, ?, ?)`)
+    (review_id, workspace_id, patch_id, patch_hash, base_release_id, decision, conditions_json, reviewer_id, reviewer_role, channel, auth_method, identity_assurance, policy_hash, policy_version, dependency_hash, approved_op_ids_json, rationale, reviewed_at)
+    VALUES (?, ?, ?, ?, ?, 'approve', '[]', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
 
   for (const o of claimOps) {
     for (const gateId of ['G0', 'G1', 'G2', 'G3', 'G4']) {
@@ -212,8 +221,8 @@ export function decideHumanReview({
     }
     reviewStmt.run(
       `rev:${uid()}`, workspaceId, patchId, pHash, baseReleaseId,
-      reviewer, channel, policyHash, policyVersion, o.dependencyHash,
-      JSON.stringify([o.opId]), note || 'Approved via UI panel', now,
+      reviewer, reviewerRole, channel, authMethod, identityAssurance, policyHash, policyVersion, o.dependencyHash,
+      JSON.stringify([o.opId]), note || 'Approved via human review channel', now,
     )
   }
 

@@ -56,7 +56,22 @@ npm run pack:release
 
 `mode` 是部署策略，在页面中只读。研究授权、来源白名单、视觉模型和工厂管线均属于高级配置；保存前会检查活动 Run。没有配置研究授权时，只读检索即可使用，不应为了试用而填写无关的研究参数。
 
-## 5. 验证与卸载
+## 5. 人工审核（本地终端）
+
+浏览器内不再提供签字按钮：HTTP 请求无法证明操作者是人而不是 Agent。审核必须在运行 DSH 的主机终端执行：
+
+```bash
+# 查看待审主张
+node <repo>/tools/ik-review.mjs --db <knowledge.sqlite> --workspace workspace:default --list
+
+# 批准 / 驳回（必须交互式终端，输入随机确认码）
+node <repo>/tools/ik-review.mjs --db <knowledge.sqlite> --workspace workspace:default \
+  --decision approve --claims claim:ir.xxx,claim:ir.yyy --note "原文核对无误"
+```
+
+只有该通道会写入 `identity_assurance='verified_human'` 并允许发布；非 TTY、管道、Agent 调用会被拒绝。Owner Remote 与 HTTP 通道最多记录 `agent_capable_channel`，不能单独发布。
+
+## 6. 验证与卸载
 
 - 在 **Settings → Industry knowledge** 查看数据源状态与五类计数。
 - 在对话中调用 `knowledge_search`，或打开 **行业知识** 侧栏面板。
