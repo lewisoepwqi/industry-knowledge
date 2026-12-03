@@ -32,6 +32,28 @@ export async function api(path, signal) {
   return body
 }
 
+export async function postJson(path, payload) {
+  let response
+  try {
+    response = await fetch(path, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', accept: 'application/json' },
+      body: JSON.stringify(payload),
+    })
+  } catch (error) {
+    throw new ApiError(String(error?.message ?? error), { code: 'NETWORK' })
+  }
+  let body = null
+  try { body = await response.json() } catch { body = null }
+  if (!response.ok) {
+    throw new ApiError(body?.message ?? body?.error ?? `HTTP ${response.status}`, {
+      code: body?.error ?? `HTTP_${response.status}`,
+      status: response.status,
+    })
+  }
+  return body
+}
+
 /**
  * 读一个只读端点。path 变化即重新请求；`token` 变化用于手动刷新。
  * 组件卸载或 path 变化时中止旧请求，避免旧响应覆盖新状态。

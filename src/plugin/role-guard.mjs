@@ -13,7 +13,7 @@ export const ALLOWED_BY_MODE = Object.freeze({
   verifier: Object.freeze(['ik_read_asset', 'ik_iso_status', 'ik_iso_attempt']),
   compiler: Object.freeze(['ik_write_asset', 'ik_iso_status', 'ik_iso_attempt']),
   researcher: Object.freeze(['ik_search', 'ik_fetch', 'ik_iso_status']),
-  consulting: Object.freeze(['knowledge_search', 'knowledge_get', 'knowledge_coverage', 'knowledge_reuse', 'research_request_create', 'render_judgment_card', 'ik_iso_status']),
+  consulting: Object.freeze(['knowledge_search', 'knowledge_get', 'knowledge_coverage', 'knowledge_reuse', 'research_request_create', 'render_judgment_card', 'render_comparison_matrix', 'ik_iso_status']),
 })
 
 export function createRoleGuard({ mode, allowed = ALLOWED_BY_MODE[mode] ?? [], onDenied } = {}) {

@@ -335,6 +335,82 @@ function ResearchResultBody({ t, value, openClaim, openPanel }) {
   )
 }
 
+function ComparisonMatrixBody({ t, value, openClaim, openPanel }) {
+  const [copiedMd, setCopiedMd] = useState(false)
+  const dimensions = Array.isArray(value?.dimensions) ? value.dimensions : []
+  const rows = Array.isArray(value?.rows) ? value.rows : []
+  const copyMarkdown = () => {
+    if (!value?.markdown || typeof navigator === 'undefined' || !navigator.clipboard?.writeText) return
+    void navigator.clipboard.writeText(value.markdown)
+    setCopiedMd(true)
+    setTimeout(() => setCopiedMd(false), 1800)
+  }
+  return (
+    <ResultFrame
+      t={t}
+      title={(
+        <>
+          <span>{value?.title || t('matrix.title')}</span>
+          <Chip>{t('matrix.rows', { count: rows.length })}</Chip>
+        </>
+      )}
+      actions={(
+        <>
+          {value?.markdown ? (
+            <Btn ghost onClick={copyMarkdown}>
+              {copiedMd ? t('evidence.copied') : t('matrix.copyMarkdown')}
+            </Btn>
+          ) : null}
+          <PanelButton t={t} openPanel={openPanel} />
+        </>
+      )}
+    >
+      {value?.summary ? <p className="ik-sub">{value.summary}</p> : null}
+      <div className="ik-matrix-wrap">
+        <table className="ik-matrix">
+          <thead>
+            <tr>
+              <th>{t('matrix.entityCol')}</th>
+              {dimensions.map(dim => <th key={dim}>{dim}</th>)}
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map(row => {
+              const byDim = new Map((row.cells ?? []).map(c => [c.dimension, c]))
+              return (
+                <tr key={row.entity}>
+                  <td className="ik-matrix-entity">{row.entity}</td>
+                  {dimensions.map(dim => {
+                    const cell = byDim.get(dim)
+                    if (!cell) return <td key={dim}>—</td>
+                    return (
+                      <td key={dim}>
+                        <div className="ik-matrix-cell">
+                          <Chip tone={STATUS_TONE[cell.status] ?? 'warn'}>{t(`status.${cell.status}`)}</Chip>
+                          <span>{cell.value}</span>
+                          {Array.isArray(cell.claims) && cell.claims.length > 0 ? (
+                            <span className="ik-matrix-refs">
+                              {cell.claims.map(c => (
+                                <Btn key={c.claimId} ghost onClick={() => openClaim(c.claimId, c.releaseId)} title={c.claimId}>
+                                  {t('judgment.verifySource')}
+                                </Btn>
+                              ))}
+                            </span>
+                          ) : null}
+                        </div>
+                      </td>
+                    )
+                  })}
+                </tr>
+              )
+            })}
+          </tbody>
+        </table>
+      </div>
+    </ResultFrame>
+  )
+}
+
 export function ToolView({ t, openClaim, openPanel, ...props }) {
   const phase = props.phase ?? 'unknown'
   const block = props.block ?? {}
@@ -362,6 +438,9 @@ export function ToolView({ t, openClaim, openPanel, ...props }) {
 
   if (name === 'render_judgment_card') {
     return <JudgmentCardBody t={t} value={value} openClaim={openClaim} openPanel={openPanel} inputActions={props.inputActions} />
+  }
+  if (name === 'render_comparison_matrix') {
+    return <ComparisonMatrixBody t={t} value={value} openClaim={openClaim} openPanel={openPanel} />
   }
   if (name === 'knowledge_research') {
     if (value?.mode === 'preview') return <ResearchPreviewBody t={t} value={value} inputActions={props.inputActions} />

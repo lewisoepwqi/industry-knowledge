@@ -24,6 +24,7 @@ import { createModelBudget } from '../providers/model-budget.mjs'
 import { createAgentExecutor } from '../providers/agent-executor.mjs'
 import { createRetrieval } from '../core/retrieval.mjs'
 import { buildJudgmentCard, JUDGMENT_CARD_INPUT_SCHEMA } from '../core/judgment-card.mjs'
+import { buildComparisonMatrix, COMPARISON_MATRIX_INPUT_SCHEMA } from '../core/comparison-matrix.mjs'
 import {
   executeInteractiveResearch,
   KNOWLEDGE_RESEARCH_INPUT_SCHEMA,
@@ -49,7 +50,7 @@ const FALLBACK_CANDIDATES = [
   ...DANGEROUS_TOOLS,
   'read', 'read_image', 'glob', 'grep',
   'ik_read_asset', 'ik_write_asset', 'ik_iso_status', 'ik_search', 'ik_fetch',
-  'knowledge_search', 'knowledge_get', 'knowledge_coverage', 'knowledge_reuse', 'research_request_create', 'render_judgment_card', 'knowledge_research',
+  'knowledge_search', 'knowledge_get', 'knowledge_coverage', 'knowledge_reuse', 'research_request_create', 'render_judgment_card', 'render_comparison_matrix', 'knowledge_research',
 ]
 
 export function apply(ctx, rawConfig = {}) {
@@ -250,6 +251,32 @@ export function apply(ctx, rawConfig = {}) {
     },
   }))
 
+  const registerRenderComparisonMatrix = (lockedRelease) => registerDisposer(ctx.tools.register({
+    name: 'render_comparison_matrix',
+    description: 'Validate cited claims across multiple entities/dimensions and render a grounded Comparison Matrix table.',
+    parameters: COMPARISON_MATRIX_INPUT_SCHEMA,
+    output: {
+      schema: {
+        type: 'object',
+        required: ['matrixVersion', 'title', 'dimensions', 'rows', 'markdown'],
+        properties: {
+          matrixVersion: { type: 'string' },
+          title: { type: 'string' },
+          summary: { type: 'string' },
+          dimensions: { type: 'array' },
+          rows: { type: 'array' },
+          markdown: { type: 'string' },
+        },
+      },
+      render: (_a, v) => [{ type: 'text', text: JSON.stringify(v) }],
+    },
+    async execute(args) {
+      const db = getDb()
+      const releaseId = lockedRelease ? resolveActiveReleaseId(db) : (config.releaseId.get() || null)
+      return buildComparisonMatrix({ db, workspaceId, releaseId, input: args })
+    },
+  }))
+
   const registerIndustryKnowledge = () => registerDisposer(ctx.tools.register({
     name: 'industry_knowledge',
     description: 'Search published industry knowledge, trace a claim, inspect gaps, import an approved source, plan and discover evidence for a factory run, or execute an approved research draft.',
@@ -350,8 +377,8 @@ export function apply(ctx, rawConfig = {}) {
       const db = getDb()
       const agent = createConsultingAgent({ db, workspaceId, releaseId: resolveActiveReleaseId(db) })
       switch (args.action) {
-        case 'search': return agent.knowledge_search({ query: args.query, limit: config.search.defaultLimit.get() })
-        case 'trace': return agent.knowledge_get({ claimId: args.claimId })
+        case 'search': return agent.knowledge_search({ query: args.query, limit: config.search.defaultLimit.get(), includePending: true })
+        case 'trace': return agent.knowledge_get({ claimId: args.claimId, includePending: true })
         case 'gaps':
           if (!args.spec || (!Array.isArray(args.spec.questions) && !Array.isArray(args.spec.slots))) {
             throw err('INVALID_ARGUMENT', 'gaps 需要包含 questions 或 slots 的 spec')
@@ -444,6 +471,7 @@ export function apply(ctx, rawConfig = {}) {
     registerIsoStatus()
     registerKnowledgeSearch(false)
     registerRenderJudgmentCard(false)
+    registerRenderComparisonMatrix(false)
     registerKnowledgeResearch()
     registerIndustryKnowledge()
 
@@ -531,6 +559,7 @@ export function apply(ctx, rawConfig = {}) {
   if (mode === 'consulting') {
     registerKnowledgeSearch(true)
     registerRenderJudgmentCard(true)
+    registerRenderComparisonMatrix(true)
 
     registerDisposer(ctx.tools.register({
       name: 'knowledge_get',

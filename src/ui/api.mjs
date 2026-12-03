@@ -1,10 +1,11 @@
 import { existsSync } from 'node:fs'
-import { openQueryStore } from '../core/store.mjs'
+import { openQueryStore, openStore } from '../core/store.mjs'
 import { createReleaseView } from '../core/release-view.mjs'
 import { claimEvidence } from '../core/evidence-access.mjs'
 import { computeFourCoverages } from '../core/coverage-v3.mjs'
 import { createArtifactStore } from '../core/artifact-store.mjs'
 import { findFactorySnapshot } from '../core/factory-snapshot.mjs'
+import { decideHumanReview } from '../core/human-review.mjs'
 import { verifyQuote } from '../providers/parser.mjs'
 
 function sendJson(res, status, data) {
@@ -221,16 +222,16 @@ export function createKnowledgeApiHandler({
 
     if (includePending || (filterClaimId && !Object.hasOwn(state.claims, filterClaimId))) {
       const pendingRows = filterClaimId
-        ? db.prepare(`SELECT claim_id, revision, lifecycle_status FROM claims WHERE workspace_id=? AND claim_id=? AND lifecycle_status='pending_review'`).all(workspaceId, filterClaimId)
-        : db.prepare(`SELECT claim_id, revision, lifecycle_status FROM claims WHERE workspace_id=? AND lifecycle_status='pending_review' ORDER BY claim_id`).all(workspaceId)
+        ? db.prepare(`SELECT claim_id, revision, lifecycle_status, published_in_release_id FROM claims WHERE workspace_id=? AND claim_id=? AND lifecycle_status IN ('pending_review','published')`).all(workspaceId, filterClaimId)
+        : db.prepare(`SELECT claim_id, revision, lifecycle_status, published_in_release_id FROM claims WHERE workspace_id=? AND lifecycle_status='pending_review' ORDER BY claim_id`).all(workspaceId)
       for (const row of pendingRows) {
         if (Object.hasOwn(state.claims, row.claim_id)) continue
         entries.push({
           claimId: row.claim_id,
           revision: row.revision,
-          sinceRelease: null,
+          sinceRelease: row.published_in_release_id ?? null,
           lifecycleStatus: row.lifecycle_status,
-          isPending: true,
+          isPending: row.lifecycle_status === 'pending_review',
         })
       }
     }
@@ -513,13 +514,53 @@ export function createKnowledgeApiHandler({
     res.end(snap.raw)
   }
 
+  async function readJsonBody(req) {
+    const chunks = []
+    for await (const chunk of req) chunks.push(typeof chunk === 'string' ? Buffer.from(chunk) : chunk)
+    const text = Buffer.concat(chunks).toString('utf8').trim()
+    if (!text) return {}
+    try {
+      return JSON.parse(text)
+    } catch {
+      throw Object.assign(new Error('请求体必须为合法 JSON'), { code: 'INVALID_ARGUMENT', status: 400 })
+    }
+  }
+
+  async function handleReviewDecide(req, res) {
+    getDb()
+    const body = await readJsonBody(req)
+    const workspaceId = getWorkspaceId?.() ?? 'workspace:default'
+    let store = null
+    try {
+      store = openStore(getDbPath())
+      const result = decideHumanReview({
+        db: store.db,
+        workspaceId,
+        claimIds: body.claimIds,
+        decision: body.decision,
+        reviewer: body.reviewer || 'human',
+        note: body.note || '',
+      })
+      return sendJson(res, 200, result)
+    } catch (error) {
+      const status = error.status ?? (['INVALID_ARGUMENT', 'INVALID_REVIEW_TARGET', 'MISSING_EVIDENCE_FOR_STATUS'].includes(error.code) ? 400 : 500)
+      return sendJson(res, status, { error: error.code ?? 'INTERNAL_ERROR', message: error.message })
+    } finally {
+      try { store?.close() } catch { /* ignore */ }
+      dispose()
+    }
+  }
+
   async function handler(req, res) {
     try {
+      const url = new URL(req.url, 'http://127.0.0.1')
+      const pathname = url.pathname
+      if (req.method === 'POST' && pathname === '/api/ik/reviews/decide') {
+        return await handleReviewDecide(req, res)
+      }
       if (req.method !== 'GET' && req.method !== 'HEAD') {
         return sendJson(res, 405, { error: 'METHOD_NOT_ALLOWED', message: '只读 API 仅支持 GET/HEAD' })
       }
-      const url = new URL(req.url, 'http://127.0.0.1')
-      const pathname = url.pathname
       if (pathname === '/api/ik/status') return handleStatus(res)
       if (pathname === '/api/ik/releases') return handleReleases(res)
       if (pathname === '/api/ik/claims') return handleClaims(res, url)

@@ -40,17 +40,32 @@ export function createConsultingAgent({
     })
   }
 
-  function knowledge_get({ claimId } = {}) {
+  function knowledge_get({ claimId, includePending = false } = {}) {
     if (!claimId) throw err('INVALID_ARGUMENT', 'claimId 必填')
     const entry = state.claims[claimId]
-    if (!retrieval.accessible(claimId, state.claims)) {
+    let revision, sinceRelease, lifecycleStatus, effectiveReleaseId
+    if (entry && retrieval.accessible(claimId, state.claims)) {
+      revision = entry.revision
+      sinceRelease = entry.since_release
+      lifecycleStatus = entry.lifecycle_status
+      effectiveReleaseId = releaseId
+    } else if (includePending) {
+      const pending = db.prepare(`SELECT revision, lifecycle_status FROM claims WHERE workspace_id=? AND claim_id=? AND lifecycle_status='pending_review'`).get(workspaceId, claimId)
+      if (!pending) {
+        throw err('NOT_FOUND', `claim ${claimId} 在 release ${releaseId} 中不存在或未发布`)
+      }
+      revision = pending.revision
+      sinceRelease = null
+      lifecycleStatus = pending.lifecycle_status
+      effectiveReleaseId = null
+    } else {
       throw err('NOT_FOUND', `claim ${claimId} 在 release ${releaseId} 中不存在或未发布`)
     }
     const rev = db.prepare(`SELECT claim_type, scope_id, expression_json, derivation_json
                               FROM claim_revisions WHERE claim_id=? AND revision=? AND workspace_id=?`)
-      .get(claimId, entry.revision, workspaceId)
+      .get(claimId, revision, workspaceId)
     const scope = db.prepare('SELECT dimensions_json, valid_time_json FROM scopes WHERE scope_id=? AND workspace_id=?').get(rev?.scope_id ?? null, workspaceId)
-    const evidence = claimEvidence(db, workspaceId, claimId, entry.revision, 'query', entry.since_release).rows.map(row => ({
+    const evidence = claimEvidence(db, workspaceId, claimId, revision, 'query', sinceRelease).rows.map(row => ({
       binding_id: row.binding_id,
       evidence_id: row.evidence_id,
       relationship: row.relationship,
@@ -66,9 +81,9 @@ export function createConsultingAgent({
 
     return {
       claimId,
-      releaseId,
-      revision: entry.revision,
-      lifecycleStatus: entry.lifecycle_status,
+      releaseId: effectiveReleaseId,
+      revision,
+      lifecycleStatus,
       claimType: rev?.claim_type ?? null,
       scope: scope ? { dimensions: JSON.parse(scope.dimensions_json), valid_time: JSON.parse(scope.valid_time_json) } : null,
       expression: rev ? JSON.parse(rev.expression_json || '{}') : {},

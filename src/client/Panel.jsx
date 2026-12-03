@@ -76,7 +76,7 @@ export function Panel({ t, backToChat, onOpenConfiguration }) {
       ) : releasesState.error ? (
         <div className="ik-scroll"><ErrorBox error={releasesState.error} onRetry={refresh} t={t} /></div>
       ) : tab === 'knowledge' ? (
-        <KnowledgeTab t={t} status={status} releases={releases} reloadToken={token} />
+        <KnowledgeTab t={t} status={status} releases={releases} reloadToken={token} onRefreshAll={refresh} />
       ) : tab === 'pipeline' ? (
         <PipelineTab t={t} reloadToken={token} />
       ) : (

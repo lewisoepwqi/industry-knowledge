@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { usePendingClaim } from './surface.js'
-import { buildClaimsPath, useJson } from './data.js'
+import { buildClaimsPath, postJson, useJson } from './data.js'
 import { diffLabel, modalityKey, reportedTimeOf, scopeEntries, truncate } from './format.js'
 import { Btn, Chip, Empty, ErrorBox, Skeleton } from './ui.jsx'
 import { EvidenceCard } from './EvidenceCard.jsx'
@@ -24,13 +24,27 @@ function ClaimRow({ claim, active, onSelect, t }) {
   )
 }
 
-function ClaimDetail({ claim, onBack, t }) {
+function ClaimDetail({ claim, onBack, onReviewed, t }) {
+  const [busy, setBusy] = useState('')
+  const [reviewError, setReviewError] = useState('')
   if (!claim) {
     return (
       <aside className="ik-detail">
         <Empty title={t('detail.empty')} detail={t('detail.emptyHint')} />
       </aside>
     )
+  }
+  const decide = async decision => {
+    setBusy(decision)
+    setReviewError('')
+    try {
+      const result = await postJson('/api/ik/reviews/decide', { claimIds: [claim.claimId], decision })
+      onReviewed?.(result)
+    } catch (error) {
+      setReviewError(String(error?.message ?? error))
+    } finally {
+      setBusy('')
+    }
   }
   const scope = scopeEntries(claim.scope)
   return (
@@ -53,6 +67,17 @@ function ClaimDetail({ claim, onBack, t }) {
       <section className="ik-section">
         <h3 className="ik-section-title">{t('detail.statement')}</h3>
         <p className="ik-statement">{claim.statement}</p>
+        {claim.lifecycleStatus === 'pending_review' ? (
+          <div className="ik-review-actions">
+            <Btn disabled={Boolean(busy)} onClick={() => decide('approve')}>
+              {busy === 'approve' ? t('review.submitting') : t('review.approve')}
+            </Btn>
+            <Btn ghost disabled={Boolean(busy)} onClick={() => decide('reject')}>
+              {busy === 'reject' ? t('review.submitting') : t('review.reject')}
+            </Btn>
+            {reviewError ? <span className="ik-field-error" role="alert">{reviewError}</span> : null}
+          </div>
+        ) : null}
       </section>
 
       <section className="ik-section">
@@ -88,7 +113,7 @@ function ClaimDetail({ claim, onBack, t }) {
   )
 }
 
-export function KnowledgeTab({ t, status, releases, reloadToken }) {
+export function KnowledgeTab({ t, status, releases, reloadToken, onRefreshAll }) {
   const [releaseId, setReleaseId] = useState(status?.activeReleaseId ?? '')
   const [compareId, setCompareId] = useState('')
   const [entityId, setEntityId] = useState('')
@@ -262,7 +287,16 @@ export function KnowledgeTab({ t, status, releases, reloadToken }) {
               </div>
             ) : null}
           </div>
-          <ClaimDetail claim={selected} t={t} onBack={() => setDrill('list')} />
+          <ClaimDetail
+            claim={selected}
+            t={t}
+            onBack={() => setDrill('list')}
+            onReviewed={result => {
+              if (result?.releaseId) setReleaseId(result.releaseId)
+              onRefreshAll?.()
+              reloadClaims()
+            }}
+          />
         </div>
       )}
     </div>

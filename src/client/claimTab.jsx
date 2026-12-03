@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { readBinding, writeBinding } from './claimBindings.js'
-import { buildClaimsPath, useJson } from './data.js'
+import { buildClaimsPath, postJson, useJson } from './data.js'
 import { EvidenceCard } from './EvidenceCard.jsx'
 import { modalityKey, reportedTimeOf, scopeEntries } from './format.js'
 import { Btn, Chip, Empty, ErrorBox, Skeleton } from './ui.jsx'
@@ -23,19 +23,59 @@ export function ClaimTab({ t, useTabInfo, openPanel }) {
   const [binding] = useState(() => readBinding(tab?.id))
   const claimId = params.claimId ?? binding?.claimId ?? null
   const releaseId = params.releaseId ?? binding?.releaseId ?? null
+  const [overrideReleaseId, setOverrideReleaseId] = useState(null)
+  const [rejectedDone, setRejectedDone] = useState(false)
 
   useEffect(() => {
-    if (tab?.id && claimId) writeBinding(tab.id, { claimId, releaseId })
-  }, [tab?.id, claimId, releaseId])
+    setOverrideReleaseId(null)
+    setRejectedDone(false)
+  }, [claimId])
 
-  const path = claimId ? buildClaimsPath({ releaseId, claimId }) : ''
-  const [state, reload] = useJson(path, { enabled: Boolean(claimId) })
+  const effectiveReleaseId = overrideReleaseId ?? releaseId
+
+  useEffect(() => {
+    if (tab?.id && claimId) writeBinding(tab.id, { claimId, releaseId: effectiveReleaseId })
+  }, [tab?.id, claimId, effectiveReleaseId])
+
+  const path = claimId ? buildClaimsPath({ releaseId: effectiveReleaseId, claimId }) : ''
+  const [state, reload] = useJson(path, { enabled: Boolean(claimId) && !rejectedDone })
+  const [busy, setBusy] = useState('')
+  const [reviewError, setReviewError] = useState('')
   const claim = state.data?.claims?.[0] ?? null
+  const decide = async decision => {
+    if (!claim) return
+    setBusy(decision)
+    setReviewError('')
+    try {
+      const result = await postJson('/api/ik/reviews/decide', { claimIds: [claim.claimId], decision })
+      if (decision === 'reject') {
+        setRejectedDone(true)
+        return
+      }
+      if (result?.releaseId) {
+        setOverrideReleaseId(result.releaseId)
+        if (tab?.id) writeBinding(tab.id, { claimId: claim.claimId, releaseId: result.releaseId })
+      }
+      reload()
+    } catch (error) {
+      setReviewError(String(error?.message ?? error))
+    } finally {
+      setBusy('')
+    }
+  }
 
   if (!claimId) {
     return (
       <section className="ik-claimtab" data-ik="claim-tab">
         <Empty title={t('claimTab.empty')} detail={t('claimTab.emptyHint')} />
+      </section>
+    )
+  }
+
+  if (rejectedDone) {
+    return (
+      <section className="ik-claimtab" data-ik="claim-tab">
+        <Empty title={t('review.rejectedTitle')} detail={t('review.rejectedHint')} />
       </section>
     )
   }
@@ -79,6 +119,18 @@ export function ClaimTab({ t, useTabInfo, openPanel }) {
       </div>
 
       <p className="ik-statement">{claim.statement}</p>
+
+      {claim.lifecycleStatus === 'pending_review' ? (
+        <div className="ik-review-actions">
+          <Btn disabled={Boolean(busy)} onClick={() => decide('approve')}>
+            {busy === 'approve' ? t('review.submitting') : t('review.approve')}
+          </Btn>
+          <Btn ghost disabled={Boolean(busy)} onClick={() => decide('reject')}>
+            {busy === 'reject' ? t('review.submitting') : t('review.reject')}
+          </Btn>
+          {reviewError ? <span className="ik-field-error" role="alert">{reviewError}</span> : null}
+        </div>
+      ) : null}
 
       {scope.length ? (
         <section className="ik-section">
