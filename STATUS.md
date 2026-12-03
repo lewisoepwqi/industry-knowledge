@@ -55,6 +55,7 @@
 
 ## 入口
 
+- 真实使用：[docs/USAGE.md](docs/USAGE.md)
 - 安装：[docs/INSTALL.md](docs/INSTALL.md)
 - 文档导读：[docs/README.md](docs/README.md)
 - 术语：[CONTEXT.md](CONTEXT.md)
