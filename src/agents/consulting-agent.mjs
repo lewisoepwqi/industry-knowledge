@@ -29,12 +29,13 @@ export function createConsultingAgent({
 
   const state = view.stateAt(releaseId)
 
-  function knowledge_search({ query, scope = null, claimTypes = null, limit = 20 } = {}) {
+  function knowledge_search({ query, scope = null, claimTypes = null, limit = 20, includePending = false } = {}) {
     return retrieval.search({
       query,
       scope,
       claimTypes,
       limit,
+      includePending,
       releaseSelector: { kind: 'exact', value: releaseId },
     })
   }

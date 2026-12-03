@@ -1,5 +1,16 @@
-import { coverageCards, parseToolArgs, parseToolOutput } from './format.js'
+import { useEffect, useState } from 'react'
+import { api } from './data.js'
+import { coverageCards, parseToolArgs, parseToolOutput, truncate } from './format.js'
 import { Btn, Chip } from './ui.jsx'
+
+const STATUS_TONE = {
+  verified: 'success',
+  pending_review: 'warn',
+  disputed: 'error',
+  inference_only: 'brand',
+  gap: 'warn',
+  stale: 'warn',
+}
 
 function ResultFrame({ t, title, children, actions }) {
   return (
@@ -37,10 +48,14 @@ function SearchBody({ t, value, openClaim, openPanel }) {
             <div key={item.claimId} className="ik-tool-row">
               <div className="ik-tool-row-main">
                 <span className="ik-mono">{item.claimId}</span>
+                {item.statement ? <span className="ik-tool-stmt">{truncate(item.statement, 110)}</span> : null}
                 <span className="ik-detail-meta">
                   {(item.matchedEntities ?? []).map(entity => (
                     <Chip key={entity.entityId} tone="brand">{entity.canonicalName}</Chip>
                   ))}
+                  {item.lifecycleStatus === 'pending_review'
+                    ? <Chip tone="warn">{t('status.pending_review')}</Chip>
+                    : null}
                   <Chip tone={item.hasAdmittedSupport ? 'success' : 'warn'}>
                     {item.hasAdmittedSupport ? t('tool.supported') : t('tool.unsupported')}
                   </Chip>
@@ -116,10 +131,217 @@ function RawBody({ t, text }) {
   )
 }
 
+function JudgmentCardBody({ t, value, openClaim, openPanel, inputActions }) {
+  const [copiedGap, setCopiedGap] = useState('')
+  const status = value?.status ?? 'pending_review'
+  const claims = Array.isArray(value?.claims) ? value.claims : []
+  const gaps = Array.isArray(value?.gaps) ? value.gaps : []
+  const limitations = Array.isArray(value?.limitations) ? value.limitations : []
+  const evidenceCount = value?.evidenceSummary?.totalBindings ?? 0
+  const scopeSummary = value?.scope?.summary ?? ''
+  const notApplicable = value?.scope?.notApplicableNote ?? ''
+
+  const triggerResearch = prompt => {
+    if (!prompt) return
+    if (typeof inputActions?.setDraft === 'function') {
+      inputActions.setDraft(prompt)
+      if (typeof inputActions?.submit === 'function') inputActions.submit()
+      return
+    }
+    if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
+      void navigator.clipboard.writeText(prompt)
+      setCopiedGap(prompt)
+      setTimeout(() => setCopiedGap(''), 2000)
+    }
+  }
+
+  return (
+    <ResultFrame
+      t={t}
+      title={(
+        <>
+          <span>{t('judgment.title')}</span>
+          <Chip tone={STATUS_TONE[status] ?? 'warn'}>{t(`status.${status}`)}</Chip>
+          {value?.statusDowngradedFrom ? (
+            <span className="ik-sub">{t('judgment.downgraded')}</span>
+          ) : null}
+        </>
+      )}
+      actions={<PanelButton t={t} claimId={claims[0]?.claimId} openPanel={openPanel} />}
+    >
+      <p className="ik-statement">{value?.conclusion ?? t('tool.noStatement')}</p>
+
+      <div className="ik-detail-meta">
+        {scopeSummary ? <Chip tone="brand">{scopeSummary}</Chip> : null}
+        <Chip>{t('detail.evidence', { count: evidenceCount })}</Chip>
+      </div>
+      {notApplicable ? <p className="ik-sub">{notApplicable}</p> : null}
+
+      {claims.length > 0 ? (
+        <div className="ik-tool-rows">
+          {claims.map(claim => (
+            <div key={claim.claimId} className="ik-tool-row">
+              <div className="ik-tool-row-main">
+                <span className="ik-mono">{claim.claimId}</span>
+                {claim.statement ? <span className="ik-tool-stmt">{truncate(claim.statement, 100)}</span> : null}
+                <span className="ik-detail-meta">
+                  {claim.lifecycleStatus === 'pending_review'
+                    ? <Chip tone="warn">{t('status.pending_review')}</Chip>
+                    : <Chip tone="success">{t('status.verified')}</Chip>}
+                  <Chip>{t('detail.evidence', { count: claim.evidenceCount ?? 0 })}</Chip>
+                </span>
+              </div>
+              <Btn ghost onClick={() => openClaim(claim.claimId, claim.releaseId)} title={claim.claimId}>
+                {t('judgment.verifySource')}
+              </Btn>
+            </div>
+          ))}
+        </div>
+      ) : null}
+
+      {limitations.length > 0 ? (
+        <ul className="ik-judgment-list">
+          {limitations.map((item, idx) => <li key={idx} className="ik-sub">{item}</li>)}
+        </ul>
+      ) : null}
+
+      {gaps.length > 0 ? (
+        <div className="ik-judgment-gaps">
+          {gaps.map((gap, idx) => {
+            const prompt = gap.suggestedPrompt || t('judgment.defaultPrompt', { gap: gap.description })
+            return (
+              <div key={idx} className="ik-tool-row">
+                <span className="ik-tool-stmt">{gap.description}</span>
+                <Btn ghost onClick={() => triggerResearch(prompt)}>
+                  {copiedGap === prompt ? t('judgment.copiedPrompt') : t('judgment.fillGap')}
+                </Btn>
+              </div>
+            )
+          })}
+        </div>
+      ) : null}
+    </ResultFrame>
+  )
+}
+
+function ResearchProgressBody({ t, phase }) {
+  const [progress, setProgress] = useState(null)
+
+  useEffect(() => {
+    if (phase !== 'start') return undefined
+    let alive = true
+    let timer = null
+    const poll = () => {
+      const controller = new AbortController()
+      api('/api/ik/runs/active', controller.signal)
+        .then(data => { if (alive) setProgress(data) })
+        .catch(() => {})
+    }
+    poll()
+    timer = setInterval(poll, 1500)
+    return () => {
+      alive = false
+      if (timer) clearInterval(timer)
+    }
+  }, [phase])
+
+  const stage = progress?.stage && progress.stage !== 'idle' ? progress.stage : 'planning'
+  return (
+    <ResultFrame
+      t={t}
+      title={<><span>{t('research.runningTitle')}</span><Chip tone="brand">{t(`research.stage.${stage}`)}</Chip></>}
+    >
+      {progress?.question ? <p className="ik-sub">{progress.question}</p> : null}
+      <span className="ik-sub">{t('research.runningHint')}</span>
+    </ResultFrame>
+  )
+}
+
+function ResearchPreviewBody({ t, value, inputActions }) {
+  const [copied, setCopied] = useState(false)
+  const steps = Array.isArray(value?.steps) ? value.steps : []
+  const confirmPrompt = value?.confirmPrompt || ''
+  const confirmRun = () => {
+    if (!confirmPrompt) return
+    if (typeof inputActions?.setDraft === 'function') {
+      inputActions.setDraft(confirmPrompt)
+      if (typeof inputActions?.submit === 'function') inputActions.submit()
+      return
+    }
+    if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
+      void navigator.clipboard.writeText(confirmPrompt)
+      setCopied(true)
+      setTimeout(() => setCopied(false), 1800)
+    }
+  }
+  return (
+    <ResultFrame
+      t={t}
+      title={(
+        <>
+          <span>{t('research.previewTitle')}</span>
+          <Chip tone="warn">{t('research.noAutoPublish')}</Chip>
+        </>
+      )}
+      actions={confirmPrompt ? (
+        <Btn onClick={confirmRun}>
+          {copied ? t('judgment.copiedPrompt') : t('research.confirmStart')}
+        </Btn>
+      ) : null}
+    >
+      <p className="ik-statement">{value?.question}</p>
+      <div className="ik-detail-meta">
+        {value?.scopeSummary ? <Chip tone="brand">{value.scopeSummary}</Chip> : null}
+        {value?.estimatedDuration ? <Chip>{value.estimatedDuration}</Chip> : null}
+        <Chip>{t('research.existingHits', { count: value?.existingHitsCount ?? 0 })}</Chip>
+      </div>
+      {steps.length > 0 ? (
+        <ul className="ik-judgment-list">
+          {steps.map((step, idx) => <li key={idx} className="ik-sub">{step}</li>)}
+        </ul>
+      ) : null}
+    </ResultFrame>
+  )
+}
+
+function ResearchResultBody({ t, value, openClaim, openPanel }) {
+  const claims = Array.isArray(value?.claims) ? value.claims : []
+  return (
+    <ResultFrame
+      t={t}
+      title={(
+        <>
+          <span>{t('research.doneTitle')}</span>
+          <Chip tone="warn">{t('status.pending_review')}</Chip>
+          <Chip>{t('research.persistedCount', { count: value?.persistedCount ?? claims.length })}</Chip>
+        </>
+      )}
+      actions={<PanelButton t={t} claimId={claims[0]?.claimId} openPanel={openPanel} />}
+    >
+      {claims.length === 0 ? <span className="ik-sub">{t('tool.noHits')}</span> : (
+        <div className="ik-tool-rows">
+          {claims.map(claim => (
+            <div key={claim.claimId} className="ik-tool-row">
+              <div className="ik-tool-row-main">
+                <span className="ik-mono">{claim.claimId}</span>
+                {claim.statement ? <span className="ik-tool-stmt">{truncate(claim.statement, 100)}</span> : null}
+              </div>
+              <ClaimButton t={t} claimId={claim.claimId} releaseId={null} openClaim={openClaim} />
+            </div>
+          ))}
+        </div>
+      )}
+    </ResultFrame>
+  )
+}
+
 export function ToolView({ t, openClaim, openPanel, ...props }) {
   const phase = props.phase ?? 'unknown'
   const block = props.block ?? {}
   if (phase !== 'result') {
+    if ((props.toolName ?? block.name) === 'knowledge_research' && phase === 'start') {
+      return <ResearchProgressBody t={t} phase={phase} />
+    }
     return (
       <div className="ik-tool" data-ik="tool-card">
         <div className="ik-toolhead"><span>{props.toolName ?? 'tool'}</span><Chip>{phase}</Chip></div>
@@ -138,6 +360,13 @@ export function ToolView({ t, openClaim, openPanel, ...props }) {
   const args = parseToolArgs(block)
   const name = props.toolName ?? block.name ?? ''
 
+  if (name === 'render_judgment_card') {
+    return <JudgmentCardBody t={t} value={value} openClaim={openClaim} openPanel={openPanel} inputActions={props.inputActions} />
+  }
+  if (name === 'knowledge_research') {
+    if (value?.mode === 'preview') return <ResearchPreviewBody t={t} value={value} inputActions={props.inputActions} />
+    return <ResearchResultBody t={t} value={value} openClaim={openClaim} openPanel={openPanel} />
+  }
   if (name === 'knowledge_search') return <SearchBody t={t} value={value} openClaim={openClaim} openPanel={openPanel} />
   if (name === 'knowledge_get') return <TraceBody t={t} value={value} openClaim={openClaim} openPanel={openPanel} />
   if (name === 'ik_search') {

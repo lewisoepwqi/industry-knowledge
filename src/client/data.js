@@ -65,13 +65,14 @@ export function useJson(path, { enabled = true, token = 0 } = {}) {
   return [state, () => setVersion(v => v + 1)]
 }
 
-export function buildClaimsPath({ releaseId, compareReleaseId, entityId, query, claimId }) {
+export function buildClaimsPath({ releaseId, compareReleaseId, entityId, query, claimId, includePending }) {
   const params = new URLSearchParams()
   if (releaseId) params.set('releaseId', releaseId)
   if (compareReleaseId) params.set('compareReleaseId', compareReleaseId)
   if (entityId) params.set('entityId', entityId)
   if (query) params.set('q', query)
   if (claimId) params.set('claimId', claimId)
+  if (includePending) params.set('includePending', 'true')
   const suffix = params.toString()
   return '/api/ik/claims' + (suffix ? `?${suffix}` : '')
 }

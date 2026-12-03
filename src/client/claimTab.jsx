@@ -68,6 +68,9 @@ export function ClaimTab({ t, useTabInfo, openPanel }) {
         <Chip tone="brand">{claim.enterpriseName || t('claim.noEntity')}</Chip>
         {reportedTimeOf(claim) ? <Chip>{reportedTimeOf(claim)}</Chip> : <Chip tone="warn">{t('claim.noTime')}</Chip>}
         <Chip>{t(`modality.${modalityKey(claim.modality)}`)}</Chip>
+        {claim.lifecycleStatus === 'pending_review'
+          ? <Chip tone="warn">{t('status.pending_review')}</Chip>
+          : <Chip tone="success">{t('status.verified')}</Chip>}
       </div>
       <div className="ik-detail-meta">
         <span className="ik-mono">{claim.claimId}</span>

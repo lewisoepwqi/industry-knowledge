@@ -13,6 +13,8 @@ export function HeaderStatus({ t, openPanel }) {
   const status = state.data
   if (!status?.configured) return null
   const release = shortRelease(status.activeReleaseId)
+  const verifiedCount = status.claimsCount ?? 0
+  const pendingCount = status.pendingClaimsCount ?? 0
   return (
     <button
       type="button"
@@ -20,14 +22,18 @@ export function HeaderStatus({ t, openPanel }) {
       data-ik="header-chip"
       onClick={openPanel}
       title={t('header.chipHint')}
-      aria-label={t('header.chipLabel', { release, count: status.claimsCount })}
+      aria-label={t('header.chipLabel', { release, count: verifiedCount + pendingCount })}
     >
       <span className="ik-header-chip-dot" aria-hidden="true" />
-      <span>IK</span>
+      <span>{t('header.chipTitle')}</span>
       <span className="ik-header-chip-sep" aria-hidden="true">·</span>
-      <span>{release}</span>
-      <span className="ik-header-chip-sep" aria-hidden="true">·</span>
-      <span>{status.claimsCount}</span>
+      <span>{t('header.chipVerified', { count: verifiedCount })}</span>
+      {pendingCount > 0 ? (
+        <>
+          <span className="ik-header-chip-sep" aria-hidden="true">·</span>
+          <span>{t('header.chipPending', { count: pendingCount })}</span>
+        </>
+      ) : null}
     </button>
   )
 }

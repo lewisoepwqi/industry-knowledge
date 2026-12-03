@@ -6,10 +6,17 @@ import { Btn, Chip } from './ui.jsx'
 export function EvidenceCard({ evidence, t }) {
   const [pageState, reloadPage] = useJson(evidence ? evidencePagePath(evidence.evidenceId) : '', { enabled: Boolean(evidence) })
   const [openPage, setOpenPage] = useState(false)
+  const [copied, setCopied] = useState(false)
   if (!evidence) return null
   const page = pageState.data
   const segments = highlightSegments(page?.pageText, evidence.quote)
   const verified = page?.verified === true
+  const copyQuote = () => {
+    if (!evidence.quote || typeof navigator === 'undefined' || !navigator.clipboard?.writeText) return
+    void navigator.clipboard.writeText(evidence.quote)
+    setCopied(true)
+    setTimeout(() => setCopied(false), 1800)
+  }
   return (
     <div className="ik-card">
       <div className="ik-detail-meta">
@@ -24,6 +31,11 @@ export function EvidenceCard({ evidence, t }) {
         {page?.locator?.page ? <Chip>{t('evidence.pageNo', { page: page.locator.page })}</Chip> : null}
         {verified ? null : pageState.loading ? null : <span className="ik-sub">{t('evidence.unverifiedHint')}</span>}
         <span className="ik-spacer" />
+        {evidence.quote ? (
+          <Btn ghost onClick={copyQuote}>
+            {copied ? t('evidence.copied') : t('evidence.copyQuote')}
+          </Btn>
+        ) : null}
         {page?.pageText ? (
           <Btn ghost onClick={() => setOpenPage(value => !value)}>
             {openPage ? t('evidence.hidePage') : t('evidence.showPage')}

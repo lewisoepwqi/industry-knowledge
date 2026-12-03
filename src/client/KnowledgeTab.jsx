@@ -14,6 +14,9 @@ function ClaimRow({ claim, active, onSelect, t }) {
         <Chip tone="brand">{claim.enterpriseName || t('claim.noEntity')}</Chip>
         {time ? <Chip>{time}</Chip> : <Chip tone="warn">{t('claim.noTime')}</Chip>}
         <Chip>{t(`modality.${modalityKey(claim.modality)}`)}</Chip>
+        {claim.lifecycleStatus === 'pending_review'
+          ? <Chip tone="warn">{t('status.pending_review')}</Chip>
+          : null}
         {diffLabel(claim.diffStatus) ? <Chip tone="success">{t('claim.added')}</Chip> : null}
       </span>
       <span className="ik-claim-text">{truncate(claim.statement, 180)}</span>
@@ -38,6 +41,9 @@ function ClaimDetail({ claim, onBack, t }) {
           <Chip tone="brand">{claim.enterpriseName || t('claim.noEntity')}</Chip>
           {reportedTimeOf(claim) ? <Chip>{reportedTimeOf(claim)}</Chip> : <Chip tone="warn">{t('claim.noTime')}</Chip>}
           <Chip>{t(`modality.${modalityKey(claim.modality)}`)}</Chip>
+          {claim.lifecycleStatus === 'pending_review'
+            ? <Chip tone="warn">{t('status.pending_review')}</Chip>
+            : <Chip tone="success">{t('status.verified')}</Chip>}
           {diffLabel(claim.diffStatus) ? <Chip tone="success">{t('claim.added')}</Chip> : null}
         </div>
         <h2 className="ik-detail-title">{claim.claimType || t('claim.type')}</h2>
@@ -89,6 +95,7 @@ export function KnowledgeTab({ t, status, releases, reloadToken }) {
   const [queryInput, setQueryInput] = useState('')
   const [query, setQuery] = useState('')
   const [onlyAdded, setOnlyAdded] = useState(false)
+  const [statusFilter, setStatusFilter] = useState('all')
   const [selectedClaimId, setSelectedClaimId] = useState('')
   const [drill, setDrill] = useState('list')
   const [limit, setLimit] = useState(100)
@@ -111,13 +118,18 @@ export function KnowledgeTab({ t, status, releases, reloadToken }) {
     return () => clearTimeout(timer)
   }, [queryInput])
 
-  const claimsPath = buildClaimsPath({ releaseId, compareReleaseId: compareId, entityId, query })
+  const claimsPath = buildClaimsPath({ releaseId, compareReleaseId: compareId, entityId, query, includePending: true })
   const [claimsState, reloadClaims] = useJson(claimsPath, { enabled: Boolean(releaseId), token: reloadToken })
   const claims = claimsState.data?.claims ?? []
   const entities = claimsState.data?.entities ?? []
   const visible = useMemo(
-    () => (onlyAdded && compareId ? claims.filter(claim => claim.diffStatus === 'added') : claims),
-    [claims, onlyAdded, compareId],
+    () => claims.filter(claim => {
+      if (onlyAdded && compareId && claim.diffStatus !== 'added') return false
+      if (statusFilter === 'published' && claim.lifecycleStatus !== 'published') return false
+      if (statusFilter === 'pending_review' && claim.lifecycleStatus !== 'pending_review') return false
+      return true
+    }),
+    [claims, onlyAdded, compareId, statusFilter],
   )
 
   useEffect(() => {
@@ -196,6 +208,14 @@ export function KnowledgeTab({ t, status, releases, reloadToken }) {
             {entities.map(entity => (
               <option key={entity.entityId} value={entity.entityId}>{entity.canonicalName}</option>
             ))}
+          </select>
+        </label>
+        <label className="ik-field">
+          {t('filter.status')}
+          <select className="ik-select" value={statusFilter} onChange={event => setStatusFilter(event.target.value)}>
+            <option value="all">{t('filter.statusAll')}</option>
+            <option value="published">{t('status.verified')}</option>
+            <option value="pending_review">{t('status.pending_review')}</option>
           </select>
         </label>
         <label className="ik-field">

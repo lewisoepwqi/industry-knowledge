@@ -37,6 +37,7 @@ export function createKnowledgeApiHandler({
   getConfiguredReleaseId = () => null,
   getMode = () => 'host',
   getAutoSetupState = () => ({ status: 'idle', code: null, message: null }),
+  getActiveRun = () => ({ active: false, runId: null, question: '', stage: 'idle', stages: [], updatedAt: null, error: null }),
 }) {
   let cachedStore = null
   let cachedPath = null
@@ -114,6 +115,7 @@ export function createKnowledgeApiHandler({
         activeReleaseId: null,
         releasesCount: 0,
         claimsCount: 0,
+        pendingClaimsCount: 0,
         entitiesCount: 0,
         runsCount: 0,
         snapshotsCount: 0,
@@ -123,6 +125,7 @@ export function createKnowledgeApiHandler({
     const activeReleaseId = resolveActiveReleaseId(db, workspaceId, null)
     const state = createReleaseView({ db, workspaceId }).stateAt(activeReleaseId)
     const releasesCount = db.prepare('SELECT count(*) AS n FROM releases WHERE workspace_id=?').get(workspaceId)?.n ?? 0
+    const pendingClaimsCount = db.prepare(`SELECT count(*) AS n FROM claims WHERE workspace_id=? AND lifecycle_status='pending_review'`).get(workspaceId)?.n ?? 0
     const runsCount = db.prepare('SELECT count(*) AS n FROM runs WHERE workspace_id=?').get(workspaceId)?.n ?? 0
     const snapshotsCount = db.prepare('SELECT count(*) AS n FROM snapshots WHERE workspace_id=?').get(workspaceId)?.n ?? 0
     return sendJson(res, 200, {
@@ -136,6 +139,7 @@ export function createKnowledgeApiHandler({
       activeReleaseId,
       releasesCount,
       claimsCount: Object.keys(state.claims).length,
+      pendingClaimsCount,
       entitiesCount: state.entities.filter(e => e.state === 'published').length,
       runsCount,
       snapshotsCount,
@@ -173,6 +177,7 @@ export function createKnowledgeApiHandler({
     const compareReleaseId = url.searchParams.get('compareReleaseId') || null
     const filterEntityId = url.searchParams.get('entityId') || null
     const filterClaimId = url.searchParams.get('claimId') || null
+    const includePending = url.searchParams.get('includePending') === 'true' || url.searchParams.get('includePending') === '1'
     const q = (url.searchParams.get('q') || '').trim().toLowerCase()
 
     const view = createReleaseView({ db, workspaceId })
@@ -192,25 +197,60 @@ export function createKnowledgeApiHandler({
         }
       })
     const entityNameById = new Map(entities.map(e => [e.entityId, e.canonicalName]))
+    const resolveEntityName = id => {
+      if (!id) return null
+      if (entityNameById.has(id)) return entityNameById.get(id)
+      const row = entityStmt.get(workspaceId, id)
+      const name = row?.canonical_name ?? id
+      entityNameById.set(id, name)
+      return name
+    }
 
-    const revStmt = db.prepare(`SELECT claim_type, polarity, modality, scope_id, expression_json
+    const revStmt = db.prepare(`SELECT claim_type, polarity, modality, scope_id, expression_json, derivation_json
       FROM claim_revisions WHERE workspace_id=? AND claim_id=? AND revision=?`)
+    const claimMetaStmt = db.prepare('SELECT maturity, derivation_method, lifecycle_status FROM claims WHERE workspace_id=? AND claim_id=?')
     const scopeStmt = db.prepare('SELECT dimensions_json, valid_time_json FROM scopes WHERE workspace_id=? AND scope_id=?')
 
+    const entries = Object.keys(state.claims).sort().map(claimId => ({
+      claimId,
+      revision: state.claims[claimId].revision,
+      sinceRelease: state.claims[claimId].since_release,
+      lifecycleStatus: state.claims[claimId].lifecycle_status,
+      isPending: false,
+    }))
+
+    if (includePending || (filterClaimId && !Object.hasOwn(state.claims, filterClaimId))) {
+      const pendingRows = filterClaimId
+        ? db.prepare(`SELECT claim_id, revision, lifecycle_status FROM claims WHERE workspace_id=? AND claim_id=? AND lifecycle_status='pending_review'`).all(workspaceId, filterClaimId)
+        : db.prepare(`SELECT claim_id, revision, lifecycle_status FROM claims WHERE workspace_id=? AND lifecycle_status='pending_review' ORDER BY claim_id`).all(workspaceId)
+      for (const row of pendingRows) {
+        if (Object.hasOwn(state.claims, row.claim_id)) continue
+        entries.push({
+          claimId: row.claim_id,
+          revision: row.revision,
+          sinceRelease: null,
+          lifecycleStatus: row.lifecycle_status,
+          isPending: true,
+        })
+      }
+    }
+
     const claims = []
-    for (const claimId of Object.keys(state.claims).sort()) {
-      const entry = state.claims[claimId]
+    for (const entry of entries) {
+      const { claimId } = entry
       const rev = revStmt.get(workspaceId, claimId, entry.revision)
+      const meta = claimMetaStmt.get(workspaceId, claimId)
       const expression = safeJson(rev?.expression_json, {})
+      const derivation = safeJson(rev?.derivation_json, {})
       const sc = rev?.scope_id ? scopeStmt.get(workspaceId, rev.scope_id) : null
       const dims = safeJson(sc?.dimensions_json, {})?.dimensions ?? safeJson(sc?.dimensions_json, {})
       const validTime = safeJson(sc?.valid_time_json, {})
       const enterpriseId = dims?.enterprise?.values?.[0] ?? null
-      const enterpriseName = enterpriseId ? (entityNameById.get(enterpriseId) ?? enterpriseId) : (expression?.slots?.issuer ?? null)
+      const enterpriseName = enterpriseId ? resolveEntityName(enterpriseId) : (expression?.slots?.issuer ?? null)
       const reportedTime = validTime?.status === 'specified' ? (validTime.valid_from ?? null) : null
       const statement = expression?.statements?.[0] ?? expression?.text ?? JSON.stringify(expression)
 
-      const bindings = claimEvidence(db, workspaceId, claimId, entry.revision, 'query', entry.since_release).rows
+      const bindings = claimEvidence(db, workspaceId, claimId, entry.revision, 'query', entry.sinceRelease).rows
       const evidences = bindings.map(b => ({
         evidenceId: b.evidence_id,
         snapshotId: b.snapshot_id,
@@ -223,9 +263,11 @@ export function createKnowledgeApiHandler({
         retrievedAt: b.retrieved_at,
       }))
 
-      const diffStatus = compareState
-        ? (compareState.claims[claimId] ? 'unchanged' : 'added')
-        : 'unchanged'
+      const diffStatus = entry.isPending
+        ? 'pending'
+        : compareState
+          ? (compareState.claims[claimId] ? 'unchanged' : 'added')
+          : 'unchanged'
 
       if (filterEntityId && enterpriseId !== filterEntityId) continue
       if (q) {
@@ -236,7 +278,10 @@ export function createKnowledgeApiHandler({
       claims.push({
         claimId,
         revision: entry.revision,
-        sinceRelease: entry.since_release,
+        sinceRelease: entry.sinceRelease,
+        lifecycleStatus: entry.lifecycleStatus,
+        maturity: meta?.maturity ?? 'K0',
+        derivationMethod: derivation?.method ?? meta?.derivation_method ?? 'direct_extraction',
         claimType: rev?.claim_type ?? 'descriptive',
         polarity: rev?.polarity ?? 'positive',
         modality: rev?.modality ?? 'actual',
@@ -478,6 +523,7 @@ export function createKnowledgeApiHandler({
       if (pathname === '/api/ik/status') return handleStatus(res)
       if (pathname === '/api/ik/releases') return handleReleases(res)
       if (pathname === '/api/ik/claims') return handleClaims(res, url)
+      if (pathname === '/api/ik/runs/active') return sendJson(res, 200, getActiveRun())
       if (pathname === '/api/ik/runs') return handleRuns(res)
       if (pathname === '/api/ik/gaps') return handleGaps(res, url)
 

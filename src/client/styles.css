@@ -449,4 +449,25 @@
   .ik-switch::after { width: 18px; height: 18px; }
   .ik-switch[aria-checked='true']::after { transform: translateX(18px); }
 }
+
+.ik-tool-stmt {
+  font-size: 12px;
+  line-height: 17px;
+  color: var(--dsw-alias-label-secondary);
+  overflow-wrap: anywhere;
+}
+.ik-judgment-list {
+  margin: 0;
+  padding-left: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.ik-judgment-gaps {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 6px;
+  border-top: 0.5px solid var(--dsw-alias-border-l1);
+}
 @media (prefers-reduced-motion: reduce) { .ik-switch::after { transition: none; } }

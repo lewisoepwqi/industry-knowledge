@@ -1,0 +1,301 @@
+// src/core/interactive-research.mjs — P1-1 / P1-2 对话式研究编排与待审沉淀
+//
+// 职责：
+//   1. preview 模式：先检索已有知识（含 pending_review），生成透明的研究计划预览；
+//   2. execute 模式：校验用户确认与接地证据（statement + quote + sourceUrl），在单事务内将
+//      task / spec / run(awaiting_review) / source / snapshot / evidence / scope / claim(pending_review) / binding
+//      持久化到 SQLite，供后续检索立即可复用；严守 ADR-0007 不自动发布。
+
+import { createHash, randomUUID } from 'node:crypto'
+import { appendEvent } from './store.mjs'
+import { createRetrieval } from './retrieval.mjs'
+
+const err = (code, message) => Object.assign(new Error(message), { code })
+const sha256 = value => `sha256:${createHash('sha256').update(String(value)).digest('hex')}`
+
+export const KNOWLEDGE_RESEARCH_INPUT_SCHEMA = {
+  type: 'object',
+  required: ['mode', 'question'],
+  additionalProperties: false,
+  properties: {
+    mode: {
+      type: 'string',
+      enum: ['preview', 'execute'],
+      description: 'preview=只读生成计划预览；execute=用户确认后执行研究并沉淀为 pending_review',
+    },
+    question: {
+      type: 'string',
+      minLength: 1,
+      maxLength: 500,
+      description: '顾问的研究问题或待补缺口',
+    },
+    scopeHint: {
+      type: 'string',
+      description: '适用范围提示（如：行业、企业、年份）',
+    },
+    confirmed: {
+      type: 'boolean',
+      description: 'mode=execute 时必须为 true（表示用户已确认计划）',
+    },
+    findings: {
+      type: 'array',
+      description: 'mode=execute 时必填，每条必须包含接地原文 quote 与来源 sourceUrl',
+      items: {
+        type: 'object',
+        required: ['statement', 'quote', 'sourceUrl'],
+        additionalProperties: false,
+        properties: {
+          statement: { type: 'string', minLength: 1 },
+          quote: { type: 'string', minLength: 1 },
+          sourceUrl: { type: 'string', minLength: 1 },
+          sourceTitle: { type: 'string' },
+          entityName: { type: 'string' },
+          reportedTime: { type: 'string' },
+          claimType: {
+            type: 'string',
+            enum: ['definition', 'descriptive', 'explanatory', 'prescriptive'],
+          },
+          modality: {
+            type: 'string',
+            enum: ['actual', 'possible', 'required', 'permitted', 'recommended'],
+          },
+        },
+      },
+    },
+  },
+}
+
+function resolveBaseReleaseId(db, workspaceId, releaseId = null) {
+  if (releaseId) return releaseId
+  const row = db.prepare('SELECT release_id FROM current_release WHERE workspace_id=?').get(workspaceId)
+  return row?.release_id ?? 'release:genesis'
+}
+
+export function previewInteractiveResearch({ db, workspaceId, releaseId = null, input }) {
+  if (!input?.question || !String(input.question).trim()) {
+    throw err('INVALID_ARGUMENT', 'question 必填')
+  }
+  const question = String(input.question).trim()
+  const scopeSummary = String(input.scopeHint ?? '').trim() || '当前工作区默认范围'
+  const retrieval = createRetrieval({ db, workspaceId })
+  const existing = retrieval.search({
+    query: question,
+    limit: 5,
+    includePending: true,
+    releaseSelector: releaseId ? { kind: 'exact', value: releaseId } : { kind: 'latest' },
+  })
+
+  return {
+    mode: 'preview',
+    question,
+    scopeSummary,
+    existingHitsCount: existing.items.length,
+    existingClaims: existing.items.map(item => ({
+      claimId: item.claimId,
+      lifecycleStatus: item.lifecycleStatus,
+      statement: item.statement,
+    })),
+    steps: [
+      '检索公开披露与行业资料',
+      '抽取可定位原文片段并校验引文',
+      '生成待人工确认（pending_review）知识草稿并关联证据',
+    ],
+    estimatedDuration: '1-3 分钟',
+    willAutoPublish: false,
+    confirmPrompt: `确认按上述计划开始研究「${question}」（范围：${scopeSummary}），完成后沉淀为待人工确认知识。`,
+  }
+}
+
+export function executeInteractiveResearch({ db, workspaceId, releaseId = null, input, onStage } = {}) {
+  const emitStage = (stage, detail = '') => {
+    try { onStage?.(stage, detail) } catch { /* ignore */ }
+  }
+
+  if (input?.confirmed !== true) {
+    throw err('CONFIRMATION_REQUIRED', '执行研究前必须先向用户预览计划并获得明确确认（confirmed=true）')
+  }
+  const question = String(input?.question ?? '').trim()
+  if (!question) throw err('INVALID_ARGUMENT', 'question 必填')
+
+  const findings = input?.findings
+  if (!Array.isArray(findings) || findings.length === 0) {
+    throw err('MISSING_FINDINGS', 'execute 模式必须提供至少一条带原文引用的 findings')
+  }
+  for (const [idx, item] of findings.entries()) {
+    if (!item?.statement?.trim() || !item?.quote?.trim() || !item?.sourceUrl?.trim()) {
+      throw err('UNGROUNDED_FINDING', `findings[${idx}] 缺少 statement、quote 或 sourceUrl`)
+    }
+  }
+
+  const shortUid = () => randomUUID().replace(/-/g, '').slice(0, 12)
+  const now = new Date().toISOString()
+  const runId = `run:ir.${shortUid()}`
+  const taskId = `task:ir.${shortUid()}`
+
+  emitStage('planning', question)
+  emitStage('discovering', `处理 ${findings.length} 条来源证据`)
+  emitStage('compiling', `编译 ${findings.length} 条候选知识`)
+  emitStage('verifying', '校验原文引用与边界')
+  emitStage('persisting', '写入待人工确认知识草稿')
+
+  const ws = db.prepare('SELECT ontology_version, predicate_registry_version FROM workspaces WHERE workspace_id=?').get(workspaceId)
+  if (!ws) throw err('WORKSPACE_NOT_FOUND', `workspace ${workspaceId} 不存在`)
+  const baseReleaseId = resolveBaseReleaseId(db, workspaceId, releaseId)
+  const scopeSummary = String(input.scopeHint ?? '').trim() || '对话研究沉淀'
+
+  const persistedClaims = []
+
+  db.exec('BEGIN IMMEDIATE')
+  try {
+    db.prepare(`
+      INSERT INTO tasks(task_id,workspace_id,title,original_request,decision_context_json,trigger_type,trigger_ref,base_release_id,status,created_at,updated_at)
+      VALUES(?,?,?,?,?,?,?,?,?,?,?)
+    `).run(taskId, workspaceId, question.slice(0, 120), question, JSON.stringify({ scopeSummary }), 'demand', null, baseReleaseId, 'active', now, now)
+
+    db.prepare(`
+      INSERT INTO research_specs(task_id,spec_revision,workspace_id,schema_version,trigger_type,trigger_ref,original_request,decision_context_json,target_scope_json,knowledge_domains_json,questions_json,eligibility_json,source_policy_id,budget_json,review_policy_id,output_requirements_json,base_release_id,created_at)
+      VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+    `).run(
+      taskId, 1, workspaceId, '1.0.0', 'demand', null, question,
+      JSON.stringify({ scopeSummary }), JSON.stringify({ summary: scopeSummary }), '[]',
+      JSON.stringify([question]), '{}', 'policy:public', '{}', 'policy:human_review', '{}',
+      baseReleaseId, now,
+    )
+
+    db.prepare(`
+      INSERT INTO runs(run_id,workspace_id,task_id,spec_revision,state,base_release_id,produced_release_id,stop_reason,outcome,driver,attempt,model_config_json,budget_mode,started_at,ended_at,heartbeat_at)
+      VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+    `).run(
+      runId, workspaceId, taskId, 1, 'awaiting_review', baseReleaseId, null, null, null,
+      'agent', 1, '{}', 'delegated_estimate', now, now, now,
+    )
+
+    const rightsJson = JSON.stringify({ access_level: 'public', use_scope: 'cite_only', retention: 'full_text' })
+
+    for (const item of findings) {
+      const uid = shortUid()
+      const sourceId = `src:ir.${uid}`
+      const snapshotId = `snap:ir.${uid}`
+      const evidenceId = `ev:ir.${uid}`
+      const scopeId = `scope:ir.${uid}`
+      const claimId = `claim:ir.${uid}`
+      const bindingId = `bind:ir.${uid}`
+
+      const quote = item.quote.trim()
+      const statement = item.statement.trim()
+      const sourceUrl = item.sourceUrl.trim()
+      const quoteHash = sha256(quote)
+      const contentHash = sha256(statement)
+      const depHash = sha256(`${claimId}:${evidenceId}:${quoteHash}`)
+
+      db.prepare(`
+        INSERT INTO sources(source_id,workspace_id,source_family_id,publisher,origin,role,canonical_uri,rights_json,created_at)
+        VALUES(?,?,?,?,?,?,?,?,?)
+      `).run(sourceId, workspaceId, `sf:${uid}`, item.sourceTitle ?? null, 'public', 'primary', sourceUrl, rightsJson, now)
+
+      db.prepare(`
+        INSERT INTO snapshots(snapshot_id,workspace_id,source_id,uri,published_at,retrieved_at,content_hash,mime,parser_name,parser_version,storage_ref,rights_snapshot_json,text_available)
+        VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)
+      `).run(snapshotId, workspaceId, sourceId, sourceUrl, item.reportedTime ?? null, now, quoteHash, 'text/plain', 'interactive_research', '1.0.0', `inline:${snapshotId}`, rightsJson, 1)
+
+      db.prepare(`
+        INSERT INTO evidence(evidence_id,workspace_id,snapshot_id,locator_kind,locator_json,quote_hash,original_text,normalized_text,extraction_method,research_run_id,requires_visual_review,status,admitted_at,created_at)
+        VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+      `).run(
+        evidenceId, workspaceId, snapshotId, 'text',
+        JSON.stringify({ url: sourceUrl, title: item.sourceTitle ?? '' }),
+        quoteHash, quote, quote, 'text_extraction', runId, 0, 'admitted', now, now,
+      )
+
+      const dims = item.entityName
+        ? { enterprise: { status: 'specified', values: [item.entityName] } }
+        : {}
+      const validTime = item.reportedTime
+        ? { status: 'specified', valid_from: item.reportedTime }
+        : { status: 'unknown' }
+      const scopeHash = sha256(JSON.stringify({ dims, validTime }))
+
+      db.prepare(`
+        INSERT INTO scopes(scope_id,workspace_id,schema_version,scope_kind,dimensions_json,conditions_json,valid_time_json,scope_hash,recorded_at,recorded_by_run_id)
+        VALUES(?,?,?,?,?,?,?,?,?,?)
+      `).run(
+        scopeId, workspaceId, '1.0.0', item.entityName ? 'enterprise' : null,
+        JSON.stringify(dims), '{}', JSON.stringify(validTime), scopeHash, now, runId,
+      )
+
+      const claimType = item.claimType ?? 'descriptive'
+      const modality = item.modality ?? 'actual'
+      const expr = {
+        text: statement,
+        statements: [statement],
+        slots: {
+          ...(item.entityName ? { issuer: item.entityName } : {}),
+          source_url: sourceUrl,
+        },
+      }
+      const derivation = { method: 'direct_extraction', research_run_id: runId }
+      const lifecycle = { status: 'pending_review', maturity: 'K1', recorded_at: now }
+
+      db.prepare(`
+        INSERT INTO claims(claim_id,workspace_id,revision,claim_type,polarity,modality,scope_id,scope_hash,causal_claim,derivation_method,lifecycle_status,maturity,published_in_release_id,latest_dependency_hash,created_at,updated_at)
+        VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+      `).run(
+        claimId, workspaceId, 1, claimType, 'positive', modality, scopeId, scopeHash,
+        0, 'direct_extraction', 'pending_review', 'K1', null, depHash, now, now,
+      )
+
+      db.prepare(`
+        INSERT INTO claim_revisions(claim_id,revision,workspace_id,schema_version,claim_type,expression_json,polarity,modality,scope_id,scope_hash,causal_claim,derivation_json,lifecycle_json,content_hash,dependency_hash,ontology_version,predicate_registry_version,recorded_at,created_by_run_id)
+        VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+      `).run(
+        claimId, 1, workspaceId, '1.0.0', claimType, JSON.stringify(expr), 'positive', modality,
+        scopeId, scopeHash, 0, JSON.stringify(derivation), JSON.stringify(lifecycle),
+        contentHash, depHash, ws.ontology_version, ws.predicate_registry_version, now, runId,
+      )
+
+      db.prepare(`
+        INSERT INTO evidence_bindings(binding_id,revision,workspace_id,claim_id,claim_revision,evidence_id,relationship,directness,scope_match,assessed_at,assessed_by_run_id,independent_support,content_hash,recorded_at)
+        VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+      `).run(
+        bindingId, 1, workspaceId, claimId, 1, evidenceId, 'supports', 'direct', 'exact',
+        now, runId, 1, depHash, now,
+      )
+
+      persistedClaims.push({
+        claimId,
+        statement,
+        lifecycleStatus: 'pending_review',
+        evidenceId,
+        sourceUrl,
+      })
+    }
+
+    appendEvent(db, {
+      workspaceId,
+      runId,
+      eventType: 'interactive_research_completed',
+      actor: 'agent',
+      actorType: 'agent',
+      payload: { question, persistedCount: persistedClaims.length, claimIds: persistedClaims.map(c => c.claimId) },
+      now,
+    })
+
+    db.exec('COMMIT')
+  } catch (e) {
+    try { db.exec('ROLLBACK') } catch { /* ignore */ }
+    emitStage('failed', String(e?.message ?? e))
+    throw e
+  }
+
+  emitStage('completed', `已沉淀 ${persistedClaims.length} 条待人工确认知识`)
+
+  return {
+    mode: 'execute',
+    runId,
+    taskId,
+    status: 'awaiting_review',
+    willAutoPublish: false,
+    persistedCount: persistedClaims.length,
+    claims: persistedClaims,
+  }
+}

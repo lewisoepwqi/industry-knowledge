@@ -23,6 +23,12 @@ import { createResearchEntry } from '../core/research-entry.mjs'
 import { createModelBudget } from '../providers/model-budget.mjs'
 import { createAgentExecutor } from '../providers/agent-executor.mjs'
 import { createRetrieval } from '../core/retrieval.mjs'
+import { buildJudgmentCard, JUDGMENT_CARD_INPUT_SCHEMA } from '../core/judgment-card.mjs'
+import {
+  executeInteractiveResearch,
+  KNOWLEDGE_RESEARCH_INPUT_SCHEMA,
+  previewInteractiveResearch,
+} from '../core/interactive-research.mjs'
 import { createConsultingAgent } from '../agents/consulting-agent.mjs'
 import { Config, countActiveRuns } from './config.mjs'
 import { IkConfigService } from './config-service.mjs'
@@ -43,7 +49,7 @@ const FALLBACK_CANDIDATES = [
   ...DANGEROUS_TOOLS,
   'read', 'read_image', 'glob', 'grep',
   'ik_read_asset', 'ik_write_asset', 'ik_iso_status', 'ik_search', 'ik_fetch',
-  'knowledge_search', 'knowledge_get', 'knowledge_coverage', 'knowledge_reuse', 'research_request_create',
+  'knowledge_search', 'knowledge_get', 'knowledge_coverage', 'knowledge_reuse', 'research_request_create', 'render_judgment_card', 'knowledge_research',
 ]
 
 export function apply(ctx, rawConfig = {}) {
@@ -53,6 +59,15 @@ export function apply(ctx, rawConfig = {}) {
   let workspaceId = config.workspaceId
   let activeRuns = 0
   let configSaving = 0
+  let activeRunProgress = {
+    active: false,
+    runId: null,
+    question: '',
+    stage: 'idle',
+    stages: [],
+    updatedAt: null,
+    error: null,
+  }
   let autoSetupState = {
     status: dbPath && existsSync(dbPath) ? 'ready' : config.autoSetup ? 'idle' : 'disabled',
     code: null,
@@ -161,13 +176,16 @@ export function apply(ctx, rawConfig = {}) {
 
   const registerKnowledgeSearch = (lockedRelease) => registerDisposer(ctx.tools.register({
     name: 'knowledge_search',
-    description: 'Search published industry knowledge claims in the configured workspace.',
+    description: lockedRelease
+      ? 'Search published industry knowledge claims in the active release (pass includePending=true to include pending_review drafts).'
+      : 'Search industry knowledge first before answering domain questions (includes published claims and pending_review drafts by default; pass includePending=false for published only). Trust the returned results directly instead of scanning local files.',
     parameters: {
       type: 'object',
       required: ['query'],
       properties: {
         query: { type: 'string' },
         limit: { type: 'integer', minimum: 1, maximum: 50 },
+        includePending: { type: 'boolean' },
       },
       additionalProperties: false,
     },
@@ -188,14 +206,47 @@ export function apply(ctx, rawConfig = {}) {
       const defaultLimit = config.search.defaultLimit.get()
       if (lockedRelease) {
         const agent = createConsultingAgent({ db, workspaceId, releaseId: resolveActiveReleaseId(db) })
-        return agent.knowledge_search({ ...args, limit: args.limit ?? defaultLimit })
+        return agent.knowledge_search({ ...args, includePending: Boolean(args.includePending), limit: args.limit ?? defaultLimit })
       }
+      const includePending = args.includePending ?? true
       const retrieval = createRetrieval({ db, workspaceId })
       return retrieval.search({
         query: args.query,
         limit: args.limit ?? defaultLimit,
+        includePending,
         releaseSelector: releaseId ? { kind: 'exact', value: releaseId } : { kind: 'latest' },
       })
+    },
+  }))
+
+  const registerRenderJudgmentCard = (lockedRelease) => registerDisposer(ctx.tools.register({
+    name: 'render_judgment_card',
+    description: 'Present grounded domain answers as a Judgment Card citing real claimIds (or status="gap" with suggestedPrompt when evidence is missing). Never assert pending_review or inference_only claims as verified facts.',
+    parameters: JUDGMENT_CARD_INPUT_SCHEMA,
+    output: {
+      schema: {
+        type: 'object',
+        required: ['cardVersion', 'question', 'conclusion', 'status', 'scope', 'evidenceSummary', 'claims', 'gaps', 'nextAction'],
+        properties: {
+          cardVersion: { type: 'string' },
+          question: { type: 'string' },
+          conclusion: { type: 'string' },
+          status: { type: 'string' },
+          statusDowngradedFrom: { oneOf: [{ type: 'string' }, { type: 'null' }] },
+          scope: { type: 'object' },
+          evidenceSummary: { type: 'object' },
+          claims: { type: 'array' },
+          limitations: { type: 'array' },
+          gaps: { type: 'array' },
+          nextAction: { type: 'string' },
+        },
+      },
+      render: (_a, v) => [{ type: 'text', text: JSON.stringify(v) }],
+    },
+    async execute(args) {
+      const db = getDb()
+      const releaseId = lockedRelease ? resolveActiveReleaseId(db) : (config.releaseId.get() || null)
+      return buildJudgmentCard({ db, workspaceId, releaseId, input: args })
     },
   }))
 
@@ -311,9 +362,89 @@ export function apply(ctx, rawConfig = {}) {
     },
   }))
 
+  const registerKnowledgeResearch = () => registerDisposer(ctx.tools.register({
+    name: 'knowledge_research',
+    description: 'When a knowledge gap exists or user asks to research a topic: first call mode="preview" and wait for user confirmation, then gather grounded quotes/URLs and call mode="execute" with confirmed=true to persist pending_review claims.',
+    parameters: KNOWLEDGE_RESEARCH_INPUT_SCHEMA,
+    output: {
+      schema: {
+        type: 'object',
+        required: ['mode'],
+        properties: {
+          mode: { type: 'string' },
+          runId: { type: 'string' },
+          status: { type: 'string' },
+          persistedCount: { type: 'integer' },
+          claims: { type: 'array' },
+        },
+      },
+      render: (_a, v) => [{ type: 'text', text: JSON.stringify(v) }],
+    },
+    async execute(args) {
+      if (args.mode === 'preview') {
+        const db = getDb()
+        return previewInteractiveResearch({
+          db,
+          workspaceId,
+          releaseId: config.releaseId.get() || null,
+          input: args,
+        })
+      }
+      if (configSaving > 0) throw err('CONFIG_SAVING', '配置正在保存，请稍后重试研究操作')
+      getDb()
+      activeRuns += 1
+      activeRunProgress = {
+        active: true,
+        runId: null,
+        question: String(args.question ?? ''),
+        stage: 'planning',
+        stages: [{ stage: 'planning', detail: '', at: new Date().toISOString() }],
+        updatedAt: new Date().toISOString(),
+        error: null,
+      }
+      let store = null
+      try {
+        store = openStore(dbPath)
+        const result = executeInteractiveResearch({
+          db: store.db,
+          workspaceId,
+          releaseId: config.releaseId.get() || null,
+          input: args,
+          onStage(stage, detail) {
+            const at = new Date().toISOString()
+            activeRunProgress = {
+              ...activeRunProgress,
+              active: stage !== 'completed' && stage !== 'failed',
+              stage,
+              stages: [...activeRunProgress.stages.filter(s => s.stage !== stage), { stage, detail, at }],
+              updatedAt: at,
+              error: stage === 'failed' ? detail : null,
+            }
+          },
+        })
+        activeRunProgress = { ...activeRunProgress, active: false, runId: result.runId, stage: 'completed', updatedAt: new Date().toISOString() }
+        return result
+      } catch (e) {
+        activeRunProgress = {
+          ...activeRunProgress,
+          active: false,
+          stage: 'failed',
+          error: String(e?.message ?? e),
+          updatedAt: new Date().toISOString(),
+        }
+        throw e
+      } finally {
+        activeRuns -= 1
+        try { store?.close() } catch { /* ignore */ }
+      }
+    },
+  }))
+
   if (mode === 'host') {
     registerIsoStatus()
     registerKnowledgeSearch(false)
+    registerRenderJudgmentCard(false)
+    registerKnowledgeResearch()
     registerIndustryKnowledge()
 
     ctx.inject?.(['webServer'], scoped => {
@@ -324,6 +455,7 @@ export function apply(ctx, rawConfig = {}) {
         getConfiguredReleaseId: () => config.releaseId.get(),
         getMode: () => mode,
         getAutoSetupState: () => autoSetupState,
+        getActiveRun: () => activeRunProgress,
       })
       const uiRoot = fileURLToPath(new URL('../ui/', import.meta.url))
       const uiFiles = {
@@ -398,6 +530,7 @@ export function apply(ctx, rawConfig = {}) {
 
   if (mode === 'consulting') {
     registerKnowledgeSearch(true)
+    registerRenderJudgmentCard(true)
 
     registerDisposer(ctx.tools.register({
       name: 'knowledge_get',

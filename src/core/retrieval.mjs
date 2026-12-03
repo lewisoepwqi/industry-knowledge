@@ -129,11 +129,19 @@ export function createRetrieval({ db, workspaceId, closure = () => [] }) {
       accessible(p.claim_id, stateClaims, operation, seen))
   }
 
+  function statementOf(expr) {
+    return expr?.statements?.[0] ?? expr?.text ?? expr?.free_text ?? ''
+  }
+
+  function maturityOf(claimId) {
+    return db.prepare('SELECT maturity FROM claims WHERE workspace_id=? AND claim_id=?').get(workspaceId, claimId)?.maturity ?? 'K0'
+  }
+
   /**
-   * knowledge_search（默认 visibility=published）。
-   * returns { releaseId, items: [{claimId, revision, claimType, scopeMatch, countsForCoverage, matchedEntities}] }
+   * knowledge_search（默认 visibility=published；includePending=true 时额外包含 pending_review）。
+   * returns { releaseId, items: [{claimId, revision, claimType, lifecycleStatus, maturity, derivationMethod, statement, scopeMatch, countsForCoverage, matchedEntities}] }
    */
-  function search({ query, scope = null, claimTypes = null, limit = 20, operation = 'query', releaseSelector = { kind: 'latest' } } = {}) {
+  function search({ query, scope = null, claimTypes = null, limit = 20, operation = 'query', releaseSelector = { kind: 'latest' }, includePending = false } = {}) {
     if (typeof query !== 'string' || query.length === 0) throw err('INVALID_ARGUMENT', 'query 必填')
     const releaseId = resolveRelease(releaseSelector)
     const tokens = tokenize(query)
@@ -145,10 +153,33 @@ export function createRetrieval({ db, workspaceId, closure = () => [] }) {
     const revCache = new Map()
     const entCache = new Map()
 
+    const candidates = Object.keys(state.claims)
+      .filter(claimId => accessible(claimId, state.claims, operation))
+      .map(claimId => ({
+        claimId,
+        revision: state.claims[claimId].revision,
+        sinceRelease: state.claims[claimId].since_release,
+        lifecycleStatus: state.claims[claimId].lifecycle_status,
+      }))
+
+    if (includePending) {
+      const pendingRows = db.prepare(`SELECT claim_id, revision FROM claims WHERE workspace_id=? AND lifecycle_status='pending_review' ORDER BY claim_id`).all(workspaceId)
+      for (const row of pendingRows) {
+        if (Object.hasOwn(state.claims, row.claim_id)) continue
+        const evCheck = claimEvidence(db, workspaceId, row.claim_id, row.revision, operation, null)
+        if (evCheck.restricted) continue
+        candidates.push({
+          claimId: row.claim_id,
+          revision: row.revision,
+          sinceRelease: null,
+          lifecycleStatus: 'pending_review',
+        })
+      }
+    }
+
     const items = []
-    for (const claimId of Object.keys(state.claims)) {
-      const entry = state.claims[claimId]
-      if (!accessible(claimId, state.claims, operation)) continue
+    for (const entry of candidates) {
+      const { claimId } = entry
       const rev = loadRevision(claimId, entry.revision, revCache)
       if (!rev) continue
       if (claimTypes && !claimTypes.includes(rev.claimType)) continue
@@ -175,12 +206,15 @@ export function createRetrieval({ db, workspaceId, closure = () => [] }) {
         const info = entityInfo(id, entCache)
         if (info.canonicalName) matchedEntities.push({ entityId: id, canonicalName: info.canonicalName })
       }
-      const { hasAdmittedSupport } = claimEvidence(db, workspaceId, claimId, entry.revision, operation, entry.since_release)
+      const { hasAdmittedSupport } = claimEvidence(db, workspaceId, claimId, entry.revision, operation, entry.sinceRelease)
       items.push({
         claimId, revision: entry.revision, claimType: rev.claimType,
-        scopeMatch, lifecycleStatus: 'published',
+        scopeMatch, lifecycleStatus: entry.lifecycleStatus,
+        maturity: maturityOf(claimId),
+        derivationMethod: rev.der?.method ?? 'direct_extraction',
+        statement: statementOf(rev.expr),
         hasAdmittedSupport,
-        countsForCoverage: hasAdmittedSupport && countsForCoverage(scopeMatch),
+        countsForCoverage: entry.lifecycleStatus === 'published' && hasAdmittedSupport && countsForCoverage(scopeMatch),
         matchScore: m.score, matchReasons: m.matched.slice(0, 8).map(t => `text:${t}`),
         matchedEntities,
       })
