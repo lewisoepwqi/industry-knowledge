@@ -30,6 +30,8 @@
 | W5 | 抓取与检索增强 | W3b | 后续 | 待定 |
 | W6 | 衡量与文档 | W3c | 后续 | 待定 |
 
+**D0 实体归一（2026-12-03，首轮真实研究后追加）**：交互研究为 `entityName` 创建 provisional 实体与 revision；人工审核把关联实体加入同一 patch，随主张发布；回填首轮 4 个实体为 `release:workspacedefault.r3`。验证：380/380 测试。
+
 **W2 实施记录（2026-12-03）**：migration v8 `research_requests`；请求领取/租约/attempt 所有权/接管、业务与回执同事务；预览返回 requestKey；进度按 requestKey 查询并拒绝跨会话歧义；consulting `knowledge_get` 支持待审与可空 release，锁定历史 release 时排除待审；gaps 支持单 query。验证：379/379 测试、110/110 spec、打包 134 文件。
 
 **W1 实施记录（2026-12-03）**：维护协议、预检、备份、排他升级、`effective.json`、`openReadyStore`、状态四态与启动自动重试已落地；新增 `workspace-maintenance.test.mjs` 与 `effective-config.test.mjs`。验证：373/373 测试、110/110 spec、打包 132 文件。

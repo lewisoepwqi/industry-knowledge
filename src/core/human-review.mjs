@@ -95,7 +95,45 @@ export function decideHumanReview({
   const patchId = `patch:review.${opSalt}`
   const idempotencyKey = `idem:review.${opSalt}`
 
-  const ops = targets.map(({ claim, rev, bindings }, index) => {
+  const entityTargets = new Map()
+  const scopeStmt = db.prepare('SELECT dimensions_json FROM scopes WHERE workspace_id=? AND scope_id=?')
+  for (const { claim, rev } of targets) {
+    const ids = new Set()
+    for (const row of [scopeStmt.get(workspaceId, claim.scope_id)]) {
+      if (!row?.dimensions_json) continue
+      try {
+        const dimensions = JSON.parse(row.dimensions_json)?.dimensions ?? JSON.parse(row.dimensions_json)
+        for (const dimension of Object.values(dimensions ?? {})) {
+          for (const value of dimension?.values ?? []) ids.add(value)
+        }
+      } catch { /* ignore malformed legacy scope */ }
+    }
+    try {
+      const issuer = JSON.parse(rev.expression_json || '{}')?.slots?.issuer
+      if (issuer) ids.add(issuer)
+    } catch { /* ignore malformed legacy expression */ }
+    for (const entityId of ids) {
+      if (entityTargets.has(entityId)) continue
+      const entity = db.prepare('SELECT entity_id, entity_type, canonical_name, status, current_revision FROM entities WHERE workspace_id=? AND entity_id=?')
+        .get(workspaceId, entityId)
+      if (entity && entity.status === 'provisional') entityTargets.set(entityId, entity)
+    }
+  }
+  const entityOps = [...entityTargets.values()].map((entity, index) => {
+    const payload = { entityId: entity.entity_id, entityType: entity.entity_type, canonicalName: entity.canonical_name }
+    return {
+      opId: `op:rev-ent:${opSalt}:${index}`,
+      index,
+      kind: 'add_entity',
+      targetId: entity.entity_id,
+      expectedRevision: entity.current_revision,
+      payloadJson: payload,
+      payloadHash: H('review_entity_op', payload),
+      dependencyHash: null,
+      dependsOn: [],
+    }
+  })
+  const claimOps = targets.map(({ claim, rev, bindings }, index) => {
     const opPayload = {
       claimId: claim.claim_id,
       revision: claim.revision,
@@ -106,7 +144,7 @@ export function decideHumanReview({
     const depHash = rev.dependency_hash || claim.latest_dependency_hash || H('review_dep', opPayload)
     return {
       opId: `op:rev:${opSalt}:${index}`,
-      index,
+      index: entityOps.length + index,
       kind: 'propose_claim_revision',
       targetId: claim.claim_id,
       expectedRevision: claim.revision,
@@ -116,6 +154,7 @@ export function decideHumanReview({
       dependsOn: [],
     }
   })
+  const ops = [...entityOps, ...claimOps]
 
   const pHash = computePatchHash({
     patch_id: patchId,
@@ -153,7 +192,7 @@ export function decideHumanReview({
     (review_id, workspace_id, patch_id, patch_hash, base_release_id, decision, conditions_json, reviewer_id, reviewer_role, channel, auth_method, policy_hash, policy_version, dependency_hash, approved_op_ids_json, rationale, reviewed_at)
     VALUES (?, ?, ?, ?, ?, 'approve', '[]', ?, 'consultant', ?, 'session_principal', ?, ?, ?, ?, ?, ?)`)
 
-  for (const o of ops) {
+  for (const o of claimOps) {
     for (const gateId of ['G0', 'G1', 'G2', 'G3', 'G4']) {
       gates.evaluateGate({
         runId,

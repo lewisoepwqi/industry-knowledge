@@ -235,6 +235,10 @@ export function createKnowledgeApiHandler({
     const releaseId = resolveActiveReleaseId(db, workspaceId, url.searchParams.get('releaseId'))
     const compareReleaseId = url.searchParams.get('compareReleaseId') || null
     const filterEntityId = url.searchParams.get('entityId') || null
+    const filterEntity = filterEntityId
+      ? db.prepare('SELECT entity_id, canonical_name FROM entities WHERE workspace_id=? AND (entity_id=? OR canonical_name=?)')
+        .get(workspaceId, filterEntityId, filterEntityId)
+      : null
     const filterClaimId = url.searchParams.get('claimId') || null
     const includePending = url.searchParams.get('includePending') === 'true' || url.searchParams.get('includePending') === '1'
     const q = (url.searchParams.get('q') || '').trim().toLowerCase()
@@ -256,12 +260,14 @@ export function createKnowledgeApiHandler({
         }
       })
     const entityNameById = new Map(entities.map(e => [e.entityId, e.canonicalName]))
+    const entityByNameStmt = db.prepare('SELECT entity_id, canonical_name FROM entities WHERE workspace_id=? AND canonical_name=? LIMIT 1')
     const resolveEntityName = id => {
       if (!id) return null
       if (entityNameById.has(id)) return entityNameById.get(id)
-      const row = entityStmt.get(workspaceId, id)
+      const row = entityStmt.get(workspaceId, id) ?? entityByNameStmt.get(workspaceId, id)
       const name = row?.canonical_name ?? id
       entityNameById.set(id, name)
+      if (row?.entity_id) entityNameById.set(row.entity_id, name)
       return name
     }
 
@@ -335,7 +341,7 @@ export function createKnowledgeApiHandler({
                   : 'unchanged')
           : 'unchanged'
 
-      if (filterEntityId && enterpriseId !== filterEntityId) continue
+      if (filterEntityId && enterpriseId !== filterEntityId && enterpriseId !== filterEntity?.canonical_name) continue
       if (q) {
         const hay = `${statement} ${enterpriseName ?? ''} ${claimId} ${evidences.map(e => e.quote).join(' ')}`.toLowerCase()
         if (!hay.includes(q)) continue

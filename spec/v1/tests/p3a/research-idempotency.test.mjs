@@ -14,6 +14,8 @@ import {
 } from '../../../../src/core/research-requests.mjs'
 import { createConsultingAgent } from '../../../../src/agents/consulting-agent.mjs'
 import { createKnowledgeApiHandler } from '../../../../src/plugin/http-api.mjs'
+import { decideHumanReview } from '../../../../src/core/human-review.mjs'
+import { createReleaseView } from '../../../../src/core/release-view.mjs'
 
 const WS = 'workspace:test'
 const T0 = '2026-12-03T00:00:00.000Z'
@@ -116,6 +118,46 @@ test('执行研究时业务数据与回执同事务提交，重放不重复写�
     const replay = acquireResearchRequest(store.db, requestFor('s1', 'req:c', { question: '通富微电计划科归属' }))
     assert.equal(replay.completed, true)
     assert.equal(store.db.prepare('SELECT count(*) AS n FROM claims').get().n, 1)
+  } finally {
+    store.close()
+    rmSync(dir, { recursive: true, force: true })
+  }
+})
+
+test('交互研究创建实体，人工批准时随主张一起发布', () => {
+  const { dir, store } = fixture()
+  try {
+    const acquired = acquireResearchRequest(store.db, requestFor('s1', 'req:entity', { question: '松鹤实体归一' }))
+    const result = executeInteractiveResearch({
+      db: store.db,
+      workspaceId: WS,
+      input: {
+        mode: 'execute',
+        confirmed: true,
+        question: '松鹤实体归一',
+        findings: [{
+          statement: '松鹤免疫生物医疗（深圳）有限公司为港澳台法人独资企业。',
+          quote: '有限责任公司（港澳台法人独资）',
+          sourceUrl: 'https://example.com/songhe',
+          entityName: '松鹤免疫生物医疗（深圳）有限公司',
+        }],
+      },
+      request: { sessionId: 's1', requestKey: 'req:entity', attempt: acquired.attempt, runId: acquired.runId, baseReleaseId: acquired.baseReleaseId },
+    })
+    const claimId = result.claims[0].claimId
+    const entity = store.db.prepare('SELECT entity_id, status, canonical_name FROM entities').get()
+    assert.equal(entity.canonical_name, '松鹤免疫生物医疗（深圳）有限公司')
+    assert.equal(entity.status, 'provisional')
+    assert.equal(store.db.prepare('SELECT count(*) AS n FROM entity_revisions').get().n, 1)
+    const scope = store.db.prepare('SELECT dimensions_json FROM scopes').get()
+    assert.match(scope.dimensions_json, /ent:ir\./)
+
+    const approved = decideHumanReview({ db: store.db, workspaceId: WS, claimIds: [claimId], decision: 'approve', reviewer: 'test' })
+    assert.ok(approved.releaseId)
+    assert.equal(store.db.prepare('SELECT status FROM entities WHERE entity_id=?').get(entity.entity_id).status, 'published')
+    const view = createReleaseView({ db: store.db, workspaceId: WS }).stateAt(approved.releaseId)
+    assert.ok(view.entities.some(row => row.id === entity.entity_id && row.state === 'published'))
+    assert.ok(view.claims[claimId])
   } finally {
     store.close()
     rmSync(dir, { recursive: true, force: true })

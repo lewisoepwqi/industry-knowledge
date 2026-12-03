@@ -292,6 +292,7 @@ export function executeInteractiveResearch({ db, workspaceId, releaseId = null, 
   const persistedClaims = []
   const discoveryPayloads = []
   const snapshotTextPayloads = []
+  const entityIds = new Map()
 
   db.exec('BEGIN IMMEDIATE')
   try {
@@ -342,6 +343,31 @@ export function executeInteractiveResearch({ db, workspaceId, releaseId = null, 
     )
 
     const rightsJson = JSON.stringify({ access_level: 'public', use_scope: 'cite_only', retention: 'full_text' })
+    const findEntity = db.prepare('SELECT entity_id FROM entities WHERE workspace_id=? AND entity_id=?')
+    const insertEntityType = db.prepare(`INSERT OR IGNORE INTO entity_type_registry
+      (type_id, registry_version, domain_group, label_zh, status, mvp_enabled, snapshot_at)
+      VALUES ('Enterprise', ?, 'organization', 'Enterprise', 'active', 1, ?)`)
+    const insertEntity = db.prepare(`INSERT INTO entities
+      (entity_id, workspace_id, entity_type, entity_type_registry_version, canonical_name, identity_key,
+       status, current_revision, published_in_release_id, provisional_reason, merged_into_entity_id, created_at, updated_at)
+      VALUES (?, ?, 'Enterprise', ?, ?, NULL, 'provisional', 1, NULL, 'interactive_research', NULL, ?, ?)`)
+    const insertEntityRevision = db.prepare(`INSERT INTO entity_revisions
+      (entity_id, revision, workspace_id, entity_type, canonical_name, attributes_json, aliases_json,
+       valid_from, valid_to, content_hash, ontology_version, recorded_at, created_by_run_id)
+      VALUES (?, 1, ?, 'Enterprise', ?, '{}', '[]', NULL, NULL, ?, ?, ?, ?)`)
+    const ensureEntity = (name) => {
+      const entityName = String(name ?? '').trim()
+      if (!entityName) return null
+      if (entityIds.has(entityName)) return entityIds.get(entityName)
+      const entityId = `ent:ir.${sha256(entityName).slice(7, 19)}`
+      if (!findEntity.get(workspaceId, entityId)) {
+        insertEntityType.run(ws.ontology_version, now)
+        insertEntity.run(entityId, workspaceId, ws.ontology_version, entityName, now, now)
+        insertEntityRevision.run(entityId, workspaceId, entityName, sha256(entityName), ws.ontology_version, now, runId)
+      }
+      entityIds.set(entityName, entityId)
+      return entityId
+    }
 
     for (const [idx, item] of findings.entries()) {
       const uid = shortUid()
@@ -382,8 +408,9 @@ export function executeInteractiveResearch({ db, workspaceId, releaseId = null, 
         quoteHash, quote, quote, 'text_extraction', runId, 0, 'admitted', now, now,
       )
 
-      const dims = item.entityName
-        ? { enterprise: { status: 'specified', values: [item.entityName] } }
+      const entityId = ensureEntity(item.entityName)
+      const dims = entityId
+        ? { enterprise: { status: 'specified', values: [entityId] } }
         : {}
       const validTime = item.reportedTime
         ? { status: 'specified', valid_from: item.reportedTime }
@@ -394,7 +421,7 @@ export function executeInteractiveResearch({ db, workspaceId, releaseId = null, 
         INSERT INTO scopes(scope_id,workspace_id,schema_version,scope_kind,dimensions_json,conditions_json,valid_time_json,scope_hash,recorded_at,recorded_by_run_id)
         VALUES(?,?,?,?,?,?,?,?,?,?)
       `).run(
-        scopeId, workspaceId, '1.0.0', item.entityName ? 'enterprise' : null,
+        scopeId, workspaceId, '1.0.0', entityId ? 'enterprise' : null,
         JSON.stringify(dims), '{}', JSON.stringify(validTime), scopeHash, now, runId,
       )
 
@@ -404,7 +431,7 @@ export function executeInteractiveResearch({ db, workspaceId, releaseId = null, 
         text: statement,
         statements: [statement],
         slots: {
-          ...(item.entityName ? { issuer: item.entityName } : {}),
+          ...(entityId ? { issuer: entityId } : {}),
           source_url: sourceUrl,
         },
       }
