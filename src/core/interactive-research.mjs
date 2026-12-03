@@ -222,6 +222,7 @@ export const KNOWLEDGE_RESEARCH_INPUT_SCHEMA = {
           sourceTitle: { type: 'string' },
           entityName: { type: 'string' },
           entityType: { type: 'string', description: '实体类型：Enterprise/Metric/Risk/Control/PracticeCase/ManagementPattern/ManagementProblem/Process/Function/OrganizationUnit/Role/Position' },
+          entityAttributes: { type: 'object', description: '实体属性；Metric 必须包含 definition/unit/period/scope/source' },
           subject: { type: 'string' },
           predicate: { type: 'string' },
           value: { type: ['string', 'number'] },
@@ -407,12 +408,18 @@ export function executeInteractiveResearch({ db, workspaceId, releaseId = null, 
     const insertEntityRevision = db.prepare(`INSERT INTO entity_revisions
       (entity_id, revision, workspace_id, entity_type, canonical_name, attributes_json, aliases_json,
        valid_from, valid_to, content_hash, ontology_version, recorded_at, created_by_run_id)
-      VALUES (?, 1, ?, ?, ?, '{}', '[]', NULL, NULL, ?, ?, ?, ?)`)
-    const ensureEntity = (name, entityType = 'Enterprise') => {
+      VALUES (?, 1, ?, ?, ?, ?, '[]', NULL, NULL, ?, ?, ?, ?)`)
+    const ensureEntity = (name, entityType = 'Enterprise', attributes = {}) => {
       const entityName = String(name ?? '').trim()
       if (!entityName) return null
       const type = ENTITY_TYPES[entityType] ? entityType : null
       if (!type) throw err('INVALID_ARGUMENT', `不支持的实体类型: ${entityType}`)
+      const attrs = attributes && typeof attributes === 'object' ? attributes : {}
+      if (type === 'Metric') {
+        for (const field of ['definition', 'unit', 'period', 'scope', 'source']) {
+          if (!String(attrs[field] ?? '').trim()) throw err('INVALID_ARGUMENT', `Metric 缺少口径字段: ${field}`)
+        }
+      }
       const cacheKey = `${type}:${entityName}`
       if (entityIds.has(cacheKey)) return entityIds.get(cacheKey)
       const entityId = `ent:ir.${sha256(type === 'Enterprise' ? entityName : `${type}:${entityName}`).slice(7, 19)}`
@@ -420,7 +427,7 @@ export function executeInteractiveResearch({ db, workspaceId, releaseId = null, 
         const meta = ENTITY_TYPES[type]
         insertEntityType.run(type, ws.ontology_version, meta.group, meta.label, now)
         insertEntity.run(entityId, workspaceId, type, ws.ontology_version, entityName, now, now)
-        insertEntityRevision.run(entityId, workspaceId, type, entityName, sha256(entityName), ws.ontology_version, now, runId)
+        insertEntityRevision.run(entityId, workspaceId, type, entityName, JSON.stringify(attrs), sha256(entityName), ws.ontology_version, now, runId)
       }
       entityIds.set(cacheKey, entityId)
       return entityId
@@ -466,7 +473,7 @@ export function executeInteractiveResearch({ db, workspaceId, releaseId = null, 
       )
 
       const entityType = item.entityType ?? 'Enterprise'
-      const entityId = ensureEntity(item.subject ?? item.entityName, entityType)
+      const entityId = ensureEntity(item.subject ?? item.entityName, entityType, item.entityAttributes)
       const dims = entityId
         ? { enterprise: { status: 'specified', values: [entityId] } }
         : {}

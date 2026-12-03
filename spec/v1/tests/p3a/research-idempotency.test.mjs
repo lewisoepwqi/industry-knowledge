@@ -225,6 +225,7 @@ test('交互研究支持 Metric/Process 等已激活实体类型', () => {
           sourceUrl: 'https://example.com/metric',
           entityName: '员工数',
           entityType: 'Metric',
+          entityAttributes: { definition: '员工总数', unit: '人', period: '2024', scope: '松鹤免疫', source: 'https://example.com/metric' },
           subject: '员工数',
           predicate: '数值',
           value: 32,
@@ -234,11 +235,20 @@ test('交互研究支持 Metric/Process 等已激活实体类型', () => {
       },
       request: { sessionId: 's1', requestKey: 'req:metric', attempt: acquired.attempt, runId: acquired.runId, baseReleaseId: acquired.baseReleaseId },
     })
-    const entity = store.db.prepare("SELECT entity_type, canonical_name FROM entities WHERE canonical_name='员工数'").get()
+    const entity = store.db.prepare("SELECT entity_id, entity_type, canonical_name FROM entities WHERE canonical_name='员工数'").get()
     assert.equal(entity.entity_type, 'Metric')
     assert.ok(store.db.prepare("SELECT 1 FROM entity_type_registry WHERE type_id='Metric' AND status='active' AND mvp_enabled=1").get())
     const expr = JSON.parse(store.db.prepare("SELECT expression_json FROM claim_revisions WHERE claim_id LIKE 'claim:ir.%'").get().expression_json)
     assert.equal(expr.slots.issuer_type, 'Metric')
+    const attrs = JSON.parse(store.db.prepare("SELECT attributes_json FROM entity_revisions WHERE entity_id=?").get(entity.entity_id).attributes_json)
+    assert.equal(attrs.definition, '员工总数')
+    assert.throws(() => executeInteractiveResearch({
+      db: store.db, workspaceId: WS,
+      input: { mode: 'execute', confirmed: true, question: '缺口径', findings: [{
+        statement: '缺口径指标', quote: 'q', sourceUrl: 'https://example.com/missing',
+        entityName: '缺口径指标', entityType: 'Metric', subject: '缺口径指标',
+      }] },
+    }), err => err.code === 'INVALID_ARGUMENT')
   } finally {
     store.close()
     rmSync(dir, { recursive: true, force: true })
