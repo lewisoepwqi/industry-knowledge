@@ -1,11 +1,25 @@
 {
   "name": "dsh-industry-knowledge",
-  "version": "0.3.0-poc",
-  "private": true,
+  "version": "0.3.1-poc",
+  "description": "Auditable industry knowledge search, evidence tracing, and research workflows for DeepSeek Harness.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lewisoepwqi/industry-knowledge.git",
+    "directory": "."
+  },
+  "homepage": "https://github.com/lewisoepwqi/industry-knowledge#readme",
+  "bugs": {
+    "url": "https://github.com/lewisoepwqi/industry-knowledge/issues"
+  },
   "type": "module",
+  "publishConfig": {
+    "access": "public"
+  },
   "exports": {
     ".": "./src/plugin/index.mjs",
-    "./client": "./lib/client.js"
+    "./client": "./lib/client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
   },
   "files": [
     "src/",
@@ -13,7 +27,11 @@
     "spec/v1/migrations/",
     "spec/v1/ontology/",
     "cordis.patch.yml",
-    "cordis.registry.patch.yml"
+    "cordis.registry.patch.yml",
+    "locale/*.json",
+    "docs/INSTALL.md",
+    "icon.svg",
+    "README.md"
   ],
   "dsh": {
     "bundle": {
@@ -32,7 +50,8 @@
     }
   },
   "engines": {
-    "node": ">=24.19.0"
+    "node": ">=24.19.0",
+    "dsh": ">=0.2.2-rc.5 <0.3.0"
   },
   "scripts": {
     "test": "node --test spec/v1/tests/*.test.mjs spec/v1/tests/p2a1/*.test.mjs spec/v1/tests/p3a/*.test.mjs",
@@ -42,8 +61,10 @@
     "verify": "node tools/verify-spec.mjs",
     "probes": "node tools/p2a1-probes.mjs && node tools/p2a1-guard-probes.mjs",
     "exp2:sample": "node tools/exp2-sample-check.mjs",
-    "check": "npm run verify && npm test && npm run probes && npm run exp2:sample -- --if-present && npm run build:client -- --check",
-    "build:client": "node tools/build-client.mjs"
+    "check": "npm run verify && npm test && npm run probes && npm run exp2:sample -- --if-present && npm run build:client -- --check && npm run verify:package",
+    "build:client": "node tools/build-client.mjs",
+    "verify:package": "node tools/verify-package.mjs",
+    "prepack": "npm run build:client"
   },
   "dependencies": {
     "@deepseek-ai/cordis": "~4.1.0",

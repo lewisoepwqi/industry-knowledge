@@ -1,5 +1,6 @@
 import { RemoteError, TypertRemoteService } from '@deepseek-ai/dsh-typert-protocol'
 import { IK_CONFIG_REMOTE } from '../shared/ik-config-remote.js'
+import { initializeWorkspace } from './workspace-init.mjs'
 import {
   configFingerprint,
   resolveRawConfig,
@@ -50,6 +51,16 @@ export class IkConfigService extends TypertRemoteService {
   validate(config) {
     ownerOnly(this.ctx)
     return validateRawConfig(config)
+  }
+
+  initializeWorkspace(request, signal) {
+    ownerOnly(this.ctx)
+    signal?.throwIfAborted()
+    try {
+      return initializeWorkspace(request)
+    } catch (cause) {
+      throw new RemoteError('ikConfig/initialize-failed', String(cause?.message ?? cause), {})
+    }
   }
 
   async save(config, revision, signal) {

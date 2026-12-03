@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { mkdtempSync, rmSync } from 'node:fs'
+import { mkdtempSync, rmSync, existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { Context, Service } from '@deepseek-ai/cordis'
@@ -13,7 +13,8 @@ import {
   validateRawConfig,
 } from '../../../../src/plugin/config.mjs'
 import { IkConfigService } from '../../../../src/plugin/config-service.mjs'
-import { openStore, bootstrapGenesis } from '../../../../src/core/store.mjs'
+import { openStore, bootstrapGenesis, openQueryStore } from '../../../../src/core/store.mjs'
+import { initializeWorkspace } from '../../../../src/plugin/workspace-init.mjs'
 import { IK_CONFIG_REMOTE } from '../../../../src/shared/ik-config-remote.js'
 
 function ownerContext(overrides = {}) {
@@ -92,9 +93,44 @@ test('resource validation rejects relative and missing paths', () => {
 })
 
 test('ikConfig Remote is owner-only and exposes the expected methods', () => {
-  assert.deepEqual(IK_CONFIG_REMOTE.descriptors.map(row => row.method), ['describe', 'validate', 'save'])
+  assert.deepEqual(IK_CONFIG_REMOTE.descriptors.map(row => row.method), ['describe', 'validate', 'initializeWorkspace', 'save'])
   const service = serviceFor(ownerContext({ invocation: { peer: { principal: { kind: 'viewer' } } } }), {})
   assert.throws(() => service.describe(), /Only the Host owner/)
+})
+
+test('workspace initialization creates a queryable genesis database and never overwrites', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'ik-workspace-init-'))
+  const dbPath = join(dir, 'new.sqlite')
+  try {
+    assert.throws(() => initializeWorkspace({ dbPath: 'relative.sqlite', workspaceId: 'workspace:test' }), /绝对路径/)
+    const result = initializeWorkspace({ dbPath, workspaceId: 'workspace:test' })
+    assert.equal(result.ok, true)
+    assert.equal(result.releaseId, 'release:genesis')
+    const query = openQueryStore(dbPath)
+    assert.equal(query.db.prepare('SELECT workspace_id FROM workspaces').get().workspace_id, 'workspace:test')
+    assert.equal(query.db.prepare("SELECT count(*) AS n FROM releases WHERE release_id='release:genesis'").get().n, 1)
+    query.close()
+
+    writeFileSync(dbPath, 'do-not-overwrite')
+    assert.throws(() => initializeWorkspace({ dbPath, workspaceId: 'workspace:other' }), /EEXIST|already exists/i)
+    assert.equal(readFileSync(dbPath, 'utf8'), 'do-not-overwrite')
+  } finally {
+    rmSync(dir, { recursive: true, force: true })
+  }
+})
+
+test('ikConfig workspace initialization is owner-only', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'ik-workspace-owner-'))
+  try {
+    const viewer = serviceFor(ownerContext({ invocation: { peer: { principal: { kind: 'viewer' } } } }), {})
+    assert.throws(() => viewer.initializeWorkspace({ dbPath: join(dir, 'viewer.sqlite'), workspaceId: 'workspace:test' }), /Only the Host owner/)
+    assert.equal(existsSync(join(dir, 'viewer.sqlite')), false)
+    const owner = serviceFor(ownerContext(), {})
+    const result = owner.initializeWorkspace({ dbPath: join(dir, 'owner.sqlite'), workspaceId: 'workspace:test' })
+    assert.equal(result.ok, true)
+  } finally {
+    rmSync(dir, { recursive: true, force: true })
+  }
 })
 
 test('active run count includes non-terminal database runs', () => {
@@ -157,6 +193,7 @@ test('IkConfigService binds the Host Gateway and registers the industryConfig na
   assert.deepEqual(contribution.invocations.map(row => `${row.namespace}/${row.method}`), [
     'industryConfig/describe',
     'industryConfig/validate',
+    'industryConfig/initializeWorkspace',
     'industryConfig/save',
   ])
 })

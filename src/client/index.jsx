@@ -1,8 +1,9 @@
 import { ClaimTab, ClaimTabTitle } from './claimTab.jsx'
 import { createConfigAccessStore } from './configAccess.js'
 import { CONFIG_NAMESPACE, CONFIG_ROW_KEY, createRemoteNamespaceFacade } from './configForm.js'
-import { PluginRowConfigPage } from './config.jsx'
+import { PluginBundleConfigPage, PluginRowConfigPage } from './config.jsx'
 import { Panel } from './Panel.jsx'
+import { ActivationGuide } from './SetupGuide.jsx'
 import { HeaderStatus, PluginDetailSection } from './integrations.jsx'
 import { SettingsPage } from './settings.jsx'
 import { setPendingClaim } from './surface.js'
@@ -13,6 +14,7 @@ import css from './styles.css'
 
 const PANEL_ID = 'dsh-ik'
 const TAB_ID = 'dsh-ik-claim'
+const PACKAGE_NAME = 'dsh-industry-knowledge'
 const TOOL_VIEW_KEYS = ['knowledge_search', 'knowledge_get', 'industry_knowledge', 'ik_search', 'ik_iso_status']
 
 function createTranslate(ctx) {
@@ -74,6 +76,16 @@ export function apply(ctx) {
     const layout = ctx.get('layout')
     if (layout && typeof layout.selectPanel === 'function') layout.selectPanel(null)
   }
+  const openConfiguration = () => {
+    try {
+      const navigation = ctx.get('pluginNavigation')
+      if (navigation && typeof navigation.openBundle === 'function') {
+        navigation.openBundle(PACKAGE_NAME)
+        return
+      }
+    } catch { /* optional navigation service */ }
+    openPanel()
+  }
 
   ctx.effect(() => ctx.locale.register(NS, { zh, en }), 'dsh-ik: locale dictionaries')
   ctx.effect(() => {
@@ -94,7 +106,7 @@ export function apply(ctx) {
   }, props => <Glyph size={props?.size} />))
 
   // 主面板：无条件注册（布局里可能持久化着 activePanelId）。
-  ctx.slots.register({ name: 'main', key: PANEL_ID }, () => <Panel t={t} backToChat={backToChat} />)
+  ctx.slots.register({ name: 'main', key: PANEL_ID }, () => <Panel t={t} backToChat={backToChat} onOpenConfiguration={openConfiguration} />)
 
   // 右栏：类型 + 正文 + 标题；类型注册挂在 sidebarRightTabs 服务上。
   ctx.inject(['sidebarRightTabs'], scope => {
@@ -128,7 +140,7 @@ export function apply(ctx) {
     id: PANEL_ID,
     order: 120,
     label: () => t('settings.heading'),
-  }, () => <SettingsPage t={t} openPanel={() => openPanel()} configAccessStore={configAccess} />))
+  }, () => <SettingsPage t={t} openPanel={() => openPanel()} openConfiguration={openConfiguration} configAccessStore={configAccess} />))
   ctx.slots.inject('settings.section.icon', () => ctx.slots.register({
     name: 'settings.section.icon',
     id: PANEL_ID,
@@ -207,6 +219,16 @@ export function apply(ctx) {
     order: 120,
     inject: () => ({ openPanel }),
   }, props => <HeaderStatus {...props} t={t} />))
+
+  // 官方启用引导与 Bundle 详情配置：安装后直接进入“创建/连接知识库”流程。
+  ctx.slots.inject('plugins.bundle.activation', () => ctx.slots.register({
+    name: 'plugins.bundle.activation',
+    key: PACKAGE_NAME,
+  }, props => <ActivationGuide {...props} t={t} />))
+  ctx.slots.inject('plugins.bundle.config', () => ctx.slots.register({
+    name: 'plugins.bundle.config',
+    key: PACKAGE_NAME,
+  }, () => <PluginBundleConfigPage t={t} configAccessStore={configAccess} />))
 
   // 插件详情页状态块：仅当 subject 是本插件时渲染。
   ctx.slots.inject('plugins.detail.section', () => ctx.slots.register({

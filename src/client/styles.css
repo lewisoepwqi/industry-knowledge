@@ -308,6 +308,23 @@
 .ik-header-chip-sep { opacity: 0.5; }
 .ik-detail-section { display: flex; flex-direction: column; gap: 8px; margin-top: 16px; }
 
+/* Official-page activation and first-run setup. */
+.ik-activation, .ik-setup-guide { gap: 12px; }
+.ik-setup-copy { margin: 0; font-size: 12px; line-height: 18px; color: var(--dsw-alias-label-secondary); overflow-wrap: anywhere; }
+.ik-setup-steps { display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.ik-setup-steps li { display: grid; grid-template-columns: minmax(120px, max-content) minmax(0, 1fr); gap: 12px; padding: 8px 10px; border-radius: 8px; background: var(--dsw-alias-bg-layer-2); }
+.ik-setup-steps li > span { font-size: 12px; line-height: 18px; font-weight: 600; color: var(--dsw-alias-label-primary); }
+.ik-setup-steps p { margin: 0; font-size: 12px; line-height: 18px; color: var(--dsw-alias-label-secondary); overflow-wrap: anywhere; }
+.ik-setup-steps .ik-setup-done > span { color: var(--dsw-alias-state-success-primary); }
+.ik-setup-steps .ik-setup-current { box-shadow: inset 2px 0 0 var(--dsw-alias-brand-primary); }
+.ik-workspace-create { background: var(--dsw-alias-bg-layer-2); }
+.ik-config-create-action { display: flex; align-items: flex-end; justify-content: flex-end; }
+.ik-config-create-action .ik-btn { min-height: 32px; }
+@media (max-width: 640px) {
+  .ik-setup-steps li { grid-template-columns: minmax(0, 1fr); gap: 3px; }
+  .ik-config-create-action { justify-content: flex-start; }
+}
+
 /* Configuration forms: local controls consuming only Host theme tokens. */
 .ik-config-surface { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
 .ik-config-row { max-width: 860px; }

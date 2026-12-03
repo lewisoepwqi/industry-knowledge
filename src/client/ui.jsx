@@ -61,7 +61,7 @@ export function Skeleton({ rows = 3 }) {
 export function ErrorBox({ error, onRetry, t }) {
   const view = describeError(error)
   return (
-    <div className="ik-empty ik-error">
+    <div className="ik-empty ik-error" role="alert">
       <strong className="ik-error-title">{view.title}</strong>
       <span>{view.detail}</span>
       {view.hint ? <span className="ik-error-hint">{view.hint}</span> : null}

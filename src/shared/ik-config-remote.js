@@ -42,6 +42,9 @@ export const IK_CONFIG_REMOTE = {
   descriptors: [
     endpoint('describe', [], 'IkConfigDescribe'),
     endpoint('validate', [parameter('config', 'IkConfigCandidate')], 'IkConfigValidation'),
+    endpoint('initializeWorkspace', [
+      parameter('request', 'IkWorkspaceInitRequest'),
+    ], 'IkWorkspaceInitResult'),
     endpoint('save', [
       parameter('config', 'IkConfigCandidate'),
       parameter('revision', 'string', parseString),

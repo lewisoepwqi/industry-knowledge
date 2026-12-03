@@ -107,6 +107,12 @@ test('client manifest injects every package that declares a used slot', () => {
   assert.ok(inject.includes('@deepseek-ai/dsh-client-ui-tool'), 'tool.call.toolview is declared by dsh-client-ui-tool')
   assert.ok(inject.includes('@deepseek-ai/dsh-client-ui-settings'), 'settings.section is declared by dsh-client-ui-settings')
   assert.ok(inject.includes('@deepseek-ai/dsh-client-ui-plugin-manager'), 'plugins.row.config is declared by dsh-client-ui-plugin-manager')
+  assert.equal(manifest.exports['./locale/*.json'], './locale/*.json')
+  assert.equal(manifest.exports['./icon'], './icon.svg')
+  assert.ok(manifest.files.includes('locale/*.json'))
+  assert.ok(manifest.files.includes('icon.svg'))
+  assert.ok(manifest.files.includes('docs/INSTALL.md'))
+  assert.notEqual(manifest.private, true)
 })
 
 test('P1 client registers the sidebar icon and main panel under one id', () => {
@@ -159,6 +165,12 @@ test('P1 client registers the sidebar icon and main panel under one id', () => {
   const detailSection = record.registrations.find(row => row.options.name === 'plugins.detail.section')
   assert.equal(headerChip.options.id, 'dsh-ik:status')
   assert.equal(detailSection.options.id, 'dsh-ik:status')
+  const activation = record.registrations.find(row => row.options.name === 'plugins.bundle.activation')
+  const bundleConfig = record.registrations.find(row => row.options.name === 'plugins.bundle.config')
+  assert.equal(activation.options.key, 'dsh-industry-knowledge')
+  assert.equal(bundleConfig.options.key, 'dsh-industry-knowledge')
+  assert.ok(record.injected.includes('plugins.bundle.activation'))
+  assert.ok(record.injected.includes('plugins.bundle.config'))
   const wrapper = detailSection.component({ subject: { kind: 'bundle', pkg: { name: 'other-package' } } })
   const rendered = wrapper && wrapper.type ? wrapper.type(wrapper.props) : wrapper
   assert.equal(rendered, null)
@@ -243,6 +255,10 @@ test('P3 client registers the plugin row config only when configForms is served'
   assert.equal(locale.dicts.en['settings.copy'], undefined)
   assert.ok(locale.dicts.zh['settings.openProfile'])
   assert.ok(locale.dicts.en['config.advanced.validateSave'])
+  for (const key of ['setup.activationTitle', 'setup.openConfiguration', 'setup.createWorkspace', 'setup.pathUnavailableHint']) {
+    assert.ok(locale.dicts.zh[key], `missing zh setup copy: ${key}`)
+    assert.ok(locale.dicts.en[key], `missing en setup copy: ${key}`)
+  }
 })
 
 test('highlightSegments marks the quote and falls back to compact matching', () => {

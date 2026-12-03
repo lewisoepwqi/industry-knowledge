@@ -56,7 +56,7 @@ export function safeRemoteNamespace(remote, name) {
 // Cordis may hand out a fresh namespace proxy on each injection callback. Keep
 // one stable facade so form models are not recreated (and drafts lost) when the
 // underlying proxy identity changes.
-export function createRemoteNamespaceFacade(getNamespace, methods = ['describe', 'validate', 'save']) {
+export function createRemoteNamespaceFacade(getNamespace, methods = ['describe', 'validate', 'initializeWorkspace', 'save']) {
   const facade = {}
   for (const method of methods) {
     facade[method] = (...args) => {

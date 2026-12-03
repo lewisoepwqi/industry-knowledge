@@ -3,14 +3,15 @@ import { safeRemoteNamespace, useConfigAccess } from './configAccess.js'
 import { ConfigSurface } from './config.jsx'
 import { useJson } from './data.js'
 import { Btn, Chip, ErrorBox, Skeleton } from './ui.jsx'
+import { SetupGuide } from './SetupGuide.jsx'
 
-export function SettingsPage({ t, openPanel, configAccessStore }) {
+export function SettingsPage({ t, openPanel, openConfiguration, configAccessStore }) {
   const configAccess = useConfigAccess(configAccessStore)
   const [statusState, reloadStatus] = useJson('/api/ik/status')
-  const [releasesState, reloadReleases] = useJson('/api/ik/releases')
+  const configured = statusState.data?.configured === true
+  const [releasesState, reloadReleases] = useJson('/api/ik/releases', { enabled: configured })
   const [profileNotice, setProfileNotice] = useState('')
   const status = statusState.data
-  const configured = status?.configured === true
   const latestRelease = releasesState.data?.releases?.[0] ?? null
   const settingsRemote = safeRemoteNamespace(configAccess?.remote, 'settings') ?? configAccess?.settingsRemote ?? null
   const openSettingsDocument = settingsRemote?.openSettingsDocument
@@ -44,6 +45,8 @@ export function SettingsPage({ t, openPanel, configAccessStore }) {
         <h2 className="ik-settings-title">{t('settings.heading')}</h2>
         <p className="ik-field-hint">{t('settings.description')}</p>
       </header>
+
+      <SetupGuide t={t} onOpenConfiguration={openConfiguration} onOpenPanel={openPanel} />
 
       <div className="ik-settings-card">
         <div className="ik-settings-cardhead">

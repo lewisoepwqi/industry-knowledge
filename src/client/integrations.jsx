@@ -1,5 +1,5 @@
 import { useJson } from './data.js'
-import { Btn, Chip } from './ui.jsx'
+import { Btn, Chip, ErrorBox, Skeleton } from './ui.jsx'
 
 const PACKAGE_NAME = 'dsh-industry-knowledge'
 
@@ -33,9 +33,11 @@ export function HeaderStatus({ t, openPanel }) {
 }
 
 export function PluginDetailSection({ t, openPanel, subject }) {
-  const [state] = useJson('/api/ik/status')
+  const [state, reload] = useJson('/api/ik/status')
   const pkg = subject && (subject.kind === 'bundle' || subject.kind === 'row') ? subject.pkg : null
   if (!pkg || pkg.name !== PACKAGE_NAME) return null
+  if (state.loading) return <section className="ik-detail-section"><div className="ik-settings-card"><Skeleton rows={2} /></div></section>
+  if (state.error) return <section className="ik-detail-section"><div className="ik-settings-card"><ErrorBox error={state.error} onRetry={reload} t={t} /></div></section>
   const status = state.data
   const configured = status?.configured === true
   return (

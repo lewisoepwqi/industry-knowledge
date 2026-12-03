@@ -5,31 +5,26 @@ import { KnowledgeTab } from './KnowledgeTab.jsx'
 import { PipelineTab } from './PipelineTab.jsx'
 import { Btn, ErrorBox, Skeleton, Tabs } from './ui.jsx'
 
-function SetupState({ t, status }) {
+function SetupState({ t, status, onOpenConfiguration }) {
   return (
     <div className="ik-scroll">
       <div className="ik-card ik-setup">
         <h2 className="ik-section-title">{t('setup.title')}</h2>
         <p className="ik-sub">{t('setup.body')}</p>
-        <pre className="ik-code">{`- id: dsh-ik-host
-  name: dsh-industry-knowledge
-  config:
-    mode: host
-    dbPath: /absolute/path/to/knowledge.sqlite
-    workspaceId: ${status?.workspaceId ?? 'workspace:default'}`}</pre>
         <p className="ik-sub">{t('setup.hint')}</p>
         <dl className="ik-kv">
-          <dt>{t('setup.profile')}</dt>
-          <dd><span className="ik-mono">~/.dsh/profiles/&lt;profile&gt;/cordis.patch.yml</span></dd>
           <dt>{t('setup.workspace')}</dt>
           <dd><span className="ik-mono">{status?.workspaceId ?? 'workspace:default'}</span></dd>
         </dl>
+        <div className="ik-form-footer">
+          <Btn onClick={onOpenConfiguration}>{t('setup.openConfiguration')}</Btn>
+        </div>
       </div>
     </div>
   )
 }
 
-export function Panel({ t, backToChat }) {
+export function Panel({ t, backToChat, onOpenConfiguration }) {
   const [statusState, reloadStatus] = useJson('/api/ik/status')
   const status = statusState.data
   const configured = status?.configured === true
@@ -75,7 +70,7 @@ export function Panel({ t, backToChat }) {
       ) : statusState.error ? (
         <div className="ik-scroll"><ErrorBox error={statusState.error} onRetry={refresh} t={t} /></div>
       ) : !configured ? (
-        <SetupState t={t} status={status} />
+        <SetupState t={t} status={status} onOpenConfiguration={onOpenConfiguration} />
       ) : releasesState.loading ? (
         <div className="ik-scroll"><Skeleton rows={4} /></div>
       ) : releasesState.error ? (

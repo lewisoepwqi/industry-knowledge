@@ -6,6 +6,7 @@ import {
 } from './configForm.js'
 import { useJson } from './data.js'
 import { Btn, Chip, Skeleton } from './ui.jsx'
+import { SetupGuide } from './SetupGuide.jsx'
 
 function useModel(model) {
   const [state, setState] = useState(() => model.getState())
@@ -23,7 +24,8 @@ function useModel(model) {
 
 function useConfigData() {
   const [status, reloadStatus] = useJson('/api/ik/status')
-  const [releases, reloadReleases] = useJson('/api/ik/releases')
+  const configured = status.data?.configured === true
+  const [releases, reloadReleases] = useJson('/api/ik/releases', { enabled: configured })
   const refresh = () => {
     reloadStatus()
     reloadReleases()
@@ -197,6 +199,9 @@ function ConfigFormPanel({ model, releases, releasesError, onSaved, t }) {
       </div>
 
       <div className="ik-sr-only" aria-live="polite">{notice}</div>
+      {state.notice === 'saved' ? (
+        <div className="ik-form-alert ik-form-alert-success" role="status">{notice}</div>
+      ) : null}
       {state.conflict || state.saveError ? (
         <div
           ref={alertRef}
@@ -341,10 +346,35 @@ function AdvancedConfigPanel({ model, onSaved, t }) {
   const state = useModel(model)
   const uid = useId().replace(/:/g, '')
   const alertRef = useRef(null)
+  const [initPath, setInitPath] = useState('')
+  const [initWorkspaceId, setInitWorkspaceId] = useState('workspace:default')
+  const [initializing, setInitializing] = useState(false)
+  const [initError, setInitError] = useState(false)
+  const [initNotice, setInitNotice] = useState(false)
+  const initPathId = `${uid}-new-db-path`
+  const initWorkspaceIdId = `${uid}-new-workspace-id`
   const controlsDisabled = state.status !== 'ready' || !state.writable || state.saving || state.loading
   const canSave = state.dirty && !state.invalid && !state.saving && !state.conflict
     && state.status === 'ready' && state.writable && state.activeRuns === 0
   const generalErrors = fieldErrors(state, '$')
+
+  const createWorkspace = async () => {
+    if (initializing || controlsDisabled || !initPath.trim() || !initWorkspaceId.trim()) return
+    setInitializing(true)
+    setInitError(false)
+    setInitNotice(false)
+    try {
+      const result = await model.remote.initializeWorkspace({ dbPath: initPath.trim(), workspaceId: initWorkspaceId.trim() })
+      if (result?.ok !== true) throw new Error('initialize failed')
+      model.setField(['dbPath'], result.dbPath)
+      model.setField(['workspaceId'], result.workspaceId)
+      setInitNotice(true)
+    } catch {
+      setInitError(true)
+    } finally {
+      setInitializing(false)
+    }
+  }
 
   useEffect(() => {
     if (state.saveError || state.conflict || generalErrors.length) alertRef.current?.focus()
@@ -417,6 +447,52 @@ function AdvancedConfigPanel({ model, onSaved, t }) {
           <Btn type="button" onClick={() => model.load()}>{t('config.advanced.retryLoad')}</Btn>
         </div>
       ) : null}
+
+      {!state.draft?.dbPath ? (
+        <section className="ik-settings-card ik-workspace-create" aria-labelledby={`${uid}-create-title`}>
+          <div className="ik-settings-cardhead">
+            <h3 id={`${uid}-create-title`} className="ik-config-group-title">{t('setup.createWorkspace')}</h3>
+          </div>
+          <p className="ik-field-hint">{t('setup.createHint')}</p>
+          <div className="ik-config-grid">
+            <div className="ik-config-field ik-config-field-wide">
+              <label htmlFor={initPathId}>{t('setup.createPath')}</label>
+              <input
+                id={initPathId}
+                className="ik-input ik-config-control"
+                type="text"
+                value={initPath}
+                disabled={controlsDisabled || initializing}
+                aria-describedby={`${uid}-create-hint`}
+                onChange={event => setInitPath(event.target.value)}
+              />
+            </div>
+            <div className="ik-config-field">
+              <label htmlFor={initWorkspaceIdId}>{t('setup.createWorkspaceId')}</label>
+              <input
+                id={initWorkspaceIdId}
+                className="ik-input ik-config-control"
+                type="text"
+                value={initWorkspaceId}
+                disabled={controlsDisabled || initializing}
+                onChange={event => setInitWorkspaceId(event.target.value)}
+              />
+            </div>
+            <div className="ik-config-field ik-config-create-action">
+              <Btn
+                type="button"
+                disabled={controlsDisabled || initializing || !initPath.trim() || !initWorkspaceId.trim()}
+                onClick={createWorkspace}
+              >
+                {initializing ? t('setup.creating') : t('setup.createWorkspace')}
+              </Btn>
+            </div>
+          </div>
+          <span id={`${uid}-create-hint`} className="ik-field-hint">{t('setup.createHint')}</span>
+          {initError ? <div className="ik-form-alert ik-form-alert-error" role="alert">{t('setup.createFailed')}</div> : null}
+        </section>
+      ) : null}
+      {initNotice ? <div className="ik-form-alert ik-form-alert-success" role="status">{t('setup.created')}</div> : null}
 
       {ADVANCED_GROUPS.map(group => (
         <div key={group.key} className="ik-config-group" role="group" aria-labelledby={`${uid}-group-${group.key}`}>
@@ -499,6 +575,7 @@ export function ConfigSurface({ configAccess, releases, releasesError, onSaved, 
         <h3 className="ik-settings-title">{t('config.heading')}</h3>
         <p className="ik-field-hint">{t('config.description')}</p>
       </header>
+      <AdvancedConfigPanel model={advancedModel} onSaved={onSaved} t={t} />
       <ConfigFormPanel
         model={volatileModel}
         releases={releases}
@@ -506,8 +583,25 @@ export function ConfigSurface({ configAccess, releases, releasesError, onSaved, 
         onSaved={onSaved}
         t={t}
       />
-      <AdvancedConfigPanel model={advancedModel} onSaved={onSaved} t={t} />
     </div>
+  )
+}
+
+export function PluginBundleConfigPage({ configAccessStore, t }) {
+  const configAccess = useConfigAccess(configAccessStore)
+  const { status, releases, refresh } = useConfigData()
+  return (
+    <section className="ik-settings ik-config-row" data-ik="plugin-bundle-config">
+      <SetupGuide t={t} compact />
+      <ConfigSurface
+        configAccess={configAccess}
+        releases={releases.data?.releases}
+        releasesError={releases.error}
+        onSaved={refresh}
+        t={t}
+      />
+      {status.error ? <span className="ik-field-hint">{t('settings.statusRefreshFailed')}</span> : null}
+    </section>
   )
 }
 
@@ -521,6 +615,7 @@ function PluginRowConfigPageBody({ configAccessStore, t }) {
   const { status, releases, refresh } = useConfigData()
   return (
     <section className="ik-settings ik-config-row" data-ik="plugin-row-config">
+      <SetupGuide t={t} compact />
       <ConfigSurface
         configAccess={configAccess}
         releases={releases.data?.releases}

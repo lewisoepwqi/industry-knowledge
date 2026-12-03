@@ -14,12 +14,37 @@
 npm run check
 # 依次执行：
 #   npm run verify  -> node tools/verify-spec.mjs (18 项契约/schema/migration v7 检查)
-#   npm test        -> node --test (223 项确定性核心、信任边界与插件测试)
+#   npm test        -> node --test (340 项确定性核心、信任边界与插件测试)
 #   npm run probes  -> node tools/p2a1-probes.mjs && node tools/p2a1-guard-probes.mjs (0/17 + 0/5 红队负例)
 #   npm run exp2:sample -- --if-present -> 有本地原件时执行 EXP2 的 110 项检查
 ```
 
 ## 作为 DSH 插件安装
+
+### 从 GitHub 安装
+
+仓库：<https://github.com/lewisoepwqi/industry-knowledge>
+
+在 DSH 官方 **Plugins → Add plugin → Install a third-party plugin** 中粘贴固定 commit 的安装地址：
+
+```text
+git+https://github.com/lewisoepwqi/industry-knowledge.git#<完整 commit SHA>
+```
+
+`lib/client.js` 已提交进仓库，Git 安装不需要 `prepare` 或 pnpm 构建授权。请使用完整 commit，而不是分支名；更新时移除旧版后安装新 commit。
+
+### 官方页面安装（推荐）
+
+在仓库根目录执行 `npm ci && npm run verify:package && npm pack`，得到 `dsh-industry-knowledge-0.3.1-poc.tgz`。然后：
+
+1. 打开 DSH 左侧 **Plugins → Add plugin → Install a third-party plugin**。
+2. 粘贴 tarball 的**绝对路径**（或已发布时的 npm 包名），确认风险并安装。
+3. 在启用引导卡片选择 **打开配置**；在 **高级部署配置** 创建空白 SQLite 知识库，或连接已有知识库，然后 **校验并保存**。
+4. 状态显示 **已配置** 后，打开 **行业知识** 面板或调用 `knowledge_search` 验证。
+
+完整步骤、权限与故障排查见 [`docs/INSTALL.md`](docs/INSTALL.md)。安装包包含 Host、Client、locale、图标与迁移文件；`prepack` 会自动重建 Client。交付其他机器时请使用 tarball，本地目录安装仅用于开发。
+
+### 命令行安装（本地开发）
 
 `dsh plugin --profile <name> add "$PWD"` 把仓库根作为 bundle 装进目标 profile（本地目录以 `link:` 落盘）。开启 HMR 且 `hmr.root` 覆盖本仓库 `src/` 的 profile（见下节，web 已开）改 JS 后保存即热替换；未开 HMR 的 profile 仍需重启进程。
 
