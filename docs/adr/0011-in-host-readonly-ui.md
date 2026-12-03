@@ -22,7 +22,7 @@ DSH 的扩展规则要求功能插件通过 slot 贡献 React 内容，样式只
 2. **会话内详情**：`sidebar.right.pane.tab` 类型 `dsh-ik-claim`（含 body/title 两个 keyed 座位）。
 3. **对话内结果**：`tool.call.toolview`，按工具 wire name 注册结果卡。
 4. **设置与引导**：`settings.section` + `settings.section.icon`。
-5. 数据面保留 `/api/ik/*` 只读接口；`/ik` 仅作诊断/外链，不作为 GUI 主路径。
+5. 数据面保留 `/api/ik/*` 接口（含只读查询与审核提交）；`/ik` 旧版静态页已于 2026-12-03 下线，不再作为诊断/外链入口（修订见文末）。
 
 明确的禁止项：
 
@@ -53,3 +53,13 @@ DSH 的扩展规则要求功能插件通过 slot 贡献 React 内容，样式只
 - 契约测试：`node --test experiments/ui-probe/test/contract.test.mjs`（3/3）。
 - 运行验证：`experiments/ui-probe/README.md`，含 4 个座位截图与逐项结果。
 - 验证环境：DSH 0.2.2-rc.5、Node 24.19、独立 profile `ik-ui-probe`、3081 端口；未触碰 3080。
+## 修订 2026-12-03：下线 `/ik` 旧版静态页
+
+P4 曾把 `/ik` 保留为诊断/外链入口。全面审查发现旧页与原生面板各维护一份数据装配和展示逻辑，且随包发布，存在语义分叉风险，决定直接删除：
+
+- 删除 `src/ui/index.html`、`src/ui/app.js`、`src/ui/styles.css` 与 `/ik` 前缀路由；
+- `src/ui/api.mjs` 迁至 `src/plugin/http-api.mjs`，`/api/ik/*` 行为不变（原生面板与审核 POST 依赖该接口）；
+- 设置页与插件详情页的「打开旧版只读页」入口移除；
+- 插件卸载/重挂时只注销 `/api/ik`，API 缓存释放逻辑保留。
+
+回滚：静态资源、路由与客户端产物作为一组提交整体 revert。

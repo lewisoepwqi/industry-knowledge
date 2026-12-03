@@ -31,3 +31,14 @@ experiments/exp1/run-*/cache/
 /experiments/v0.4/m4/private-arm-map.json
 /experiments/v0.4/m4/blind-score-summary.json
 /experiments/v0.4/m4/reviewer-packet.zip
+
+# 根目录临时披露原件与抓取产物（留存于 experiments/sources/，不入库）
+/*.pdf
+/*.htm
+/esg.txt
+/.tmp-research/
+
+# 交付物正文只登记到知识库，不入代码库
+/docs/deliverables/
+/experiments/sources/*
+!/experiments/sources/README.md

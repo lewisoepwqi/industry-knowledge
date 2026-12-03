@@ -6,7 +6,7 @@ import { join } from 'node:path'
 import { createHash } from 'node:crypto'
 import { bootstrapGenesis, openStore } from '../../../../src/core/store.mjs'
 import { publishFactoryCandidates } from '../../../../src/core/factory-publish.mjs'
-import { createKnowledgeApiHandler } from '../../../../src/ui/api.mjs'
+import { createKnowledgeApiHandler } from '../../../../src/plugin/http-api.mjs'
 import { apply as applyPlugin } from '../../../../src/plugin/index.mjs'
 import { H } from '../../../../src/core/hashes.mjs'
 
@@ -162,7 +162,7 @@ test('createKnowledgeApiHandler 提供只读状态、版本对比、Run 漏斗�
   assert.equal(evRes.json().quote, text)
 })
 
-test('dsh-industry-knowledge 插件仅在 host 模式向 webServer 注册 /api/ik 与 /ik 路由并支持清理', () => {
+test('dsh-industry-knowledge 插件仅在 host 模式向 webServer 注册 /api/ik 路由并支持清理', () => {
   const registered = []
   const disposers = []
   const ctx = {
@@ -196,8 +196,10 @@ test('dsh-industry-knowledge 插件仅在 host 模式向 webServer 注册 /api/i
   assert.equal(registered.length, 0)
 
   applyPlugin(ctx, { mode: 'host', workspaceId: 'workspace:k01' })
-  assert.equal(registered.length, 2)
-  assert.deepEqual(registered.map(r => r.path), ['/api/ik', '/ik'])
+  assert.equal(registered.length, 1)
+  assert.deepEqual(registered.map(r => r.path), ['/api/ik'])
+  assert.ok(!registered.some(r => r.path === '/ik'))
+  assert.ok(!registered.some(r => String(r.path).startsWith('/ik/')))
 
   for (const fn of disposers) fn()
   assert.ok(registered.every(r => r.disposed))

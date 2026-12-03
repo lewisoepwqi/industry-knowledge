@@ -9,7 +9,7 @@ import { createGateRunner } from '../../../../src/core/gates.mjs'
 import { createPublisher } from '../../../../src/core/publish.mjs'
 import { createRetrieval } from '../../../../src/core/retrieval.mjs'
 import { buildJudgmentCard } from '../../../../src/core/judgment-card.mjs'
-import { createKnowledgeApiHandler } from '../../../../src/ui/api.mjs'
+import { createKnowledgeApiHandler } from '../../../../src/plugin/http-api.mjs'
 import { addScope, addClaim, addEvidenceBundle, addBinding, addPatch, gateAll, T0, WS, TASK, RUN } from '../p2a1/fixture.mjs'
 
 function setupFixtureDb() {

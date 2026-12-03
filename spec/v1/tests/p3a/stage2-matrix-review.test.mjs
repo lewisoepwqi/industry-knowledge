@@ -11,7 +11,7 @@ import { createConsultingAgent } from '../../../../src/agents/consulting-agent.m
 import { buildComparisonMatrix } from '../../../../src/core/comparison-matrix.mjs'
 import { decideHumanReview } from '../../../../src/core/human-review.mjs'
 import { executeInteractiveResearch } from '../../../../src/core/interactive-research.mjs'
-import { createKnowledgeApiHandler } from '../../../../src/ui/api.mjs'
+import { createKnowledgeApiHandler } from '../../../../src/plugin/http-api.mjs'
 import { T0, WS, TASK, RUN } from '../p2a1/fixture.mjs'
 
 async function callApi(handler, method, path, body = null) {

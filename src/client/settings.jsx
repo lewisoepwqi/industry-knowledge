@@ -81,7 +81,6 @@ export function SettingsPage({ t, openPanel, openConfiguration, configAccessStor
         ) : null}
         <div className="ik-settings-actions">
           <Btn onClick={openPanel}>{t('settings.openPanel')}</Btn>
-          <a className="ik-link" href="/ik" target="_blank" rel="noopener noreferrer">{t('settings.openLegacy')}</a>
           <Btn
             disabled={typeof openSettingsDocument !== 'function'}
             onClick={openProfile}

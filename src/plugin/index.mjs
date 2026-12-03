@@ -9,9 +9,8 @@ import { randomUUID } from 'node:crypto'
 
 import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { fileURLToPath } from 'node:url'
 import { openQueryStore, openStore } from '../core/store.mjs'
-import { createKnowledgeApiHandler } from '../ui/api.mjs'
+import { createKnowledgeApiHandler } from './http-api.mjs'
 import { createArtifactStore } from '../core/artifact-store.mjs'
 import { createImporter } from '../providers/importer.mjs'
 import { createBudgetLedger } from '../core/budget.mjs'
@@ -559,33 +558,9 @@ export function apply(ctx, rawConfig = {}) {
         getAutoSetupState: () => autoSetupState,
         getActiveRun: () => activeRunProgress,
       })
-      const uiRoot = fileURLToPath(new URL('../ui/', import.meta.url))
-      const uiFiles = {
-        '/ik': { file: 'index.html', mime: 'text/html; charset=utf-8' },
-        '/ik/index.html': { file: 'index.html', mime: 'text/html; charset=utf-8' },
-        '/ik/app.js': { file: 'app.js', mime: 'application/javascript; charset=utf-8' },
-        '/ik/styles.css': { file: 'styles.css', mime: 'text/css; charset=utf-8' },
-      }
-      const uiHandler = (req, res) => {
-        if (req.method !== 'GET' && req.method !== 'HEAD') {
-          res.writeHead(405, { 'content-type': 'text/plain; charset=utf-8' })
-          return res.end('Method Not Allowed')
-        }
-        const pathname = new URL(req.url, 'http://127.0.0.1').pathname
-        const entry = uiFiles[pathname]
-        if (!entry) {
-          res.writeHead(404, { 'content-type': 'text/plain; charset=utf-8' })
-          return res.end('Not Found')
-        }
-        const body = readFileSync(join(uiRoot, entry.file))
-        res.writeHead(200, { 'content-type': entry.mime, 'cache-control': 'no-store' })
-        res.end(req.method === 'HEAD' ? undefined : body)
-      }
       const unregisterApi = scoped.webServer.register({ kind: 'prefix', path: '/api/ik', handler: api.handler })
-      const unregisterUi = scoped.webServer.register({ kind: 'prefix', path: '/ik', handler: uiHandler })
       scoped.on('dispose', () => {
         try { unregisterApi?.() } catch { /* ignore */ }
-        try { unregisterUi?.() } catch { /* ignore */ }
         api.dispose()
       })
     })

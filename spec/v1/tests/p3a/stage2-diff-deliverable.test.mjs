@@ -10,7 +10,7 @@ import { createPublisher } from '../../../../src/core/publish.mjs'
 import { computeReleaseDiff } from '../../../../src/core/release-diff.mjs'
 import { buildDeliverableCard } from '../../../../src/core/deliverable-card.mjs'
 import { executeInteractiveResearch } from '../../../../src/core/interactive-research.mjs'
-import { createKnowledgeApiHandler } from '../../../../src/ui/api.mjs'
+import { createKnowledgeApiHandler } from '../../../../src/plugin/http-api.mjs'
 import { addScope, addClaim, addEvidenceBundle, addBinding, addPatch, gateAll, recordBoundGates, T0, WS, TASK, RUN } from '../p2a1/fixture.mjs'
 
 async function callApi(handler, path) {

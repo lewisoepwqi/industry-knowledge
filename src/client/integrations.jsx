@@ -72,7 +72,6 @@ export function PluginDetailSection({ t, openPanel, subject }) {
         )}
         <div className="ik-settings-actions">
           <Btn onClick={openPanel}>{t('settings.openPanel')}</Btn>
-          <a className="ik-link" href="/ik" target="_blank" rel="noopener noreferrer">{t('settings.openLegacy')}</a>
         </div>
       </div>
     </section>
