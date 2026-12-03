@@ -64,6 +64,31 @@ test('请求领取、进行中复用、完成回执与冲突', () => {
   }
 })
 
+test('并发额度占位：两个请求不能同时超过阈值', () => {
+  const { dir, store } = fixture()
+  try {
+    const first = acquireResearchRequest(store.db, {
+      ...requestFor('s-quota', 'req:q1', { question: 'q1' }),
+      reservation: 11, quotaLimit: 20,
+    })
+    assert.equal(first.acquired, true)
+    const second = acquireResearchRequest(store.db, {
+      ...requestFor('s-quota', 'req:q2', { question: 'q2' }),
+      reservation: 11, quotaLimit: 20,
+    })
+    assert.equal(second.quotaExceeded, true)
+    assert.equal(second.recent, 11)
+    const confirmed = acquireResearchRequest(store.db, {
+      ...requestFor('s-quota', 'req:q2', { question: 'q2' }),
+      reservation: 11, quotaLimit: 20, quotaConfirmed: true,
+    })
+    assert.equal(confirmed.acquired, true)
+  } finally {
+    store.close()
+    rmSync(dir, { recursive: true, force: true })
+  }
+})
+
 test('租约到期可接管；旧 attempt 不能再续租或完成', () => {
   const { dir, store } = fixture()
   try {

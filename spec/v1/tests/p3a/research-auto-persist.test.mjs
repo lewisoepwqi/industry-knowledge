@@ -101,13 +101,15 @@ test('默认自动沉淀；矛盾先 needs_confirmation，确认后才写入；�
       findings: [{
         statement: '松鹤免疫员工数为 40 人。',
         quote: '松鹤免疫员工数为 40 人。',
-        sourceUrl: 'https://example.com/songhe',
+        sourceUrl: 'https://example.com/songhe-2',
         subject: '松鹤免疫', predicate: '员工数', value: 40, unit: '人', period: '2024',
       }],
     }, { agent: { id: 'session:auto-persist' } })
     assert.equal(duplicate.status, 'duplicate')
+    assert.equal(duplicate.appendedEvidence, 1)
     const after = openStore(dbPath)
     assert.equal(after.db.prepare("SELECT count(*) n FROM claims WHERE lifecycle_status='pending_review'").get().n, 2)
+    assert.equal(after.db.prepare("SELECT count(*) n FROM evidence_bindings WHERE evidence_id LIKE 'ev:sup.%'").get().n, 1)
     after.close()
   } finally {
     if (previousHome === undefined) delete process.env.DSH_HOME

@@ -45,6 +45,7 @@ import {
   updateResearchStage,
 } from '../core/research-requests.mjs'
 import { classifyFindings, describeDecision } from '../core/research-sediment.mjs'
+import { appendEvidenceToClaim } from '../core/evidence-append.mjs'
 import { Config, countActiveRuns, toPlainConfig } from './config.mjs'
 import { IkConfigService } from './config-service.mjs'
 import {
@@ -638,12 +639,50 @@ export function apply(ctx, rawConfig = {}) {
           message: '存在明确矛盾或超过沉淀阈值；向用户说明后，带 confirmConflicts=true 重新调用',
         }
       }
+      const appendDuplicates = (writeDb, fallbackRunId = null) => {
+        let appendedEvidence = 0
+        let skippedPublishedDuplicates = 0
+        const appendErrors = []
+        for (const item of classification.items) {
+          if (item.kind !== 'duplicate') continue
+          const pendingMatch = item.matches.find(match => match.claimId && match.lifecycleStatus === 'pending_review')
+          if (!pendingMatch) {
+            if (item.matches.some(match => match.lifecycleStatus === 'published')) skippedPublishedDuplicates += 1
+            continue
+          }
+          const runId = fallbackRunId
+            ?? writeDb.prepare('SELECT created_by_run_id FROM claim_revisions WHERE workspace_id=? AND claim_id=? AND revision=(SELECT revision FROM claims WHERE workspace_id=? AND claim_id=?)')
+              .get(workspaceId, pendingMatch.claimId, workspaceId, pendingMatch.claimId)?.created_by_run_id
+            ?? 'run:duplicate-supplement'
+          try {
+            const appended = appendEvidenceToClaim({
+              db: writeDb,
+              workspaceId,
+              claimId: pendingMatch.claimId,
+              finding: item.finding,
+              runId,
+            })
+            if (appended.appended) appendedEvidence += 1
+          } catch (cause) {
+            appendErrors.push({ claimId: pendingMatch.claimId, message: String(cause?.message ?? cause) })
+          }
+        }
+        return { appendedEvidence, skippedPublishedDuplicates, appendErrors }
+      }
       if (effectiveFindings.length === 0) {
+        const pendingDuplicates = classification.items.some(item => item.kind === 'duplicate' &&
+          item.matches.some(match => match.claimId && match.lifecycleStatus === 'pending_review'))
+        let appended = { appendedEvidence: 0, skippedPublishedDuplicates: 0, appendErrors: [] }
+        if (pendingDuplicates) {
+          const writeStore = openWriteStore()
+          try { appended = appendDuplicates(writeStore.db) } finally { writeStore.close() }
+        }
         return {
           mode: 'execute',
           status: 'duplicate',
           requestKey: args.requestKey ?? null,
           summary: classification.summary,
+          ...appended,
           message: '所有条目都与已有知识重复，未写入新主张',
         }
       }
@@ -669,7 +708,24 @@ export function apply(ctx, rawConfig = {}) {
           requestKey,
           contentHash,
           baseReleaseId: resolveActiveReleaseId(store.db),
+          reservation: effectiveFindings.length,
+          quotaLimit: 20,
+          quotaConfirmed: args.confirmConflicts === true,
         })
+        if (acquired.quotaExceeded) {
+          activeRunProgress = { ...activeRunProgress, active: false, stage: 'failed', error: 'quota exceeded', updatedAt: new Date().toISOString() }
+          return {
+            mode: 'execute',
+            status: 'needs_confirmation',
+            requestKey,
+            summary: classification.summary,
+            contradictionCount: contradictions.length,
+            recentPersistedCount: acquired.recent,
+            overQuota: true,
+            confirmations: [],
+            message: '并发请求触发了沉淀额度上限；向用户说明后，带 confirmConflicts=true 重新调用',
+          }
+        }
         if (acquired.completed) {
           activeRunProgress = { ...activeRunProgress, active: false, runId: acquired.runId, stage: 'completed', updatedAt: new Date().toISOString() }
           return { ...acquired.receipt, requestKey, replayed: true }
@@ -719,11 +775,13 @@ export function apply(ctx, rawConfig = {}) {
             } catch { /* progress is best effort */ }
           },
         })
+        const appended = appendDuplicates(store.db, result.runId)
         activeRunProgress = { ...activeRunProgress, active: false, runId: result.runId, stage: 'completed', updatedAt: new Date().toISOString() }
         return {
           ...result,
           requestKey,
           skippedDuplicates: classification.summary.duplicate,
+          ...appended,
           classification: classification.summary,
         }
       } catch (e) {

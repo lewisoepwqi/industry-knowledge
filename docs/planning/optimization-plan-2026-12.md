@@ -24,13 +24,13 @@
 | W2 | 工具入口对齐与服务端幂等 | W1 | 本轮连续实施 | ✅ 已实施 |
 | W1b | 历史资产（K01/K03 r3）导入 | W1 | 单独放行 | 待定 |
 | W3a | 真人审核边界 | W2 | 单独放行 | ✅ 已实施 |
-| W3b | 默认沉淀闭环 | W2、W3a | 单独放行 | ✅ 首版 |
+| W3b | 默认沉淀闭环 | W2、W3a | 单独放行 | ✅ 已收口 |
 | W3c | 交付物资产化 | W3b | 单独放行 | 待定 |
 | W4 | 路由护栏与去内部化 | W2 | 后续 | 待定 |
 | W5 | 抓取与检索增强 | W3b | 后续 | 待定 |
 | W6 | 衡量与文档 | W3c | 后续 | 待定 |
 
-**W3b 首版实施记录（2026-12-03）**：`knowledge_research` 默认直接 execute（`research.autoPersist` 可关闭）；findings 增加 subject/predicate/value/unit/period 并入库到 claim slots；新增重复/矛盾/口径不同/无法判定分类；矛盾或超过 20 条（含 10 分钟会话累计）返回 `needs_confirmation`，确认后带 `confirmConflicts=true` 写入；重复项跳过；migration v9 `persisted_count`。验证：384/384 测试、110/110 spec、打包 137 文件。已知缺口：重复项暂只跳过，未追加证据；跨调用额度未做并发占额。
+**W3b 首版实施记录（2026-12-03）**：`knowledge_research` 默认直接 execute（`research.autoPersist` 可关闭）；findings 增加 subject/predicate/value/unit/period 并入库到 claim slots；新增重复/矛盾/口径不同/无法判定分类；矛盾或超过 20 条（含 10 分钟会话累计）返回 `needs_confirmation`，确认后带 `confirmConflicts=true` 写入；重复项跳过；migration v9 `persisted_count`。验证：384/384 测试、110/110 spec、打包 137 文件。收口补充：重复项对 pending_review 主张追加证据（published 重复项不改历史，仍跳过）；migration v10 `reserved_count` 在领取请求时占位，并发请求不会同时越过 20 条阈值。已知限制：published 重复项不追加证据。
 
 **W3a 实施记录（2026-12-03）**：HTTP 审核写入关闭；只有本地 TTY 命令 `tools/ik-review.mjs` 能写 `verified_human`；publisher 只接受 `verified_human`；客户端签字按钮禁用并提示本地命令。验证：审核边界测试与全仓检查。
 

@@ -1,4 +1,4 @@
-import test from 'node:test'
+import test, { after } from 'node:test'
 import assert from 'node:assert/strict'
 import { mkdtempSync, rmSync, existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
@@ -17,6 +17,19 @@ import { openStore, bootstrapGenesis, openQueryStore } from '../../../../src/cor
 import { initializeWorkspace, ensureWorkspace, defaultWorkspacePath } from '../../../../src/plugin/workspace-init.mjs'
 import { readEffectiveConfig } from '../../../../src/plugin/effective-config.mjs'
 import { IK_CONFIG_REMOTE } from '../../../../src/shared/ik-config-remote.js'
+
+const suiteHome = mkdtempSync(join(tmpdir(), 'ik-config-suite-'))
+const previousSuiteHome = process.env.DSH_HOME
+const previousSuiteProfile = process.env.DSH_PROFILE
+process.env.DSH_HOME = suiteHome
+process.env.DSH_PROFILE = 'ik-config-suite'
+after(() => {
+  if (previousSuiteHome === undefined) delete process.env.DSH_HOME
+  else process.env.DSH_HOME = previousSuiteHome
+  if (previousSuiteProfile === undefined) delete process.env.DSH_PROFILE
+  else process.env.DSH_PROFILE = previousSuiteProfile
+  rmSync(suiteHome, { recursive: true, force: true })
+})
 
 function ownerContext(overrides = {}) {
   return {

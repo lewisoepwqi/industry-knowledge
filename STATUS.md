@@ -17,7 +17,7 @@
 - **首轮真实业务闭环完成**：主题「松鹤免疫及可比 CAR-T 企业的流程体系与组织治理」；2 次研究、14 条待审 → 人工批准 9 条发布为 `release:workspacedefault.r2`、驳回 2 条、保留待审 3 条；正式库切到 profile 默认路径，3080 已重启使用新库。简报：`docs/deliverables/2026-12-03-songhe-process-governance-formal.md`（本地，不入库）。已知缺口：交互研究未生成 entity 记录，面板实体数为 0。
 - **D0 实体归一完成**：交互研究创建 provisional 实体与 revision；人工批准时实体与主张同 patch 发布；旧库回填 4 个实体并发布 `release:workspacedefault.r3`；`/api/ik/claims` 支持按实体名回退解析。验证：380/380 测试、110/110 spec。
 - **W3a 完成**：HTTP 审核写入关闭（403）；新增本地 TTY 审核命令 `tools/ik-review.mjs`，只有它能写入 `verified_human`；publisher 只接受 `verified_human` 审核；页面签字按钮禁用并提示本地命令。验证：381/381 测试、110/110 spec、打包 135 文件。
-- **W3b 首版完成**：研究默认自动存待审；结构化 findings + 重复/矛盾/口径不同/无法判定分类；矛盾或超过 20 条（含 10 分钟会话累计）返回 `needs_confirmation`，确认后写入；migration v9 `persisted_count`。验证：384/384 测试、110/110 spec、打包 137 文件。已知缺口：重复项暂跳过、未追加证据；额度未做并发占额。
+- **W3b 首版完成**：研究默认自动存待审；结构化 findings + 重复/矛盾/口径不同/无法判定分类；矛盾或超过 20 条（含 10 分钟会话累计）返回 `needs_confirmation`，确认后写入；migration v9 `persisted_count`。验证：384/384 测试、110/110 spec、打包 137 文件。收口：重复项对 pending_review 主张追加证据；migration v10 `reserved_count` 并发占额；published 重复项不改历史，仍跳过。验证：385/385 测试、110/110 spec、打包 139 文件。
 - **首轮审核完成**：人工批准 2 条（ICG318/华西海圻、科济董事会），驳回守衡 1 条；当前 `release:workspacedefault.r5`，11 条已发布、0 条待审、3 条驳回、5 个已发布实体。两条新批准通过本地 TTY 通道写入 `verified_human`。
 - **下一步**：守衡/驯鹿/港澳台法人独资 3 条需换逐字 quote 或原始文件补证；W1b 仍可选。
 

@@ -50,7 +50,8 @@ function judge(item, candidates) {
   if (exactStatement) return { kind: 'duplicate', matches: [exactStatement] }
   const samePeriodUnit = same.filter(candidate => candidate.period === item.period && candidate.unit === item.unit)
   if (samePeriodUnit.length > 0) {
-    if (samePeriodUnit.some(candidate => candidate.value === item.value)) return { kind: 'duplicate', matches: samePeriodUnit }
+    const sameValue = samePeriodUnit.filter(candidate => candidate.value === item.value)
+    if (sameValue.length > 0) return { kind: 'duplicate', matches: sameValue }
     return { kind: 'contradiction', matches: samePeriodUnit }
   }
   return { kind: 'different_scope', matches: same }
