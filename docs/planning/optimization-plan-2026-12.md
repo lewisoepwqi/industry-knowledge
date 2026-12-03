@@ -297,7 +297,7 @@ CREATE TABLE research_requests(
 
 ## W5 抓取与检索增强（首版）
 
-**实施记录（2026-12-03）**：抓取失败细分为 `forbidden` / `not_found` / `rate_limited` / `server_error` / `pdf_parser_unavailable` / `pdf_no_text_layer` / `parse_failed`，每条未核验 finding 自动生成“需人工核对”的结构化缺口；`knowledge_search` 与 `industry_knowledge` 支持 `queries` 批量检索，返回分组与 `matchedQuery`。PDF 继续使用本机 `pdftotext`。**未放开 3xx 跳转**，该策略变更仍需单独拍板。验证：388/388 测试、110/110 spec、打包 143 文件。
+**实施记录（2026-12-03）**：抓取失败细分为 `forbidden` / `not_found` / `rate_limited` / `server_error` / `pdf_parser_unavailable` / `pdf_no_text_layer` / `parse_failed`，每条未核验 finding 自动生成“需人工核对”的结构化缺口；`knowledge_search` 与 `industry_knowledge` 支持 `queries` 批量检索，返回分组与 `matchedQuery`。PDF 继续使用本机 `pdftotext`。**3xx 跳转决策**：保持默认拒绝（`maxRedirects=0`），因为每一跳都要重新做 DNS/公网地址/allowlist 校验，当前证据不足以证明放开后的收益大于 SSRF 风险；如需开启，另立 ADR 并补每一跳的负例测试。验证：388/388 测试、110/110 spec、打包 143 文件。
 
 
 
@@ -306,7 +306,7 @@ CREATE TABLE research_requests(
 
 ## W6 衡量与文档（部分完成）
 
-**实施记录（2026-12-03）**：STATUS 压到 60 行并归档历史；CONTEXT 补全 11 个核心术语；新增 `docs/README.md` 导读与首轮指标。本体侧由 ADR-0013 启用 Metric/Risk/Control/PracticeCase/ManagementPattern/ManagementProblem 及 8 个谓词，CQ13 转 ready；真实样本已发布 Metric/Control 各 1 个（r7，15 条已发布、8 个实体）。K02 召回基线与成本/采纳指标仍待后续。
+**实施记录（2026-12-03）**：STATUS 压到 60 行并归档历史；CONTEXT 补全 11 个核心术语；新增 `docs/README.md` 导读与首轮指标。本体侧由 ADR-0013 启用 Metric/Risk/Control/PracticeCase/ManagementPattern/ManagementProblem 及 8 个谓词，CQ13 转 ready；真实样本已发布 Metric/Control 各 1 个（r7，15 条已发布、8 个实体）。K02 召回基线已汇总到 `docs/metrics/k02-baseline.md`（历史数据，未重跑）；成本/采纳仍需真实使用数据。
 
 
 
