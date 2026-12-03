@@ -422,6 +422,7 @@ export function executeInteractiveResearch({ db, workspaceId, releaseId = null, 
       persistedClaims.push({
         claimId,
         statement,
+        quote,
         lifecycleStatus: 'pending_review',
         evidenceId,
         sourceUrl,

@@ -586,3 +586,12 @@
 .ik-desk-history { border-top: 0.5px solid var(--dsw-alias-border-l1); padding-top: 8px; }
 .ik-desk-history summary { cursor: pointer; user-select: none; }
 .ik-desk-history .ik-tool-rows { margin-top: 6px; }
+.ik-desk-evidence {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+  border-radius: 8px;
+  background: var(--dsw-alias-bg-layer-2);
+  border: 0.5px solid var(--dsw-alias-border-l1);
+}

@@ -556,6 +556,7 @@ test('research_result artifact pre-seeds verified claims for batch approve and e
             {
               claimId: 'claim:ir.v1',
               statement: '中大咨询坚持总部直营',
+              quote: '坚持总部直营，所有项目组均由总部直接管理',
               sourceUrl: 'https://www.mpgroup.cn/about.html',
               evidenceId: 'ev:ir.v1',
               quoteVerified: true,
@@ -576,4 +577,6 @@ test('research_result artifact pre-seeds verified claims for batch approve and e
   const tree = body.component({ useTabInfo: () => ({ tab }), t: key => key, openPanel: () => {} })
   const nodes = collect(tree.type(tree.props))
   assert.ok(nodes.some(node => node.type === 'a' && node.props?.href === 'https://www.mpgroup.cn/about.html'), 'must render clickable source URL')
+  assert.ok(nodes.some(node => node.type === 'blockquote' && node.props?.className === 'ik-quote' && JSON.stringify(node.props.children).includes('坚持总部直营，所有项目组均由总部直接管理')), 'ReviewDesk must render inline quote directly on focused card')
+  assert.ok(nodes.some(node => node.type === 'a' && JSON.stringify(node.props?.children).includes('evidence.openSource')), 'ReviewDesk must render openSource link')
 })

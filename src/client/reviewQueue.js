@@ -17,7 +17,9 @@ export function normalizeQueue(claims) {
     items.push({
       claimId,
       statement: String(claim.statement ?? ''),
+      quote: String(claim.quote ?? ''),
       sourceUrl: typeof claim.sourceUrl === 'string' ? claim.sourceUrl : '',
+      sourceTitle: String(claim.sourceTitle ?? ''),
       evidenceId: typeof claim.evidenceId === 'string' ? claim.evidenceId : '',
       quoteVerified: Boolean(claim.quoteVerified),
       lifecycleStatus: claim.lifecycleStatus ?? 'pending_review',

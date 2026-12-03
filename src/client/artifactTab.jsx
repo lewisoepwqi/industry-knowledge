@@ -6,6 +6,7 @@ import {
 } from './toolViews.jsx'
 import { Btn, Chip, Empty, Icon } from './ui.jsx'
 import { api, postJson } from './data.js'
+import { highlightSegments } from './format.js'
 import {
   normalizeQueue, partitionQueue, planBatchApprove, queueProgress, nextFocusIndex, sourceLabel,
 } from './reviewQueue.js'
@@ -23,6 +24,8 @@ function ReviewDesk({ t, value, onOpenClaim, openPanel }) {
   const [decisions, setDecisions] = useState({})
   const [focusIdx, setFocusIdx] = useState(0)
   const [checkedIds, setCheckedIds] = useState(() => new Set(items.filter(i => i.quoteVerified).map(i => i.claimId)))
+  const [evidencePages, setEvidencePages] = useState({})
+  const [contextOpen, setContextOpen] = useState({})
   const [checking, setChecking] = useState(true)
   const [batchBusy, setBatchBusy] = useState(false)
   const [batchError, setBatchError] = useState('')
@@ -32,21 +35,30 @@ function ReviewDesk({ t, value, onOpenClaim, openPanel }) {
   const [feedback, setFeedback] = useState('')
   const deskRef = useRef(null)
 
-  // 启动时并发核验所有证据页，标记「原文已命中」
+  // 启动时并发核验所有证据页，标记「原文已命中」并保留完整证据上下文
   useEffect(() => {
     const preVerified = new Set(items.filter(i => i.quoteVerified).map(i => i.claimId))
-    if (items.length === 0) { setCheckedIds(preVerified); setChecking(false); return }
+    if (items.length === 0) { setCheckedIds(preVerified); setEvidencePages({}); setChecking(false); return }
     let alive = true
     const controller = new AbortController()
     Promise.all(items.map(async item => {
-      if (!item.evidenceId) return item.quoteVerified ? item.claimId : null
+      if (!item.evidenceId) return { claimId: item.claimId, verified: item.quoteVerified, page: null }
       try {
         const page = await api(`/api/ik/evidence/${encodeURIComponent(item.evidenceId)}/page`, controller.signal)
-        return page?.verified === true ? item.claimId : null
-      } catch { return item.quoteVerified ? item.claimId : null }
+        return { claimId: item.claimId, verified: page?.verified === true, page }
+      } catch {
+        return { claimId: item.claimId, verified: item.quoteVerified, page: null }
+      }
     })).then(results => {
       if (!alive) return
-      setCheckedIds(new Set(results.filter(Boolean)))
+      const pages = {}
+      const verifiedIds = []
+      for (const r of results) {
+        if (r.page) pages[r.claimId] = r.page
+        if (r.verified) verifiedIds.push(r.claimId)
+      }
+      setEvidencePages(pages)
+      setCheckedIds(new Set(verifiedIds))
       setChecking(false)
     })
     return () => { alive = false; controller.abort() }
@@ -63,6 +75,14 @@ function ReviewDesk({ t, value, onOpenClaim, openPanel }) {
   const { ready, attention } = partitionQueue(items, checkedIds)
   const pendingItems = items.filter(i => i.lifecycleStatus === 'pending_review' && !decisions[i.claimId])
   const focused = pendingItems[focusIdx] ?? pendingItems[0] ?? null
+  const focusedPage = focused ? evidencePages[focused.claimId] ?? null : null
+  const focusedQuote = focusedPage?.quote || focused?.quote || ''
+  const focusedUri = focusedPage?.uri || focused?.sourceUrl || ''
+  const focusedTitle = focusedPage?.sourceTitle || focused?.sourceTitle || ''
+  const focusedSegments = highlightSegments(focusedPage?.pageText, focusedQuote)
+  const isContextOpen = focused
+    ? (contextOpen[focused.claimId] !== undefined ? contextOpen[focused.claimId] : Boolean(focusedSegments))
+    : false
 
   // 焦点推进
   const advance = useCallback((direction = 1) => {
@@ -192,6 +212,43 @@ function ReviewDesk({ t, value, onOpenClaim, openPanel }) {
           </div>
           <p className="ik-statement ik-desk-statement">{focused.statement}</p>
 
+          {/* 原文依据参考区：在签字前直接呈现引文、原网页链接与快照上下文 */}
+          <div className="ik-desk-evidence">
+            <div className="ik-detail-meta">
+              <span className="ik-section-title">{t('review.sourceEvidence')}</span>
+              {focusedTitle ? <Chip title={focusedUri}>{focusedTitle}</Chip> : null}
+              <span className="ik-spacer" />
+              {/^https?:\/\//i.test(focusedUri) ? (
+                <a className="ik-link" href={focusedUri} target="_blank" rel="noopener noreferrer" title={focusedUri}>
+                  {t('evidence.openSource')}
+                </a>
+              ) : null}
+              {focusedPage?.pageText ? (
+                <Btn ghost onClick={() => setContextOpen(prev => ({ ...prev, [focused.claimId]: !isContextOpen }))}>
+                  {isContextOpen ? t('evidence.hidePage') : t('evidence.showPage')}
+                </Btn>
+              ) : null}
+            </div>
+            {focusedQuote ? <blockquote className="ik-quote">{focusedQuote}</blockquote> : null}
+            {focusedPage?.pageText && isContextOpen ? (
+              focusedSegments ? (
+                <p className="ik-page">
+                  {focusedSegments.map((segment, index) => segment.mark
+                    ? <mark key={index}>{segment.text}</mark>
+                    : <span key={index}>{segment.text}</span>)}
+                </p>
+              ) : (
+                <>
+                  <span className="ik-sub">{t('evidence.quoteNotFound')}</span>
+                  <p className="ik-page">{focusedPage.pageText}</p>
+                </>
+              )
+            ) : null}
+            {!focusedPage?.pageText && !checking ? (
+              <span className="ik-sub">{t('review.noSnapshotHint')}</span>
+            ) : null}
+          </div>
+
           {/* 操作区 */}
           <div className="ik-desk-actions">
             <Btn disabled={Boolean(singleBusy)} onClick={() => decideSingle('approve')}>
@@ -202,10 +259,7 @@ function ReviewDesk({ t, value, onOpenClaim, openPanel }) {
             </Btn>
             <Btn ghost onClick={skip}>{t('review.skip')}</Btn>
             <span className="ik-spacer" />
-            <Btn ghost iconOnly aria-label={t('judgment.verifySource')} title={t('judgment.verifySource')}
-              onClick={() => onOpenClaim(focused)}>
-              <Icon name="external" />
-            </Btn>
+            <Btn ghost onClick={() => onOpenClaim(focused)}>{t('judgment.verifySource')}</Btn>
             <Btn ghost iconOnly aria-label={t('review.note')} title={t('review.note')}
               onClick={() => setShowNote(v => !v)}>
               <Icon name="search" />
