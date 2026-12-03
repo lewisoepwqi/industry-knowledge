@@ -14,7 +14,8 @@
 - **W1 完成**：零点击自动建库/升级；`effective.json` 跨实例传递有效配置；维护协议（只读预检、锁内备份、单事务升级、提交后复核、失败进入维护错误态）；`openReadyStore` 禁止业务写自动迁移；状态四态、后台退避重试与旧版入口移除。验证：373/373 测试、110/110 spec、打包 132 文件。未提交。
 - **W2 完成**：migration v8 `research_requests`；服务端幂等（requestKey、租约、attempt 所有权、接管）；业务与回执同事务；进度按 requestKey 查询；consulting `knowledge_get` 支持待审项与可空 release，锁定历史版本时排除待审；gaps 支持单 query。验证：379/379 测试、110/110 spec、打包 134 文件。未提交。
 - **真实宿主冒烟通过**：隔离 profile `ik-smoke-20261203` 零点击建库、六个 API 200、`/ik` 404、重启后库哈希不变；证据见 `experiments/ui-probe/evidence/ik-smoke-20261203.md`。浏览器点击与真实旧库升级未覆盖。
-- **下一步**：真实业务问题跑一轮完整闭环；W1b 与 W3a 各自单独放行。
+- **首轮真实业务闭环完成**：主题「松鹤免疫及可比 CAR-T 企业的流程体系与组织治理」；2 次研究、14 条待审 → 人工批准 9 条发布为 `release:workspacedefault.r2`、驳回 2 条、保留待审 3 条；正式库切到 profile 默认路径，3080 已重启使用新库。简报：`docs/deliverables/2026-12-03-songhe-process-governance-formal.md`（本地，不入库）。已知缺口：交互研究未生成 entity 记录，面板实体数为 0。
+- **下一步**：补交互研究的实体归一；再决定 W1b 与 W3a。
 
 ---
 
