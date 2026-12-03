@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {
-  AdvancedConfigModel, ConfigFormModel, buildConfigOps, collectDirtyPaths, jsonEqual, pathKey, safeRemoteNamespace, validateLimitText, validateNumberText,
+  AdvancedConfigModel, ConfigFormModel, buildConfigOps, collectDirtyPaths, createRemoteNamespaceFacade, jsonEqual, pathKey, safeRemoteNamespace, validateLimitText, validateNumberText,
 } from '../../../../src/client/configForm.js'
 
 function clone(value) {
@@ -92,6 +92,15 @@ function advancedRemote(overrides = {}) {
     ...overrides,
   }
 }
+
+test('Remote namespace facade keeps identity while forwarding to the latest proxy', async () => {
+  let current = { describe: async () => 'first' }
+  const facade = createRemoteNamespaceFacade(() => current)
+  assert.equal(await facade.describe(), 'first')
+  current = { describe: async () => 'second' }
+  assert.equal(await facade.describe(), 'second')
+  assert.equal(facade.describe instanceof Function, true)
+})
 
 test('optional Remote namespaces swallow Cordis inject-guard errors', () => {
   const guarded = new Proxy({}, {

@@ -1,6 +1,6 @@
 import { ClaimTab, ClaimTabTitle } from './claimTab.jsx'
 import { createConfigAccessStore } from './configAccess.js'
-import { CONFIG_NAMESPACE, CONFIG_ROW_KEY } from './configForm.js'
+import { CONFIG_NAMESPACE, CONFIG_ROW_KEY, createRemoteNamespaceFacade } from './configForm.js'
 import { PluginRowConfigPage } from './config.jsx'
 import { Panel } from './Panel.jsx'
 import { HeaderStatus, PluginDetailSection } from './integrations.jsx'
@@ -142,9 +142,19 @@ export function apply(ctx) {
       let namespaceInjection
       const canMount = typeof child.remote?.$mount === 'function'
       const settingsRemote = child.remote.settings
-      const publish = (remote, remoteError = null) => configAccess.set({
-        remote, configForms: child.configForms, settingsRemote, remoteError,
-      })
+      let industryNamespace = null
+      let industryConfig = null
+      const namespaceFacade = () => industryConfig ??= createRemoteNamespaceFacade(() => industryNamespace)
+      const publish = (remote, remoteError = null, nextIndustryConfig = industryNamespace) => {
+        industryNamespace = nextIndustryConfig
+        configAccess.set({
+          remote,
+          industryConfig: industryNamespace ? namespaceFacade() : null,
+          configForms: child.configForms,
+          settingsRemote,
+          remoteError,
+        })
+      }
       publish(canMount ? null : child.remote)
       let mounted
       try {
@@ -163,7 +173,7 @@ export function apply(ctx) {
           // The mounted namespace is not part of the parent's inject list.
           // Enter a child scope that explicitly injects it before reading it.
           namespaceInjection = child.inject(['remote.industryConfig'], namespaceChild => {
-            publish(namespaceChild.remote)
+            publish(child.remote, null, namespaceChild.remote.industryConfig)
           })
         }, error => {
           if (active) publish(child.remote, String(error?.message ?? error))

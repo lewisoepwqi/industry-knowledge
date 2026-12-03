@@ -86,7 +86,7 @@ function fakeContext({ configForms, remote } = {}) {
           },
         },
       }
-      if (names.includes('remote')) {
+      if (names.some(name => name === 'remote' || name.startsWith('remote.'))) {
         if (!remote) return () => {}
         child.remote = remote
       }
@@ -236,6 +236,7 @@ test('P3 client registers the plugin row config only when configForms is served'
   const artifact = readFileSync(artifactPath, 'utf8')
   assert.equal(artifact.includes('@deepseek-ai/dsh-client-ui-primitives'), false)
   assert.equal(artifact.includes('/api/ik/config'), false)
+  assert.equal(artifact.includes('ik-config-debug'), false)
   assert.equal(artifact.includes('ik-config-readonly'), true)
   const locale = record.locales.find(entry => entry.ns === 'dsh-ik')
   assert.equal(locale.dicts.zh['settings.copy'], undefined)
