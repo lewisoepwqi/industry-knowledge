@@ -241,7 +241,7 @@ export function JudgmentCardBody({ t, value, openClaim, openPanel, inputActions,
   )
 }
 
-function ResearchProgressBody({ t, phase }) {
+function ResearchProgressBody({ t, phase, requestKey }) {
   const [progress, setProgress] = useState(null)
 
   useEffect(() => {
@@ -250,7 +250,7 @@ function ResearchProgressBody({ t, phase }) {
     let timer = null
     const poll = () => {
       const controller = new AbortController()
-      api('/api/ik/runs/active', controller.signal)
+      api(requestKey ? `/api/ik/runs/active?requestKey=${encodeURIComponent(requestKey)}` : '/api/ik/runs/active', controller.signal)
         .then(data => { if (alive) setProgress(data) })
         .catch(() => {})
     }
@@ -260,7 +260,7 @@ function ResearchProgressBody({ t, phase }) {
       alive = false
       if (timer) clearInterval(timer)
     }
-  }, [phase])
+  }, [phase, requestKey])
 
   const stages = ['planning', 'discovering', 'compiling', 'verifying', 'persisting']
   const stage = progress?.stage && progress.stage !== 'idle' ? progress.stage : 'planning'
@@ -574,7 +574,7 @@ export function ToolView({ t, openClaim, openPanel, openArtifact, ...props }) {
 
   if (phase !== 'result') {
     if ((props.toolName ?? block.name) === 'knowledge_research' && phase === 'start') {
-      return <ResearchProgressBody t={t} phase={phase} />
+      return <ResearchProgressBody t={t} phase={phase} requestKey={block.args?.requestKey ?? null} />
     }
     return (
       <div className="ik-tool" data-ik="tool-card">

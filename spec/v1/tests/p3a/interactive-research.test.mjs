@@ -132,7 +132,7 @@ test('PoC closed loop: dialogue research -> pending_review persistence -> reuse 
           reportedTime: '2024-04-01',
         },
       ],
-    }, {})
+    }, { agent: { id: 'session:test' } })
     assert.equal(execRes.mode, 'execute')
     assert.equal(execRes.status, 'awaiting_review')
     assert.equal(execRes.willAutoPublish, false)

@@ -64,20 +64,20 @@ test('inspectStore 不依赖当前版本门槛，并能区分未来版本与损�
   assert.ok(['corrupt', 'unreadable'].includes(inspectStore(corrupt).state))
 }))
 
-test('v6 → v7 维护升级生成可读备份，并保留 workspace 与发布指针', withTemp(dir => {
+test('v6 → 最新版维护升级生成可读备份，并保留 workspace 与发布指针', withTemp(dir => {
   const dbPath = join(dir, 'knowledge.sqlite')
   createVersion(dbPath, 6)
   const result = upgradeWorkspace(dbPath, { workspaceId: WS })
   assert.equal(result.upgraded, true)
   assert.equal(result.fromVersion, 6)
-  assert.equal(result.toVersion, 7)
+  assert.equal(result.toVersion, 8)
   assert.ok(existsSync(result.backupPath))
   const backup = new DatabaseSync(result.backupPath, { readOnly: true })
   assert.equal(backup.prepare('PRAGMA user_version').get().user_version, 6)
   assert.equal(backup.prepare('SELECT count(*) AS n FROM workspaces').get().n, 1)
   backup.close()
   const after = inspectStore(dbPath)
-  assert.equal(after.version, 7)
+  assert.equal(after.version, 8)
   assert.equal(after.currentRelease[WS], 'release:genesis')
 }))
 
@@ -130,7 +130,7 @@ test('自定义空文件无标记时保守拒绝；有匹配标记时认领', wi
   }))
   const result = ensureWorkspace({ dbPath: marked, workspaceId: WS })
   assert.equal(result.created, true)
-  assert.equal(inspectStore(marked).version, 7)
+  assert.equal(inspectStore(marked).version, 8)
   assert.equal(existsSync(initMarkerPath(marked)), false)
 }))
 
@@ -145,13 +145,26 @@ test('约定的默认路径下零字节文件可以自动认领', withTemp(dir =
     writeFileSync(dbPath, '')
     const result = ensureWorkspace({ dbPath, workspaceId: 'workspace:default' })
     assert.equal(result.created, true)
-    assert.equal(inspectStore(dbPath).version, 7)
+    assert.equal(inspectStore(dbPath).version, 8)
   } finally {
     if (previousHome === undefined) delete process.env.DSH_HOME
     else process.env.DSH_HOME = previousHome
     if (previousProfile === undefined) delete process.env.DSH_PROFILE
     else process.env.DSH_PROFILE = previousProfile
   }
+}))
+
+test('v7 → v8 维护升级创建空请求表并保留数据', withTemp(dir => {
+  const dbPath = join(dir, 'v7.sqlite')
+  createVersion(dbPath, 7)
+  const result = upgradeWorkspace(dbPath, { workspaceId: WS })
+  assert.equal(result.fromVersion, 7)
+  assert.equal(result.toVersion, 8)
+  const db = new DatabaseSync(dbPath, { readOnly: true })
+  assert.equal(db.prepare('PRAGMA user_version').get().user_version, 8)
+  assert.equal(db.prepare('SELECT count(*) AS n FROM research_requests').get().n, 0)
+  assert.equal(db.prepare('SELECT count(*) AS n FROM workspaces').get().n, 1)
+  db.close()
 }))
 
 test('业务写连接拒绝旧版本库且不自动迁移', withTemp(dir => {
@@ -163,7 +176,7 @@ test('业务写连接拒绝旧版本库且不自动迁移', withTemp(dir => {
   check.close()
   upgradeWorkspace(dbPath, { workspaceId: WS })
   const store = openReadyStore(dbPath)
-  assert.equal(store.db.prepare('PRAGMA user_version').get().user_version, 7)
+  assert.equal(store.db.prepare('PRAGMA user_version').get().user_version, 8)
   store.close()
 }))
 

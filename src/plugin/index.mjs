@@ -36,6 +36,13 @@ import {
   previewInteractiveResearch,
 } from '../core/interactive-research.mjs'
 import { createConsultingAgent } from '../agents/consulting-agent.mjs'
+import {
+  acquireResearchRequest,
+  deriveRequestKey,
+  failResearchRequest,
+  researchContentHash,
+  updateResearchStage,
+} from '../core/research-requests.mjs'
 import { Config, countActiveRuns, toPlainConfig } from './config.mjs'
 import { IkConfigService } from './config-service.mjs'
 import {
@@ -282,10 +289,10 @@ export function apply(ctx, rawConfig = {}) {
       const releaseId = config.releaseId.get()
       const defaultLimit = config.search.defaultLimit.get()
       if (lockedRelease) {
-        const agent = createConsultingAgent({ db, workspaceId, releaseId: resolveActiveReleaseId(db) })
+        const agent = createConsultingAgent({ db, workspaceId, releaseId: resolveActiveReleaseId(db), allowPending: !(config.releaseId.get() || effectiveReleaseSelector) })
         return agent.knowledge_search({ ...args, includePending: Boolean(args.includePending), limit: args.limit ?? defaultLimit })
       }
-      const includePending = args.includePending ?? true
+      const includePending = !config.releaseId.get() && (args.includePending ?? true)
       const retrieval = createRetrieval({ db, workspaceId })
       return retrieval.search({
         query: args.query,
@@ -512,15 +519,22 @@ export function apply(ctx, rawConfig = {}) {
         }
       }
       const db = getDb()
-      const agent = createConsultingAgent({ db, workspaceId, releaseId: resolveActiveReleaseId(db) })
+      const fixedRelease = Boolean(config.releaseId.get() || effectiveReleaseSelector)
+      const agent = createConsultingAgent({ db, workspaceId, releaseId: resolveActiveReleaseId(db), allowPending: !fixedRelease })
       switch (args.action) {
-        case 'search': return agent.knowledge_search({ query: args.query, limit: config.search.defaultLimit.get(), includePending: true })
-        case 'trace': return agent.knowledge_get({ claimId: args.claimId, includePending: true })
-        case 'gaps':
-          if (!args.spec || (!Array.isArray(args.spec.questions) && !Array.isArray(args.spec.slots))) {
-            throw err('INVALID_ARGUMENT', 'gaps 需要包含 questions 或 slots 的 spec')
+        case 'search': return agent.knowledge_search({ query: args.query, limit: config.search.defaultLimit.get(), includePending: !fixedRelease })
+        case 'trace': return agent.knowledge_get({ claimId: args.claimId, includePending: !fixedRelease })
+        case 'gaps': {
+          const spec = args.spec && (Array.isArray(args.spec.questions) || Array.isArray(args.spec.slots))
+            ? args.spec
+            : (typeof args.query === 'string' && args.query.trim()
+                ? { questions: [args.query.trim()] }
+                : null)
+          if (!spec) {
+            throw err('INVALID_ARGUMENT', 'gaps 需要 spec（含 questions 或 slots）或一个 query；示例：{"action":"gaps","query":"插单审批权"}')
           }
-          return agent.knowledge_reuse({ spec: args.spec })
+          return agent.knowledge_reuse({ spec })
+        }
         default: throw err('INVALID_ARGUMENT', '未知 industry_knowledge action')
       }
     },
@@ -544,7 +558,7 @@ export function apply(ctx, rawConfig = {}) {
       },
       render: (_a, v) => [{ type: 'text', text: JSON.stringify(v) }],
     },
-    async execute(args) {
+    async execute(args, exec) {
       if (args.mode === 'preview') {
         const db = getDb()
         return previewInteractiveResearch({
@@ -554,34 +568,82 @@ export function apply(ctx, rawConfig = {}) {
           input: args,
         })
       }
+      if (args.confirmed !== true) throw err('CONFIRMATION_REQUIRED', '执行研究前必须先向用户预览计划并获得明确确认（confirmed=true）')
       if (configSaving > 0) throw err('CONFIG_SAVING', '配置正在保存，请稍后重试研究操作')
+      const sessionId = exec?.agent?.id
+      if (!sessionId) throw err('UNAUTHORIZED', '研究执行需要活动会话身份')
       getDb()
+      const store = openWriteStore()
+      let request = null
+      let result = null
       activeRuns += 1
       activeRunProgress = {
         active: true,
         runId: null,
+        requestKey: null,
         question: String(args.question ?? ''),
         stage: 'planning',
         stages: [{ stage: 'planning', detail: '', at: new Date().toISOString() }],
         updatedAt: new Date().toISOString(),
         error: null,
       }
-      let store = null
       try {
+        const releaseSelector = config.releaseId.get() || 'latest'
+        const requestKey = args.requestKey || deriveRequestKey({
+          sessionId,
+          question: String(args.question ?? ''),
+          scopeHint: String(args.scopeHint ?? ''),
+          gaps: args.gaps ?? [],
+          releaseSelector,
+          findings: args.findings ?? [],
+        })
+        const contentHash = researchContentHash({
+          question: String(args.question ?? ''),
+          scopeHint: String(args.scopeHint ?? ''),
+          gaps: args.gaps ?? [],
+          releaseSelector,
+          findings: args.requestKey ? null : args.findings ?? [],
+        })
+        const acquired = acquireResearchRequest(store.db, {
+          workspaceId,
+          sessionId,
+          requestKey,
+          contentHash,
+          baseReleaseId: resolveActiveReleaseId(store.db),
+        })
+        if (acquired.completed) {
+          activeRunProgress = { ...activeRunProgress, active: false, runId: acquired.runId, stage: 'completed', updatedAt: new Date().toISOString() }
+          return { ...acquired.receipt, requestKey, replayed: true }
+        }
+        if (acquired.inProgress) {
+          activeRunProgress = { ...activeRunProgress, active: false, runId: acquired.runId, stage: 'planning', updatedAt: new Date().toISOString() }
+          return {
+            mode: 'execute',
+            status: 'in_progress',
+            runId: acquired.runId,
+            requestKey,
+            attempt: acquired.attempt,
+            message: '同一研究请求正在执行，请通过 requestKey 查询进度或等待结果',
+          }
+        }
+        request = { sessionId, requestKey, attempt: acquired.attempt, runId: acquired.runId, baseReleaseId: acquired.baseReleaseId }
         activeRunProgress = {
           ...activeRunProgress,
+          runId: request.runId,
+          requestKey,
           stage: 'verifying',
           stages: [...activeRunProgress.stages, { stage: 'verifying', detail: '抓取来源网页并核验原文', at: new Date().toISOString() }],
           updatedAt: new Date().toISOString(),
         }
+        if (request) updateResearchStage(store.db, { workspaceId, ...request, stage: 'verifying' })
         const verifiedSnapshots = await fetchAndVerifyFindings({ findings: args.findings })
-        store = openWriteStore()
-        const result = executeInteractiveResearch({
+        result = executeInteractiveResearch({
           db: store.db,
           workspaceId,
-          releaseId: config.releaseId.get() || null,
+          releaseId: request.baseReleaseId,
           input: args,
           verifiedSnapshots,
+          request,
           onStage(stage, detail) {
             const at = new Date().toISOString()
             activeRunProgress = {
@@ -592,11 +654,15 @@ export function apply(ctx, rawConfig = {}) {
               updatedAt: at,
               error: stage === 'failed' ? detail : null,
             }
+            try {
+              updateResearchStage(store.db, { workspaceId, ...request, stage })
+            } catch { /* progress is best effort */ }
           },
         })
         activeRunProgress = { ...activeRunProgress, active: false, runId: result.runId, stage: 'completed', updatedAt: new Date().toISOString() }
-        return result
+        return { ...result, requestKey }
       } catch (e) {
+        if (request) failResearchRequest(store.db, { workspaceId, ...request })
         activeRunProgress = {
           ...activeRunProgress,
           active: false,
@@ -607,7 +673,7 @@ export function apply(ctx, rawConfig = {}) {
         throw e
       } finally {
         activeRuns -= 1
-        try { store?.close() } catch { /* ignore */ }
+        try { store.close() } catch { /* ignore */ }
       }
     },
   }))
@@ -688,22 +754,22 @@ export function apply(ctx, rawConfig = {}) {
 
     registerDisposer(ctx.tools.register({
       name: 'knowledge_get',
-      description: 'Get a published claim and its evidence bindings from the active release.',
+      description: 'Get a claim and its evidence bindings. Pending drafts are included only when includePending=true and no fixed historical release is configured.',
       parameters: {
         type: 'object',
         required: ['claimId'],
-        properties: { claimId: { type: 'string' } },
+        properties: { claimId: { type: 'string' }, includePending: { type: 'boolean' } },
         additionalProperties: false,
       },
       output: {
-        schema: { type: 'object', required: ['claimId', 'releaseId', 'revision'], properties: {
-          claimId: { type: 'string' }, releaseId: { type: 'string' }, revision: { type: 'integer' },
+        schema: { type: 'object', required: ['claimId', 'releaseId', 'revision', 'lifecycleStatus'], properties: {
+          claimId: { type: 'string' }, releaseId: { type: ['string', 'null'] }, revision: { type: 'integer' }, lifecycleStatus: { type: 'string' },
         } },
         render: (_a, v) => [{ type: 'text', text: JSON.stringify(v) }],
       },
       async execute(args) {
         const db = getDb()
-        const agent = createConsultingAgent({ db, workspaceId, releaseId: resolveActiveReleaseId(db) })
+        const agent = createConsultingAgent({ db, workspaceId, releaseId: resolveActiveReleaseId(db), allowPending: !(config.releaseId.get() || effectiveReleaseSelector) })
         return agent.knowledge_get(args)
       },
     }))
@@ -727,7 +793,7 @@ export function apply(ctx, rawConfig = {}) {
       },
       async execute(args) {
         const db = getDb()
-        const agent = createConsultingAgent({ db, workspaceId, releaseId: resolveActiveReleaseId(db) })
+        const agent = createConsultingAgent({ db, workspaceId, releaseId: resolveActiveReleaseId(db), allowPending: false })
         return agent.knowledge_coverage(args)
       },
     }))
@@ -749,7 +815,7 @@ export function apply(ctx, rawConfig = {}) {
       },
       async execute(args) {
         const db = getDb()
-        const agent = createConsultingAgent({ db, workspaceId, releaseId: resolveActiveReleaseId(db) })
+        const agent = createConsultingAgent({ db, workspaceId, releaseId: resolveActiveReleaseId(db), allowPending: false })
         return agent.knowledge_reuse(args)
       },
     }))
@@ -776,7 +842,7 @@ export function apply(ctx, rawConfig = {}) {
       },
       async execute(args) {
         const db = getDb()
-        const agent = createConsultingAgent({ db, workspaceId, releaseId: resolveActiveReleaseId(db) })
+        const agent = createConsultingAgent({ db, workspaceId, releaseId: resolveActiveReleaseId(db), allowPending: false })
         return agent.research_request_create(args)
       },
     }))

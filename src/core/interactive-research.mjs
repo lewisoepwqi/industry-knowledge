@@ -11,6 +11,7 @@ import { appendEvent } from './store.mjs'
 import { createRetrieval } from './retrieval.mjs'
 import { requestPublicDocument } from '../providers/http-transport.mjs'
 import { parseHtml, parsePdfBuffer, verifyQuote } from '../providers/parser.mjs'
+import { assertResearchOwnership, completeResearchRequest, newPreviewRequestKey } from './research-requests.mjs'
 
 const err = (code, message) => Object.assign(new Error(message), { code })
 const sha256 = value => `sha256:${createHash('sha256').update(String(value)).digest('hex')}`
@@ -160,6 +161,10 @@ export const KNOWLEDGE_RESEARCH_INPUT_SCHEMA = {
       type: 'boolean',
       description: 'mode=execute 时必须为 true（表示用户已确认计划）',
     },
+    requestKey: {
+      type: 'string',
+      description: 'mode=preview 返回的请求键；execute 时原样带回可保证重试幂等。省略时由服务端按内容派生',
+    },
     findings: {
       type: 'array',
       maxItems: 8,
@@ -223,8 +228,10 @@ export function previewInteractiveResearch({ db, workspaceId, releaseId = null, 
     releaseSelector: releaseId ? { kind: 'exact', value: releaseId } : { kind: 'latest' },
   })
 
+  const requestKey = newPreviewRequestKey()
   return {
     mode: 'preview',
+    requestKey,
     question,
     scopeSummary,
     existingHitsCount: existing.items.length,
@@ -240,11 +247,11 @@ export function previewInteractiveResearch({ db, workspaceId, releaseId = null, 
     ],
     estimatedDuration: '1-3 分钟',
     willAutoPublish: false,
-    confirmPrompt: `确认按上述计划开始研究「${question}」（范围：${scopeSummary}），完成后沉淀为待人工确认知识。`,
+    confirmPrompt: `确认按上述计划开始研究「${question}」（范围：${scopeSummary}；requestKey: ${requestKey}），完成后沉淀为待人工确认知识。`,
   }
 }
 
-export function executeInteractiveResearch({ db, workspaceId, releaseId = null, input, onStage, verifiedSnapshots = null } = {}) {
+export function executeInteractiveResearch({ db, workspaceId, releaseId = null, input, onStage, verifiedSnapshots = null, request = null } = {}) {
   const emitStage = (stage, detail = '') => {
     try { onStage?.(stage, detail) } catch { /* ignore */ }
   }
@@ -268,7 +275,7 @@ export function executeInteractiveResearch({ db, workspaceId, releaseId = null, 
 
   const shortUid = () => randomUUID().replace(/-/g, '').slice(0, 12)
   const now = new Date().toISOString()
-  const runId = `run:ir.${shortUid()}`
+  const runId = request?.runId ?? `run:ir.${shortUid()}`
   const taskId = `task:ir.${shortUid()}`
 
   emitStage('planning', question)
@@ -279,7 +286,7 @@ export function executeInteractiveResearch({ db, workspaceId, releaseId = null, 
 
   const ws = db.prepare('SELECT ontology_version, predicate_registry_version FROM workspaces WHERE workspace_id=?').get(workspaceId)
   if (!ws) throw err('WORKSPACE_NOT_FOUND', `workspace ${workspaceId} 不存在`)
-  const baseReleaseId = resolveBaseReleaseId(db, workspaceId, releaseId)
+  const baseReleaseId = request?.baseReleaseId ?? resolveBaseReleaseId(db, workspaceId, releaseId)
   const scopeSummary = String(input.scopeHint ?? '').trim() || '对话研究沉淀'
 
   const persistedClaims = []
@@ -288,6 +295,16 @@ export function executeInteractiveResearch({ db, workspaceId, releaseId = null, 
 
   db.exec('BEGIN IMMEDIATE')
   try {
+    if (request) {
+      const owned = assertResearchOwnership(db, {
+        workspaceId,
+        sessionId: request.sessionId,
+        requestKey: request.requestKey,
+        attempt: request.attempt,
+        now,
+      })
+      if (!owned) throw err('REQUEST_LEASE_LOST', '研究请求已被其他执行者接管，本次结果不写入')
+    }
     const insertStageArtifact = db.prepare(`
       INSERT INTO stage_artifacts(artifact_id,workspace_id,run_id,unit_id,stage,attempt,artifact_kind,schema_name,schema_version,artifact_json,content_hash,blob_id,parent_artifact_ids_json,json_repair_attempts,created_at,validated_at)
       VALUES(?,?,?,NULL,?,1,?,?, '1.0.0',?,?,NULL,'[]',0,?,?)
@@ -496,23 +513,33 @@ export function executeInteractiveResearch({ db, workspaceId, releaseId = null, 
       now,
     })
 
+    const receipt = {
+      mode: 'execute',
+      runId,
+      taskId,
+      status: 'awaiting_review',
+      willAutoPublish: false,
+      persistedCount: persistedClaims.length,
+      gapsCount: gaps.length,
+      claimIds: persistedClaims.map(claim => claim.claimId),
+    }
+    if (request) {
+      const completed = completeResearchRequest(db, {
+        workspaceId,
+        sessionId: request.sessionId,
+        requestKey: request.requestKey,
+        attempt: request.attempt,
+        receipt,
+        now,
+      })
+      if (!completed) throw err('REQUEST_LEASE_LOST', '研究请求已被其他执行者接管，本次结果不写入')
+    }
     db.exec('COMMIT')
+    emitStage('completed', `已沉淀 ${persistedClaims.length} 条待人工确认知识`)
+    return { ...receipt, claims: persistedClaims }
   } catch (e) {
     try { db.exec('ROLLBACK') } catch { /* ignore */ }
     emitStage('failed', String(e?.message ?? e))
     throw e
-  }
-
-  emitStage('completed', `已沉淀 ${persistedClaims.length} 条待人工确认知识`)
-
-  return {
-    mode: 'execute',
-    runId,
-    taskId,
-    status: 'awaiting_review',
-    willAutoPublish: false,
-    persistedCount: persistedClaims.length,
-    gapsCount: gaps.length,
-    claims: persistedClaims,
   }
 }

@@ -100,6 +100,36 @@ export function createKnowledgeApiHandler({
     return Array.isArray(plan?.slots) ? plan.slots : []
   }
 
+  function handleActiveRun(res, url) {
+    const requestKey = url.searchParams.get('requestKey')
+    if (!requestKey) return sendJson(res, 200, getActiveRun())
+    const sessionId = url.searchParams.get('sessionId')
+    try {
+      const db = getDb()
+      const workspaceId = getWorkspaceId?.() ?? 'workspace:default'
+      const rows = db.prepare(`SELECT session_id, request_key, run_id, status, stage, attempt, updated_at
+        FROM research_requests WHERE workspace_id=? AND request_key=? ORDER BY updated_at DESC`)
+        .all(workspaceId, requestKey)
+        .filter(row => !sessionId || row.session_id === sessionId)
+      if (rows.length === 0) return sendJson(res, 200, { active: false, requestKey, status: 'unknown' })
+      if (rows.length > 1) {
+        return sendJson(res, 409, { error: 'AMBIGUOUS_REQUEST_KEY', message: '同一 requestKey 属于多个会话，请提供 sessionId' })
+      }
+      const row = rows[0]
+      return sendJson(res, 200, {
+        active: row.status === 'running',
+        requestKey: row.request_key,
+        runId: row.run_id,
+        status: row.status,
+        stage: row.stage,
+        attempt: row.attempt,
+        updatedAt: row.updated_at,
+      })
+    } catch (cause) {
+      return sendJson(res, 200, { active: false, requestKey, status: 'unknown', error: cause?.code ?? 'INTERNAL_ERROR' })
+    }
+  }
+
   function autoSetupPublicState() {
     const state = getAutoSetupState()
     return { status: state?.status ?? 'idle', code: state?.code ?? null }
@@ -707,7 +737,7 @@ export function createKnowledgeApiHandler({
           compareReleaseId: url.searchParams.get('compareReleaseId') || null,
         }))
       }
-      if (pathname === '/api/ik/runs/active') return sendJson(res, 200, getActiveRun())
+      if (pathname === '/api/ik/runs/active') return handleActiveRun(res, url)
       if (pathname === '/api/ik/runs') return handleRuns(res)
       if (pathname === '/api/ik/gaps') return handleGaps(res, url)
 

@@ -12,7 +12,8 @@
 
 - **W0 完成**：下线 `/ik` 旧版静态页与路由，`src/ui/api.mjs` 迁至 `src/plugin/http-api.mjs`（`/api/ik/*` 不变）；根目录 `esg.pdf`/`leg.htm`/`esg.txt` 移至 `experiments/sources/` 且不入库；`docs/deliverables/`、`.tmp-research/` 不入库；`lib/client.js` 标记为生成文件。验证：`npm run check` 360/360 测试、110/110 spec、打包 131 文件且不含 `src/ui/`。未提交。
 - **W1 完成**：零点击自动建库/升级；`effective.json` 跨实例传递有效配置；维护协议（只读预检、锁内备份、单事务升级、提交后复核、失败进入维护错误态）；`openReadyStore` 禁止业务写自动迁移；状态四态、后台退避重试与旧版入口移除。验证：373/373 测试、110/110 spec、打包 132 文件。未提交。
-- **W2**：待实施（服务端幂等、工具入口、v8 迁移）。
+- **W2 完成**：migration v8 `research_requests`；服务端幂等（requestKey、租约、attempt 所有权、接管）；业务与回执同事务；进度按 requestKey 查询；consulting `knowledge_get` 支持待审项与可空 release，锁定历史版本时排除待审；gaps 支持单 query。验证：379/379 测试、110/110 spec、打包 134 文件。未提交。
+- **下一步**：W1b（历史资产导入）与 W3a（真人审核边界）各自单独放行。
 
 ---
 

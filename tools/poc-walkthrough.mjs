@@ -164,7 +164,8 @@ try {
       entityName: '通富微电',
       reportedTime: '2024-04-01',
     }],
-  }, {})
+    requestKey: preview.requestKey,
+  }, { agent: { id: 'session:poc-walkthrough' } })
   assert.equal(execRes.status, 'awaiting_review')
   assert.equal(execRes.persistedCount, 1)
   const newClaimId = execRes.claims[0].claimId

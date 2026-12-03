@@ -20,6 +20,7 @@ export function createConsultingAgent({
   db,
   workspaceId,
   releaseId,
+  allowPending = true,
   closure = () => [],
 }) {
   if (!releaseId) throw err('INVALID_ARGUMENT', 'releaseId 必填')
@@ -35,7 +36,7 @@ export function createConsultingAgent({
       scope,
       claimTypes,
       limit,
-      includePending,
+      includePending: includePending && allowPending,
       releaseSelector: { kind: 'exact', value: releaseId },
     })
   }
@@ -49,7 +50,7 @@ export function createConsultingAgent({
       sinceRelease = entry.since_release
       lifecycleStatus = entry.lifecycle_status
       effectiveReleaseId = releaseId
-    } else if (includePending) {
+    } else if (includePending && allowPending) {
       const pending = db.prepare(`SELECT revision, lifecycle_status FROM claims WHERE workspace_id=? AND claim_id=? AND lifecycle_status='pending_review'`).get(workspaceId, claimId)
       if (!pending) {
         throw err('NOT_FOUND', `claim ${claimId} 在 release ${releaseId} 中不存在或未发布`)
