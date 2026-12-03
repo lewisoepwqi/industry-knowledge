@@ -75,9 +75,14 @@ export async function fetchAndVerifyFindings({
         }),
       ])
       if (!resp || resp.status < 200 || resp.status >= 300 || !resp.body) {
+        const status = resp?.status
+        const fetchStatus = status === 401 || status === 403 ? 'forbidden'
+          : status === 404 ? 'not_found'
+            : status === 429 ? 'rate_limited'
+              : status >= 500 ? 'server_error' : 'unreachable'
         fetchedByUrl.set(url, {
-          fetchStatus: 'unreachable',
-          fetchError: `HTTP ${resp?.status ?? 'unavailable'}`,
+          fetchStatus,
+          fetchError: `HTTP ${status ?? 'unavailable'}`,
           parsed: null,
         })
         return
@@ -94,8 +99,14 @@ export async function fetchAndVerifyFindings({
         }
       }
       if (!parsed?.ok || !parsed.fullText) {
+        const errorText = String(parsed?.message ?? parsed?.errorCode ?? '')
+        const fetchStatus = isPdf && /ENOENT|pdftotext|not found/i.test(errorText)
+          ? 'pdf_parser_unavailable'
+          : isPdf && parsed?.ok
+            ? 'pdf_no_text_layer'
+            : 'parse_failed'
         fetchedByUrl.set(url, {
-          fetchStatus: 'parse_failed',
+          fetchStatus,
           fetchError: parsed?.errorCode ?? 'EMPTY_TEXT',
           parsed: null,
         })
@@ -113,18 +124,33 @@ export async function fetchAndVerifyFindings({
     }
   }))
 
+  const suggestedAction = (status, verified) => {
+    if (verified) return null
+    if (status === 'forbidden') return '站点拒绝自动访问，请人工打开链接核对原文'
+    if (status === 'rate_limited') return '站点限流，请稍后重试或人工打开链接'
+    if (status === 'not_found') return '原文链接已失效，请换原始文件'
+    if (status === 'server_error') return '原文站点暂时异常，请人工打开'
+    if (status === 'pdf_parser_unavailable') return '当前环境缺少 PDF 解析器，请人工打开 PDF'
+    if (status === 'pdf_no_text_layer') return 'PDF 无文本层，需要视觉核读'
+    if (status === 'parse_failed') return '页面解析失败，请人工打开原文'
+    if (status === 'skipped') return '来源链接不是 http(s)，请人工核对'
+    return '原文暂不可达或引文未匹配，请人工核对'
+  }
+
   return findings.map(item => {
     const url = String(item?.sourceUrl ?? '').trim()
     if (!/^https?:\/\//i.test(url)) {
-      return { verified: false, fetchStatus: 'skipped', fetchError: null, pageText: null }
+      return { verified: false, fetchStatus: 'skipped', fetchError: null, pageText: null, suggestedAction: suggestedAction('skipped', false) }
     }
     const entry = fetchedByUrl.get(url)
     if (!entry || !entry.parsed) {
+      const status = entry?.fetchStatus ?? 'unreachable'
       return {
         verified: false,
-        fetchStatus: entry?.fetchStatus ?? 'unreachable',
+        fetchStatus: status,
         fetchError: entry?.fetchError ?? null,
         pageText: null,
+        suggestedAction: suggestedAction(status, false),
       }
     }
     const check = verifyQuote(entry.parsed, { kind: 'text' }, item.quote)
@@ -133,6 +159,7 @@ export async function fetchAndVerifyFindings({
       fetchStatus: 'fetched',
       fetchError: null,
       pageText: trimPageText(entry.parsed.fullText, item.quote),
+      suggestedAction: suggestedAction('fetched', Boolean(check.matched)),
     }
   })
 }

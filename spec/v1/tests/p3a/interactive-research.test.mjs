@@ -184,6 +184,21 @@ test('PoC closed loop: dialogue research -> pending_review persistence -> reuse 
   }
 })
 
+test('fetchAndVerifyFindings 将 403/404 归类为可读的结构化缺口', async () => {
+  const findings = [
+    { statement: '禁止访问', quote: 'q', sourceUrl: 'https://forbidden.example/a' },
+    { statement: '页面不存在', quote: 'q', sourceUrl: 'https://missing.example/b' },
+  ]
+  const snapshots = await fetchAndVerifyFindings({
+    findings,
+    transport: async url => ({ status: url.includes('forbidden') ? 403 : 404 }),
+  })
+  assert.equal(snapshots[0].fetchStatus, 'forbidden')
+  assert.match(snapshots[0].suggestedAction, /人工打开/)
+  assert.equal(snapshots[1].fetchStatus, 'not_found')
+  assert.match(snapshots[1].suggestedAction, /失效/)
+})
+
 test('fetchAndVerifyFindings verifies HTML quotes, handles unreachable URLs, and wires Pipeline/Gaps/Evidence APIs', async () => {
   const htmlBody = Buffer.from('<html><head><title>中大咨询官网</title></head><body><p>坚持总部直营，所有项目组均由总部直接管理，确保实效和质量。</p></body></html>', 'utf8')
   const findings = [

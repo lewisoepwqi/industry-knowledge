@@ -272,9 +272,9 @@ export function apply(ctx, rawConfig = {}) {
       : guard('Search industry knowledge first before answering domain questions (includes published claims and pending_review drafts by default; pass includePending=false for published only). Trust the returned results directly instead of scanning local files.'),
     parameters: {
       type: 'object',
-      required: ['query'],
       properties: {
         query: { type: 'string' },
+        queries: { type: 'array', items: { type: 'string', minLength: 1 }, maxItems: 10 },
         limit: { type: 'integer', minimum: 1, maximum: 50 },
         includePending: { type: 'boolean' },
       },
@@ -285,8 +285,10 @@ export function apply(ctx, rawConfig = {}) {
         type: 'object',
         required: ['releaseId', 'items'],
         properties: {
-          releaseId: { type: 'string' },
+          releaseId: { type: ['string', 'null'] },
           items: { type: 'array' },
+          groups: { type: 'array' },
+          queryCount: { type: 'integer' },
         },
       },
       render: (_a, v) => [{ type: 'text', text: JSON.stringify(v) }],
@@ -295,18 +297,33 @@ export function apply(ctx, rawConfig = {}) {
       const db = getDb()
       const releaseId = config.releaseId.get()
       const defaultLimit = config.search.defaultLimit.get()
+      const queries = (Array.isArray(args.queries) ? args.queries : [args.query])
+        .map(query => String(query ?? '').trim()).filter(Boolean)
+      if (queries.length === 0) throw err('INVALID_ARGUMENT', 'query 或 queries 至少提供一个')
       if (lockedRelease) {
         const agent = createConsultingAgent({ db, workspaceId, releaseId: resolveActiveReleaseId(db), allowPending: !(config.releaseId.get() || effectiveReleaseSelector) })
-        return agent.knowledge_search({ ...args, includePending: Boolean(args.includePending), limit: args.limit ?? defaultLimit })
+        const groups = queries.map(query => agent.knowledge_search({ ...args, query, includePending: Boolean(args.includePending), limit: args.limit ?? defaultLimit }))
+        return {
+          releaseId: groups[0]?.releaseId ?? resolveActiveReleaseId(db),
+          items: groups.flatMap((group, index) => group.items.map(item => ({ ...item, matchedQuery: queries[index] }))),
+          groups: groups.map((group, index) => ({ query: queries[index], releaseId: group.releaseId, count: group.items.length })),
+          queryCount: queries.length,
+        }
       }
       const includePending = !config.releaseId.get() && (args.includePending ?? true)
       const retrieval = createRetrieval({ db, workspaceId })
-      return retrieval.search({
-        query: args.query,
+      const groups = queries.map(query => retrieval.search({
+        query,
         limit: args.limit ?? defaultLimit,
         includePending,
         releaseSelector: releaseId ? { kind: 'exact', value: releaseId } : { kind: 'latest' },
-      })
+      }))
+      return {
+        releaseId: groups[0]?.releaseId ?? resolveActiveReleaseId(db),
+        items: groups.flatMap((group, index) => group.items.map(item => ({ ...item, matchedQuery: queries[index] }))),
+        groups: groups.map((group, index) => ({ query: queries[index], releaseId: group.releaseId, count: group.items.length })),
+        queryCount: queries.length,
+      }
     },
   }))
 
@@ -437,6 +454,7 @@ export function apply(ctx, rawConfig = {}) {
       properties: {
         action: { type: 'string', enum: ['search', 'trace', 'gaps', 'import', 'research', 'plan', 'discover', 'compile'] },
         query: { type: 'string' },
+        queries: { type: 'array', items: { type: 'string', minLength: 1 }, maxItems: 10 },
         claimId: { type: 'string' },
         sourceId: { type: 'string' },
         spec: { type: 'object' },
@@ -529,7 +547,18 @@ export function apply(ctx, rawConfig = {}) {
       const fixedRelease = Boolean(config.releaseId.get() || effectiveReleaseSelector)
       const agent = createConsultingAgent({ db, workspaceId, releaseId: resolveActiveReleaseId(db), allowPending: !fixedRelease })
       switch (args.action) {
-        case 'search': return agent.knowledge_search({ query: args.query, limit: config.search.defaultLimit.get(), includePending: !fixedRelease })
+        case 'search': {
+          const queries = (Array.isArray(args.queries) ? args.queries : [args.query])
+            .map(query => String(query ?? '').trim()).filter(Boolean)
+          if (queries.length === 0) throw err('INVALID_ARGUMENT', 'query 或 queries 至少提供一个')
+          const groups = queries.map(query => agent.knowledge_search({ query, limit: config.search.defaultLimit.get(), includePending: !fixedRelease }))
+          return {
+            releaseId: groups[0]?.releaseId ?? null,
+            items: groups.flatMap((group, index) => group.items.map(item => ({ ...item, matchedQuery: queries[index] }))),
+            groups: groups.map((group, index) => ({ query: queries[index], releaseId: group.releaseId, count: group.items.length })),
+            queryCount: queries.length,
+          }
+        }
         case 'trace': return agent.knowledge_get({ claimId: args.claimId, includePending: !fixedRelease })
         case 'gaps': {
           const spec = args.spec && (Array.isArray(args.spec.questions) || Array.isArray(args.spec.slots))
@@ -807,8 +836,22 @@ export function apply(ctx, rawConfig = {}) {
           updatedAt: new Date().toISOString(),
         }
         updateResearchStage(store.db, { workspaceId, ...request, stage: 'verifying' })
-        const input = { ...args, confirmed: true, findings: effectiveFindings }
         const verifiedSnapshots = await fetchAndVerifyFindings({ findings: effectiveFindings })
+        const verificationGaps = verifiedSnapshots.flatMap((snapshot, index) => {
+          if (snapshot?.verified) return []
+          const finding = effectiveFindings[index] ?? {}
+          return [{
+            question: `需人工核对原文：${finding.sourceTitle || finding.sourceUrl || '来源'}`,
+            domain: 'evidence',
+            counterQuestion: snapshot?.suggestedAction ?? '请人工打开原文核对',
+          }]
+        })
+        const input = {
+          ...args,
+          confirmed: true,
+          findings: effectiveFindings,
+          gaps: [...(args.gaps ?? []), ...verificationGaps],
+        }
         result = executeInteractiveResearch({
           db: store.db,
           workspaceId,
