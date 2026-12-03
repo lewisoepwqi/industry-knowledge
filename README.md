@@ -39,7 +39,7 @@ git+https://github.com/lewisoepwqi/industry-knowledge.git#<完整 commit SHA>
 
 1. 打开 DSH 左侧 **Plugins → Add plugin → Install a third-party plugin**。
 2. 粘贴 tarball 的**绝对路径**（或已发布时的 npm 包名），确认风险并安装。
-3. 插件启用后会自动创建本地知识库并保存默认配置；如果自动配置未完成，打开引导卡片点击 **一键完成配置**。
+3. 插件启用后会在 `$DSH_HOME/data/industry-knowledge/<profile>/knowledge.sqlite` 自动创建本地知识库，无需点击或填写配置；状态未就绪时刷新页面或重启 DSH 即可重试。
 4. 状态显示 **已配置** 后，打开 **行业知识** 面板或调用 `knowledge_search` 验证。
 
 完整步骤、权限与故障排查见 [`docs/INSTALL.md`](docs/INSTALL.md)。安装包包含 Host、Client、locale、图标与迁移文件；`pack:release` 会先重建 Client 再打包。交付其他机器时请使用 tarball，本地目录安装仅用于开发。

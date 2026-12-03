@@ -40,13 +40,13 @@ npm run pack:release
 2. 选择 **Add plugin → Install a third-party plugin**。
 3. 在安装框粘贴 GitHub 安装 spec、tarball 的**绝对路径**，或 npm 包名。
 4. 确认安装来源与风险说明，选择 **Install**；等待下载、校验与启用完成。
-5. 启用成功后，官方页面会显示 **行业知识 / Industry knowledge** 引导卡片。Host 会自动创建本地知识库并保存默认配置；如果自动配置尚未完成，选择 **一键完成配置**。也可以稍后从 **Installed plugins** 打开该插件。
+5. 启用成功后，Host 会自动在 `$DSH_HOME/data/industry-knowledge/<profile>/knowledge.sqlite` 创建本地知识库，无需点击或填写路径；状态未就绪时会后台重试，刷新页面或重启 DSH 可观察结果。也可以稍后从 **Installed plugins** 打开该插件。
 
 安装框接受包名、Git 地址、tarball 和绝对本地路径。本地目录安装使用 `link:`，适合开发；交付给其他机器请使用固定 commit 的 GitHub 地址或 tarball。
 
 ## 4. 完成首次配置
 
-默认情况下无需手工配置：插件启用后会在 `$DSH_HOME/data/industry-knowledge/<profile>/knowledge.sqlite` 创建空白知识库，并把绝对路径与默认工作区写入当前 profile。已有数据库不会被覆盖。
+默认情况下无需手工配置：插件启用后会在 `$DSH_HOME/data/industry-knowledge/<profile>/knowledge.sqlite` 创建空白知识库，并在同目录写入 `effective.json` 供只读角色使用；不会改写 profile 配置。已有数据库不会被覆盖，旧版本库会先备份再升级。
 
 如果需要连接已有知识库，打开插件详情，展开 **高级设置（可选）**：
 
@@ -67,6 +67,6 @@ npm run pack:release
 - **GitHub 安装失败**：确认仓库公开可读，或使用带 SSH 凭据的 Git 地址；展开安装日志检查网络与 Git 认证。固定 commit 的 HTTPS 地址最适合公开仓库。
 - **安装失败**：展开安装日志。tarball 必须位于运行 DSH 的主机上；容器或远程 Host 看不到本机路径。
 - **提示需要重启**：当前 profile 未启用 HMR。保存的安装与配置已持久化，重启 DSH 后生效。
-- **配置不可用**：确认以 owner 身份打开页面，且 `dsh-ik-host` 行已启用。非 owner 不能读取或修改部署配置。若高级设置暂时报 404，等待 Host 重挂载后点击 **重试**；默认自动配置不依赖该页面。
+- **配置不可用**：确认以 owner 身份打开页面，且 `dsh-ik-host` 行已启用。非 owner 不能读取或修改部署配置。若高级设置暂时报 404，等待 Host 重挂载后刷新；默认自动配置不依赖该页面。错误态可在设置页重试初始化，或重启 DSH。
 - **数据库无法打开**：路径必须是绝对路径、文件可读且 schema 为插件要求的最新版本；新文件请使用页面中的创建入口。
 - **Client 页面未更新**：官方页面安装的是所安装版本内的 `lib/client.js`。修改源码后需重新构建、提交，再从新 commit 安装；不能只替换正在运行的旧包。
