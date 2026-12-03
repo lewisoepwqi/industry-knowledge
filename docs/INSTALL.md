@@ -30,9 +30,9 @@ npm run verify:package
 npm run pack:release
 ```
 
-得到 `dsh-industry-knowledge-0.3.1-poc.tgz`。`pack:release` 会先显式重建 Client 再打包；`verify:package` 会校验产物新鲜度与打包内容。包不声明 `prepare` 或 `prepack`，避免 pnpm 在 Git 安装时要求构建授权。请分发这个 tarball，而不是整个开发仓库。
+得到 `dsh-industry-knowledge-0.3.2-poc.tgz`。`pack:release` 会先显式重建 Client 再打包；`verify:package` 会校验产物新鲜度与打包内容。包不声明 `prepare` 或 `prepack`，避免 pnpm 在 Git 安装时要求构建授权。请分发这个 tarball，而不是整个开发仓库。
 
-已发布到 npm 时，可直接使用包名 `dsh-industry-knowledge@0.3.1-poc`。
+已发布到 npm 时，可直接使用包名 `dsh-industry-knowledge@0.3.2-poc`。
 
 ## 3. 在官方页面安装
 
@@ -40,23 +40,15 @@ npm run pack:release
 2. 选择 **Add plugin → Install a third-party plugin**。
 3. 在安装框粘贴 GitHub 安装 spec、tarball 的**绝对路径**，或 npm 包名。
 4. 确认安装来源与风险说明，选择 **Install**；等待下载、校验与启用完成。
-5. 启用成功后，官方页面会显示 **行业知识 / Industry knowledge** 引导卡片。选择 **打开配置** 进入插件详情；也可以稍后从 **Installed plugins** 打开该插件。
+5. 启用成功后，官方页面会显示 **行业知识 / Industry knowledge** 引导卡片。Host 会自动创建本地知识库并保存默认配置；如果自动配置尚未完成，选择 **一键完成配置**。也可以稍后从 **Installed plugins** 打开该插件。
 
 安装框接受包名、Git 地址、tarball 和绝对本地路径。本地目录安装使用 `link:`，适合开发；交付给其他机器请使用固定 commit 的 GitHub 地址或 tarball。
 
 ## 4. 完成首次配置
 
-插件详情中的 **配置** 与 `dsh-ik-host` 行的 **Configure** 使用同一套表单。
+默认情况下无需手工配置：插件启用后会在 `$DSH_HOME/data/industry-knowledge/<profile>/knowledge.sqlite` 创建空白知识库，并把绝对路径与默认工作区写入当前 profile。已有数据库不会被覆盖。
 
-### 新用户：创建空白知识库
-
-1. 在 **高级部署配置 → 实例与数据源** 填写 SQLite 文件的绝对路径，例如 `/home/me/.dsh/data/industry-knowledge.sqlite`。父目录必须已存在，文件必须尚不存在。
-2. 选择 **创建空白知识库**。Host 会创建最新 schema 与 `release:genesis`，不会覆盖已有文件。
-3. 路径会自动填入草稿；选择 **校验并保存**。保存后插件重挂载，状态变为 **已配置**。
-
-创建知识库与保存配置是两个明确步骤；创建后若放弃保存，空库仍保留，但不会改变当前插件配置。
-
-### 已有知识库
+如果需要连接已有知识库，打开插件详情，展开 **高级设置（可选）**：
 
 1. 填写已初始化 SQLite 文件的绝对路径与 `workspaceId`。
 2. 选择 **校验并保存**。Host 会检查文件可读、schema 版本、工作区和发布版本是否存在。
@@ -75,6 +67,6 @@ npm run pack:release
 - **GitHub 安装失败**：确认仓库公开可读，或使用带 SSH 凭据的 Git 地址；展开安装日志检查网络与 Git 认证。固定 commit 的 HTTPS 地址最适合公开仓库。
 - **安装失败**：展开安装日志。tarball 必须位于运行 DSH 的主机上；容器或远程 Host 看不到本机路径。
 - **提示需要重启**：当前 profile 未启用 HMR。保存的安装与配置已持久化，重启 DSH 后生效。
-- **配置不可用**：确认以 owner 身份打开页面，且 `dsh-ik-host` 行已启用。非 owner 不能读取或修改部署配置。
+- **配置不可用**：确认以 owner 身份打开页面，且 `dsh-ik-host` 行已启用。非 owner 不能读取或修改部署配置。若高级设置暂时报 404，等待 Host 重挂载后点击 **重试**；默认自动配置不依赖该页面。
 - **数据库无法打开**：路径必须是绝对路径、文件可读且 schema 为插件要求的最新版本；新文件请使用页面中的创建入口。
 - **Client 页面未更新**：官方页面安装的是所安装版本内的 `lib/client.js`。修改源码后需重新构建、提交，再从新 commit 安装；不能只替换正在运行的旧包。

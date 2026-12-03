@@ -320,6 +320,12 @@
 .ik-workspace-create { background: var(--dsw-alias-bg-layer-2); }
 .ik-config-create-action { display: flex; align-items: flex-end; justify-content: flex-end; }
 .ik-config-create-action .ik-btn { min-height: 32px; }
+.ik-config-disclosure { border: 0.5px solid var(--dsw-alias-border-l1); border-radius: 10px; background: var(--dsw-alias-bg-base); }
+.ik-config-disclosure summary { padding: 12px 14px; color: var(--dsw-alias-label-primary); font-size: 12.5px; line-height: 18px; font-weight: 500; cursor: pointer; }
+.ik-config-disclosure summary:focus-visible { outline: 2px solid var(--dsw-alias-brand-primary); outline-offset: -2px; border-radius: 10px; }
+.ik-config-disclosure-body { display: flex; flex-direction: column; gap: 14px; padding: 0 14px 14px; }
+.ik-auto-setup-action { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.ik-auto-setup-action .ik-btn { min-height: 32px; }
 @media (max-width: 640px) {
   .ik-setup-steps li { grid-template-columns: minmax(0, 1fr); gap: 3px; }
   .ik-config-create-action { justify-content: flex-start; }

@@ -45,6 +45,7 @@ export const IK_CONFIG_REMOTE = {
     endpoint('initializeWorkspace', [
       parameter('request', 'IkWorkspaceInitRequest'),
     ], 'IkWorkspaceInitResult'),
+    endpoint('autoSetup', [], 'IkConfigSaveResult', true),
     endpoint('save', [
       parameter('config', 'IkConfigCandidate'),
       parameter('revision', 'string', parseString),

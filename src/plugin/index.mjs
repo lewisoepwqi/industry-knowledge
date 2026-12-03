@@ -49,10 +49,16 @@ const FALLBACK_CANDIDATES = [
 export function apply(ctx, rawConfig = {}) {
   const config = rawConfig && typeof rawConfig.releaseId?.get === 'function' ? rawConfig : Config(rawConfig)
   const mode = config.mode
-  const dbPath = config.dbPath
-  const workspaceId = config.workspaceId
+  let dbPath = config.dbPath
+  let workspaceId = config.workspaceId
   let activeRuns = 0
   let configSaving = 0
+  let autoSetupState = {
+    status: dbPath && existsSync(dbPath) ? 'ready' : config.autoSetup ? 'idle' : 'disabled',
+    code: null,
+    message: null,
+  }
+  const setAutoSetupState = value => { autoSetupState = { ...autoSetupState, ...value } }
 
   const modelBudget = mode === 'host' && config.research ? createModelBudget() : null
   if (modelBudget) ctx.on('llm/stream', modelBudget.stream)
@@ -71,12 +77,31 @@ export function apply(ctx, rawConfig = {}) {
 
   if (mode === 'host') {
     ctx.inject(['configEditor', 'typert'], scoped => {
-      new IkConfigService(scoped, {
+      const service = new IkConfigService(scoped, {
         entry: ctx.fiber?.entry,
         getConfig: () => config,
         getActiveRuns: () => Math.max(activeRuns, countActiveRuns(dbPath, workspaceId)),
         setConfigSaving: value => { configSaving = Math.max(0, configSaving + (value ? 1 : -1)) },
+        setAutoSetupState,
+        applyAutoSetup: value => {
+          dbPath = value.dbPath
+          workspaceId = value.workspaceId
+          config.dbPath = value.dbPath
+          config.workspaceId = value.workspaceId
+        },
       })
+      if (!dbPath && config.autoSetup) {
+        const timer = setTimeout(() => {
+          void service.autoSetupInternal().catch(cause => {
+            setAutoSetupState({
+              status: 'error',
+              code: cause?.code ?? 'ikConfig/auto-setup-failed',
+              message: String(cause?.message ?? cause),
+            })
+          })
+        }, 0)
+        scoped.on('dispose', () => clearTimeout(timer))
+      }
     })
   }
 
@@ -298,6 +323,7 @@ export function apply(ctx, rawConfig = {}) {
         getWorkspaceDir: () => config.research?.workspaceDir ?? null,
         getConfiguredReleaseId: () => config.releaseId.get(),
         getMode: () => mode,
+        getAutoSetupState: () => autoSetupState,
       })
       const uiRoot = fileURLToPath(new URL('../ui/', import.meta.url))
       const uiFiles = {

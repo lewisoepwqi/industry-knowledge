@@ -14,7 +14,7 @@ import {
 } from '../../../../src/plugin/config.mjs'
 import { IkConfigService } from '../../../../src/plugin/config-service.mjs'
 import { openStore, bootstrapGenesis, openQueryStore } from '../../../../src/core/store.mjs'
-import { initializeWorkspace } from '../../../../src/plugin/workspace-init.mjs'
+import { initializeWorkspace, ensureWorkspace, defaultWorkspacePath } from '../../../../src/plugin/workspace-init.mjs'
 import { IK_CONFIG_REMOTE } from '../../../../src/shared/ik-config-remote.js'
 
 function ownerContext(overrides = {}) {
@@ -38,6 +38,7 @@ function serviceFor(ctx, hooks) {
 test('Config keeps research absent by default and validates volatile fields', () => {
   const empty = resolveRawConfig({})
   assert.equal(empty.mode, 'host')
+  assert.equal(empty.autoSetup, true)
   assert.equal(empty.workspaceId, 'workspace:default')
   assert.equal(empty.search.defaultLimit, 20)
   assert.equal(Boolean(empty.research), false)
@@ -93,7 +94,7 @@ test('resource validation rejects relative and missing paths', () => {
 })
 
 test('ikConfig Remote is owner-only and exposes the expected methods', () => {
-  assert.deepEqual(IK_CONFIG_REMOTE.descriptors.map(row => row.method), ['describe', 'validate', 'initializeWorkspace', 'save'])
+  assert.deepEqual(IK_CONFIG_REMOTE.descriptors.map(row => row.method), ['describe', 'validate', 'initializeWorkspace', 'autoSetup', 'save'])
   const service = serviceFor(ownerContext({ invocation: { peer: { principal: { kind: 'viewer' } } } }), {})
   assert.throws(() => service.describe(), /Only the Host owner/)
 })
@@ -131,6 +132,80 @@ test('ikConfig workspace initialization is owner-only', () => {
   } finally {
     rmSync(dir, { recursive: true, force: true })
   }
+})
+
+test('default workspace path is stable per profile and ensureWorkspace reuses a valid database', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'ik-workspace-default-'))
+  const previousHome = process.env.DSH_HOME
+  const previousProfile = process.env.DSH_PROFILE
+  try {
+    process.env.DSH_HOME = dir
+    process.env.DSH_PROFILE = 'ik-test'
+    const dbPath = defaultWorkspacePath()
+    assert.equal(dbPath, join(dir, 'data', 'industry-knowledge', 'ik-test', 'knowledge.sqlite'))
+    const first = ensureWorkspace({ dbPath, workspaceId: 'workspace:test' })
+    assert.equal(first.created, true)
+    const second = ensureWorkspace({ dbPath, workspaceId: 'workspace:test' })
+    assert.equal(second.created, false)
+    assert.equal(second.releaseId, 'release:genesis')
+  } finally {
+    if (previousHome === undefined) delete process.env.DSH_HOME
+    else process.env.DSH_HOME = previousHome
+    if (previousProfile === undefined) delete process.env.DSH_PROFILE
+    else process.env.DSH_PROFILE = previousProfile
+    rmSync(dir, { recursive: true, force: true })
+  }
+})
+
+test('ikConfig autoSetup creates the default workspace and persists it through configEditor', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'ik-auto-setup-'))
+  const previousHome = process.env.DSH_HOME
+  const previousProfile = process.env.DSH_PROFILE
+  try {
+    process.env.DSH_HOME = dir
+    process.env.DSH_PROFILE = 'ik-auto-test'
+    const entry = { options: { id: 'dsh-ik-host', config: { mode: 'host' } } }
+    let saved
+    let applied
+    const states = []
+    const ctx = ownerContext({
+      configEditor: {
+        configuration: () => [{ entry, inherited: {}, override: {} }],
+        edit: async (_entry, change) => { saved = change(entry.options.config, {}) },
+      },
+    })
+    const service = serviceFor(ctx, {
+      entry,
+      getConfig: () => Config({ mode: 'host' }),
+      getActiveRuns: () => 0,
+      setConfigSaving: () => {},
+      setAutoSetupState: value => states.push(value),
+      applyAutoSetup: value => { applied = value },
+    })
+    const result = await service.autoSetupInternal()
+    assert.equal(result.ok, true)
+    assert.equal(result.created, true)
+    assert.equal(result.configured, true)
+    assert.deepEqual(states.map(state => state.status), ['running', 'ready'])
+    assert.equal(applied.dbPath, saved.dbPath)
+    assert.equal(applied.workspaceId, saved.workspaceId)
+    assert.equal(saved.dbPath, join(dir, 'data', 'industry-knowledge', 'ik-auto-test', 'knowledge.sqlite'))
+    assert.equal(saved.workspaceId, 'workspace:default')
+    const query = openQueryStore(saved.dbPath)
+    assert.equal(query.db.prepare("SELECT count(*) AS n FROM releases WHERE release_id='release:genesis'").get().n, 1)
+    query.close()
+  } finally {
+    if (previousHome === undefined) delete process.env.DSH_HOME
+    else process.env.DSH_HOME = previousHome
+    if (previousProfile === undefined) delete process.env.DSH_PROFILE
+    else process.env.DSH_PROFILE = previousProfile
+    rmSync(dir, { recursive: true, force: true })
+  }
+})
+
+test('ikConfig autoSetup Remote remains owner-only', async () => {
+  const viewer = serviceFor(ownerContext({ invocation: { peer: { principal: { kind: 'viewer' } } } }), {})
+  await assert.rejects(() => viewer.autoSetup(), /Only the Host owner/)
 })
 
 test('active run count includes non-terminal database runs', () => {
@@ -194,6 +269,7 @@ test('IkConfigService binds the Host Gateway and registers the industryConfig na
     'industryConfig/describe',
     'industryConfig/validate',
     'industryConfig/initializeWorkspace',
+    'industryConfig/autoSetup',
     'industryConfig/save',
   ])
 })

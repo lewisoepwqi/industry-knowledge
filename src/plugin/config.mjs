@@ -43,6 +43,7 @@ const Timeouts = z.object({
 
 export const Config = z.object({
   mode: z.union(['host', 'consulting', 'verifier', 'compiler', 'researcher']).default('host'),
+  autoSetup: z.boolean().default(true),
   dbPath: z.union([z.string(), z.const(null)]).default(null),
   workspaceId: z.string().default('workspace:default'),
   releaseId: z.union([z.string(), z.const(null)]).default(null).volatile(),

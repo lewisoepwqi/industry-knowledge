@@ -36,6 +36,7 @@ export function createKnowledgeApiHandler({
   getWorkspaceDir = () => null,
   getConfiguredReleaseId = () => null,
   getMode = () => 'host',
+  getAutoSetupState = () => ({ status: 'idle', code: null, message: null }),
 }) {
   let cachedStore = null
   let cachedPath = null
@@ -94,6 +95,11 @@ export function createKnowledgeApiHandler({
     return Array.isArray(plan?.slots) ? plan.slots : []
   }
 
+  function autoSetupPublicState() {
+    const state = getAutoSetupState()
+    return { status: state?.status ?? 'idle', code: state?.code ?? null }
+  }
+
   function handleStatus(res) {
     const dbPath = getDbPath?.() ?? null
     const workspaceId = getWorkspaceId?.() ?? 'workspace:default'
@@ -102,6 +108,7 @@ export function createKnowledgeApiHandler({
         configured: false,
         exists: false,
         mode: getMode(),
+        autoSetup: autoSetupPublicState(),
         workspaceId,
         dbPath: maskPath(dbPath),
         activeReleaseId: null,
@@ -122,6 +129,7 @@ export function createKnowledgeApiHandler({
       configured: true,
       exists: true,
       mode: getMode(),
+      autoSetup: autoSetupPublicState(),
       workspaceId,
       dbPath: maskPath(dbPath),
       workspaceDir: maskPath(getWorkspaceDir?.() ?? null),

@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {
-  AdvancedConfigModel, ConfigFormModel, buildConfigOps, collectDirtyPaths, createRemoteNamespaceFacade, jsonEqual, pathKey, safeRemoteNamespace, validateLimitText, validateNumberText,
+  AdvancedConfigModel, ConfigFormModel, buildConfigOps, collectDirtyPaths, createRemoteNamespaceFacade, describeWithRetry, jsonEqual, pathKey, safeRemoteNamespace, validateLimitText, validateNumberText,
 } from '../../../../src/client/configForm.js'
 
 function clone(value) {
@@ -93,6 +93,24 @@ function advancedRemote(overrides = {}) {
   }
 }
 
+test('configuration describe retries transient 404 transport failures', async () => {
+  let calls = 0
+  const remote = {
+    async describe() {
+      calls += 1
+      if (calls < 3) throw new Error('transport failure for /api/industryConfig/describe: HTTP 404')
+      return { ok: true, value: { config: { mode: 'host' }, revision: 'r1', activeRuns: 0, writable: true } }
+    },
+  }
+  const result = await describeWithRetry(remote, { sleep: async () => {} })
+  assert.equal(result.ok, true)
+  assert.equal(calls, 3)
+
+  const model = new AdvancedConfigModel(remote)
+  assert.equal(await model.load(), true)
+  assert.equal(model.getState().status, 'ready')
+})
+
 test('Remote namespace facade keeps identity while forwarding to the latest proxy', async () => {
   let current = { describe: async () => 'first' }
   const facade = createRemoteNamespaceFacade(() => current)
@@ -100,6 +118,7 @@ test('Remote namespace facade keeps identity while forwarding to the latest prox
   current = { describe: async () => 'second' }
   assert.equal(await facade.describe(), 'second')
   assert.equal(facade.describe instanceof Function, true)
+  assert.equal(facade.autoSetup instanceof Function, true)
 })
 
 test('optional Remote namespaces swallow Cordis inject-guard errors', () => {

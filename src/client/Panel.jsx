@@ -10,7 +10,7 @@ function SetupState({ t, status, onOpenConfiguration }) {
     <div className="ik-scroll">
       <div className="ik-card ik-setup">
         <h2 className="ik-section-title">{t('setup.title')}</h2>
-        <p className="ik-sub">{t('setup.body')}</p>
+        <p className="ik-sub">{t('setup.autoBody')}</p>
         <p className="ik-sub">{t('setup.hint')}</p>
         <dl className="ik-kv">
           <dt>{t('setup.workspace')}</dt>

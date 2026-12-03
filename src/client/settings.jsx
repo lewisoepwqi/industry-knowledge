@@ -3,7 +3,6 @@ import { safeRemoteNamespace, useConfigAccess } from './configAccess.js'
 import { ConfigSurface } from './config.jsx'
 import { useJson } from './data.js'
 import { Btn, Chip, ErrorBox, Skeleton } from './ui.jsx'
-import { SetupGuide } from './SetupGuide.jsx'
 
 export function SettingsPage({ t, openPanel, openConfiguration, configAccessStore }) {
   const configAccess = useConfigAccess(configAccessStore)
@@ -45,8 +44,6 @@ export function SettingsPage({ t, openPanel, openConfiguration, configAccessStor
         <h2 className="ik-settings-title">{t('settings.heading')}</h2>
         <p className="ik-field-hint">{t('settings.description')}</p>
       </header>
-
-      <SetupGuide t={t} onOpenConfiguration={openConfiguration} onOpenPanel={openPanel} />
 
       <div className="ik-settings-card">
         <div className="ik-settings-cardhead">
@@ -105,6 +102,7 @@ export function SettingsPage({ t, openPanel, openConfiguration, configAccessStor
         releases={releasesState.data?.releases}
         releasesError={releasesState.error}
         onSaved={refresh}
+        onOpenPanel={openPanel}
         t={t}
       />
     </section>

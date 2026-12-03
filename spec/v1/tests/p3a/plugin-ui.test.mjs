@@ -44,6 +44,7 @@ test('createKnowledgeApiHandler 提供只读状态、版本对比、Run 漏斗�
   await apiEmpty.handler({ method: 'GET', url: '/api/ik/status' }, emptyRes)
   assert.equal(emptyRes.status, 200)
   assert.equal(emptyRes.json().configured, false)
+  assert.equal(emptyRes.json().autoSetup.status, 'idle')
 
   const dir = mkdtempSync(join(tmpdir(), 'ik-ui-api-'))
   const dbPath = join(dir, 'study.sqlite')

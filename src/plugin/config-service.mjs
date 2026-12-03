@@ -1,6 +1,6 @@
 import { RemoteError, TypertRemoteService } from '@deepseek-ai/dsh-typert-protocol'
 import { IK_CONFIG_REMOTE } from '../shared/ik-config-remote.js'
-import { initializeWorkspace } from './workspace-init.mjs'
+import { initializeWorkspace, ensureWorkspace, defaultWorkspacePath } from './workspace-init.mjs'
 import {
   configFingerprint,
   resolveRawConfig,
@@ -22,6 +22,7 @@ export class IkConfigService extends TypertRemoteService {
     super(ctx, 'ikConfig', { namespace: 'industryConfig' })
     this.hooks = hooks
     this.saving = false
+    this.autoSetupError = null
     ctx.effect(() => ctx.typert.register({
       package: IK_CONFIG_REMOTE.package,
       face: 'host',
@@ -45,6 +46,7 @@ export class IkConfigService extends TypertRemoteService {
       activeRuns: this.hooks.getActiveRuns(),
       writable: true,
       saving: this.saving,
+      autoSetupError: this.autoSetupError,
     }
   }
 
@@ -63,8 +65,85 @@ export class IkConfigService extends TypertRemoteService {
     }
   }
 
+  async autoSetup(signal) {
+    ownerOnly(this.ctx)
+    return this.autoSetupInternal(signal)
+  }
+
+  async autoSetupInternal(signal) {
+    signal?.throwIfAborted()
+    this.hooks.setAutoSetupState?.({ status: 'running', code: null, message: null })
+    try {
+      const current = toPlainConfig(this.hooks.getConfig())
+      if (current.dbPath) {
+        const validation = validateRawConfig(current)
+        if (validation.ok) {
+          this.hooks.setAutoSetupState?.({ status: 'ready', code: null, message: null })
+          return { ok: true, configured: true, created: false, config: current }
+        }
+      }
+      if (this.hooks.getActiveRuns() > 0) {
+        throw new RemoteError('ikConfig/run-active', 'Cannot configure a workspace while a research operation is active', {})
+      }
+      if (this.saving) {
+        this.hooks.setAutoSetupState?.({ status: 'running', code: null, message: null })
+        return { ok: true, configured: false, status: 'running' }
+      }
+      const dbPath = current.dbPath || defaultWorkspacePath()
+      const workspaceId = current.workspaceId || 'workspace:default'
+      let result
+      try {
+        result = ensureWorkspace({ dbPath, workspaceId })
+      } catch (cause) {
+        const code = cause?.code === 'EACCES'
+          ? 'ikConfig/permission-denied'
+          : cause?.code === 'QUERY_SCHEMA_UNSUPPORTED'
+            ? 'ikConfig/database-incompatible'
+            : cause?.code === 'ikConfig/workspace-missing'
+              ? cause.code
+              : 'ikConfig/auto-setup-failed'
+        throw new RemoteError(code, String(cause?.message ?? cause), {})
+      }
+      const candidate = resolveRawConfig({ ...current, dbPath, workspaceId })
+      const validation = validateRawConfig(candidate)
+      if (!validation.ok) {
+        this.hooks.setAutoSetupState?.({
+          status: 'error',
+          code: 'ikConfig/auto-setup-failed',
+          message: validation.errors?.[0]?.message ?? 'Automatic setup validation failed',
+        })
+        return validation
+      }
+      const saved = await this.saveInternal(candidate, this.revision(), signal)
+      if (saved?.ok) {
+        this.autoSetupError = null
+        this.hooks.applyAutoSetup?.({ dbPath, workspaceId })
+        this.hooks.setAutoSetupState?.({ status: 'ready', code: null, message: null })
+        return { ...saved, configured: true, created: result.created, dbPath, workspaceId, releaseId: result.releaseId }
+      }
+      this.hooks.setAutoSetupState?.({
+        status: 'error',
+        code: saved?.error?.code ?? 'ikConfig/auto-setup-failed',
+        message: saved?.error?.message ?? 'Automatic setup did not complete',
+      })
+      return saved
+    } catch (cause) {
+      this.autoSetupError = String(cause?.message ?? cause)
+      this.hooks.setAutoSetupState?.({
+        status: 'error',
+        code: cause?.code ?? 'ikConfig/auto-setup-failed',
+        message: this.autoSetupError,
+      })
+      throw cause
+    }
+  }
+
   async save(config, revision, signal) {
     ownerOnly(this.ctx)
+    return this.saveInternal(config, revision, signal)
+  }
+
+  async saveInternal(config, revision, signal) {
     signal?.throwIfAborted()
     const validation = validateRawConfig(config)
     if (!validation.ok) return validation

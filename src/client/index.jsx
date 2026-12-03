@@ -224,7 +224,7 @@ export function apply(ctx) {
   ctx.slots.inject('plugins.bundle.activation', () => ctx.slots.register({
     name: 'plugins.bundle.activation',
     key: PACKAGE_NAME,
-  }, props => <ActivationGuide {...props} t={t} />))
+  }, props => <ActivationGuide {...props} t={t} configAccessStore={configAccess} />))
   ctx.slots.inject('plugins.bundle.config', () => ctx.slots.register({
     name: 'plugins.bundle.config',
     key: PACKAGE_NAME,

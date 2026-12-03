@@ -16,6 +16,7 @@ export const CONFIG_FIELDS = [
 
 export const ADVANCED_FIELDS = [
   { path: ['mode'], key: 'mode', kind: 'readonly' },
+  { path: ['autoSetup'], key: 'autoSetup', kind: 'boolean' },
   { path: ['dbPath'], key: 'dbPath', kind: 'text', nullable: true },
   { path: ['workspaceId'], key: 'workspaceId', kind: 'text' },
   { path: ['research', 'workflow'], key: 'workflow', kind: 'select', options: ['reference', 'factory'], omitWhenEmpty: true },
@@ -56,7 +57,7 @@ export function safeRemoteNamespace(remote, name) {
 // Cordis may hand out a fresh namespace proxy on each injection callback. Keep
 // one stable facade so form models are not recreated (and drafts lost) when the
 // underlying proxy identity changes.
-export function createRemoteNamespaceFacade(getNamespace, methods = ['describe', 'validate', 'initializeWorkspace', 'save']) {
+export function createRemoteNamespaceFacade(getNamespace, methods = ['describe', 'validate', 'initializeWorkspace', 'autoSetup', 'save']) {
   const facade = {}
   for (const method of methods) {
     facade[method] = (...args) => {
@@ -171,6 +172,24 @@ function errorMessage(error, fallback) {
 function remoteFailure(result, fallback) {
   if (result?.ok === false) return errorMessage(result.error, fallback)
   return fallback
+}
+
+export function isTransientRemoteError(error) {
+  return /404|transport failure|not found|unavailable/i.test(errorMessage(error, ''))
+}
+
+export async function describeWithRetry(remote, { attempts = 3, sleep = ms => new Promise(resolve => setTimeout(resolve, ms)) } = {}) {
+  let lastError
+  for (let attempt = 0; attempt < attempts; attempt += 1) {
+    try {
+      return await remote.describe()
+    } catch (error) {
+      lastError = error
+      if (!isTransientRemoteError(error) || attempt === attempts - 1) throw error
+      await sleep(200 * (attempt + 1))
+    }
+  }
+  throw lastError
 }
 
 function errorsByPath(errors) {
@@ -538,7 +557,7 @@ export class AdvancedConfigModel {
     this.publish({ loading: true, loadError: null })
     let result
     try {
-      result = await this.remote.describe()
+      result = await describeWithRetry(this.remote)
     } catch (error) {
       if (this.disposed || generation !== this.generation) return false
       this.publish({ status: this.state.config ? 'ready' : 'error', loading: false, loadError: errorMessage(error, 'describe failed') })

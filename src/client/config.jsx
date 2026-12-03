@@ -6,7 +6,7 @@ import {
 } from './configForm.js'
 import { useJson } from './data.js'
 import { Btn, Chip, Skeleton } from './ui.jsx'
-import { SetupGuide } from './SetupGuide.jsx'
+import { AutoSetupPanel } from './SetupGuide.jsx'
 
 function useModel(model) {
   const [state, setState] = useState(() => model.getState())
@@ -233,7 +233,7 @@ function ConfigFormPanel({ model, releases, releasesError, onSaved, t }) {
 }
 
 const ADVANCED_GROUPS = [
-  { key: 'instance', fields: ['mode', 'dbPath', 'workspaceId'] },
+  { key: 'instance', fields: ['mode', 'autoSetup', 'dbPath', 'workspaceId'] },
   { key: 'research', fields: ['workflow', 'runId', 'sessionId', 'workspaceDir', 'sources'] },
   { key: 'workflow', fields: ['visualModel', 'doclingDir', 'compileScope', 'discovery'] },
   { key: 'pipeline', fields: ['groundedNarratives', 'segmentedExtraction', 'skipLegacyFreeExtraction', 'useDocumentProfile', 'diagramRelations', 'maxSchemaRepairRetries', 'agentMs', 'planMs', 'compileMs', 'verifyMs', 'screenMs'] },
@@ -556,7 +556,7 @@ function AdvancedConfigPanel({ model, onSaved, t }) {
   )
 }
 
-export function ConfigSurface({ configAccess, releases, releasesError, onSaved, t }) {
+export function ConfigSurface({ configAccess, releases, releasesError, onSaved, onOpenPanel, t }) {
   const configForms = configAccess?.configForms
   const scope = useMemo(() => {
     try {
@@ -568,6 +568,7 @@ export function ConfigSurface({ configAccess, releases, releasesError, onSaved, 
   const remote = configAccess?.industryConfig ?? null
   const volatileModel = useMemo(() => new ConfigFormModel(scope), [scope])
   const advancedModel = useMemo(() => new AdvancedConfigModel(remote), [remote])
+  const [advancedOpen, setAdvancedOpen] = useState(false)
 
   return (
     <div className="ik-config-surface">
@@ -575,14 +576,22 @@ export function ConfigSurface({ configAccess, releases, releasesError, onSaved, 
         <h3 className="ik-settings-title">{t('config.heading')}</h3>
         <p className="ik-field-hint">{t('config.description')}</p>
       </header>
-      <AdvancedConfigPanel model={advancedModel} onSaved={onSaved} t={t} />
-      <ConfigFormPanel
-        model={volatileModel}
-        releases={releases}
-        releasesError={releasesError}
-        onSaved={onSaved}
-        t={t}
-      />
+      <AutoSetupPanel configAccess={configAccess} onSaved={onSaved} onOpenPanel={onOpenPanel} t={t} />
+      <details className="ik-config-disclosure" onToggle={event => setAdvancedOpen(event.currentTarget.open)}>
+        <summary>{t('config.advanced.disclosure')}</summary>
+        {advancedOpen ? (
+          <div className="ik-config-disclosure-body">
+            <AdvancedConfigPanel model={advancedModel} onSaved={onSaved} t={t} />
+            <ConfigFormPanel
+              model={volatileModel}
+              releases={releases}
+              releasesError={releasesError}
+              onSaved={onSaved}
+              t={t}
+            />
+          </div>
+        ) : null}
+      </details>
     </div>
   )
 }
@@ -592,7 +601,6 @@ export function PluginBundleConfigPage({ configAccessStore, t }) {
   const { status, releases, refresh } = useConfigData()
   return (
     <section className="ik-settings ik-config-row" data-ik="plugin-bundle-config">
-      <SetupGuide t={t} compact />
       <ConfigSurface
         configAccess={configAccess}
         releases={releases.data?.releases}
@@ -615,7 +623,6 @@ function PluginRowConfigPageBody({ configAccessStore, t }) {
   const { status, releases, refresh } = useConfigData()
   return (
     <section className="ik-settings ik-config-row" data-ik="plugin-row-config">
-      <SetupGuide t={t} compact />
       <ConfigSurface
         configAccess={configAccess}
         releases={releases.data?.releases}

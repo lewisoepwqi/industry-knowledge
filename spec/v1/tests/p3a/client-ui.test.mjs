@@ -250,12 +250,14 @@ test('P3 client registers the plugin row config only when configForms is served'
   assert.equal(artifact.includes('/api/ik/config'), false)
   assert.equal(artifact.includes('ik-config-debug'), false)
   assert.equal(artifact.includes('ik-config-readonly'), true)
+  assert.equal(artifact.includes('ik-config-disclosure'), true)
+  assert.equal(artifact.includes('autoSetup'), true)
   const locale = record.locales.find(entry => entry.ns === 'dsh-ik')
   assert.equal(locale.dicts.zh['settings.copy'], undefined)
   assert.equal(locale.dicts.en['settings.copy'], undefined)
   assert.ok(locale.dicts.zh['settings.openProfile'])
   assert.ok(locale.dicts.en['config.advanced.validateSave'])
-  for (const key of ['setup.activationTitle', 'setup.openConfiguration', 'setup.createWorkspace', 'setup.pathUnavailableHint']) {
+  for (const key of ['setup.activationTitle', 'setup.openConfiguration', 'setup.createWorkspace', 'setup.pathUnavailableHint', 'setup.autoTitle', 'setup.autoButton', 'config.advanced.disclosure']) {
     assert.ok(locale.dicts.zh[key], `missing zh setup copy: ${key}`)
     assert.ok(locale.dicts.en[key], `missing en setup copy: ${key}`)
   }
