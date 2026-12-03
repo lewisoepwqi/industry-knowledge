@@ -31,6 +31,7 @@
     "locale/*.json",
     "docs/INSTALL.md",
     "tools/ik-review.mjs",
+    "tools/ik-deliverable.mjs",
     "icon.svg",
     "README.md"
   ],

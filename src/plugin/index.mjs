@@ -46,6 +46,7 @@ import {
 } from '../core/research-requests.mjs'
 import { classifyFindings, describeDecision } from '../core/research-sediment.mjs'
 import { appendEvidenceToClaim } from '../core/evidence-append.mjs'
+import { saveDeliverable } from '../core/deliverables.mjs'
 import { Config, countActiveRuns, toPlainConfig } from './config.mjs'
 import { IkConfigService } from './config-service.mjs'
 import {
@@ -543,6 +544,58 @@ export function apply(ctx, rawConfig = {}) {
     },
   }))
 
+  const registerDeliverableSave = () => registerDisposer(ctx.tools.register({
+    name: 'deliverable_save',
+    description: 'Host-only: register a markdown deliverable in the knowledge base with its cited claim revisions. Keep render_deliverable_card read-only.',
+    parameters: {
+      type: 'object',
+      required: ['title', 'markdown'],
+      properties: {
+        deliverableId: { type: 'string' },
+        title: { type: 'string', minLength: 1 },
+        markdown: { type: 'string', minLength: 1 },
+        status: { type: 'string', enum: ['draft', 'final', 'superseded'] },
+        claimIds: { type: 'array', items: { type: 'string' } },
+        releaseId: { type: 'string' },
+        sourcePath: { type: 'string' },
+      },
+      additionalProperties: false,
+    },
+    output: {
+      schema: {
+        type: 'object',
+        required: ['deliverableId', 'version'],
+        properties: {
+          deliverableId: { type: 'string' },
+          version: { type: 'integer' },
+          contentHash: { type: 'string' },
+          claimCount: { type: 'integer' },
+          replayed: { type: 'boolean' },
+        },
+      },
+      render: (_a, v) => [{ type: 'text', text: JSON.stringify(v) }],
+    },
+    async execute(args) {
+      if (configSaving > 0) throw err('CONFIG_SAVING', '配置正在保存，请稍后重试')
+      const store = openWriteStore()
+      try {
+        return saveDeliverable({
+          db: store.db,
+          workspaceId,
+          deliverableId: args.deliverableId ?? null,
+          title: args.title,
+          markdown: args.markdown,
+          status: args.status ?? 'final',
+          claimIds: args.claimIds ?? [],
+          releaseId: args.releaseId ?? (config.releaseId.get() || null),
+          sourcePath: args.sourcePath ?? null,
+        })
+      } finally {
+        store.close()
+      }
+    },
+  }))
+
   const registerKnowledgeResearch = () => registerDisposer(ctx.tools.register({
     name: 'knowledge_research',
     description: 'Research a topic and persist pending_review claims. Default: call mode="execute" with high-value findings (each with verifiable sourceUrl and verbatim quote; record unanswered questions in gaps), no preview needed. If the result status is "needs_confirmation", explain the listed contradictions or quota to the user, then call again with confirmConflicts=true. Use mode="preview" only when the user explicitly asks for a plan first.',
@@ -808,6 +861,7 @@ export function apply(ctx, rawConfig = {}) {
     registerRenderComparisonMatrix(false)
     registerKnowledgeDiff(false)
     registerRenderDeliverableCard(false)
+    registerDeliverableSave()
     registerKnowledgeResearch()
     registerIndustryKnowledge()
 

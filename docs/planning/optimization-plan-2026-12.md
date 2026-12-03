@@ -25,7 +25,7 @@
 | W1b | 历史资产（K01/K03 r3）导入 | W1 | 单独放行 | 待定 |
 | W3a | 真人审核边界 | W2 | 单独放行 | ✅ 已实施 |
 | W3b | 默认沉淀闭环 | W2、W3a | 单独放行 | ✅ 已收口 |
-| W3c | 交付物资产化 | W3b | 单独放行 | 待定 |
+| W3c | 交付物资产化 | W3b | 单独放行 | ✅ 已实施 |
 | W4 | 路由护栏与去内部化 | W2 | 后续 | 待定 |
 | W5 | 抓取与检索增强 | W3b | 后续 | 待定 |
 | W6 | 衡量与文档 | W3c | 后续 | 待定 |
@@ -272,7 +272,11 @@ CREATE TABLE research_requests(
 - 默认直接执行，复用 W2.2；`research.autoPersist` 可关闭回显式 preview；自动入库与冲突确认不改 `human_reviews`、`releases`、`current_release`。
 - 验收：20/21、并发 11+10、同值异单位、同期间不可换算、部分重叠、合并/单体、无期间、未核验引文、预览后新增比较对象各一组；重放 `5256b487` 第 2 轮。
 
-## W3c 交付物资产化
+## W3c 交付物资产化（已实施）
+
+**实施记录（2026-12-03）**：migration v11 新增 `deliverables` / `deliverable_versions` / `deliverable_claim_refs`；新增 Host-only `deliverable_save` 工具、`tools/ik-deliverable.mjs` 与 `/api/ik/deliverables` 只读接口；首份简报已登记为 `deliv:c378ef3a4420` v1，引用 11 条已发布主张。验证：386/386 测试、110/110 spec、打包 142 文件。
+
+
 
 - `render_deliverable_card` 保持只读；新增 Host 专用 `deliverable_save`。
 - 登记资产 ID、版本、正文、哈希、workspace、引用主张 revision、可空 release、核验状态、推理前提；写文件成功但登记失败按哈希幂等重试。

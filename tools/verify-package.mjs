@@ -51,8 +51,8 @@ const paths = new Set(artifact.files.map(file => file.path))
 for (const required of [
   'package.json', 'README.md', 'cordis.patch.yml', 'cordis.registry.patch.yml',
   'src/plugin/index.mjs', 'src/plugin/config.mjs', 'src/plugin/config-service.mjs', 'src/plugin/http-api.mjs',
-  'lib/client.js', 'locale/en.json', 'locale/zh.json', 'icon.svg', 'docs/INSTALL.md', 'tools/ik-review.mjs',
-  'spec/v1/migrations/001_init.sql', 'spec/v1/migrations/007_receipt_run_lifecycle.sql', 'spec/v1/migrations/008_research_requests.sql', 'spec/v1/migrations/009_research_request_quota.sql', 'spec/v1/migrations/010_research_request_reservation.sql',
+  'lib/client.js', 'locale/en.json', 'locale/zh.json', 'icon.svg', 'docs/INSTALL.md', 'tools/ik-review.mjs', 'tools/ik-deliverable.mjs',
+  'spec/v1/migrations/001_init.sql', 'spec/v1/migrations/007_receipt_run_lifecycle.sql', 'spec/v1/migrations/008_research_requests.sql', 'spec/v1/migrations/009_research_request_quota.sql', 'spec/v1/migrations/010_research_request_reservation.sql', 'spec/v1/migrations/011_deliverables.sql',
   'spec/v1/ontology/entity-types.json', 'spec/v1/ontology/predicates.json',
 ]) {
   assert.ok(paths.has(required), `packed artifact is missing ${required}`)

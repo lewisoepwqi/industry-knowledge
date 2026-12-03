@@ -8,6 +8,7 @@ import { createArtifactStore } from '../core/artifact-store.mjs'
 import { findFactorySnapshot } from '../core/factory-snapshot.mjs'
 import { computeReleaseDiff } from '../core/release-diff.mjs'
 import { verifyQuote } from '../providers/parser.mjs'
+import { getDeliverable, listDeliverables } from '../core/deliverables.mjs'
 
 function sendJson(res, status, data) {
   const body = JSON.stringify(data)
@@ -713,6 +714,19 @@ export function createKnowledgeApiHandler({
           workspaceId,
           releaseId: url.searchParams.get('releaseId') || null,
           compareReleaseId: url.searchParams.get('compareReleaseId') || null,
+        }))
+      }
+      if (pathname === '/api/ik/deliverables') {
+        const workspaceId = getWorkspaceId?.() ?? 'workspace:default'
+        return sendJson(res, 200, { workspaceId, deliverables: listDeliverables({ db: getDb(), workspaceId }) })
+      }
+      const deliverableMatch = /^\/api\/ik\/deliverables\/([^/]+)$/.exec(pathname)
+      if (deliverableMatch) {
+        const workspaceId = getWorkspaceId?.() ?? 'workspace:default'
+        const version = url.searchParams.get('version')
+        return sendJson(res, 200, getDeliverable({
+          db: getDb(), workspaceId, deliverableId: decodeURIComponent(deliverableMatch[1]),
+          version: version ? Number(version) : null,
         }))
       }
       if (pathname === '/api/ik/runs/active') return handleActiveRun(res, url)
