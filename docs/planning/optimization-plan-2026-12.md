@@ -169,7 +169,9 @@
 
 ---
 
-## W1b 历史资产导入（独立任务）
+## W1b 历史资产导入（已核查，暂缓合并）
+
+**核查记录（2026-12-03）**：源库仍在 `/tmp/ik-v05-k03-continuous`，已归档到 `~/.dsh/data/industry-knowledge/archive/k01-r3/`（v7、workspace:k01、r3 30 主张/3 实体、12 个证据 blob 完整、SHA-256 `c10550…`）。不直接合并：正式库是单工作区 `workspace:default`，genesis/release 主键全局固定；合并需要多工作区支持或新导入器。详见 [ARCHIVE.md](../../experiments/v0.5/k03/k01-continuous-accumulation/ARCHIVE.md)。
 
 - K03 回执绑定 `workspace:k01`；r3 建立在 r2（28 主张 / 3 实体）之上；原件复开依赖 `workspaceDir` 与外置 blob。
 - 开工前确定源库、附件、目标 workspace 身份、已有数据合并策略。
