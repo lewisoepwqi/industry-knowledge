@@ -18,7 +18,11 @@ export function DeliverablesTab({ t, releases, reloadToken, onOpen }) {
           <div className="ik-detail-meta">
             <Chip>{t('overview.deliverableVersion', { version: item.version })}</Chip>
             <Chip tone={item.status === 'final' ? 'success' : 'warn'}>{item.status === 'final' ? t('overview.final') : t('overview.draft')}</Chip>
+            <Chip tone={item.audience === 'client_ready' ? 'success' : undefined}>
+              {item.audience === 'client_ready' ? t('deliverable.clientReady') : t('deliverable.internalDraft')}
+            </Chip>
             <Chip>{t('overview.deliverableClaims', { count: item.claimCount })}</Chip>
+            {item.needsUpdate ? <Chip tone="danger">{t('deliverable.needsUpdate', { count: item.staleRefCount ?? 0 })}</Chip> : null}
             <Chip>{item.releaseId ? t('overview.basedOn', { version: releaseVersion(releases.find(release => release.releaseId === item.releaseId)) }) : t('overview.unbound')}</Chip>
           </div>
           <dl className="ik-kv">

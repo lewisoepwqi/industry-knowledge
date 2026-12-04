@@ -158,6 +158,10 @@ check('migration-exec', () => {
     '009_research_request_quota.sql',
     '010_research_request_reservation.sql',
     '011_deliverables.sql',
+    '012_review_requests.sql',
+    '013_evidence_discipline.sql',
+    '014_methodology_and_conflicts.sql',
+    '015_relations_and_telemetry.sql',
   ]
   const versions = []
   for (const f of migFiles) {
@@ -182,8 +186,21 @@ check('migration-exec', () => {
   }
   assert(colNames('patches').includes('policy_hash'), 'patches 缺 policy_hash')
   assert(colNames('receipts').includes('run_id'), 'receipts 缺 run_id')
+  for (const c of ['evidence_tier', 'effective_status', 'source_lineage_id']) {
+    assert(colNames('sources').includes(c), `sources 缺 ${c}`)
+  }
+  assert(colNames('evidence').includes('reading_depth'), 'evidence 缺 reading_depth')
+  for (const c of ['audience', 'preflight_report_json']) {
+    assert(colNames('deliverable_versions').includes(c), `deliverable_versions 缺 ${c}`)
+  }
+  assert(db.prepare("select 1 from sqlite_master where type='table' and name='boundary_cards'").get(), '缺 boundary_cards 表')
+  assert(db.prepare("select 1 from sqlite_master where type='table' and name='conflict_ledger'").get(), '缺 conflict_ledger 表')
+  assert(db.prepare("select 1 from sqlite_master where type='table' and name='entity_relations'").get(), '缺 entity_relations 表')
+  for (const c of ['provider', 'model', 'input_tokens', 'wall_clock_ms']) {
+    assert(colNames('research_requests').includes(c), `research_requests 缺 ${c}`)
+  }
   assert(db.prepare("select 1 from sqlite_master where type='table' and name='release_lifecycle_changes'").get(), '缺 release_lifecycle_changes 表')
-  return `${tables} tables, v11`
+  return `${tables} tables, v15`
 })
 
 // ---------- 8. fixture sha256 复算 ----------

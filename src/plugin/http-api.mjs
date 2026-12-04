@@ -9,6 +9,10 @@ import { findFactorySnapshot } from '../core/factory-snapshot.mjs'
 import { computeReleaseDiff } from '../core/release-diff.mjs'
 import { verifyQuote } from '../providers/parser.mjs'
 import { getDeliverable, listDeliverables } from '../core/deliverables.mjs'
+import { exportDrl, listBoundaryCards, listConflicts } from '../core/methodology.mjs'
+import { queryEntityGraph } from '../core/entity-graph.mjs'
+import { renderDeliverableHtml } from '../core/html-renderer.mjs'
+import { summarizeWorkspaceTelemetry } from '../core/telemetry.mjs'
 
 function sendJson(res, status, data) {
   const body = JSON.stringify(data)
@@ -646,6 +650,52 @@ export function createKnowledgeApiHandler({
         const workspaceId = getWorkspaceId?.() ?? 'workspace:default'
         return sendJson(res, 200, { workspaceId, deliverables: listDeliverables({ db: getDb(), workspaceId }) })
       }
+      if (pathname === '/api/ik/boundaries') {
+        const workspaceId = getWorkspaceId?.() ?? 'workspace:default'
+        const status = url.searchParams.get('status') || null
+        return sendJson(res, 200, { workspaceId, boundaries: listBoundaryCards({ db: getDb(), workspaceId, status }) })
+      }
+      if (pathname === '/api/ik/conflicts') {
+        const workspaceId = getWorkspaceId?.() ?? 'workspace:default'
+        const status = url.searchParams.get('status') || null
+        return sendJson(res, 200, { workspaceId, conflicts: listConflicts({ db: getDb(), workspaceId, status }) })
+      }
+      if (pathname === '/api/ik/drl') {
+        const workspaceId = getWorkspaceId?.() ?? 'workspace:default'
+        const format = url.searchParams.get('format') === 'markdown' ? 'markdown' : 'json'
+        return sendJson(res, 200, exportDrl({ db: getDb(), workspaceId, format }))
+      }
+      if (pathname === '/api/ik/graph') {
+        const workspaceId = getWorkspaceId?.() ?? 'workspace:default'
+        const startEntityId = url.searchParams.get('startEntityId') || null
+        const maxHops = Number(url.searchParams.get('maxHops') || 2)
+        const includePending = url.searchParams.get('includePending') !== 'false'
+        return sendJson(res, 200, queryEntityGraph({ db: getDb(), workspaceId, startEntityId, maxHops, includePending }))
+      }
+      if (pathname === '/api/ik/telemetry') {
+        const workspaceId = getWorkspaceId?.() ?? 'workspace:default'
+        return sendJson(res, 200, summarizeWorkspaceTelemetry({ db: getDb(), workspaceId }))
+      }
+      const deliverableHtmlMatch = /^\/api\/ik\/deliverables\/([^/]+)\/html$/.exec(pathname)
+      if (deliverableHtmlMatch) {
+        const workspaceId = getWorkspaceId?.() ?? 'workspace:default'
+        const version = url.searchParams.get('version')
+        const item = getDeliverable({
+          db: getDb(), workspaceId, deliverableId: decodeURIComponent(deliverableHtmlMatch[1]),
+          version: version ? Number(version) : null,
+        })
+        const html = renderDeliverableHtml({
+          title: item.title,
+          meta: `v${item.version} ｜ ${item.createdAt}`,
+          markdown: item.markdown,
+          audience: item.audience,
+          staleRefs: item.staleRefs,
+          preflight: item.preflight,
+        })
+        res.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' })
+        res.end(html)
+        return
+      }
       const deliverableMatch = /^\/api\/ik\/deliverables\/([^/]+)$/.exec(pathname)
       if (deliverableMatch) {
         const workspaceId = getWorkspaceId?.() ?? 'workspace:default'
@@ -667,7 +717,7 @@ export function createKnowledgeApiHandler({
 
       return sendJson(res, 404, { error: 'NOT_FOUND', message: `未知接口: ${pathname}` })
     } catch (error) {
-      const status = error.status ?? (error.code === 'RELEASE_NOT_FOUND' ? 404 : 500)
+      const status = error.status ?? (['RELEASE_NOT_FOUND', 'NOT_FOUND'].includes(error.code) ? 404 : 500)
       return sendJson(res, status, { error: error.code ?? 'INTERNAL_ERROR', message: error.message })
     }
   }

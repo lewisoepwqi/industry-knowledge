@@ -67,6 +67,10 @@ export function createImporter({
     rights,
     canonicalUri = relativePath,
     publishedAt = null,
+    evidenceTier = null,
+    effectiveStatus = 'unknown',
+    sourceLineageId = null,
+    sourceCode = null,
   } = {}) {
     if (!sourceId || !sourceFamilyId) throw err('INVALID_ARGUMENT', 'sourceId 与 sourceFamilyId 必填')
     const abs = safeResolve(relativePath)
@@ -97,9 +101,11 @@ export function createImporter({
     const textHash = sha256(Buffer.from(parsed.fullText ?? '', 'utf8'))
     const now = clock()
 
-    db.prepare(`INSERT OR IGNORE INTO sources(source_id,workspace_id,source_family_id,origin,role,canonical_uri,rights_json,created_at)
-                VALUES(?,?,?,?,?,?,?,?)`)
-      .run(sourceId, workspaceId, sourceFamilyId, origin, role, canonicalUri, JSON.stringify(rights), now)
+    const tier = evidenceTier ?? (origin === 'project_internal' ? 'client_fact' : 'public_disclosure')
+    const note = sourceCode ? `immutable_source_code:${String(sourceCode).trim()}` : null
+    db.prepare(`INSERT OR IGNORE INTO sources(source_id,workspace_id,source_family_id,origin,role,canonical_uri,rights_json,independence_note,evidence_tier,effective_status,source_lineage_id,created_at)
+                VALUES(?,?,?,?,?,?,?,?,?,?,?,?)`)
+      .run(sourceId, workspaceId, sourceFamilyId, origin, role, canonicalUri, JSON.stringify(rights), note, tier, effectiveStatus, sourceLineageId, now)
 
     const existing = db.prepare(`SELECT sn.snapshot_id, sn.blob_id, sn.content_hash FROM snapshots sn
                                   JOIN artifact_blobs b ON b.blob_id=sn.blob_id

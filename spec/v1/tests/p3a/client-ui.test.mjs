@@ -655,3 +655,15 @@ test('research_result artifact pre-seeds verified claims for batch approve and e
   assert.equal(reviewCalls[0].decision, 'approve')
   assert.match(reviewCalls[0].requestKey, /^web-review:/)
 })
+
+test('PendingTab layout prevents flex-shrink clipping, unclamps expanded text, and supports group folding', () => {
+  const css = readFileSync(join(root, 'src/client/styles.css'), 'utf8')
+  assert.match(css, /\.ik-scroll\s*>\s*\*\s*\{\s*flex:\s*0 0 auto;\s*\}/, 'ik-scroll children must not shrink and clip')
+  assert.doesNotMatch(css, /\.ik-pending-group\s*\{[^}]*overflow:\s*hidden/, 'ik-pending-group must not clip expanded rows with overflow:hidden')
+  assert.match(css, /\.ik-pending-row\.is-open\s+\.ik-pending-text\s*\{[^}]*-webkit-line-clamp:\s*unset/, 'expanded pending row must unclamp statement text')
+  assert.match(css, /\.ik-pending-quote\s*\{[^}]*overflow-y:\s*auto/, 'long pending quotes must scroll inside bounded container')
+  const jsx = readFileSync(join(root, 'src/client/PendingTab.jsx'), 'utf8')
+  assert.match(jsx, /data-ik="pending-toggle-all"/, 'PendingTab must offer expand-all/collapse-all toggle')
+  assert.match(jsx, /data-collapsed=\{String\(groupCollapsed\)\}/, 'PendingTab groups must be collapsible')
+  assert.match(jsx, /evidences\.map\(/, 'PendingTab must render all bound evidences, not only evidences[0]')
+})

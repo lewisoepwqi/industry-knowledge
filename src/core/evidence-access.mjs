@@ -20,7 +20,10 @@ export function claimEvidence(db, workspaceId, claimId, revision, operation = 'q
   const rows = db.prepare(`
     SELECT eb.binding_id, eb.evidence_id, eb.relationship, eb.directness, eb.scope_match,
            e.snapshot_id, e.status, e.locator_kind, e.locator_json, e.original_text, e.quote_hash,
-           sn.uri, sn.content_hash, sn.retrieved_at, sn.rights_snapshot_json, s.origin, s.rights_json,
+           e.reading_depth,
+           sn.uri, sn.content_hash, sn.retrieved_at, sn.rights_snapshot_json,
+           s.source_id, s.source_family_id, s.origin, s.rights_json,
+           s.evidence_tier, s.effective_status, s.effective_date, s.superseded_by_source_id, s.source_lineage_id,
            b.content_hash AS raw_hash
       FROM evidence_bindings eb
       JOIN evidence e ON e.evidence_id=eb.evidence_id AND e.workspace_id=eb.workspace_id

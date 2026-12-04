@@ -1,6 +1,6 @@
 {
   "name": "dsh-industry-knowledge",
-  "version": "0.3.2-poc",
+  "version": "0.4.0-poc",
   "description": "Auditable industry knowledge search, evidence tracing, and research workflows for DeepSeek Harness.",
   "repository": {
     "type": "git",
@@ -32,6 +32,7 @@
     "docs/INSTALL.md",
     "tools/ik-review.mjs",
     "tools/ik-deliverable.mjs",
+    "tools/ik-import-client.mjs",
     "icon.svg",
     "README.md"
   ],

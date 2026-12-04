@@ -18,45 +18,63 @@ const GROUP_NEXT = {
   other: 'pending.next.other',
 }
 
-function PendingRow({ claim, open, onToggle, onDecide, busy, t }) {
-  const evidence = claim.evidences?.[0] ?? {}
+function PendingRow({ claim, open, onToggle, onDecide, busyDecision, t }) {
+  const [note, setNote] = useState('')
+  const evidences = Array.isArray(claim.evidences) && claim.evidences.length > 0 ? claim.evidences : [{}]
+  const firstEvidence = evidences[0] ?? {}
+  const isBusy = Boolean(busyDecision)
+
   return (
-    <div className="ik-pending-row" data-claim-id={claim.claimId}>
+    <article className={`ik-pending-row${open ? ' is-open' : ''}`} data-claim-id={claim.claimId} data-open={String(open)}>
       <button type="button" className="ik-pending-main" aria-expanded={open} onClick={onToggle}>
         <span className="ik-pending-meta">
           <Chip tone="brand">{claim.enterpriseName || t('claim.noEntity')}</Chip>
           {claim.claimType === 'prescriptive' ? <Chip tone="warn">{t('pending.needsJudgment')}</Chip> : null}
-          <Chip>{evidence.locator?.title || evidence.title || t('pending.sourceUnknown')}</Chip>
+          <Chip>{firstEvidence.locator?.title || firstEvidence.title || t('pending.sourceUnknown')}</Chip>
+          {evidences.length > 1 ? <Chip>{t('pending.evidenceCount', { count: evidences.length })}</Chip> : null}
           <span className="ik-spacer" />
-          <span className="ik-pending-toggle">{open ? t('common.collapse') : t('common.expand')}</span>
+          <span className="ik-pending-toggle">{open ? `▴ ${t('common.collapse')}` : `▾ ${t('common.expand')}`}</span>
         </span>
         <span className="ik-pending-text">{claim.statement}</span>
       </button>
-      <div className="ik-pending-actions">
-        <button type="button" className="ik-btn ik-btn-brand" disabled={Boolean(busy)} onClick={() => onDecide(claim, 'approve')}>
-          {busy === 'approve' ? t('review.submitting') : t('review.approve')}
-        </button>
-        <button type="button" className="ik-btn" disabled={Boolean(busy)} onClick={() => onDecide(claim, 'reject')}>
-          {busy === 'reject' ? t('review.submitting') : t('review.reject')}
-        </button>
-      </div>
-      {open ? (
+
+      {!open ? (
+        <div className="ik-pending-actions">
+          <button type="button" className="ik-btn ik-btn-brand" disabled={isBusy} onClick={() => onDecide(claim, 'approve', note)}>
+            {busyDecision === 'approve' ? t('review.submitting') : t('review.approve')}
+          </button>
+          <button type="button" className="ik-btn" disabled={isBusy} onClick={() => onDecide(claim, 'reject', note)}>
+            {busyDecision === 'reject' ? t('review.submitting') : t('review.reject')}
+          </button>
+        </div>
+      ) : (
         <div className="ik-pending-detail">
           <section className="ik-section">
-            <h3 className="ik-section-title">{t('pending.source')}</h3>
-            <div className="ik-detail-meta">
-              <Chip>{evidence.locator?.title || evidence.title || t('pending.sourceUnknown')}</Chip>
-              {evidence.uri ? <a className="ik-link" href={evidence.uri} target="_blank" rel="noopener noreferrer">{t('evidence.openSource')}</a> : null}
+            <h4 className="ik-section-title">{t('pending.source')} &amp; {t('pending.quote')}</h4>
+            <div className="ik-pending-evidences">
+              {evidences.map((ev, idx) => (
+                <div className="ik-pending-evidence-item" key={ev.evidenceId || idx}>
+                  <div className="ik-detail-meta">
+                    <Chip>{ev.locator?.title || ev.title || t('pending.sourceUnknown')}</Chip>
+                    {ev.evidenceTier ? <Chip>{ev.evidenceTier}</Chip> : null}
+                    {ev.readingDepth ? <Chip>{ev.readingDepth}</Chip> : null}
+                    {ev.uri ? (
+                      <a className="ik-link" href={ev.uri} target="_blank" rel="noopener noreferrer">{t('evidence.openSource')}</a>
+                    ) : null}
+                  </div>
+                  {ev.quote
+                    ? <blockquote className="ik-quote ik-pending-quote">{ev.quote}</blockquote>
+                    : <span className="ik-sub-wrap">{t('pending.quoteEmpty')}</span>}
+                </div>
+              ))}
             </div>
           </section>
+
           <section className="ik-section">
-            <h3 className="ik-section-title">{t('pending.quote')}</h3>
-            {evidence.quote ? <blockquote className="ik-quote">{evidence.quote}</blockquote> : <span className="ik-sub">{t('pending.quoteEmpty')}</span>}
+            <h4 className="ik-section-title">{t('pending.reason')}</h4>
+            <p className="ik-sub-wrap">{claim.decision?.reason || t('pending.reasonUnknown')}</p>
           </section>
-          <section className="ik-section">
-            <h3 className="ik-section-title">{t('pending.reason')}</h3>
-            <p className="ik-sub">{claim.decision?.reason || t('pending.reasonUnknown')}</p>
-          </section>
+
           <details className="ik-config-disclosure">
             <summary>{t('detail.provenance')}</summary>
             <div className="ik-config-disclosure-body">
@@ -67,9 +85,27 @@ function PendingRow({ claim, open, onToggle, onDecide, busy, t }) {
               </dl>
             </div>
           </details>
+
+          <div className="ik-pending-footer">
+            <input
+              className="ik-input ik-pending-note"
+              type="text"
+              value={note}
+              placeholder={t('pending.notePlaceholder')}
+              onChange={event => setNote(event.target.value)}
+            />
+            <div className="ik-pending-footer-actions">
+              <button type="button" className="ik-btn ik-btn-brand" disabled={isBusy} onClick={() => onDecide(claim, 'approve', note)}>
+                {busyDecision === 'approve' ? t('review.submitting') : t('review.approve')}
+              </button>
+              <button type="button" className="ik-btn" disabled={isBusy} onClick={() => onDecide(claim, 'reject', note)}>
+                {busyDecision === 'reject' ? t('review.submitting') : t('review.reject')}
+              </button>
+            </div>
+          </div>
         </div>
-      ) : null}
-    </div>
+      )}
+    </article>
   )
 }
 
@@ -80,7 +116,8 @@ export function PendingTab({ t, reloadToken, focusClaimId, onReview, onReviewed 
   const [entity, setEntity] = useState('')
   const [query, setQuery] = useState('')
   const [open, setOpen] = useState(new Set())
-  const [busy, setBusy] = useState('')
+  const [collapsedGroups, setCollapsedGroups] = useState(new Set())
+  const [busy, setBusy] = useState(null)
   const [feedback, setFeedback] = useState('')
   const requestKeys = useRef(new Map())
 
@@ -90,21 +127,21 @@ export function PendingTab({ t, reloadToken, focusClaimId, onReview, onReviewed 
     return () => clearTimeout(timer)
   }, [feedback])
 
-  const decide = async (claim, decision) => {
+  const decide = async (claim, decision, note = '') => {
     if (busy || typeof onReview !== 'function') return
     const key = `${claim.claimId}:${decision}`
     if (!requestKeys.current.has(key)) requestKeys.current.set(key, `web-review:${crypto.randomUUID()}`)
-    setBusy(decision)
+    setBusy({ claimId: claim.claimId, decision })
     setFeedback('')
     try {
-      await onReview({ claimIds: [claim.claimId], decision, note: '', requestKey: requestKeys.current.get(key) })
+      await onReview({ claimIds: [claim.claimId], decision, note: String(note ?? '').trim(), requestKey: requestKeys.current.get(key) })
       requestKeys.current.delete(key)
       setFeedback(t(decision === 'reject' ? 'review.rejected' : 'review.approved'))
       onReviewed?.()
     } catch (error) {
       setFeedback(String(error?.message ?? error))
     } finally {
-      setBusy('')
+      setBusy(null)
     }
   }
 
@@ -139,6 +176,23 @@ export function PendingTab({ t, reloadToken, focusClaimId, onReview, onReviewed 
   }), [pending, runId, entity, query])
   const groups = groupPending(filtered)
 
+  const allExpanded = filtered.length > 0 && filtered.every(claim => open.has(claim.claimId))
+  const toggleAll = () => {
+    if (allExpanded) {
+      setOpen(new Set())
+    } else {
+      setCollapsedGroups(new Set())
+      setOpen(new Set(filtered.map(claim => claim.claimId)))
+    }
+  }
+  const toggleGroup = (groupKey) => {
+    setCollapsedGroups(current => {
+      const next = new Set(current)
+      if (next.has(groupKey)) next.delete(groupKey); else next.add(groupKey)
+      return next
+    })
+  }
+
   if (claimsState.loading) return <div className="ik-scroll"><Skeleton rows={5} /></div>
   if (claimsState.error) return <div className="ik-scroll"><ErrorBox error={claimsState.error} onRetry={reloadClaims} t={t} /></div>
 
@@ -146,7 +200,7 @@ export function PendingTab({ t, reloadToken, focusClaimId, onReview, onReviewed 
     <div className="ik-body">
       <div className="ik-scroll">
         <div className="ik-card">
-          <p className="ik-sub">{t('pending.intro')}</p>
+          <p className="ik-sub-wrap">{t('pending.intro')}</p>
           {feedback ? <span className="ik-review-feedback" role="status">{feedback}</span> : null}
         </div>
         <div className="ik-toolbar ik-toolbar-inset">
@@ -168,27 +222,51 @@ export function PendingTab({ t, reloadToken, focusClaimId, onReview, onReviewed 
             <input className="ik-input" type="search" value={query} placeholder={t('filter.searchPlaceholder')} onChange={event => setQuery(event.target.value)} />
           </label>
           <span className="ik-spacer" />
+          {filtered.length > 0 ? (
+            <button type="button" className="ik-btn ik-btn-ghost" data-ik="pending-toggle-all" onClick={toggleAll}>
+              {allExpanded ? t('pending.collapseAll') : t('pending.expandAll')}
+            </button>
+          ) : null}
           <span className="ik-sub">{t('filter.count', { count: filtered.length })}</span>
         </div>
-        {groups.length === 0 ? <Empty title={t('pending.empty')} detail={t('pending.emptyHint')} /> : groups.map(group => (
-          <section className="ik-pending-group" key={group.key}>
-            <div className="ik-pending-group-head">
-              <h3 className="ik-section-title">{t(GROUP_LABEL[group.key])}</h3>
-              <span className="ik-tab-count">{group.claims.length}</span>
-              <span className="ik-spacer" />
-              <span className="ik-sub">{t(GROUP_NEXT[group.key])}</span>
-            </div>
-            {group.claims.map(claim => (
-              <PendingRow key={claim.claimId} claim={claim} t={t} open={open.has(claim.claimId)} busy={busy}
-                onDecide={decide}
-                onToggle={() => setOpen(current => {
-                  const next = new Set(current)
-                  if (next.has(claim.claimId)) next.delete(claim.claimId); else next.add(claim.claimId)
-                  return next
-                })} />
-            ))}
-          </section>
-        ))}
+        {groups.length === 0 ? <Empty title={t('pending.empty')} detail={t('pending.emptyHint')} /> : groups.map(group => {
+          const groupCollapsed = collapsedGroups.has(group.key)
+          return (
+            <section className="ik-pending-group" key={group.key} data-group-key={group.key} data-collapsed={String(groupCollapsed)}>
+              <button
+                type="button"
+                className="ik-pending-group-head"
+                aria-expanded={!groupCollapsed}
+                onClick={() => toggleGroup(group.key)}
+              >
+                <span className="ik-pending-group-caret" aria-hidden="true">{groupCollapsed ? '▸' : '▾'}</span>
+                <h3 className="ik-section-title">{t(GROUP_LABEL[group.key])}</h3>
+                <span className="ik-tab-count">{group.claims.length}</span>
+                <span className="ik-spacer" />
+                <span className="ik-sub-wrap ik-pending-group-next">{t(GROUP_NEXT[group.key])}</span>
+              </button>
+              {!groupCollapsed ? (
+                <div className="ik-pending-group-body">
+                  {group.claims.map(claim => (
+                    <PendingRow
+                      key={claim.claimId}
+                      claim={claim}
+                      t={t}
+                      open={open.has(claim.claimId)}
+                      busyDecision={busy?.claimId === claim.claimId ? busy.decision : ''}
+                      onDecide={decide}
+                      onToggle={() => setOpen(current => {
+                        const next = new Set(current)
+                        if (next.has(claim.claimId)) next.delete(claim.claimId); else next.add(claim.claimId)
+                        return next
+                      })}
+                    />
+                  ))}
+                </div>
+              ) : null}
+            </section>
+          )
+        })}
       </div>
     </div>
   )

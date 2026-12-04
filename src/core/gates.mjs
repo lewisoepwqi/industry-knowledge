@@ -291,3 +291,81 @@ export function checkInferenceStructure(inference) {
   if (!r || typeof r !== 'object' || Object.keys(r).length === 0) return { ok: false, reasonCode: 'representativeness_missing' }
   return { ok: true }
 }
+
+/**
+ * W8 证据纪律评估：同源转述去重、废止规则拦截、仅索引入口校验。
+ * 返回 { ok, independentSourceCount, duplicateLineageIds, supersededSources, indexOnlyEvidenceIds, reasonCodes, issues }
+ */
+export function evaluateEvidenceDiscipline(evidences = []) {
+  const list = Array.isArray(evidences) ? evidences : []
+  const lineageCounts = new Map()
+  const independentKeys = new Set()
+  const supersededSources = []
+  const indexOnlyEvidenceIds = []
+  const issues = []
+  const reasonCodes = []
+
+  for (const ev of list) {
+    const lineageId = String(ev?.source_lineage_id ?? ev?.sourceLineageId ?? '').trim()
+    const familyId = String(ev?.source_family_id ?? ev?.sourceFamilyId ?? '').trim()
+    const sourceId = String(ev?.source_id ?? ev?.sourceId ?? '').trim()
+    const evidenceId = String(ev?.evidence_id ?? ev?.evidenceId ?? '').trim()
+    const independentKey = lineageId || familyId || sourceId || evidenceId
+    if (independentKey) independentKeys.add(independentKey)
+
+    if (lineageId) {
+      lineageCounts.set(lineageId, (lineageCounts.get(lineageId) ?? 0) + 1)
+    }
+
+    const tier = ev?.evidence_tier ?? ev?.evidenceTier ?? 'public_disclosure'
+    const effStatus = ev?.effective_status ?? ev?.effectiveStatus ?? 'unknown'
+    if (tier === 'official_rule' && effStatus === 'superseded') {
+      const ref = sourceId || evidenceId || 'unknown'
+      supersededSources.push(ref)
+      if (!reasonCodes.includes('stale_normative')) reasonCodes.push('stale_normative')
+      issues.push({
+        code: 'stale_normative',
+        sourceId: ref,
+        supersededBy: ev?.superseded_by_source_id ?? ev?.supersededBySourceId ?? null,
+        message: `外部规则来源 ${ref} 已废止（superseded）`,
+      })
+    }
+
+    const depth = ev?.reading_depth ?? ev?.readingDepth ?? 'excerpt'
+    if (depth === 'index_only' && evidenceId) {
+      indexOnlyEvidenceIds.push(evidenceId)
+    }
+  }
+
+  const duplicateLineageIds = [...lineageCounts.entries()]
+    .filter(([, count]) => count > 1)
+    .map(([id]) => id)
+  if (duplicateLineageIds.length > 0) {
+    reasonCodes.push('source_dependency')
+    issues.push({
+      code: 'source_dependency',
+      lineageIds: duplicateLineageIds,
+      message: `存在同源转述证据（${duplicateLineageIds.join(', ')}），已折叠为单源，不计入独立交叉印证`,
+    })
+  }
+
+  if (list.length > 0 && indexOnlyEvidenceIds.length === list.length) {
+    if (!reasonCodes.includes('source_missing')) reasonCodes.push('source_missing')
+    issues.push({
+      code: 'source_missing',
+      evidenceIds: indexOnlyEvidenceIds,
+      message: '所有证据均为仅索引入口（index_only），不可作为结论依据',
+    })
+  }
+
+  const ok = supersededSources.length === 0 && !(list.length > 0 && indexOnlyEvidenceIds.length === list.length)
+  return {
+    ok,
+    independentSourceCount: independentKeys.size,
+    duplicateLineageIds,
+    supersededSources,
+    indexOnlyEvidenceIds,
+    reasonCodes,
+    issues,
+  }
+}

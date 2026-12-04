@@ -47,6 +47,11 @@ import {
 import { classifyFindings, describeDecision } from '../core/research-sediment.mjs'
 import { appendEvidenceToClaim } from '../core/evidence-append.mjs'
 import { saveDeliverable } from '../core/deliverables.mjs'
+import { runCriticReview } from '../core/critic-review.mjs'
+import { exportDrl, recordConflict, saveBoundaryCard } from '../core/methodology.mjs'
+import { addEntityRelation, queryEntityGraph } from '../core/entity-graph.mjs'
+import { composeDeliverableFromTemplate } from '../core/deliverable-templates.mjs'
+import { summarizeWorkspaceTelemetry } from '../core/telemetry.mjs'
 import { Config, countActiveRuns, toPlainConfig } from './config.mjs'
 import { IkConfigService } from './config-service.mjs'
 import { IkReviewService } from './review-service.mjs'
@@ -74,6 +79,7 @@ const FALLBACK_CANDIDATES = [
   'read', 'read_image', 'glob', 'grep',
   'ik_read_asset', 'ik_write_asset', 'ik_iso_status', 'ik_search', 'ik_fetch',
   'knowledge_search', 'knowledge_get', 'knowledge_coverage', 'knowledge_reuse', 'research_request_create', 'render_judgment_card', 'render_comparison_matrix', 'knowledge_diff', 'render_deliverable_card', 'knowledge_research',
+  'deliverable_save', 'boundary_card_save', 'conflict_record', 'knowledge_drl_export', 'critic_review_findings', 'entity_relation_add', 'knowledge_graph_query', 'deliverable_compose_template', 'knowledge_telemetry_summary',
 ]
 
 export function apply(ctx, rawConfig = {}) {
@@ -627,6 +633,170 @@ export function apply(ctx, rawConfig = {}) {
     },
   }))
 
+  const registerMethodologyTools = () => {
+    registerDisposer(ctx.tools.register({
+      name: 'boundary_card_save',
+      description: 'Host-only: save a boundary/anti-misuse knowledge card (should_understand_as vs must_not_understand_as).',
+      parameters: {
+        type: 'object',
+        required: ['concept', 'shouldUnderstandAs', 'mustNotUnderstandAs'],
+        properties: {
+          cardId: { type: 'string' },
+          concept: { type: 'string', minLength: 1 },
+          shouldUnderstandAs: { type: 'string', minLength: 1 },
+          mustNotUnderstandAs: { type: 'string', minLength: 1 },
+          applicableCondition: { type: 'string' },
+          requiredSignoffRole: { type: 'string' },
+          linkedClaimIds: { type: 'array', items: { type: 'string' } },
+        },
+        additionalProperties: false,
+      },
+      async execute(args) {
+        if (configSaving > 0) throw err('CONFIG_SAVING', '配置正在保存，请稍后重试')
+        const store = openWriteStore()
+        try {
+          return saveBoundaryCard({ db: store.db, workspaceId, ...args })
+        } finally {
+          store.close()
+        }
+      },
+    }))
+
+    registerDisposer(ctx.tools.register({
+      name: 'conflict_record',
+      description: 'Host-only: record an evidence or definition conflict into the workspace conflict ledger.',
+      parameters: {
+        type: 'object',
+        required: ['topic', 'sideASummary', 'sideBSummary'],
+        properties: {
+          topic: { type: 'string', minLength: 1 },
+          entityName: { type: 'string' },
+          dimension: { type: 'string' },
+          sideAClaimId: { type: 'string' },
+          sideASummary: { type: 'string', minLength: 1 },
+          sideBClaimId: { type: 'string' },
+          sideBSummary: { type: 'string', minLength: 1 },
+          requiredArtifacts: { type: 'array', items: { type: 'string' } },
+          ownerRole: { type: 'string' },
+        },
+        additionalProperties: false,
+      },
+      async execute(args) {
+        if (configSaving > 0) throw err('CONFIG_SAVING', '配置正在保存，请稍后重试')
+        const store = openWriteStore()
+        try {
+          return recordConflict({ db: store.db, workspaceId, ...args })
+        } finally {
+          store.close()
+        }
+      },
+    }))
+
+    registerDisposer(ctx.tools.register({
+      name: 'knowledge_drl_export',
+      description: 'Read-only: export open conflicts and research gaps as a structured Data Request List (DRL).',
+      parameters: {
+        type: 'object',
+        properties: {
+          format: { type: 'string', enum: ['json', 'markdown'] },
+        },
+        additionalProperties: false,
+      },
+      async execute(args = {}) {
+        return exportDrl({ db: getDb(), workspaceId, format: args.format ?? 'markdown' })
+      },
+    }))
+
+    registerDisposer(ctx.tools.register({
+      name: 'critic_review_findings',
+      description: 'Read-only: run adversarial critic checks (evidence discipline, concept misuse, overgeneralization, conflicts) on candidate findings.',
+      parameters: {
+        type: 'object',
+        required: ['findings'],
+        properties: {
+          findings: { type: 'array', items: { type: 'object' } },
+        },
+        additionalProperties: false,
+      },
+      async execute(args) {
+        return runCriticReview({ db: getDb(), workspaceId, findings: args.findings ?? [] })
+      },
+    }))
+
+    registerDisposer(ctx.tools.register({
+      name: 'entity_relation_add',
+      description: 'Host-only: add a directed entity relation edge with optional evidence/claim provenance.',
+      parameters: {
+        type: 'object',
+        required: ['subjectEntityId', 'predicate', 'objectEntityId'],
+        properties: {
+          subjectEntityId: { type: 'string', minLength: 1 },
+          predicate: { type: 'string', minLength: 1 },
+          objectEntityId: { type: 'string', minLength: 1 },
+          evidenceId: { type: 'string' },
+          claimId: { type: 'string' },
+          notes: { type: 'string' },
+        },
+        additionalProperties: false,
+      },
+      async execute(args) {
+        if (configSaving > 0) throw err('CONFIG_SAVING', '配置正在保存，请稍后重试')
+        const store = openWriteStore()
+        try {
+          return addEntityRelation({ db: store.db, workspaceId, ...args })
+        } finally {
+          store.close()
+        }
+      },
+    }))
+
+    registerDisposer(ctx.tools.register({
+      name: 'knowledge_graph_query',
+      description: 'Read-only: query 1-3 hop entity relations and export a Mermaid diagram.',
+      parameters: {
+        type: 'object',
+        properties: {
+          startEntityId: { type: 'string' },
+          maxHops: { type: 'integer', minimum: 1, maximum: 3 },
+          predicates: { type: 'array', items: { type: 'string' } },
+          includePending: { type: 'boolean' },
+        },
+        additionalProperties: false,
+      },
+      async execute(args = {}) {
+        return queryEntityGraph({ db: getDb(), workspaceId, ...args })
+      },
+    }))
+
+    registerDisposer(ctx.tools.register({
+      name: 'deliverable_compose_template',
+      description: 'Read-only: compose a structured consulting deliverable draft from workspace claims, boundary cards, conflicts, and entity graph.',
+      parameters: {
+        type: 'object',
+        required: ['templateId'],
+        properties: {
+          templateId: { type: 'string', enum: ['knowledge_handbook', 'diagnostic_analysis', 'interview_drl_pack'] },
+          title: { type: 'string' },
+          subtitle: { type: 'string' },
+          claimIds: { type: 'array', items: { type: 'string' } },
+        },
+        additionalProperties: false,
+      },
+      async execute(args) {
+        return composeDeliverableFromTemplate({ db: getDb(), workspaceId, ...args })
+      },
+    }))
+
+    registerDisposer(ctx.tools.register({
+      name: 'knowledge_telemetry_summary',
+      description: 'Read-only: return workspace research telemetry (tokens, calls, publish rate, reuse rate; unknown metrics stay null).',
+      parameters: { type: 'object', properties: {}, additionalProperties: false },
+      async execute() {
+        return summarizeWorkspaceTelemetry({ db: getDb(), workspaceId })
+      },
+    }))
+  }
+
   const registerDeliverableSave = () => registerDisposer(ctx.tools.register({
     name: 'deliverable_save',
     description: 'Host-only: register a markdown deliverable in the knowledge base with its cited claim revisions. Keep render_deliverable_card read-only.',
@@ -638,6 +808,7 @@ export function apply(ctx, rawConfig = {}) {
         title: { type: 'string', minLength: 1 },
         markdown: { type: 'string', minLength: 1 },
         status: { type: 'string', enum: ['draft', 'final', 'superseded'] },
+        audience: { type: 'string', enum: ['internal_draft', 'client_ready'] },
         claimIds: { type: 'array', items: { type: 'string' } },
         releaseId: { type: 'string' },
         sourcePath: { type: 'string' },
@@ -652,6 +823,8 @@ export function apply(ctx, rawConfig = {}) {
           deliverableId: { type: 'string' },
           version: { type: 'integer' },
           contentHash: { type: 'string' },
+          audience: { type: 'string' },
+          preflight: { type: 'object' },
           claimCount: { type: 'integer' },
           replayed: { type: 'boolean' },
         },
@@ -669,6 +842,7 @@ export function apply(ctx, rawConfig = {}) {
           title: args.title,
           markdown: args.markdown,
           status: args.status ?? 'final',
+          audience: args.audience ?? 'internal_draft',
           claimIds: args.claimIds ?? [],
           releaseId: args.releaseId ?? (config.releaseId.get() || null),
           sourcePath: args.sourcePath ?? null,
@@ -959,6 +1133,7 @@ export function apply(ctx, rawConfig = {}) {
     registerKnowledgeDiff(false)
     registerRenderDeliverableCard(false)
     registerDeliverableSave()
+    registerMethodologyTools()
     registerKnowledgeResearch()
     registerIndustryKnowledge()
 

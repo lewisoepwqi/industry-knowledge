@@ -12,6 +12,7 @@ import { createRetrieval } from './retrieval.mjs'
 import { requestPublicDocument } from '../providers/http-transport.mjs'
 import { parseHtml, parsePdfBuffer, verifyQuote } from '../providers/parser.mjs'
 import { assertResearchOwnership, completeResearchRequest, newPreviewRequestKey } from './research-requests.mjs'
+import { buildResearchPlan } from './research-planner.mjs'
 
 const err = (code, message) => Object.assign(new Error(message), { code })
 
@@ -199,6 +200,11 @@ export const KNOWLEDGE_RESEARCH_INPUT_SCHEMA = {
       type: 'string',
       description: '适用范围提示（如：行业、企业、年份）',
     },
+    playbook: {
+      type: 'string',
+      enum: ['biotech_pre_ipo', 'manufacturing_process_governance', 'general_benchmark'],
+      description: '可选：研究方法论模板，用于 preview 模式生成多视角核查问题树',
+    },
     confirmed: {
       type: 'boolean',
       description: 'mode=execute 时必须为 true（表示用户已确认计划）',
@@ -239,6 +245,20 @@ export const KNOWLEDGE_RESEARCH_INPUT_SCHEMA = {
             type: 'string',
             enum: ['actual', 'possible', 'required', 'permitted', 'recommended'],
           },
+          evidenceTier: {
+            type: 'string',
+            enum: ['client_fact', 'official_rule', 'method_benchmark', 'public_disclosure'],
+          },
+          readingDepth: {
+            type: 'string',
+            enum: ['full_text', 'notice_only', 'excerpt', 'index_only'],
+          },
+          effectiveStatus: {
+            type: 'string',
+            enum: ['in_force', 'superseded', 'draft', 'unknown'],
+          },
+          effectiveDate: { type: 'string' },
+          sourceLineageId: { type: 'string' },
         },
       },
     },
@@ -284,11 +304,16 @@ export function previewInteractiveResearch({ db, workspaceId, releaseId = null, 
   })
 
   const requestKey = newPreviewRequestKey()
+  const plan = buildResearchPlan({ question, scopeHint: scopeSummary, playbook: input.playbook ?? null })
   return {
     mode: 'preview',
     requestKey,
     question,
     scopeSummary,
+    playbook: plan.playbook,
+    playbookLabel: plan.playbookLabel,
+    perspectives: plan.perspectives,
+    suggestedBoundaryChecks: plan.suggestedBoundaryChecks,
     existingHitsCount: existing.items.length,
     existingClaims: existing.items.map(item => ({
       claimId: item.claimId,
@@ -469,10 +494,16 @@ export function executeInteractiveResearch({ db, workspaceId, releaseId = null, 
       const contentHash = sha256(statement)
       const depHash = sha256(`${claimId}:${evidenceId}:${quoteHash}`)
 
+      const evidenceTier = item.evidenceTier ?? 'public_disclosure'
+      const effectiveStatus = item.effectiveStatus ?? 'unknown'
+      const effectiveDate = item.effectiveDate ? String(item.effectiveDate).trim() : null
+      const sourceLineageId = item.sourceLineageId ? String(item.sourceLineageId).trim() : null
+      const readingDepth = item.readingDepth ?? 'excerpt'
+
       db.prepare(`
-        INSERT INTO sources(source_id,workspace_id,source_family_id,publisher,origin,role,canonical_uri,rights_json,created_at)
-        VALUES(?,?,?,?,?,?,?,?,?)
-      `).run(sourceId, workspaceId, `sf:${uid}`, sourceTitle || null, 'public', 'primary', sourceUrl, rightsJson, now)
+        INSERT INTO sources(source_id,workspace_id,source_family_id,publisher,origin,role,canonical_uri,rights_json,evidence_tier,effective_status,effective_date,source_lineage_id,created_at)
+        VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)
+      `).run(sourceId, workspaceId, `sf:${uid}`, sourceTitle || null, 'public', 'primary', sourceUrl, rightsJson, evidenceTier, effectiveStatus, effectiveDate, sourceLineageId, now)
 
       db.prepare(`
         INSERT INTO snapshots(snapshot_id,workspace_id,source_id,uri,published_at,retrieved_at,content_hash,mime,parser_name,parser_version,storage_ref,rights_snapshot_json,text_available)
@@ -480,12 +511,12 @@ export function executeInteractiveResearch({ db, workspaceId, releaseId = null, 
       `).run(snapshotId, workspaceId, sourceId, sourceUrl, item.reportedTime ?? null, now, quoteHash, 'text/plain', 'interactive_research', '1.0.0', `inline:${snapshotId}`, rightsJson, 1)
 
       db.prepare(`
-        INSERT INTO evidence(evidence_id,workspace_id,snapshot_id,locator_kind,locator_json,quote_hash,original_text,normalized_text,extraction_method,research_run_id,requires_visual_review,status,admitted_at,created_at)
-        VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+        INSERT INTO evidence(evidence_id,workspace_id,snapshot_id,locator_kind,locator_json,quote_hash,original_text,normalized_text,extraction_method,research_run_id,requires_visual_review,reading_depth,status,admitted_at,created_at)
+        VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
       `).run(
         evidenceId, workspaceId, snapshotId, 'text',
         JSON.stringify({ url: sourceUrl, title: sourceTitle, fetchStatus, quoteVerified }),
-        quoteHash, quote, quote, 'text_extraction', runId, 0, 'admitted', now, now,
+        quoteHash, quote, quote, 'text_extraction', runId, 0, readingDepth, 'admitted', now, now,
       )
 
       const entityType = item.entityType ?? 'Enterprise'
