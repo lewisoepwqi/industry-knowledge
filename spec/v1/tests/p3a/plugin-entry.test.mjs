@@ -67,7 +67,7 @@ test('DSH plugin: host 模式只注册只读工具，不注册写工具', async 
 test('DSH plugin: only the host instance mounts the configuration Remote', () => {
   const host = makeCtx()
   plugin.apply(host.ctx, { mode: 'host' })
-  assert.ok(host.state.injected.includes('configEditor,typert'))
+  assert.ok(host.state.injected.includes('typert'))
 
   const role = makeCtx()
   plugin.apply(role.ctx, { mode: 'consulting' })

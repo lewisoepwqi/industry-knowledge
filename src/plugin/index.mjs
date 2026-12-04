@@ -151,7 +151,7 @@ export function apply(ctx, rawConfig = {}) {
   if (mode === 'host') {
     let hostService = null
     let reviewService = null
-    ctx.inject(['configEditor', 'typert'], scoped => {
+    ctx.inject(['typert'], scoped => {
       hostService = new IkConfigService(scoped, {
         entry: ctx.fiber?.entry,
         getConfig: () => config,

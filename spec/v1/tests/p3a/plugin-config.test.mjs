@@ -333,6 +333,27 @@ test('ikConfig describe returns a revision and active run count', () => {
   assert.equal(view.writable, true)
 })
 
+test('ikConfig describe succeeds in read-only mode when configEditor is absent (DSH Desktop)', async () => {
+  const ctx = {
+    ...ownerContext(),
+    configEditor: undefined,
+    get: () => undefined,
+  }
+  const service = serviceFor(ctx, {
+    entry: { options: { id: 'dsh-ik-host', config: { mode: 'host' } } },
+    getConfig: () => Config({ mode: 'host' }),
+    getActiveRuns: () => 0,
+  })
+  const view = service.describe()
+  assert.equal(view.config.mode, 'host')
+  assert.equal(typeof view.revision, 'string')
+  assert.equal(view.writable, false)
+  await assert.rejects(
+    () => service.save({ mode: 'host', autoSetup: true, workspaceId: 'workspace:default' }, view.revision),
+    err => err.code === 'ikConfig/read-only',
+  )
+})
+
 test('ikConfig save refuses active runs and stale revisions', async () => {
   const active = serviceFor(ownerContext(), {
     entry: { options: { id: 'dsh-ik-host' } },

@@ -19,7 +19,7 @@ function ownerOnly(ctx) {
 }
 
 export class IkConfigService extends TypertRemoteService {
-  static inject = ['configEditor', 'typert']
+  static inject = ['typert']
 
   constructor(ctx, hooks) {
     super(ctx, 'ikConfig', { namespace: 'industryConfig' })
@@ -28,9 +28,17 @@ export class IkConfigService extends TypertRemoteService {
     this.autoSetupError = null
   }
 
+  getEditor() {
+    return this.ctx.get?.('configEditor') ?? this.ctx.configEditor ?? null
+  }
+
   revision() {
+    const editor = this.getEditor()
+    if (!editor || typeof editor.configuration !== 'function') {
+      return configFingerprint(toPlainConfig(this.hooks.getConfig()), {})
+    }
     const id = this.hooks.entry?.options.id
-    const row = this.ctx.configEditor.configuration().find(candidate => candidate.entry.options.id === id)
+    const row = editor.configuration().find(candidate => candidate.entry.options.id === id)
     return configFingerprint(row?.entry.options.config ?? {}, row?.inherited ?? {})
   }
 
@@ -44,7 +52,7 @@ export class IkConfigService extends TypertRemoteService {
       config: toPlainConfig(this.hooks.getConfig()),
       revision: this.revision(),
       activeRuns,
-      writable: true,
+      writable: Boolean(this.getEditor()),
       saving: this.saving,
       autoSetupError: this.autoSetupError,
     }
@@ -196,10 +204,13 @@ export class IkConfigService extends TypertRemoteService {
       throw new RemoteError('ikConfig/save-in-progress', 'Another configuration save is already in progress', {})
     }
 
+    const editor = this.getEditor()
+    if (!editor || typeof editor.edit !== 'function') {
+      throw new RemoteError('ikConfig/read-only', '当前 DSH 宿主环境未提供 configEditor，部署配置为只读，请通过 profile 配置文件修改', {})
+    }
     this.saving = true
     this.hooks.setConfigSaving(true)
     const candidate = resolveRawConfig(config)
-    const editor = this.ctx.configEditor
     const logger = this.ctx.logger
     let savedConfig = candidate
     let savedInherited = {}
