@@ -52,8 +52,8 @@ import { exportDrl, recordConflict, saveBoundaryCard } from '../core/methodology
 import { addEntityRelation, queryEntityGraph } from '../core/entity-graph.mjs'
 import { composeDeliverableFromTemplate } from '../core/deliverable-templates.mjs'
 import { summarizeWorkspaceTelemetry } from '../core/telemetry.mjs'
-import { Config, countActiveRuns, toPlainConfig } from './config.mjs'
-import { IkConfigService } from './config-service.mjs'
+import { Config, configFingerprint, countActiveRuns, toPlainConfig, validateRawConfig } from './config.mjs'
+import { IkConfigService, probeSearchEngines } from './config-service.mjs'
 import { IkReviewService } from './review-service.mjs'
 import { registerIkRemote } from './ik-remote-registration.mjs'
 import { createIkMultiSearchProvider } from './search-provider.mjs'
@@ -148,27 +148,49 @@ export function apply(ctx, rawConfig = {}) {
     })
   }
 
+  const remoteStatus = {
+    typertInjected: false,
+    configEditorPresent: false,
+    ikConfigMounted: false,
+    ikReviewMounted: false,
+    error: null,
+  }
+
   if (mode === 'host') {
     let hostService = null
     let reviewService = null
     ctx.inject(['typert'], scoped => {
-      hostService = new IkConfigService(scoped, {
-        entry: ctx.fiber?.entry,
-        getConfig: () => config,
-        getActiveRuns: () => Math.max(activeRuns, countActiveRuns(dbPath, workspaceId)),
-        setConfigSaving: value => { configSaving = Math.max(0, configSaving + (value ? 1 : -1)) },
-        setAutoSetupState,
-        applyAutoSetup: value => {
-          dbPath = value.dbPath
-          workspaceId = value.workspaceId
-        },
-      })
-      reviewService = new IkReviewService(scoped, {
-        getDbPath: () => dbPath,
-        getWorkspaceId: () => workspaceId,
-      })
-      registerIkRemote(scoped)
+      remoteStatus.typertInjected = true
+      remoteStatus.configEditorPresent = Boolean(scoped.get?.('configEditor') ?? scoped.configEditor)
+      remoteStatus.error = null
+      try {
+        hostService = new IkConfigService(scoped, {
+          entry: ctx.fiber?.entry,
+          getConfig: () => config,
+          getActiveRuns: () => Math.max(activeRuns, countActiveRuns(dbPath, workspaceId)),
+          setConfigSaving: value => { configSaving = Math.max(0, configSaving + (value ? 1 : -1)) },
+          setAutoSetupState,
+          applyAutoSetup: value => {
+            dbPath = value.dbPath
+            workspaceId = value.workspaceId
+          },
+        })
+        remoteStatus.ikConfigMounted = true
+        reviewService = new IkReviewService(scoped, {
+          getDbPath: () => dbPath,
+          getWorkspaceId: () => workspaceId,
+        })
+        remoteStatus.ikReviewMounted = true
+        registerIkRemote(scoped)
+      } catch (cause) {
+        remoteStatus.error = String(cause?.message ?? cause)
+        ctx.logger?.warn?.(`industry-knowledge: remote service mount failed: ${remoteStatus.error}`)
+      }
       scoped.on('dispose', () => {
+        remoteStatus.typertInjected = false
+        remoteStatus.configEditorPresent = false
+        remoteStatus.ikConfigMounted = false
+        remoteStatus.ikReviewMounted = false
         if (hostService) hostService = null
         if (reviewService) reviewService = null
       })
@@ -1238,6 +1260,26 @@ export function apply(ctx, rawConfig = {}) {
         getMode: () => mode,
         getAutoSetupState: () => autoSetupState,
         getActiveRun: () => activeRunProgress,
+        getRemoteStatus: () => ({ ...remoteStatus }),
+        getConfigDescribe: () => {
+          const current = toPlainConfig(config)
+          let runs = null
+          try { runs = Math.max(activeRuns, countActiveRuns(dbPath, workspaceId)) } catch { /* ignore */ }
+          return {
+            config: current,
+            revision: configFingerprint(current, {}),
+            activeRuns: runs,
+            writable: false,
+            saving: configSaving > 0,
+            autoSetupError: autoSetupState.status === 'error' ? autoSetupState.message : null,
+            transport: 'http-fallback',
+          }
+        },
+        validateConfig: candidate => {
+          const effective = resolveEffectiveConfig(candidate ?? {}, { defaultPath: hostDefaultPath() })
+          return validateRawConfig(candidate ?? {}, { effective })
+        },
+        testSearchEngine: (request, signal) => probeSearchEngines(request, signal),
       })
       const unregisterApi = scoped.webServer.register({ kind: 'prefix', path: '/api/ik', handler: api.handler })
       scoped.on('dispose', () => {

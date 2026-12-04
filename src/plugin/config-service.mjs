@@ -18,6 +18,44 @@ function ownerOnly(ctx) {
   }
 }
 
+export async function probeSearchEngines(request = {}, signal) {
+  const search = request?.search && typeof request.search === 'object' ? request.search : {}
+  const query = typeof request?.query === 'string' && request.query.trim() !== ''
+    ? request.query.trim().slice(0, 200)
+    : '2024 年 行业研究报告'
+  const specs = resolveEngineSpecs(search, process.env)
+  if (specs.length === 0) {
+    return { ok: false, query, engines: [], error: { code: 'NO_ENGINE', message: '没有已启用且配置了 Key 的引擎' } }
+  }
+  const engines = await Promise.all(specs.map(async spec => {
+    const startedAt = Date.now()
+    try {
+      const engine = createEngine({
+        ...spec,
+        count: Math.min(Number(spec.count) || 3, 5),
+        timeoutMs: Math.min(Number(spec.timeoutMs) || 8_000, 20_000),
+      })
+      const result = await engine.search({ query, maxResults: 3, signal })
+      return {
+        engine: spec.id,
+        ok: true,
+        count: result.sources.length,
+        ms: Date.now() - startedAt,
+        samples: result.sources.slice(0, 3).map(({ url, title }) => ({ url, title: title ?? null })),
+      }
+    } catch (error) {
+      return {
+        engine: spec.id,
+        ok: false,
+        count: 0,
+        ms: Date.now() - startedAt,
+        error: { code: String(error?.code ?? 'ENGINE_UNAVAILABLE'), message: String(error?.message ?? error).slice(0, 300) },
+      }
+    }
+  }))
+  return { ok: engines.some(row => row.ok), query, engines }
+}
+
 export class IkConfigService extends TypertRemoteService {
   static inject = ['typert']
 
@@ -70,41 +108,7 @@ export class IkConfigService extends TypertRemoteService {
    */
   async testSearchEngine(request = {}, signal) {
     ownerOnly(this.ctx)
-    const search = request?.search && typeof request.search === 'object' ? request.search : {}
-    const query = typeof request?.query === 'string' && request.query.trim() !== ''
-      ? request.query.trim().slice(0, 200)
-      : '2024 年 行业研究报告'
-    const specs = resolveEngineSpecs(search, process.env)
-    if (specs.length === 0) {
-      return { ok: false, query, engines: [], error: { code: 'NO_ENGINE', message: '没有已启用且配置了 Key 的引擎' } }
-    }
-    const engines = await Promise.all(specs.map(async spec => {
-      const startedAt = Date.now()
-      try {
-        const engine = createEngine({
-          ...spec,
-          count: Math.min(Number(spec.count) || 3, 5),
-          timeoutMs: Math.min(Number(spec.timeoutMs) || 8_000, 20_000),
-        })
-        const result = await engine.search({ query, maxResults: 3, signal })
-        return {
-          engine: spec.id,
-          ok: true,
-          count: result.sources.length,
-          ms: Date.now() - startedAt,
-          samples: result.sources.slice(0, 3).map(({ url, title }) => ({ url, title: title ?? null })),
-        }
-      } catch (error) {
-        return {
-          engine: spec.id,
-          ok: false,
-          count: 0,
-          ms: Date.now() - startedAt,
-          error: { code: String(error?.code ?? 'ENGINE_UNAVAILABLE'), message: String(error?.message ?? error).slice(0, 300) },
-        }
-      }
-    }))
-    return { ok: engines.some(row => row.ok), query, engines }
+    return probeSearchEngines(request, signal)
   }
 
   initializeWorkspace(request, signal) {

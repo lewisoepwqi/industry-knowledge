@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {
-  AdvancedConfigModel, ConfigFormModel, buildConfigOps, collectDirtyPaths, createRemoteNamespaceFacade, describeWithRetry, jsonEqual, pathKey, safeRemoteNamespace, validateLimitText, validateNumberText,
+  AdvancedConfigModel, ConfigFormModel, buildConfigOps, collectDirtyPaths, createHttpConfigFallback, createRemoteNamespaceFacade, describeWithRetry, jsonEqual, pathKey, safeRemoteNamespace, validateLimitText, validateNumberText,
 } from '../../../../src/client/configForm.js'
 
 function clone(value) {
@@ -645,4 +645,53 @@ test('disposed models ignore late save settlement', async () => {
   resolveMutate(true)
   assert.equal(await saving, false)
   assert.equal(model.getState().notice, 'saving')
+})
+
+test('Remote namespace facade falls back to HTTP /api/ik/config/* on HTTP 404 or missing namespace', async () => {
+  const calls = []
+  const fallback = createHttpConfigFallback({
+    fetchImpl: async (url, init) => {
+      calls.push({ url, method: init?.method ?? 'GET' })
+      if (url === '/api/ik/config/describe') {
+        return {
+          ok: true,
+          status: 200,
+          json: async () => ({
+            config: { mode: 'host', workspaceId: 'workspace:default', dbPath: null },
+            revision: 'http-rev',
+            activeRuns: 0,
+            writable: false,
+            transport: 'http-fallback',
+          }),
+        }
+      }
+      if (url === '/api/ik/config/validate') {
+        return { ok: true, status: 200, json: async () => ({ ok: true, errors: [] }) }
+      }
+      return { ok: false, status: 404, json: async () => ({ error: 'NOT_FOUND', message: 'not found' }) }
+    },
+  })
+
+  // Case 1: Remote throws HTTP 404 transport error
+  const brokenRemote = {
+    describe: async () => { throw new Error('transport failure for /api/industryConfig/describe: HTTP 404') },
+    validate: async () => ({ ok: false, error: { message: 'HTTP 404 Not Found' } }),
+  }
+  const facade1 = createRemoteNamespaceFacade(() => brokenRemote, undefined, { fallback })
+  const model = new AdvancedConfigModel(facade1)
+  assert.equal(await model.load(), true)
+  assert.equal(model.getState().status, 'ready')
+  assert.equal(model.getState().writable, false)
+  assert.equal(model.getState().revision, 'http-rev')
+  assert.equal((await facade1.validate({ mode: 'host' })).ok, true)
+
+  // Case 2: Remote namespace never mounted (null)
+  const facade2 = createRemoteNamespaceFacade(() => null, undefined, { fallback })
+  const desc = await facade2.describe()
+  assert.equal(desc.ok, true)
+  assert.equal(desc.value.transport, 'http-fallback')
+  const saveRes = await facade2.save({ mode: 'host' }, 'http-rev')
+  assert.equal(saveRes.ok, false)
+  assert.equal(saveRes.error.code, 'ikConfig/read-only')
+  assert.equal(calls.length, 3)
 })

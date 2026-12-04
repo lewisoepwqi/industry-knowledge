@@ -320,7 +320,8 @@ test('P3 client registers the plugin row config only when configForms is served'
 
   const artifact = readFileSync(artifactPath, 'utf8')
   assert.equal(artifact.includes('@deepseek-ai/dsh-client-ui-primitives'), false)
-  assert.equal(artifact.includes('/api/ik/config'), false)
+  assert.equal(artifact.includes('/api/ik/config/save'), false)
+  assert.equal(artifact.includes('/api/ik/config/describe'), true)
   assert.equal(artifact.includes('ik-config-debug'), false)
   assert.equal(artifact.includes('ik-config-readonly'), true)
   assert.equal(artifact.includes('ik-config-disclosure'), true)

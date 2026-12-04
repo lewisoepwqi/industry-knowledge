@@ -539,3 +539,62 @@ test('first engine save can claim ik-multi as the default web search provider', 
   assert.equal(second, false)
   assert.equal(preserved.length, 0)
 })
+
+test('HTTP fallback endpoints expose status.remote diagnostics and read-only /api/ik/config/*', async () => {
+  const { createKnowledgeApiHandler } = await import('../../../../src/plugin/http-api.mjs')
+  const api = createKnowledgeApiHandler({
+    getDbPath: () => null,
+    getWorkspaceId: () => 'workspace:default',
+    getAutoSetupState: () => ({ status: 'disabled', code: null, message: null }),
+    getRemoteStatus: () => ({
+      typertInjected: false,
+      configEditorPresent: false,
+      ikConfigMounted: false,
+      ikReviewMounted: false,
+      error: null,
+    }),
+    getConfigDescribe: () => ({
+      config: { mode: 'host', workspaceId: 'workspace:default', dbPath: null },
+      revision: 'rev-1',
+      activeRuns: 0,
+      writable: false,
+      saving: false,
+      autoSetupError: null,
+      transport: 'http-fallback',
+    }),
+    validateConfig: candidate => ({ ok: candidate?.mode === 'host', errors: [] }),
+  })
+
+  const invoke = async (method, url, body = null) => {
+    let statusCode = 0
+    let raw = ''
+    const req = {
+      method,
+      url,
+      async *[Symbol.asyncIterator]() {
+        if (body !== null) yield Buffer.from(JSON.stringify(body))
+      },
+    }
+    const res = {
+      writeHead(code) { statusCode = code },
+      end(chunk = '') { raw += String(chunk) },
+    }
+    await api.handler(req, res)
+    return { statusCode, json: JSON.parse(raw) }
+  }
+
+  const statusRes = await invoke('GET', '/api/ik/status')
+  assert.equal(statusRes.statusCode, 200)
+  assert.equal(statusRes.json.remote.typertInjected, false)
+  assert.equal(statusRes.json.remote.ikConfigMounted, false)
+
+  const descRes = await invoke('GET', '/api/ik/config/describe')
+  assert.equal(descRes.statusCode, 200)
+  assert.equal(descRes.json.transport, 'http-fallback')
+  assert.equal(descRes.json.writable, false)
+  assert.equal(descRes.json.config.mode, 'host')
+
+  const valRes = await invoke('POST', '/api/ik/config/validate', { config: { mode: 'host' } })
+  assert.equal(valRes.statusCode, 200)
+  assert.equal(valRes.json.ok, true)
+})

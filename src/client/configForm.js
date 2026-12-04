@@ -67,16 +67,80 @@ export function safeRemoteNamespace(remote, name) {
   }
 }
 
+export function createHttpConfigFallback({ fetchImpl = (...args) => globalThis.fetch?.(...args) } = {}) {
+  const fetchJson = async (url, init) => {
+    try {
+      const res = await fetchImpl(url, init)
+      if (!res) {
+        return { ok: false, error: { code: 'ikConfig/unavailable', message: 'HTTP fetch unavailable' } }
+      }
+      const data = await res.json().catch(() => null)
+      if (!res.ok) {
+        return {
+          ok: false,
+          error: {
+            code: data?.error ?? `HTTP_${res.status}`,
+            message: data?.message ?? `HTTP ${res.status}`,
+          },
+        }
+      }
+      return { ok: true, value: data }
+    } catch (error) {
+      return { ok: false, error: { code: 'ikConfig/transport', message: errorMessage(error, 'HTTP fallback failed') } }
+    }
+  }
+  return {
+    describe: () => fetchJson('/api/ik/config/describe', { headers: { accept: 'application/json' } }),
+    validate: config => fetchJson('/api/ik/config/validate', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', accept: 'application/json' },
+      body: JSON.stringify({ config }),
+    }),
+    testSearchEngine: request => fetchJson('/api/ik/config/test-search-engine', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', accept: 'application/json' },
+      body: JSON.stringify(request ?? {}),
+    }),
+    save: async () => ({
+      ok: false,
+      error: {
+        code: 'ikConfig/read-only',
+        message: '当前 DSH 宿主未挂载 typert 配置写入通道，部署配置为只读，请通过 profile 配置文件修改',
+      },
+    }),
+  }
+}
+
 // Cordis may hand out a fresh namespace proxy on each injection callback. Keep
 // one stable facade so form models are not recreated (and drafts lost) when the
 // underlying proxy identity changes.
-export function createRemoteNamespaceFacade(getNamespace, methods = ['describe', 'validate', 'testSearchEngine', 'initializeWorkspace', 'autoSetup', 'save']) {
+export function createRemoteNamespaceFacade(
+  getNamespace,
+  methods = ['describe', 'validate', 'testSearchEngine', 'initializeWorkspace', 'autoSetup', 'save'],
+  { fallback = null } = {},
+) {
   const facade = {}
   for (const method of methods) {
-    facade[method] = (...args) => {
+    facade[method] = async (...args) => {
       const namespace = getNamespace()
-      if (!namespace || typeof namespace[method] !== 'function') throw new Error(`Remote namespace method unavailable: ${method}`)
-      return namespace[method](...args)
+      if (namespace && typeof namespace[method] === 'function') {
+        try {
+          const result = await namespace[method](...args)
+          if (result?.ok === false && fallback && typeof fallback[method] === 'function' && isTransientRemoteError(result.error)) {
+            return await fallback[method](...args)
+          }
+          return result
+        } catch (error) {
+          if (fallback && typeof fallback[method] === 'function' && isTransientRemoteError(error)) {
+            return await fallback[method](...args)
+          }
+          throw error
+        }
+      }
+      if (fallback && typeof fallback[method] === 'function') {
+        return await fallback[method](...args)
+      }
+      throw new Error(`Remote namespace method unavailable: ${method}`)
     }
   }
   return facade

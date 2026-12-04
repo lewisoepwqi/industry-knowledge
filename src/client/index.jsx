@@ -1,7 +1,7 @@
 import { ArtifactTab, ArtifactTabTitle } from './artifactTab.jsx'
 import { ClaimTab, ClaimTabTitle } from './claimTab.jsx'
 import { createConfigAccessStore } from './configAccess.js'
-import { CONFIG_NAMESPACE, CONFIG_ROW_KEY, createRemoteNamespaceFacade } from './configForm.js'
+import { CONFIG_NAMESPACE, CONFIG_ROW_KEY, createHttpConfigFallback, createRemoteNamespaceFacade } from './configForm.js'
 import { PluginBundleConfigPage, PluginRowConfigPage } from './config.jsx'
 import { Panel } from './Panel.jsx'
 import { HeaderStatus, PluginDetailSection } from './integrations.jsx'
@@ -57,7 +57,15 @@ export const inject = ['slots', 'locale']
 
 export function apply(ctx) {
   const t = createTranslate(ctx)
+  const httpConfigFallback = createHttpConfigFallback()
   const configAccess = createConfigAccessStore()
+  configAccess.set({
+    remote: null,
+    industryConfig: httpConfigFallback,
+    configForms: null,
+    settingsRemote: null,
+    remoteError: null,
+  })
   const reviewAccess = createReviewAccessStore()
 
   const openClaim = (claimId, releaseId) => {
@@ -203,12 +211,16 @@ export function apply(ctx) {
       const settingsRemote = child.remote.settings
       let industryNamespace = null
       let industryConfig = null
-      const namespaceFacade = () => industryConfig ??= createRemoteNamespaceFacade(() => industryNamespace)
+      const namespaceFacade = () => industryConfig ??= createRemoteNamespaceFacade(
+        () => industryNamespace,
+        undefined,
+        { fallback: httpConfigFallback },
+      )
       const publish = (remote, remoteError = null, nextIndustryConfig = industryNamespace) => {
         industryNamespace = nextIndustryConfig
         configAccess.set({
           remote,
-          industryConfig: industryNamespace ? namespaceFacade() : null,
+          industryConfig: namespaceFacade(),
           configForms: child.configForms,
           settingsRemote,
           remoteError,

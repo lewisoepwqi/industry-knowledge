@@ -46,6 +46,10 @@ export function createKnowledgeApiHandler({
   getMode = () => 'host',
   getAutoSetupState = () => ({ status: 'idle', code: null, message: null }),
   getActiveRun = () => ({ active: false, runId: null, question: '', stage: 'idle', stages: [], updatedAt: null, error: null }),
+  getRemoteStatus = () => null,
+  getConfigDescribe = null,
+  validateConfig = null,
+  testSearchEngine = null,
 }) {
   let cachedStore = null
   let cachedPath = null
@@ -152,12 +156,14 @@ export function createKnowledgeApiHandler({
 
   function emptyStatus(state, extra = {}) {
     const setup = getAutoSetupState()
+    const remote = getRemoteStatus?.() ?? null
     return {
       configured: state === 'ready',
       state,
       exists: false,
       mode: getMode(),
       autoSetup: { status: setup?.status ?? 'idle', code: setup?.code ?? null, message: setup?.message ?? null },
+      ...(remote ? { remote } : {}),
       workspaceId: getWorkspaceId?.() ?? 'workspace:default',
       dbPath: maskPath(getDbPath?.() ?? null),
       activeReleaseId: null,
@@ -186,12 +192,14 @@ export function createKnowledgeApiHandler({
       const pendingClaimsCount = db.prepare(`SELECT count(*) AS n FROM claims WHERE workspace_id=? AND lifecycle_status='pending_review'`).get(workspaceId)?.n ?? 0
       const runsCount = db.prepare('SELECT count(*) AS n FROM runs WHERE workspace_id=?').get(workspaceId)?.n ?? 0
       const snapshotsCount = db.prepare('SELECT count(*) AS n FROM snapshots WHERE workspace_id=?').get(workspaceId)?.n ?? 0
+      const remote = getRemoteStatus?.() ?? null
       return sendJson(res, 200, {
         configured: true,
         state: 'ready',
         exists: true,
         mode: getMode(),
         autoSetup: autoSetupPublicState(),
+        ...(remote ? { remote } : {}),
         workspaceId,
         dbPath: maskPath(dbPath),
         workspaceDir: maskPath(getWorkspaceDir?.() ?? null),
@@ -624,6 +632,28 @@ export function createKnowledgeApiHandler({
     })
   }
 
+  async function readJsonBody(req, maxBytes = 256 * 1024) {
+    if (req.body && typeof req.body === 'object') return req.body
+    const chunks = []
+    let total = 0
+    for await (const chunk of req) {
+      const buf = Buffer.isBuffer(chunk) ? chunk : Buffer.from(String(chunk))
+      total += buf.length
+      if (total > maxBytes) {
+        throw Object.assign(new Error('请求体过大'), { code: 'PAYLOAD_TOO_LARGE', status: 413 })
+      }
+      chunks.push(buf)
+    }
+    const raw = Buffer.concat(chunks).toString('utf8').trim()
+    if (!raw) return {}
+    try {
+      const parsed = JSON.parse(raw)
+      return parsed && typeof parsed === 'object' ? parsed : {}
+    } catch {
+      throw Object.assign(new Error('请求体不是合法 JSON'), { code: 'INVALID_JSON', status: 400 })
+    }
+  }
+
   async function handler(req, res) {
     try {
       const url = new URL(req.url, 'http://127.0.0.1')
@@ -631,10 +661,31 @@ export function createKnowledgeApiHandler({
       if (req.method === 'POST' && pathname === '/api/ik/reviews/decide') {
         return await handleReviewDecide(req, res)
       }
+      if (req.method === 'POST' && pathname === '/api/ik/config/validate') {
+        if (typeof validateConfig !== 'function') {
+          return sendJson(res, 501, { error: 'NOT_IMPLEMENTED', message: '配置校验接口未启用' })
+        }
+        const body = await readJsonBody(req)
+        const candidate = body?.config && typeof body.config === 'object' ? body.config : body
+        return sendJson(res, 200, validateConfig(candidate))
+      }
+      if (req.method === 'POST' && pathname === '/api/ik/config/test-search-engine') {
+        if (typeof testSearchEngine !== 'function') {
+          return sendJson(res, 501, { error: 'NOT_IMPLEMENTED', message: '搜索引擎探测接口未启用' })
+        }
+        const body = await readJsonBody(req)
+        return sendJson(res, 200, await testSearchEngine(body))
+      }
       if (req.method !== 'GET' && req.method !== 'HEAD') {
         return sendJson(res, 405, { error: 'METHOD_NOT_ALLOWED', message: '只读 API 仅支持 GET/HEAD' })
       }
       if (pathname === '/api/ik/status') return handleStatus(res)
+      if (pathname === '/api/ik/config/describe') {
+        if (typeof getConfigDescribe !== 'function') {
+          return sendJson(res, 501, { error: 'NOT_IMPLEMENTED', message: '配置描述接口未启用' })
+        }
+        return sendJson(res, 200, getConfigDescribe())
+      }
       if (pathname === '/api/ik/releases') return handleReleases(res)
       if (pathname === '/api/ik/claims') return handleClaims(res, url)
       if (pathname === '/api/ik/diff') {
