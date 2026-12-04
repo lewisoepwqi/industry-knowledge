@@ -37,7 +37,7 @@ test('update-check: 远端 commit 不同时报告 hasUpdate=true 并生成最新
     assert.equal(res.latestShortSha, '2222222')
     assert.equal(res.latestVersion, '0.4.1-poc')
     assert.equal(res.commitMessage, 'feat: next release')
-    assert.equal(res.installUrl, 'git+https://github.com/lewisoepwqi/industry-knowledge.git#2222222')
+    assert.equal(res.installUrl, 'https://github.com/lewisoepwqi/industry-knowledge.git')
   } finally {
     rmSync(dir, { recursive: true, force: true })
   }
@@ -81,7 +81,7 @@ test('update-check: 离线或超时优雅降级返回 ok=false 且不抛异常',
     assert.equal(res.ok, false)
     assert.equal(res.hasUpdate, false)
     assert.match(res.error, /network offline/)
-    assert.equal(res.installUrl, 'git+https://github.com/lewisoepwqi/industry-knowledge.git')
+    assert.equal(res.installUrl, 'https://github.com/lewisoepwqi/industry-knowledge.git')
   } finally {
     rmSync(dir, { recursive: true, force: true })
   }

@@ -100,9 +100,7 @@ export async function checkForPluginUpdate({
       hasUpdate = compareSemver(latestVersion, local.currentVersion) > 0
     }
 
-    const installUrl = latestShortSha
-      ? `git+https://github.com/${local.repoSlug}.git#${latestShortSha}`
-      : `git+https://github.com/${local.repoSlug}.git`
+    const installUrl = `https://github.com/${local.repoSlug}.git`
 
     return {
       ok: true,
@@ -129,7 +127,7 @@ export async function checkForPluginUpdate({
       commitMessage: null,
       commitDate: null,
       hasUpdate: false,
-      installUrl: `git+https://github.com/${local.repoSlug}.git`,
+      installUrl: `https://github.com/${local.repoSlug}.git`,
       repoUrl,
       checkedAt: now,
       error: String(error?.message ?? error),
