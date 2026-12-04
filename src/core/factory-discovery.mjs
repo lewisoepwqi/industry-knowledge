@@ -30,7 +30,7 @@ function locate(parsed, question) {
 
 // An evidence match yields a candidate for the independent research/verifier
 // path. Search relevance alone must never close a knowledge gap.
-export async function discoverFactoryEvidence({ workspace, plan, policy, budget, searchTransport, fetchTransport, screen, signal }) {
+export async function discoverFactoryEvidence({ workspace, plan, policy, budget, searchTransport, fetchTransport, screen, signal, searchProviderName = 'controlled' }) {
   if (typeof screen !== 'function') throw new Error('取证需要段落语义筛选')
   if (!policy?.domains?.length || !permitsEvidence(policy.rights) || !permitsLocalCopy(policy.rights)) {
     throw new Error('取证需要已许可域及公开原件保存与引用权限')
@@ -38,7 +38,7 @@ export async function discoverFactoryEvidence({ workspace, plan, policy, budget,
   const { db, runId, workspaceId } = workspace
   const artifactStore = createArtifactStore(workspace)
   const providers = { ...workspace, budget, allowlist: policy.domains }
-  const searcher = createSearchProvider({ ...providers, transport: searchTransport })
+  const searcher = createSearchProvider({ ...providers, transport: searchTransport, providerName: searchProviderName })
   const fetcher = createFetchProvider({ ...providers, artifactStore, transport: fetchTransport })
   const limits = plan.budget
   if (![limits.max_search_calls, limits.max_fetch_attempts].every(n => Number.isSafeInteger(n) && n > 0)) {

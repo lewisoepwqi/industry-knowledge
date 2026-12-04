@@ -236,6 +236,14 @@ const ADVANCED_GROUPS = [
   { key: 'instance', fields: ['mode', 'autoSetup', 'dbPath', 'workspaceId'] },
   { key: 'research', fields: ['workflow', 'runId', 'sessionId', 'workspaceDir', 'sources'] },
   { key: 'workflow', fields: ['visualModel', 'doclingDir', 'compileScope', 'discovery'] },
+  {
+    key: 'search',
+    fields: [
+      'autoSelectProvider',
+      'metasoEnabled', 'metasoApiKey', 'metasoBaseUrl', 'metasoCount', 'metasoTimeoutMs',
+      'tavilyEnabled', 'tavilyApiKey', 'tavilyBaseUrl', 'tavilyCount', 'tavilySearchDepth', 'tavilyTopic', 'tavilyTimeoutMs',
+    ],
+  },
   { key: 'pipeline', fields: ['groundedNarratives', 'segmentedExtraction', 'skipLegacyFreeExtraction', 'useDocumentProfile', 'diagramRelations', 'maxSchemaRepairRetries', 'agentMs', 'planMs', 'compileMs', 'verifyMs', 'screenMs'] },
 ]
 
@@ -267,6 +275,20 @@ function AdvancedField({ field, state, model, uid, t }) {
           aria-invalid={Boolean(error)}
           aria-describedby={describedBy(hintId, error ? errorId : null)}
           onChange={event => model.setField(field.path, field.nullable && event.target.value === '' ? null : event.target.value)}
+        />
+      ) : null}
+      {field.kind === 'password' ? (
+        <input
+          id={id}
+          className="ik-input ik-config-control"
+          type="password"
+          autoComplete="new-password"
+          spellCheck={false}
+          value={value ?? ''}
+          disabled={disabled}
+          aria-invalid={Boolean(error)}
+          aria-describedby={describedBy(hintId, error ? errorId : null)}
+          onChange={event => model.setField(field.path, event.target.value)}
         />
       ) : null}
       {field.kind === 'readonly' ? (
@@ -338,6 +360,72 @@ function AdvancedField({ field, state, model, uid, t }) {
       ) : null}
       <span id={hintId} className="ik-field-hint">{hint}</span>
       {error ? <span id={errorId} className="ik-field-error">{error}</span> : null}
+    </div>
+  )
+}
+
+function SearchProbe({ model, state, t, disabled }) {
+  const probeId = `${useId().replace(/:/g, '')}-probe`
+  const [query, setQuery] = useState('')
+  const [running, setRunning] = useState(false)
+  const [result, setResult] = useState(null)
+  const [failed, setFailed] = useState(false)
+  const canProbe = !disabled && typeof model.remote?.testSearchEngine === 'function'
+
+  const run = async () => {
+    if (running || disabled) return
+    setRunning(true)
+    setFailed(false)
+    setResult(null)
+    try {
+      const response = await model.remote.testSearchEngine({
+        search: state.draft?.search ?? {},
+        query: query.trim() || undefined,
+      })
+      if (!response || typeof response.ok !== 'boolean') throw new Error('bad probe response')
+      setResult(response)
+    } catch {
+      setFailed(true)
+    } finally {
+      setRunning(false)
+    }
+  }
+
+  return (
+    <div className="ik-config-field ik-config-field-wide">
+      <div className="ik-config-labelrow">
+        <label htmlFor={probeId}>{t('config.search.probeTitle')}</label>
+      </div>
+      <div className="ik-form-actions">
+        <input
+          id={probeId}
+          className="ik-input"
+          type="text"
+          value={query}
+          placeholder={t('config.search.probePlaceholder')}
+          disabled={disabled || running}
+          onChange={event => setQuery(event.target.value)}
+        />
+        <Btn type="button" ghost disabled={!canProbe || running} onClick={run}>
+          {running ? t('config.search.probeRunning') : t('config.search.probeRun')}
+        </Btn>
+      </div>
+      <span className="ik-field-hint">{t('config.search.probeHint')}</span>
+      {failed ? <span className="ik-field-error">{t('config.search.probeFailed')}</span> : null}
+      {result ? (
+        <div className="ik-field-hint" role="status">
+          <div>{t('config.search.probeQuery', { query: result.query })}</div>
+          {result.error && !result.engines?.length ? <div>{result.error.message}</div> : null}
+          {(result.engines ?? []).map(row => (
+            <div key={row.engine} className="ik-mono">
+              {row.engine} · {row.ok
+                ? t('config.search.probeOk', { count: row.count, ms: row.ms })
+                : t('config.search.probeError', { code: row.error?.code ?? 'ENGINE_UNAVAILABLE' })}
+              {row.ok && row.samples?.length ? ` · ${row.samples.map(sample => sample.title ?? sample.url).filter(Boolean).slice(0, 2).join(' / ')}` : ''}
+            </div>
+          ))}
+        </div>
+      ) : null}
     </div>
   )
 }
@@ -514,6 +602,12 @@ function AdvancedConfigPanel({ model, onSaved, t }) {
               <AdvancedField key={field.key} field={field} state={state} model={model} uid={uid} t={t} />
             ))}
           </div>
+          {group.key === 'search' ? (
+            <>
+              <div className="ik-form-alert ik-form-alert-warn" role="note">{t('config.search.providerHint')}</div>
+              <SearchProbe model={model} state={state} t={t} disabled={controlsDisabled} />
+            </>
+          ) : null}
         </div>
       ))}
 

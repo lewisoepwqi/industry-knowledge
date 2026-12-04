@@ -108,9 +108,23 @@ test('resource validation rejects relative and missing paths', () => {
 })
 
 test('ikConfig Remote is owner-only and exposes the expected methods', () => {
-  assert.deepEqual(IK_CONFIG_REMOTE.descriptors.map(row => row.method), ['describe', 'validate', 'initializeWorkspace', 'autoSetup', 'save'])
+  assert.deepEqual(IK_CONFIG_REMOTE.descriptors.map(row => row.method), ['describe', 'validate', 'testSearchEngine', 'initializeWorkspace', 'autoSetup', 'save'])
   const service = serviceFor(ownerContext({ invocation: { peer: { principal: { kind: 'viewer' } } } }), {})
   assert.throws(() => service.describe(), /Only the Host owner/)
+})
+
+test('ikConfig testSearchEngine reports missing engines without touching the network', async () => {
+  const saved = process.env.METASO_API_KEY
+  delete process.env.METASO_API_KEY
+  try {
+    const service = serviceFor(ownerContext(), {})
+    const result = await service.testSearchEngine({ search: { engines: { metaso: { enabled: true, apiKey: '' } } } })
+    assert.equal(result.ok, false)
+    assert.equal(result.error.code, 'NO_ENGINE')
+    assert.deepEqual(result.engines, [])
+  } finally {
+    if (saved !== undefined) process.env.METASO_API_KEY = saved
+  }
 })
 
 test('workspace initialization creates a queryable genesis database and never overwrites', () => {
@@ -296,6 +310,7 @@ test('IkConfigService binds the Host Gateway and registers the industryConfig na
   assert.deepEqual(contribution.invocations.map(row => `${row.namespace}/${row.method}`), [
     'industryConfig/describe',
     'industryConfig/validate',
+    'industryConfig/testSearchEngine',
     'industryConfig/initializeWorkspace',
     'industryConfig/autoSetup',
     'industryConfig/save',
@@ -469,4 +484,34 @@ test('config summary is a strict allowlist and never echoes unknown secret keys'
   assert.deepEqual(summary.research.discovery.rights, {
     access_level: 'public', use_scope: 'local_copy', retention: 'full_text',
   })
+})
+
+test('first engine save can claim ik-multi as the default web search provider', async () => {
+  const service = serviceFor(ownerContext(), {})
+  const writes = []
+  const editor = {
+    configuration: () => [{ entry: { options: { id: 'web', config: {} } }, inherited: {} }],
+    edit: async (_entry, change) => { writes.push(change({}, {})) },
+  }
+  const claimed = await service.claimDefaultSearchProvider({
+    editor,
+    logger: null,
+    searchConfig: { engines: { metaso: { enabled: true, apiKey: 'mk' } } },
+  })
+  assert.equal(claimed, true)
+  assert.equal(writes.length, 1)
+  assert.equal(writes[0].searchProvider, 'ik-multi')
+
+  const preserved = []
+  const explicit = {
+    configuration: () => [{ entry: { options: { id: 'web', config: { searchProvider: 'deepseek-search-api' } } }, inherited: {} }],
+    edit: async (_entry, change) => { preserved.push(change({}, {})) },
+  }
+  const second = await service.claimDefaultSearchProvider({
+    editor: explicit,
+    logger: null,
+    searchConfig: { engines: { metaso: { enabled: true, apiKey: 'mk' } } },
+  })
+  assert.equal(second, false)
+  assert.equal(preserved.length, 0)
 })

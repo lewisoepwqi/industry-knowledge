@@ -45,3 +45,6 @@ experiments/exp1/run-*/cache/
 
 # 本地研究临时文件
 /.tmp/
+
+# 验证脚本的临时抓取缓存
+.ddverify/

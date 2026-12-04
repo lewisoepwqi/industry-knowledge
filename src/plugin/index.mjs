@@ -49,6 +49,8 @@ import { appendEvidenceToClaim } from '../core/evidence-append.mjs'
 import { saveDeliverable } from '../core/deliverables.mjs'
 import { Config, countActiveRuns, toPlainConfig } from './config.mjs'
 import { IkConfigService } from './config-service.mjs'
+import { createIkMultiSearchProvider } from './search-provider.mjs'
+import { createMultiSearchFromConfig } from '../providers/engines/index.mjs'
 import {
   DANGEROUS_TOOLS,
   ALLOWED_BY_MODE,
@@ -111,14 +113,30 @@ export function apply(ctx, rawConfig = {}) {
   if (modelBudget) ctx.on('llm/stream', modelBudget.stream)
   let discoveryWeb = null
   let attachments = null
+  let disposeSearchProvider = null
+  const plainConfig = toPlainConfig(config)
+  const multiSearch = mode === 'host' ? createMultiSearchFromConfig(plainConfig.search) : null
+  if (mode === 'host') {
+    ctx.inject(['web'], scoped => {
+      discoveryWeb = scoped.web
+      if (multiSearch && typeof scoped.web?.registerSearchProvider === 'function') {
+        try {
+          disposeSearchProvider = scoped.web.registerSearchProvider(createIkMultiSearchProvider({
+            searchConfig: plainConfig.search,
+          }))
+          ctx.logger?.info?.(`industry-knowledge: search provider ik-multi registered (engines: ${multiSearch.specs.map(spec => spec.id).join(', ')})`)
+        } catch { /* a duplicate registration must not break the host */ }
+      }
+      scoped.on('dispose', () => {
+        discoveryWeb = null
+        try { disposeSearchProvider?.() } finally { disposeSearchProvider = null }
+      })
+    })
+  }
   if (mode === 'host' && config.research?.workflow === 'factory') {
     ctx.inject(['attachments'], scoped => {
       attachments = scoped.attachments
       scoped.on('dispose', () => { attachments = null })
-    })
-    ctx.inject(['web'], scoped => {
-      discoveryWeb = scoped.web
-      scoped.on('dispose', () => { discoveryWeb = null })
     })
   }
 
@@ -527,11 +545,33 @@ export function apply(ctx, rawConfig = {}) {
               timeoutMs: pilot.timeouts?.planMs ?? 90000 })
             if (args.action === 'plan') return plan
             return await discoverFactoryEvidence({ workspace, plan, policy: pilot.discovery, budget, signal: exec.signal,
+              searchProviderName: multiSearch ? 'ik-multi' : 'controlled',
               screen: options => screenFactoryPassages({ ...options, executor, parent, signal: exec.signal,
                 timeoutMs: pilot.timeouts?.screenMs ?? 75000 }),
               searchTransport: async ({ query }) => {
+                const maxResults = pilot.discovery?.maxResults ?? 10
+                if (multiSearch) {
+                  const result = await multiSearch.search({ query, maxResults, signal: exec.signal })
+                  if (result.sources.length === 0) {
+                    const failed = result.engineStatus.find(status => status.ok === false)
+                    if (failed) throw err(failed.error?.code ?? 'PROVIDER_UNAVAILABLE', failed.error?.message ?? '搜索失败')
+                  }
+                  return {
+                    candidates: result.sources.map(({ url, title }) => ({ url, title })),
+                    usage: {
+                      known: false,
+                      engines: result.engineStatus.map(status => ({
+                        engine: status.engine,
+                        ok: status.ok,
+                        count: status.count,
+                        ms: status.ms ?? null,
+                        errorCode: status.error?.code ?? null,
+                      })),
+                    },
+                  }
+                }
                 if (!discoveryWeb) throw err('PROVIDER_UNAVAILABLE', '研究搜索服务尚未就绪')
-                const result = await discoveryWeb.search({ query, maxResults: pilot.discovery?.maxResults ?? 10 }, exec.signal)
+                const result = await discoveryWeb.search({ query, maxResults }, exec.signal)
                 return result.sources.map(({ url, title }) => ({ url, title }))
               },
             })

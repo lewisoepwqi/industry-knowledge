@@ -15,6 +15,7 @@
 
 2. **再研究**
    没有命中时，让 Agent 调用 `knowledge_research(mode="execute")`，提交 3–6 条高价值 findings；每条必须有可访问的 `sourceUrl` 和逐字 `quote`。默认自动存为 `pending_review`。
+   搜索源可在「设置 → 行业知识 → 高级部署配置 → 搜索引擎」里启用秘塔 / Tavily；交互路径要让宿主用上多引擎，还需在 DSH Web 搜索设置里选择 `ik-multi`。详见 `docs/design/search-engines.md`。
 
 3. **遇到冲突**
    如果工具返回 `needs_confirmation`，先看它列出的矛盾或额度，再决定是否带 `confirmConflicts=true` 重试。不要无条件确认。

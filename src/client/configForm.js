@@ -39,6 +39,19 @@ export const ADVANCED_FIELDS = [
   { path: ['research', 'timeouts', 'compileMs'], key: 'compileMs', kind: 'number', min: 1000, max: 600000 },
   { path: ['research', 'timeouts', 'verifyMs'], key: 'verifyMs', kind: 'number', min: 1000, max: 600000 },
   { path: ['research', 'timeouts', 'screenMs'], key: 'screenMs', kind: 'number', min: 1000, max: 600000 },
+  { path: ['search', 'autoSelectProvider'], key: 'autoSelectProvider', kind: 'boolean' },
+  { path: ['search', 'engines', 'metaso', 'enabled'], key: 'metasoEnabled', kind: 'boolean' },
+  { path: ['search', 'engines', 'metaso', 'apiKey'], key: 'metasoApiKey', kind: 'password' },
+  { path: ['search', 'engines', 'metaso', 'baseUrl'], key: 'metasoBaseUrl', kind: 'text' },
+  { path: ['search', 'engines', 'metaso', 'count'], key: 'metasoCount', kind: 'number', min: 1, max: 50 },
+  { path: ['search', 'engines', 'metaso', 'timeoutMs'], key: 'metasoTimeoutMs', kind: 'number', min: 1000, max: 60000 },
+  { path: ['search', 'engines', 'tavily', 'enabled'], key: 'tavilyEnabled', kind: 'boolean' },
+  { path: ['search', 'engines', 'tavily', 'apiKey'], key: 'tavilyApiKey', kind: 'password' },
+  { path: ['search', 'engines', 'tavily', 'baseUrl'], key: 'tavilyBaseUrl', kind: 'text' },
+  { path: ['search', 'engines', 'tavily', 'count'], key: 'tavilyCount', kind: 'number', min: 1, max: 50 },
+  { path: ['search', 'engines', 'tavily', 'searchDepth'], key: 'tavilySearchDepth', kind: 'select', options: ['basic', 'advanced', 'fast', 'ultra-fast'] },
+  { path: ['search', 'engines', 'tavily', 'topic'], key: 'tavilyTopic', kind: 'select', options: ['general', 'news', 'finance'] },
+  { path: ['search', 'engines', 'tavily', 'timeoutMs'], key: 'tavilyTimeoutMs', kind: 'number', min: 1000, max: 60000 },
 ]
 
 export const JSON_FIELDS = ADVANCED_FIELDS.filter(field => field.kind === 'json')
@@ -57,7 +70,7 @@ export function safeRemoteNamespace(remote, name) {
 // Cordis may hand out a fresh namespace proxy on each injection callback. Keep
 // one stable facade so form models are not recreated (and drafts lost) when the
 // underlying proxy identity changes.
-export function createRemoteNamespaceFacade(getNamespace, methods = ['describe', 'validate', 'initializeWorkspace', 'autoSetup', 'save']) {
+export function createRemoteNamespaceFacade(getNamespace, methods = ['describe', 'validate', 'testSearchEngine', 'initializeWorkspace', 'autoSetup', 'save']) {
   const facade = {}
   for (const method of methods) {
     facade[method] = (...args) => {

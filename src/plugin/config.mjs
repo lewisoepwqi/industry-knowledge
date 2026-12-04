@@ -2,6 +2,7 @@ import { accessSync, constants, existsSync, statSync } from 'node:fs'
 import { isAbsolute } from 'node:path'
 import z from '@deepseek-ai/schemastery'
 import { openQueryStore } from '../core/store.mjs'
+import { ENGINE_ENV_KEYS, enginesMissingKeys } from '../providers/engines/index.mjs'
 import { inspectStore } from './workspace-init.mjs'
 import { permitsEvidence, permitsLocalCopy } from '../core/evidence-access.mjs'
 
@@ -34,6 +35,23 @@ const Discovery = z.object({
   maxResults: PositiveInt(1, 50).default(10),
 }).default(null)
 
+const engineCommon = () => ({
+  enabled: z.boolean().default(false),
+  apiKey: z.string().default(''),
+  baseUrl: z.string().default(''),
+  count: PositiveInt(1, 50).default(10),
+  timeoutMs: PositiveInt(1000, 60_000).default(8_000),
+})
+
+const SearchEngines = z.object({
+  metaso: z.object({ ...engineCommon() }).default({}),
+  tavily: z.object({
+    ...engineCommon(),
+    searchDepth: z.union(['basic', 'advanced', 'fast', 'ultra-fast']).default('basic'),
+    topic: z.union(['general', 'news', 'finance']).default('general'),
+  }).default({}),
+}).default({})
+
 const Timeouts = z.object({
   agentMs: PositiveInt(1000, 600_000).default(30_000),
   planMs: PositiveInt(1000, 600_000).default(90_000),
@@ -51,6 +69,8 @@ export const Config = z.object({
 
   search: z.object({
     defaultLimit: PositiveInt(1, 50).default(20).volatile(),
+    autoSelectProvider: z.boolean().default(true),
+    engines: SearchEngines,
   }).default({}),
 
   research: z.object({
@@ -186,6 +206,22 @@ function checkResearch(candidate, errors) {
   }
 }
 
+function checkSearchEngines(candidate, errors) {
+  const search = candidate.search ?? {}
+  for (const id of enginesMissingKeys(search, process.env)) {
+    errors.push(error(`search.engines.${id}.apiKey`, `启用 ${id} 时需要 API Key，或在环境中设置 ${ENGINE_ENV_KEYS[id]}`))
+  }
+  for (const id of Object.keys(ENGINE_ENV_KEYS)) {
+    const baseUrl = search.engines?.[id]?.baseUrl
+    if (typeof baseUrl !== 'string' || baseUrl.trim() === '') continue
+    let parsed = null
+    try { parsed = new URL(baseUrl) } catch { parsed = null }
+    if (!parsed || !['http:', 'https:'].includes(parsed.protocol)) {
+      errors.push(error(`search.engines.${id}.baseUrl`, '搜索地址必须是 http(s) URL'))
+    }
+  }
+}
+
 export function validateRawConfig(raw = {}, { effective = null } = {}) {
   let candidate
   try {
@@ -205,6 +241,7 @@ export function validateRawConfig(raw = {}, { effective = null } = {}) {
   if (!derivedDefault) checkPath(target, 'dbPath', errors)
   if (!derivedDefault || (target.dbPath && existsSync(target.dbPath))) checkDatabase(target, errors)
   checkResearch(target, errors)
+  checkSearchEngines(target, errors)
   return errors.length ? { ok: false, errors } : { ok: true, value: candidate }
 }
 
