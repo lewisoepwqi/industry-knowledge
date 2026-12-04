@@ -25,6 +25,9 @@
 .ik-sub { margin: 0; font-size: 12px; line-height: 17px; color: var(--dsw-alias-label-secondary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ik-sub-wrap { margin: 0; font-size: 12px; line-height: 18px; color: var(--dsw-alias-label-secondary); white-space: normal; overflow-wrap: anywhere; }
 .ik-header-actions { display: flex; align-items: center; gap: 6px; margin-left: auto; flex: none; }
+.ik-update-banner { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 0 24px 10px; padding: 10px 14px; border: 0.5px solid var(--dsw-alias-border-l1); border-radius: 10px; background: var(--dsw-alias-bg-layer-2); flex: none; }
+.ik-update-banner-main { display: flex; flex-direction: column; gap: 4px; flex: 1 1 260px; min-width: 0; }
+.ik-update-banner-actions { display: flex; align-items: center; gap: 6px; flex: none; }
 
 .ik-btn {
   appearance: none;

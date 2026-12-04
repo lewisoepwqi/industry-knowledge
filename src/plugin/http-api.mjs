@@ -13,6 +13,7 @@ import { exportDrl, listBoundaryCards, listConflicts } from '../core/methodology
 import { queryEntityGraph } from '../core/entity-graph.mjs'
 import { renderDeliverableHtml } from '../core/html-renderer.mjs'
 import { summarizeWorkspaceTelemetry } from '../core/telemetry.mjs'
+import { checkForPluginUpdate } from '../core/update-check.mjs'
 
 function sendJson(res, status, data) {
   const body = JSON.stringify(data)
@@ -675,6 +676,10 @@ export function createKnowledgeApiHandler({
       if (pathname === '/api/ik/telemetry') {
         const workspaceId = getWorkspaceId?.() ?? 'workspace:default'
         return sendJson(res, 200, summarizeWorkspaceTelemetry({ db: getDb(), workspaceId }))
+      }
+      if (pathname === '/api/ik/update-check') {
+        const result = await checkForPluginUpdate()
+        return sendJson(res, 200, result)
       }
       const deliverableHtmlMatch = /^\/api\/ik\/deliverables\/([^/]+)\/html$/.exec(pathname)
       if (deliverableHtmlMatch) {

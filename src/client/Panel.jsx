@@ -9,7 +9,7 @@ import { PendingTab } from './PendingTab.jsx'
 import { PipelineTab } from './PipelineTab.jsx'
 import { releaseVersion } from './panelModel.js'
 import { usePendingClaim } from './surface.js'
-import { Btn, ErrorBox, Skeleton, Tabs } from './ui.jsx'
+import { Btn, Chip, ErrorBox, Skeleton, Tabs } from './ui.jsx'
 
 function SetupState({ t, status, onOpenConfiguration }) {
   return (
@@ -44,6 +44,9 @@ export function Panel({ t, backToChat, onOpenConfiguration, onReview }) {
   const [moreView, setMoreView] = useState('runs')
   const [deliverablePreview, setDeliverablePreview] = useState(null)
   const [token, setToken] = useState(0)
+  const [updateChecking, setUpdateChecking] = useState(false)
+  const [updateInfo, setUpdateInfo] = useState(null)
+  const [updateCopied, setUpdateCopied] = useState(false)
   const focusClaimId = usePendingClaim()
   const [focusState] = useJson(buildClaimsPath({ claimId: focusClaimId, includePending: true }), { enabled: Boolean(focusClaimId) && configured })
 
@@ -85,6 +88,28 @@ export function Panel({ t, backToChat, onOpenConfiguration, onReview }) {
     setMoreOpen(false)
   }
 
+  const checkUpdate = async () => {
+    if (updateChecking) return
+    setUpdateChecking(true)
+    setUpdateCopied(false)
+    try {
+      const res = await fetch('/api/ik/update-check', { cache: 'no-store' })
+      const data = await res.json()
+      setUpdateInfo(data)
+    } catch (error) {
+      setUpdateInfo({ ok: false, error: String(error?.message ?? error) })
+    } finally {
+      setUpdateChecking(false)
+    }
+  }
+  const copyInstallUrl = () => {
+    const url = updateInfo?.installUrl
+    if (!url || typeof navigator === 'undefined' || !navigator.clipboard?.writeText) return
+    void navigator.clipboard.writeText(url)
+    setUpdateCopied(true)
+    setTimeout(() => setUpdateCopied(false), 2000)
+  }
+
   return (
     <section className="ik-panel" data-ik-panel="main">
       <header className="ik-header">
@@ -93,11 +118,53 @@ export function Panel({ t, backToChat, onOpenConfiguration, onReview }) {
           <p className="ik-sub">{subtitle}</p>
         </div>
         <div className="ik-header-actions">
+          <Btn ghost data-ik="check-update" onClick={checkUpdate} disabled={updateChecking}>
+            {updateChecking ? t('update.checking') : t('update.check')}
+          </Btn>
           <Btn onClick={onOpenConfiguration}>{t('common.settings')}</Btn>
           <Btn icon="refresh" iconOnly aria-label={t('common.refresh')} title={t('common.refresh')} onClick={refresh} disabled={statusState.loading} />
           <Btn ghost icon="back" onClick={backToChat}>{t('common.backToChat')}</Btn>
         </div>
       </header>
+
+      {updateInfo ? (
+        <div className="ik-update-banner" data-ik="update-banner" role="status">
+          <div className="ik-update-banner-main">
+            <div className="ik-detail-meta">
+              <Chip tone={!updateInfo.ok ? 'warn' : updateInfo.hasUpdate ? 'brand' : 'success'}>
+                {!updateInfo.ok
+                  ? t('update.failed')
+                  : updateInfo.hasUpdate
+                    ? t('update.available')
+                    : t('update.upToDate')}
+              </Chip>
+              {updateInfo.ok ? (
+                <span className="ik-mono">
+                  {updateInfo.currentVersion}{updateInfo.currentSha ? ` (${updateInfo.currentSha})` : ''}
+                  {' → '}
+                  {updateInfo.latestVersion}{updateInfo.latestShortSha ? ` (${updateInfo.latestShortSha})` : ''}
+                </span>
+              ) : (
+                <span className="ik-sub-wrap">{updateInfo.error}</span>
+              )}
+            </div>
+            {updateInfo.ok && updateInfo.commitMessage ? (
+              <p className="ik-sub-wrap">{updateInfo.commitMessage}</p>
+            ) : null}
+            {updateInfo.ok ? (
+              <p className="ik-sub-wrap">{t('update.howToUpgrade')}</p>
+            ) : null}
+          </div>
+          <div className="ik-update-banner-actions">
+            {updateInfo.installUrl ? (
+              <Btn onClick={copyInstallUrl}>
+                {updateCopied ? t('update.copied') : t('update.copyLink')}
+              </Btn>
+            ) : null}
+            <Btn ghost onClick={() => setUpdateInfo(null)}>{t('update.dismiss')}</Btn>
+          </div>
+        </div>
+      ) : null}
 
       {configured ? (
         <Tabs tabs={tabs} value={tab} onChange={navigate} trailing={
