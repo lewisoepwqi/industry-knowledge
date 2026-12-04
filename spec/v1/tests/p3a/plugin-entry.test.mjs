@@ -232,3 +232,18 @@ test('only researcher and verifier can submit DSH structured output scoped to th
     }
   }
 })
+
+test('DSH plugin: 所有注册工具必须声明 output { schema, render } 契约', () => {
+  const { ctx, state, dispose } = makeCtx()
+  try {
+    plugin.apply(ctx, { mode: 'host', autoSetup: false })
+    assert.ok(state.defs.size > 0, 'host 应至少注册 1 个工具')
+    for (const [toolName, def] of state.defs.entries()) {
+      assert.ok(def.output && typeof def.output === 'object', `tool "${toolName}" must declare output`)
+      assert.ok(def.output.schema && typeof def.output.schema === 'object', `tool "${toolName}" must declare output.schema`)
+      assert.equal(typeof def.output.render, 'function', `tool "${toolName}" must declare output.render`)
+    }
+  } finally {
+    dispose()
+  }
+})

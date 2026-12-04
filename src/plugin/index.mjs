@@ -633,6 +633,11 @@ export function apply(ctx, rawConfig = {}) {
     },
   }))
 
+  const jsonOutput = (schema = { type: 'object' }) => ({
+    schema,
+    render: (_a, v) => [{ type: 'text', text: JSON.stringify(v) }],
+  })
+
   const registerMethodologyTools = () => {
     registerDisposer(ctx.tools.register({
       name: 'boundary_card_save',
@@ -651,6 +656,15 @@ export function apply(ctx, rawConfig = {}) {
         },
         additionalProperties: false,
       },
+      output: jsonOutput({
+        type: 'object',
+        required: ['cardId', 'concept', 'lifecycleStatus'],
+        properties: {
+          cardId: { type: 'string' },
+          concept: { type: 'string' },
+          lifecycleStatus: { type: 'string' },
+        },
+      }),
       async execute(args) {
         if (configSaving > 0) throw err('CONFIG_SAVING', '配置正在保存，请稍后重试')
         const store = openWriteStore()
@@ -681,6 +695,15 @@ export function apply(ctx, rawConfig = {}) {
         },
         additionalProperties: false,
       },
+      output: jsonOutput({
+        type: 'object',
+        required: ['conflictId', 'topic', 'status'],
+        properties: {
+          conflictId: { type: 'string' },
+          topic: { type: 'string' },
+          status: { type: 'string' },
+        },
+      }),
       async execute(args) {
         if (configSaving > 0) throw err('CONFIG_SAVING', '配置正在保存，请稍后重试')
         const store = openWriteStore()
@@ -702,6 +725,18 @@ export function apply(ctx, rawConfig = {}) {
         },
         additionalProperties: false,
       },
+      output: jsonOutput({
+        type: 'object',
+        required: ['workspaceId', 'count', 'items'],
+        properties: {
+          workspaceId: { type: 'string' },
+          count: { type: 'integer' },
+          conflictCount: { type: 'integer' },
+          gapCount: { type: 'integer' },
+          items: { type: 'array' },
+          markdown: { type: 'string' },
+        },
+      }),
       async execute(args = {}) {
         return exportDrl({ db: getDb(), workspaceId, format: args.format ?? 'markdown' })
       },
@@ -718,6 +753,18 @@ export function apply(ctx, rawConfig = {}) {
         },
         additionalProperties: false,
       },
+      output: jsonOutput({
+        type: 'object',
+        required: ['ok', 'verdict', 'criticNotes'],
+        properties: {
+          ok: { type: 'boolean' },
+          verdict: { type: 'string' },
+          independentSourceCount: { type: 'integer' },
+          findingsReport: { type: 'array' },
+          criticNotes: { type: 'array' },
+          detectedConflicts: { type: 'array' },
+        },
+      }),
       async execute(args) {
         return runCriticReview({ db: getDb(), workspaceId, findings: args.findings ?? [] })
       },
@@ -739,6 +786,17 @@ export function apply(ctx, rawConfig = {}) {
         },
         additionalProperties: false,
       },
+      output: jsonOutput({
+        type: 'object',
+        required: ['relationId', 'subjectEntityId', 'predicate', 'objectEntityId'],
+        properties: {
+          relationId: { type: 'string' },
+          subjectEntityId: { type: 'string' },
+          predicate: { type: 'string' },
+          objectEntityId: { type: 'string' },
+          lifecycleStatus: { type: 'string' },
+        },
+      }),
       async execute(args) {
         if (configSaving > 0) throw err('CONFIG_SAVING', '配置正在保存，请稍后重试')
         const store = openWriteStore()
@@ -763,6 +821,18 @@ export function apply(ctx, rawConfig = {}) {
         },
         additionalProperties: false,
       },
+      output: jsonOutput({
+        type: 'object',
+        required: ['workspaceId', 'nodes', 'edges', 'mermaid'],
+        properties: {
+          workspaceId: { type: 'string' },
+          startEntityId: { type: ['string', 'null'] },
+          maxHops: { type: 'integer' },
+          nodes: { type: 'array' },
+          edges: { type: 'array' },
+          mermaid: { type: 'string' },
+        },
+      }),
       async execute(args = {}) {
         return queryEntityGraph({ db: getDb(), workspaceId, ...args })
       },
@@ -782,6 +852,17 @@ export function apply(ctx, rawConfig = {}) {
         },
         additionalProperties: false,
       },
+      output: jsonOutput({
+        type: 'object',
+        required: ['templateId', 'title', 'markdown', 'claimIds'],
+        properties: {
+          templateId: { type: 'string' },
+          title: { type: 'string' },
+          markdown: { type: 'string' },
+          claimIds: { type: 'array', items: { type: 'string' } },
+          counts: { type: 'object' },
+        },
+      }),
       async execute(args) {
         return composeDeliverableFromTemplate({ db: getDb(), workspaceId, ...args })
       },
@@ -791,6 +872,17 @@ export function apply(ctx, rawConfig = {}) {
       name: 'knowledge_telemetry_summary',
       description: 'Read-only: return workspace research telemetry (tokens, calls, publish rate, reuse rate; unknown metrics stay null).',
       parameters: { type: 'object', properties: {}, additionalProperties: false },
+      output: jsonOutput({
+        type: 'object',
+        required: ['workspaceId', 'requests', 'tokens', 'operations', 'quality'],
+        properties: {
+          workspaceId: { type: 'string' },
+          requests: { type: 'object' },
+          tokens: { type: 'object' },
+          operations: { type: 'object' },
+          quality: { type: 'object' },
+        },
+      }),
       async execute() {
         return summarizeWorkspaceTelemetry({ db: getDb(), workspaceId })
       },
