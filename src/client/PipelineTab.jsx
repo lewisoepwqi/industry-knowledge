@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
 import { useJson } from './data.js'
 import { formatCount, formatTime, formatTokens } from './format.js'
-import { Chip, Empty, ErrorBox, Skeleton } from './ui.jsx'
+import { dispositionLabelKey, outcomeLabelKey, runStateLabelKey } from './panelModel.js'
+import { Btn, Chip, Empty, ErrorBox, Skeleton } from './ui.jsx'
 
 function FunnelStep({ label, value, sub }) {
   return (
@@ -11,6 +12,10 @@ function FunnelStep({ label, value, sub }) {
       <span className="ik-funnel-sub">{sub}</span>
     </div>
   )
+}
+
+function sourceTitle(round) {
+  return round.selected?.title || '—'
 }
 
 export function PipelineTab({ t, reloadToken }) {
@@ -30,6 +35,8 @@ export function PipelineTab({ t, reloadToken }) {
 
   const run = runs.find(item => item.runId === runId) ?? runs[0]
   const verify = run.verifySummary ?? { supported: 0, contradicted: 0, insufficient: 0 }
+  const usageKnown = run.usage?.modelCalls > 0 || run.usage?.totalTokens > 0
+  const runOption = item => `${item.request || t('pipeline.noRequest')} · ${formatTime(item.startedAt)}`
 
   return (
     <div className="ik-body">
@@ -37,15 +44,14 @@ export function PipelineTab({ t, reloadToken }) {
         <label className="ik-field">
           {t('pipeline.run')}
           <select className="ik-select" value={run.runId} onChange={event => setRunId(event.target.value)}>
-            {runs.map(item => (
-              <option key={item.runId} value={item.runId}>
-                {item.runId} ({item.baseReleaseId} → {item.producedReleaseId || item.state})
-              </option>
-            ))}
+            {runs.map(item => <option key={item.runId} value={item.runId}>{runOption(item)}</option>)}
           </select>
         </label>
         <span className="ik-spacer" />
-        <span className="ik-sub">{formatTime(run.startedAt)}</span>
+        <Chip tone={run.state === 'failed' ? 'error' : run.state === 'awaiting_review' ? 'warn' : 'success'}>
+          {t(runStateLabelKey(run.state))}
+        </Chip>
+        <span className="ik-sub">{formatTime(run.completedAt || run.startedAt)}</span>
       </div>
 
       <div className="ik-scroll">
@@ -57,11 +63,11 @@ export function PipelineTab({ t, reloadToken }) {
             <FunnelStep label={t('pipeline.discover')} value={run.discoveryRounds.length}
               sub={t('pipeline.discoverSub', { count: run.discoveryRounds.filter(round => round.evidenceId).length })} />
             <FunnelStep label={t('pipeline.compile')} value={run.compileSummary.candidatesCount}
-              sub={t('pipeline.compileSub', { count: run.compileSummary.deferredCount })} />
+              sub={run.compileSummary.candidatesCount > 0 ? t('pipeline.compileSub', { count: run.compileSummary.deferredCount }) : t('pipeline.deferredUnknown')} />
             <FunnelStep label={t('pipeline.verify')} value={verify.supported}
               sub={t('pipeline.verifySub', { contradicted: verify.contradicted, insufficient: verify.insufficient })} />
-            <FunnelStep label={t('pipeline.ledger')} value={t('pipeline.calls', { count: run.usage.modelCalls })}
-              sub={t('pipeline.tokens', { tokens: formatTokens(run.usage.totalTokens) })} />
+            <FunnelStep label={t('pipeline.ledger')} value={usageKnown ? t('pipeline.calls', { count: run.usage.modelCalls }) : t('pipeline.usageUnknown')}
+              sub={usageKnown ? t('pipeline.tokens', { tokens: formatTokens(run.usage.totalTokens) }) : t('pipeline.usageUnknownHint')} />
           </div>
         </div>
 
@@ -71,26 +77,19 @@ export function PipelineTab({ t, reloadToken }) {
             <table className="ik-table">
               <thead>
                 <tr>
-                  <th>{t('pipeline.colSlot')}</th>
-                  <th>{t('pipeline.colQuery')}</th>
-                  <th>{t('pipeline.colIssuer')}</th>
+                  <th>{t('pipeline.colSource')}</th>
                   <th>{t('pipeline.colDisposition')}</th>
-                  <th>{t('pipeline.colEvidence')}</th>
+                  <th>{t('pipeline.colAction')}</th>
                 </tr>
               </thead>
               <tbody>
                 {run.discoveryRounds.length === 0 ? (
-                  <tr><td colSpan={5}>{t('pipeline.noRounds')}</td></tr>
+                  <tr><td colSpan={3}>{t('pipeline.noRounds')}</td></tr>
                 ) : run.discoveryRounds.map((round, index) => (
-                  <tr key={`${round.slotId}-${index}`}>
-                    <td><code>{round.slotId || '—'}</code></td>
-                    <td>
-                      <div>{round.query || round.selected?.url || '—'}</div>
-                      {round.selected?.url ? <div className="ik-sub">{round.selected.url}</div> : null}
-                    </td>
-                    <td>{round.issuer || '—'}</td>
-                    <td><Chip tone={round.evidenceId ? 'success' : 'warn'}>{round.disposition || round.rejection || '—'}</Chip></td>
-                    <td><code>{round.evidenceId || '—'}</code></td>
+                  <tr key={`${round.artifactId}-${index}`}>
+                    <td>{sourceTitle(round)}</td>
+                    <td><Chip tone={round.evidenceId ? 'success' : 'warn'}>{t(dispositionLabelKey(round.disposition || round.rejection))}</Chip></td>
+                    <td>{round.selected?.url ? <a className="ik-link" href={round.selected.url} target="_blank" rel="noopener noreferrer">{t('evidence.openSource')}</a> : '—'}</td>
                   </tr>
                 ))}
               </tbody>
@@ -104,24 +103,16 @@ export function PipelineTab({ t, reloadToken }) {
             <table className="ik-table">
               <thead>
                 <tr>
-                  <th>{t('pipeline.colClaim')}</th>
                   <th>{t('pipeline.colOutcome')}</th>
-                  <th>{t('pipeline.colScopeReview')}</th>
                   <th>{t('pipeline.colReason')}</th>
                 </tr>
               </thead>
               <tbody>
                 {run.decisions.length === 0 ? (
-                  <tr><td colSpan={4}>{t('pipeline.noDecisions')}</td></tr>
-                ) : run.decisions.map(decision => (
-                  <tr key={decision.id}>
-                    <td><code>{decision.id}</code></td>
-                    <td>
-                      <Chip tone={decision.outcome === 'supported' ? 'success' : decision.outcome === 'contradicted' ? 'error' : 'warn'}>
-                        {decision.outcome}
-                      </Chip>
-                    </td>
-                    <td>{decision.scopeReviewRequired ? <Chip tone="warn">{t('pipeline.review')}</Chip> : t('pipeline.clear')}</td>
+                  <tr><td colSpan={2}>{t('pipeline.noDecisions')}</td></tr>
+                ) : run.decisions.map((decision, index) => (
+                  <tr key={`${decision.id}-${index}`}>
+                    <td><Chip tone={decision.outcome === 'supported' ? 'success' : decision.outcome === 'contradicted' ? 'error' : 'warn'}>{t(outcomeLabelKey(decision.outcome))}</Chip></td>
                     <td>{decision.reason || '—'}</td>
                   </tr>
                 ))}
@@ -129,6 +120,17 @@ export function PipelineTab({ t, reloadToken }) {
             </table>
           </div>
         </div>
+
+        <details className="ik-config-disclosure">
+          <summary>{t('pipeline.provenance')}</summary>
+          <div className="ik-config-disclosure-body">
+            <dl className="ik-kv">
+              <dt>{t('pipeline.runId')}</dt><dd><span className="ik-mono">{run.runId}</span></dd>
+              <dt>{t('pipeline.baseRelease')}</dt><dd><span className="ik-mono">{run.baseReleaseId}</span></dd>
+              <dt>{t('pipeline.producedRelease')}</dt><dd><span className="ik-mono">{run.producedReleaseId || '—'}</span></dd>
+            </dl>
+          </div>
+        </details>
 
         <span className="ik-sub">{t('pipeline.updated', { time: formatTime(run.completedAt || run.startedAt), count: formatCount(runs.length) })}</span>
       </div>

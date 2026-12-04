@@ -2,6 +2,12 @@ import { useJson } from './data.js'
 import { coverageCards } from './format.js'
 import { Chip, Empty, ErrorBox, Skeleton } from './ui.jsx'
 
+function domainLabel(slot, t) {
+  if (slot.domain === 'evidence') return t('gaps.domain.verify')
+  if ((slot.domain ?? '').length > 40) return t('gaps.domain.research')
+  return slot.domain || t('gaps.domain.other')
+}
+
 export function GapsTab({ t, reloadToken }) {
   const [state, reload] = useJson('/api/ik/gaps', { token: reloadToken })
 
@@ -16,7 +22,7 @@ export function GapsTab({ t, reloadToken }) {
     <div className="ik-body">
       <div className="ik-scroll">
         <div className="ik-card">
-          <h3 className="ik-section-title" title={gaps.releaseId}>{t('gaps.coverageTitle')}</h3>
+          <h3 className="ik-section-title">{t('gaps.coverageTitle')}</h3>
           <div className="ik-coverage">
             {cards.map(card => (
               <div key={card.key} className="ik-coverage-card">
@@ -26,18 +32,16 @@ export function GapsTab({ t, reloadToken }) {
               </div>
             ))}
           </div>
-          <span className="ik-sub">
-            {t('gaps.summary', { published: gaps.publishedCount, evidence: gaps.admittedEvidenceCount })}
-          </span>
+          <span className="ik-sub">{t('gaps.summary', { published: gaps.publishedCount, evidence: gaps.admittedEvidenceCount })}</span>
         </div>
 
         <div className="ik-card">
           <h3 className="ik-section-title">{t('gaps.slotsTitle', { count: gaps.slots.length })}</h3>
+          <p className="ik-sub">{t('gaps.latestOnly')}</p>
           <div className="ik-table-wrap">
             <table className="ik-table">
               <thead>
                 <tr>
-                  <th>{t('gaps.colSlot')}</th>
                   <th>{t('gaps.colDomain')}</th>
                   <th>{t('gaps.colQuestion')}</th>
                   <th>{t('gaps.colEvidence')}</th>
@@ -46,11 +50,10 @@ export function GapsTab({ t, reloadToken }) {
               </thead>
               <tbody>
                 {gaps.slots.length === 0 ? (
-                  <tr><td colSpan={5}>{t('gaps.noSlots')}</td></tr>
-                ) : gaps.slots.map(slot => (
-                  <tr key={slot.slotId}>
-                    <td><code>{slot.slotId}</code></td>
-                    <td><Chip>{slot.domain}</Chip></td>
+                  <tr><td colSpan={4}>{t('gaps.noSlots')}</td></tr>
+                ) : gaps.slots.map((slot, index) => (
+                  <tr key={`${slot.slotId}-${index}`}>
+                    <td><Chip>{domainLabel(slot, t)}</Chip></td>
                     <td>
                       <div>{slot.question}</div>
                       {slot.counterQuestion ? <div className="ik-sub">{t('gaps.counter', { text: slot.counterQuestion })}</div> : null}

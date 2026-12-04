@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { safeRemoteNamespace, useConfigAccess } from './configAccess.js'
-import { ConfigSurface } from './config.jsx'
+import { CommonConfigPanel } from './config.jsx'
 import { useJson } from './data.js'
 import { Btn, Chip, ErrorBox, Skeleton } from './ui.jsx'
 
@@ -11,7 +11,8 @@ export function SettingsPage({ t, openPanel, openConfiguration, configAccessStor
   const [releasesState, reloadReleases] = useJson('/api/ik/releases', { enabled: configured })
   const [profileNotice, setProfileNotice] = useState('')
   const status = statusState.data
-  const latestRelease = releasesState.data?.releases?.[0] ?? null
+  const activeRelease = releasesState.data?.releases?.find(release => release.releaseId === status?.activeReleaseId)
+  const currentVersion = activeRelease?.seq ?? status?.activeReleaseId?.match(/\.r(\d+)$/)?.[1]
   const settingsRemote = safeRemoteNamespace(configAccess?.remote, 'settings') ?? configAccess?.settingsRemote ?? null
   const openSettingsDocument = settingsRemote?.openSettingsDocument
 
@@ -31,11 +32,8 @@ export function SettingsPage({ t, openPanel, openConfiguration, configAccessStor
   }
 
   const counts = [
-    ['settings.count.claims', status?.claimsCount],
-    ['settings.count.entities', status?.entitiesCount],
-    ['settings.count.runs', status?.runsCount],
-    ['settings.count.snapshots', status?.snapshotsCount],
-    ['settings.count.releases', status?.releasesCount],
+    ['settings.count.verified', status?.claimsCount],
+    ['settings.count.pending', status?.pendingClaimsCount],
   ]
 
   return (
@@ -49,28 +47,24 @@ export function SettingsPage({ t, openPanel, openConfiguration, configAccessStor
         <div className="ik-settings-cardhead">
           <span>{t('settings.status')}</span>
           {!statusState.loading && !statusState.error ? (
-            <Chip tone={configured ? 'success' : 'warn'}>{configured ? t('settings.configured') : t('settings.unconfigured')}</Chip>
+            <Chip tone={configured ? 'success' : 'warn'}>{configured ? t('settings.connected') : t('settings.unconfigured')}</Chip>
           ) : null}
           <span className="ik-spacer" />
           <Btn icon="refresh" iconOnly aria-label={t('common.refresh')} title={t('common.refresh')} onClick={refresh} />
         </div>
-        {statusState.loading ? <Skeleton rows={5} /> : null}
+        {statusState.loading ? <Skeleton rows={3} /> : null}
         {statusState.error ? <ErrorBox error={statusState.error} onRetry={refresh} t={t} /> : null}
         {!statusState.loading && !statusState.error ? (
           <>
             <dl className="ik-kv">
-              <dt>{t('settings.mode')}</dt><dd><span className="ik-mono">{status?.mode ?? '—'}</span></dd>
-              <dt>{t('setup.workspace')}</dt><dd><span className="ik-mono">{status?.workspaceId ?? '—'}</span></dd>
-              <dt>{t('settings.dbPath')}</dt><dd><span className="ik-mono">{status?.dbPath ?? '—'}</span></dd>
-              <dt>{t('filter.release')}</dt><dd><span className="ik-mono">{status?.activeReleaseId ?? '—'}</span></dd>
-              <dt>{t('settings.latest')}</dt><dd><span className="ik-mono">{latestRelease?.releaseId ?? '—'}</span></dd>
+              <dt>{t('settings.storage')}</dt><dd>{t('settings.localKnowledgeBase')}</dd>
+              <dt>{t('settings.currentVersion')}</dt><dd>{currentVersion ? t('settings.version', { version: currentVersion }) : '—'}</dd>
             </dl>
             {configured ? (
               <div className="ik-settings-counts">
                 {counts.map(([key, value]) => (
                   <div key={key} className="ik-settings-count">
-                    <span className="ik-sub">{t(key)}</span>
-                    <span className="ik-settings-countnum">{value ?? '—'}</span>
+                    <span className="ik-settings-countnum">{t(key, { count: value ?? '—' })}</span>
                   </div>
                 ))}
               </div>
@@ -81,6 +75,7 @@ export function SettingsPage({ t, openPanel, openConfiguration, configAccessStor
         ) : null}
         <div className="ik-settings-actions">
           <Btn onClick={openPanel}>{t('settings.openPanel')}</Btn>
+          <Btn onClick={openConfiguration}>{t('settings.openConfiguration')}</Btn>
           <Btn
             disabled={typeof openSettingsDocument !== 'function'}
             onClick={openProfile}
@@ -96,12 +91,11 @@ export function SettingsPage({ t, openPanel, openConfiguration, configAccessStor
         </span>
       </div>
 
-      <ConfigSurface
+      <CommonConfigPanel
         configAccess={configAccess}
         releases={releasesState.data?.releases}
         releasesError={releasesState.error}
         onSaved={refresh}
-        onOpenPanel={openPanel}
         t={t}
       />
     </section>

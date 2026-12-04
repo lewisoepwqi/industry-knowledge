@@ -243,7 +243,8 @@ export function apply(ctx) {
       return child.configForms.whileServed([CONFIG_NAMESPACE], () => child.slots.inject('plugins.row.config', () => child.slots.register({
         name: 'plugins.row.config',
         key: CONFIG_ROW_KEY,
-      }, props => <PluginRowConfigPage {...props} t={t} configAccessStore={configAccess} />)))
+        inject: () => ({ openConfiguration }),
+      }, props => <PluginRowConfigPage {...props} t={t} />)))
     }, 'dsh-ik: plugin row configuration')
   })
 
@@ -269,12 +270,15 @@ export function apply(ctx) {
     inject: () => ({ openPanel }),
   }, props => <PluginDetailSection {...props} t={t} />))
 
-  // 工具结果卡：key 必须等于工具 wire name。
-  for (const key of TOOL_VIEW_KEYS) {
-    ctx.slots.register({
-      name: 'tool.call.toolview',
-      key,
-      inject: () => ({ openClaim, openPanel, openArtifact }),
-    }, props => <ToolView {...props} t={t} />)
-  }
+  // 工具结果卡：key 必须等于工具 wire name。等 Tool 包声明 slot 后再注册，
+  // 避免客户端加载顺序变化时在根作用域抢先注册。
+  ctx.slots.inject('tool.call.toolview', () => {
+    for (const key of TOOL_VIEW_KEYS) {
+      ctx.slots.register({
+        name: 'tool.call.toolview',
+        key,
+        inject: () => ({ openClaim, openPanel, openArtifact }),
+      }, props => <ToolView {...props} t={t} />)
+    }
+  })
 }

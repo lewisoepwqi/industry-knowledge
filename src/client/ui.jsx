@@ -70,7 +70,7 @@ export function ErrorBox({ error, onRetry, t }) {
   )
 }
 
-export function Tabs({ tabs, value, onChange }) {
+export function Tabs({ tabs, value, onChange, trailing }) {
   const refs = useRef({})
   const onKeyDown = (event, index) => {
     const keys = ['ArrowLeft', 'ArrowRight', 'Home', 'End']
@@ -104,6 +104,7 @@ export function Tabs({ tabs, value, onChange }) {
           {typeof tab.count === 'number' ? <span className="ik-tab-count">{tab.count}</span> : null}
         </button>
       ))}
+      {trailing ?? null}
     </div>
   )
 }

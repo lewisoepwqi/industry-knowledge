@@ -200,6 +200,64 @@ test('SettingsPage renders when Cordis guards an optional Remote namespace', () 
   }))
 })
 
+test('SettingsPage shows connection, version, and review counts without deployment details', () => {
+  const definition = loadClientArtifact()
+  const states = [
+    null,
+    { loading: false, error: null, data: {
+      configured: true, mode: 'host', workspaceId: 'workspace:internal', dbPath: '/private/ik.sqlite',
+      activeReleaseId: 'release:workspacedefault.r7', claimsCount: 15, pendingClaimsCount: 46,
+    } },
+    { loading: false, error: null, data: { releases: [{ releaseId: 'release:workspacedefault.r8', seq: 8 }, { releaseId: 'release:workspacedefault.r7', seq: 7 }] } },
+    '',
+  ]
+  let cursor = 0
+  const react = {
+    createElement: () => null,
+    useState: initial => {
+      const index = cursor++
+      if (!(index in states)) states[index] = typeof initial === 'function' ? initial() : initial
+      return [states[index], () => {}]
+    },
+    useEffect: () => {},
+    useId: () => 'ik-test',
+    useMemo: fn => fn(),
+    useRef: value => ({ current: value }),
+    useCallback: fn => fn,
+  }
+  const module = definition.factory(specifier => specifier === 'react' ? react : fakeRequire(specifier))
+  const { ctx, record } = fakeContext()
+  module.apply(ctx)
+  const section = record.registrations.find(row => row.options.name === 'settings.section')
+  const element = section.component()
+  const translate = (key, params) => params?.count == null ? key : `${key}:${params.count}`
+  const tree = element.type({ ...element.props, t: translate })
+  const collect = node => {
+    if (!node || typeof node !== 'object') return []
+    if (Array.isArray(node)) return node.flatMap(collect)
+    const children = Array.isArray(node.props?.children) ? node.props.children : [node.props?.children]
+    return [node, ...children.flatMap(collect)]
+  }
+  const nodes = collect(tree)
+  const text = JSON.stringify(tree)
+  assert.ok(text.includes('settings.connected'))
+  assert.ok(text.includes('settings.localKnowledgeBase'))
+  assert.ok(text.includes('settings.version'))
+  assert.ok(text.includes('settings.count.verified'))
+  assert.ok(text.includes('settings.count.pending'))
+  assert.ok(text.includes('settings.openPanel'))
+  assert.ok(text.includes('settings.openProfile'))
+  assert.ok(nodes.some(node => node.type?.name === 'CommonConfigPanel'))
+  const counts = nodes.filter(node => node.props?.className === 'ik-settings-countnum' && typeof node.props.children === 'string' && node.props.children.startsWith('settings.count.'))
+  assert.deepEqual(counts.map(node => node.props.children), [
+    'settings.count.verified:15',
+    'settings.count.pending:46',
+  ])
+  for (const raw of ['workspace:internal', '/private/ik.sqlite', 'release:workspacedefault.r7', 'release:workspacedefault.r8', 'settings.mode', 'settings.dbPath', 'settings.latest']) {
+    assert.equal(text.includes(raw), false, `status card must not expose ${raw}`)
+  }
+})
+
 test('P3 client registers the plugin row config only when configForms is served', async () => {
   const definition = loadClientArtifact()
   const module = definition.factory(fakeRequire)
@@ -243,9 +301,18 @@ test('P3 client registers the plugin row config only when configForms is served'
   assert.equal(row.options.key, 'dsh-industry-knowledge#dsh-ik-host')
   const summary = row.component({ view: 'summary', form })
   assert.equal(summary.type(summary.props), 'config.rowSummary')
-  const page = row.component({ view: 'page', form })
+  assert.equal(typeof row.options.inject().openConfiguration, 'function')
+  let opened = 0
+  const page = row.component({ view: 'page', form, openConfiguration: () => { opened += 1 } })
   const body = page.type(page.props)
-  assert.equal(body.type.name, 'PluginRowConfigPageBody')
+  assert.equal(body.props['data-ik'], 'plugin-row-config')
+  assert.equal(body.props.children[0].props.children, 'config.rowSummary')
+  const action = body.props.children[1]
+  assert.equal(action.type.name, 'Btn')
+  assert.equal(action.props.children, 'settings.openConfiguration')
+  action.props.onClick()
+  assert.equal(opened, 1)
+  assert.equal(JSON.stringify(body).includes('ConfigSurface'), false)
 
   const section = record.registrations.find(entry => entry.options.name === 'settings.section')
   assert.equal(section.options.id, 'dsh-ik')

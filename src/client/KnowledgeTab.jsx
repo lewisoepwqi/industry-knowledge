@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useState } from 'react'
-import { usePendingClaim } from './surface.js'
 import { buildClaimsPath, useJson } from './data.js'
 import { ReviewControls } from './claimTab.jsx'
 import { diffLabel, modalityKey, reportedTimeOf, scopeEntries, truncate } from './format.js'
+import { claimTypeLabelKey, entityTypeLabelKey } from './panelModel.js'
 import { Btn, Chip, Empty, ErrorBox, Skeleton } from './ui.jsx'
 import { EvidenceCard } from './EvidenceCard.jsx'
 
@@ -14,16 +14,15 @@ function diffBadgeTone(status) {
 
 function ClaimRow({ claim, active, onSelect, t }) {
   const time = reportedTimeOf(claim)
+  const modality = modalityKey(claim.modality)
   return (
     <button type="button" className="ik-claim" aria-current={active} role="option"
-      data-claim-id={claim.claimId} title={claim.claimId} onClick={() => onSelect(claim.claimId)}>
+      data-claim-id={claim.claimId} title={claim.statement} onClick={() => onSelect(claim.claimId)}>
       <span className="ik-claim-meta">
         <Chip tone="brand">{claim.enterpriseName || t('claim.noEntity')}</Chip>
-        {time ? <Chip>{time}</Chip> : <Chip tone="warn">{t('claim.noTime')}</Chip>}
-        <Chip>{t(`modality.${modalityKey(claim.modality)}`)}</Chip>
-        {claim.lifecycleStatus === 'pending_review'
-          ? <Chip tone="warn">{t('status.pending_review')}</Chip>
-          : <Chip tone="success">{t('status.verified')}</Chip>}
+        {time ? <Chip>{time}</Chip> : <span className="ik-claim-muted">{t('claim.noTimeNeutral')}</span>}
+        {modality !== 'actual' ? <Chip>{t(`modality.${modality}`)}</Chip> : null}
+        <Chip>{t('claim.evidenceCount', { count: claim.evidences?.length ?? 0 })}</Chip>
         {diffLabel(claim.diffStatus) ? <Chip tone={diffBadgeTone(claim.diffStatus)}>{diffLabel(claim.diffStatus)}</Chip> : null}
       </span>
       <span className="ik-claim-text">{truncate(claim.statement, 180)}</span>
@@ -31,7 +30,11 @@ function ClaimRow({ claim, active, onSelect, t }) {
   )
 }
 
-function ClaimDetail({ claim, onBack, onReviewed, reviewFeedback, t }) {
+function resolveScopeValue(value, entityNames) {
+  return String(value ?? '').split(' / ').map(part => entityNames.get(part) ?? part).join(' / ')
+}
+
+function ClaimDetail({ claim, onBack, onReviewed, reviewFeedback, entityNames, t }) {
   if (!claim) {
     return (
       <aside className="ik-detail">
@@ -46,14 +49,11 @@ function ClaimDetail({ claim, onBack, onReviewed, reviewFeedback, t }) {
         <div className="ik-detail-meta">
           <Btn ghost className="ik-detail-back" onClick={onBack}>{t('detail.back')}</Btn>
           <Chip tone="brand">{claim.enterpriseName || t('claim.noEntity')}</Chip>
-          {reportedTimeOf(claim) ? <Chip>{reportedTimeOf(claim)}</Chip> : <Chip tone="warn">{t('claim.noTime')}</Chip>}
-          <Chip>{t(`modality.${modalityKey(claim.modality)}`)}</Chip>
-          {claim.lifecycleStatus === 'pending_review'
-            ? <Chip tone="warn">{t('status.pending_review')}</Chip>
-            : <Chip tone="success">{t('status.verified')}</Chip>}
+          {reportedTimeOf(claim) ? <Chip>{reportedTimeOf(claim)}</Chip> : <span className="ik-claim-muted">{t('claim.noTimeNeutral')}</span>}
+          <Chip tone="success">{t('status.verified')}</Chip>
           {diffLabel(claim.diffStatus) ? <Chip tone={diffBadgeTone(claim.diffStatus)}>{diffLabel(claim.diffStatus)}</Chip> : null}
         </div>
-        <h2 className="ik-detail-title">{claim.claimType || t('claim.type')}</h2>
+        <h2 className="ik-detail-title">{t(claimTypeLabelKey(claim.claimType))}</h2>
       </div>
 
       <section className="ik-section">
@@ -71,8 +71,7 @@ function ClaimDetail({ claim, onBack, onReviewed, reviewFeedback, t }) {
           <dl className="ik-kv">
             {scope.map(entry => (
               <div key={entry.key} style={{ display: 'contents' }}>
-                <dt>{t(entry.labelKey)}</dt>
-                <dd>{entry.valueKey ? t(entry.valueKey) : entry.value}</dd>
+                <dt>{t(entry.labelKey)}</dt><dd>{entry.valueKey ? t(entry.valueKey) : resolveScopeValue(entry.value, entityNames)}</dd>
               </div>
             ))}
           </dl>
@@ -86,32 +85,32 @@ function ClaimDetail({ claim, onBack, onReviewed, reviewFeedback, t }) {
         )) : <span className="ik-sub">{t('detail.evidenceEmpty')}</span>}
       </section>
 
-      <section className="ik-section">
-        <h3 className="ik-section-title">{t('detail.provenance')}</h3>
-        <dl className="ik-kv">
-          <dt>{t('detail.claimId')}</dt><dd><span className="ik-mono">{claim.claimId}</span></dd>
-          <dt>{t('detail.release')}</dt><dd><span className="ik-mono">{claim.sinceRelease || '—'}</span></dd>
-          <dt>{t('detail.revision')}</dt><dd>{claim.revision ?? '—'}</dd>
-          <dt>{t('detail.polarity')}</dt><dd>{claim.polarity || '—'}</dd>
-        </dl>
-      </section>
+      <details className="ik-config-disclosure">
+        <summary>{t('detail.provenance')}</summary>
+        <div className="ik-config-disclosure-body">
+          <dl className="ik-kv">
+            <dt>{t('detail.claimId')}</dt><dd><span className="ik-mono">{claim.claimId}</span></dd>
+            <dt>{t('detail.release')}</dt><dd><span className="ik-mono">{claim.sinceRelease || '—'}</span></dd>
+            <dt>{t('detail.revision')}</dt><dd>{claim.revision ?? '—'}</dd>
+            <dt>{t('detail.polarity')}</dt><dd>{t(`polarity.${claim.polarity || 'other'}`)}</dd>
+          </dl>
+        </div>
+      </details>
     </aside>
   )
 }
 
-export function KnowledgeTab({ t, status, releases, reloadToken, onRefreshAll }) {
+export function KnowledgeTab({ t, status, releases, reloadToken, onRefreshAll, onOpenPending, pendingCount = 0, focusClaimId }) {
   const [releaseId, setReleaseId] = useState(status?.activeReleaseId ?? '')
   const [compareId, setCompareId] = useState('')
   const [entityId, setEntityId] = useState('')
   const [queryInput, setQueryInput] = useState('')
   const [query, setQuery] = useState('')
   const [onlyAdded, setOnlyAdded] = useState(false)
-  const [statusFilter, setStatusFilter] = useState('all')
   const [selectedClaimId, setSelectedClaimId] = useState('')
   const [reviewFeedback, setReviewFeedback] = useState('')
   const [drill, setDrill] = useState('list')
   const [limit, setLimit] = useState(100)
-  const pendingClaimId = usePendingClaim()
 
   useEffect(() => {
     setReviewFeedback('')
@@ -140,37 +139,41 @@ export function KnowledgeTab({ t, status, releases, reloadToken, onRefreshAll })
     return () => clearTimeout(timer)
   }, [queryInput])
 
-  const claimsPath = buildClaimsPath({ releaseId, compareReleaseId: compareId, entityId, query, includePending: true })
+  const claimsPath = buildClaimsPath({ releaseId, compareReleaseId: compareId, includePending: false })
   const [claimsState, reloadClaims] = useJson(claimsPath, { enabled: Boolean(releaseId), token: reloadToken })
   const claims = claimsState.data?.claims ?? []
   const entities = claimsState.data?.entities ?? []
-  const visible = useMemo(
-    () => claims.filter(claim => {
-      if (onlyAdded && compareId && claim.diffStatus !== 'added') return false
-      if (statusFilter === 'published' && claim.lifecycleStatus !== 'published') return false
-      if (statusFilter === 'pending_review' && claim.lifecycleStatus !== 'pending_review') return false
-      return true
-    }),
-    [claims, onlyAdded, compareId, statusFilter],
-  )
+  const entityTypeByName = useMemo(() => new Map(entities.map(entity => [entity.canonicalName, entity.entityType])), [entities])
+  const entityNames = useMemo(() => new Map(entities.map(entity => [entity.entityId, entity.canonicalName])), [entities])
+  const subjectOptions = useMemo(() => {
+    const names = [...new Set(claims.map(claim => claim.enterpriseName).filter(Boolean))]
+    return names.map(name => ({ name, type: entityTypeByName.get(name) ?? 'other' }))
+  }, [claims, entityTypeByName])
+  const visible = useMemo(() => claims.filter(claim => {
+    if (entityId && claim.enterpriseName !== entityId) return false
+    if (query) {
+      const hay = [claim.statement, claim.enterpriseName, ...(claim.evidences ?? []).map(evidence => evidence.quote)].join(' ').toLowerCase()
+      if (!hay.includes(query.toLowerCase())) return false
+    }
+    if (onlyAdded && compareId && claim.diffStatus !== 'added') return false
+    return true
+  }), [claims, entityId, query, onlyAdded, compareId])
 
   useEffect(() => {
     if (visible.length === 0) {
       if (selectedClaimId) setSelectedClaimId('')
       return
     }
-    if (!visible.some(claim => claim.claimId === selectedClaimId)) {
-      setSelectedClaimId(visible[0].claimId)
-    }
+    if (!visible.some(claim => claim.claimId === selectedClaimId)) setSelectedClaimId(visible[0].claimId)
   }, [visible, selectedClaimId])
 
   useEffect(() => {
-    if (!pendingClaimId || claims.length === 0) return
-    const target = claims.find(claim => claim.claimId === pendingClaimId)
+    if (!focusClaimId || claims.length === 0) return
+    const target = claims.find(claim => claim.claimId === focusClaimId)
     if (!target) return
     setSelectedClaimId(target.claimId)
     setDrill('detail')
-  }, [pendingClaimId, claims])
+  }, [focusClaimId, claims])
 
   useEffect(() => {
     setLimit(100)
@@ -193,69 +196,55 @@ export function KnowledgeTab({ t, status, releases, reloadToken, onRefreshAll })
 
   const shown = visible.slice(0, limit)
   const selected = visible.find(claim => claim.claimId === selectedClaimId) ?? null
-
-  const releaseLabel = release => t('filter.releaseOption', {
-    seq: release.seq,
-    date: (release.publishedAt ?? '').slice(0, 10),
-    claims: release.claimCount,
-  })
+  const releaseLabel = release => t('filter.releaseOption', { seq: release.seq, date: (release.publishedAt ?? '').slice(0, 10), claims: release.claimCount })
 
   return (
     <div className="ik-body">
       <div className="ik-toolbar">
-        <label className="ik-field">
-          {t('filter.release')}
-          <select className="ik-select" value={releaseId} onChange={event => {
-            setReleaseId(event.target.value)
-            if (event.target.value === compareId) setCompareId('')
-            if (event.target.value === '') setCompareId('')
-            setSelectedClaimId('')
-          }}>
-            {releases.map(release => (
-              <option key={release.releaseId} value={release.releaseId}>
-                {releaseLabel(release)}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label className="ik-field">
-          {t('filter.compare')}
-          <select className="ik-select" value={compareId} onChange={event => setCompareId(event.target.value)}>
-            <option value="">{t('filter.compareNone')}</option>
-            {releases.filter(release => release.releaseId !== releaseId).map(release => (
-              <option key={release.releaseId} value={release.releaseId}>
-                {releaseLabel(release)}
-              </option>
-            ))}
-          </select>
+        <label className="ik-field ik-search-field">
+          <input className="ik-input" type="search" value={queryInput} placeholder={t('filter.searchPlaceholder')}
+            aria-label={t('filter.search')} onChange={event => setQueryInput(event.target.value)} />
         </label>
         <label className="ik-field">
           {t('filter.entity')}
           <select className="ik-select" value={entityId} onChange={event => setEntityId(event.target.value)}>
             <option value="">{t('filter.allEntities')}</option>
-            {entities.map(entity => (
-              <option key={entity.entityId} value={entity.entityId}>{entity.canonicalName}</option>
+            {subjectOptions.map(subject => (
+              <option key={subject.name} value={subject.name}>{subject.name} · {t(entityTypeLabelKey(subject.type))}</option>
             ))}
           </select>
         </label>
-        <label className="ik-field">
-          {t('filter.status')}
-          <select className="ik-select" value={statusFilter} onChange={event => setStatusFilter(event.target.value)}>
-            <option value="all">{t('filter.statusAll')}</option>
-            <option value="published">{t('status.verified')}</option>
-            <option value="pending_review">{t('status.pending_review')}</option>
-          </select>
-        </label>
-        <label className="ik-field">
-          <input className="ik-input" type="search" value={queryInput} placeholder={t('filter.searchPlaceholder')}
-            aria-label={t('filter.search')} onChange={event => setQueryInput(event.target.value)} />
-        </label>
-        {compareId ? (
-          <label className="ik-check">
-            <input type="checkbox" checked={onlyAdded} onChange={event => setOnlyAdded(event.target.checked)} />
-            {t('filter.onlyAdded')}
-          </label>
-        ) : null}
+        <details className="ik-toolbar-disclosure">
+          <summary>{t('filter.versionCompare')}</summary>
+          <div className="ik-toolbar-disclosure-body">
+            <label className="ik-field">
+              {t('filter.release')}
+              <select className="ik-select" value={releaseId} onChange={event => {
+                setReleaseId(event.target.value)
+                if (event.target.value === compareId) setCompareId('')
+                if (event.target.value === '') setCompareId('')
+                setSelectedClaimId('')
+              }}>
+                {releases.map(release => <option key={release.releaseId} value={release.releaseId}>{releaseLabel(release)}</option>)}
+              </select>
+            </label>
+            <label className="ik-field">
+              {t('filter.compare')}
+              <select className="ik-select" value={compareId} onChange={event => setCompareId(event.target.value)}>
+                <option value="">{t('filter.compareNone')}</option>
+                {releases.filter(release => release.releaseId !== releaseId).map(release => (
+                  <option key={release.releaseId} value={release.releaseId}>{releaseLabel(release)}</option>
+                ))}
+              </select>
+            </label>
+            {compareId ? (
+              <label className="ik-check">
+                <input type="checkbox" checked={onlyAdded} onChange={event => setOnlyAdded(event.target.checked)} />
+                {t('filter.onlyAdded')}
+              </label>
+            ) : null}
+          </div>
+        </details>
         <span className="ik-spacer" />
         <span className="ik-sub" role="status" aria-live="polite">
           {claimsState.loading ? t('common.loading') : t('filter.count', { count: visible.length })}
@@ -269,33 +258,28 @@ export function KnowledgeTab({ t, status, releases, reloadToken, onRefreshAll })
       ) : claimsState.loading ? (
         <div className="ik-knowledge">
           <div className="ik-list"><Skeleton rows={5} /></div>
-          <div className="ik-detail">
-            {reviewFeedback ? <span className="ik-review-feedback" role="status">{reviewFeedback}</span> : null}
-            <Skeleton rows={4} />
-          </div>
+          <div className="ik-detail">{reviewFeedback ? <span className="ik-review-feedback" role="status">{reviewFeedback}</span> : null}<Skeleton rows={4} /></div>
         </div>
       ) : (
         <div className="ik-knowledge" data-drill={drill}>
           <div className="ik-list" role="listbox" aria-label={t('filter.claims')} onKeyDown={onListKeyDown}>
             {visible.length === 0 ? (
-              <div className="ik-list-empty">
-                <Empty title={t('filter.empty')} detail={t('filter.emptyHint')} />
-              </div>
+              <div className="ik-list-empty"><Empty title={t('filter.empty')} detail={t('filter.emptyHint')} /></div>
             ) : shown.map(claim => (
               <ClaimRow key={claim.claimId} claim={claim} active={claim.claimId === selectedClaimId}
                 t={t} onSelect={id => { setSelectedClaimId(id); setDrill('detail') }} />
             ))}
             {visible.length > shown.length ? (
-              <div className="ik-list-foot">
-                <Btn ghost onClick={() => setLimit(value => value + 100)}>
-                  {t('filter.showMore', { count: visible.length - shown.length })}
-                </Btn>
-              </div>
+              <div className="ik-list-foot"><Btn ghost onClick={() => setLimit(value => value + 100)}>{t('filter.showMore', { count: visible.length - shown.length })}</Btn></div>
+            ) : null}
+            {pendingCount > 0 ? (
+              <div className="ik-list-foot">{t('filter.pendingLink', { count: pendingCount })} <button type="button" className="ik-link" onClick={onOpenPending}>{t('filter.pendingAction')}</button></div>
             ) : null}
           </div>
           <ClaimDetail
             claim={selected}
             reviewFeedback={reviewFeedback}
+            entityNames={entityNames}
             t={t}
             onBack={() => setDrill('list')}
             onReviewed={(result, decision) => {

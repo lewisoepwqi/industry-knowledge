@@ -68,7 +68,7 @@ function releaseOptions(state, releases) {
   return values
 }
 
-function ConfigFormPanel({ model, releases, releasesError, onSaved, t }) {
+export function ConfigFormPanel({ model, releases, releasesError, onSaved, t }) {
   const state = useModel(model)
   const uid = useId().replace(/:/g, '')
   const alertRef = useRef(null)
@@ -650,6 +650,88 @@ function AdvancedConfigPanel({ model, onSaved, t }) {
   )
 }
 
+export function SearchEnginePanel({ model, onSaved, t }) {
+  const state = useModel(model)
+  const uid = useId().replace(/:/g, '')
+  const controlsDisabled = state.status !== 'ready' || !state.writable || state.saving || state.loading
+  const canSave = state.dirty && !state.invalid && !state.saving && !state.conflict
+    && state.status === 'ready' && state.writable && state.activeRuns === 0
+  const save = async () => {
+    if (await model.save()) onSaved?.()
+  }
+
+  if (state.status === 'unavailable') {
+    return (
+      <section className="ik-settings-card">
+        <div className="ik-settings-cardhead"><span>{t('config.group.search')}</span></div>
+        <div className="ik-form-alert" role="status"><strong>{t('config.advanced.unavailable')}</strong></div>
+      </section>
+    )
+  }
+  if ((state.status === 'loading' || state.status === 'error') && !state.config) {
+    return (
+      <section className="ik-settings-card">
+        <div className="ik-settings-cardhead"><span>{t('config.group.search')}</span></div>
+        {state.status === 'loading' ? <Skeleton rows={3} /> : (
+          <div className="ik-form-alert ik-form-alert-error" role="alert">
+            <strong>{t('config.advanced.loadFailed')}</strong>
+            <Btn type="button" onClick={() => model.load()}>{t('config.advanced.retryLoad')}</Btn>
+          </div>
+        )}
+      </section>
+    )
+  }
+
+  const fields = ADVANCED_FIELDS.filter(field => ADVANCED_GROUPS.find(group => group.key === 'search').fields.includes(field.key))
+  return (
+    <section className="ik-settings-card" aria-busy={state.saving || state.loading}>
+      <div className="ik-settings-cardhead"><span>{t('config.group.search')}</span></div>
+      <div className="ik-config-grid">
+        {fields.map(field => <AdvancedField key={field.key} field={field} state={state} model={model} uid={uid} t={t} />)}
+      </div>
+      <div className="ik-form-alert ik-form-alert-warn" role="note">{t('config.search.providerHint')}</div>
+      <SearchProbe model={model} state={state} t={t} disabled={controlsDisabled} />
+      {state.conflict || state.saveError ? (
+        <div className="ik-form-alert ik-form-alert-error" role="alert">
+          <strong>{state.conflict ? t('config.advanced.conflict') : t('config.advanced.failed')}</strong>
+          {state.conflict ? (
+            <div className="ik-form-actions">
+              <Btn type="button" onClick={() => model.reloadLatest()}>{t('config.advanced.reload')}</Btn>
+              <Btn type="button" disabled={state.saving || state.loading} onClick={() => model.retryLatest()}>{t('config.advanced.retry')}</Btn>
+              <Btn type="button" ghost onClick={() => model.discard()}>{t('config.advanced.discard')}</Btn>
+            </div>
+          ) : null}
+        </div>
+      ) : null}
+      {state.notice === 'saved' ? <div className="ik-form-alert ik-form-alert-success" role="status">{t('config.advanced.saved')}</div> : null}
+      <div className="ik-form-footer">
+        <Btn type="button" ghost disabled={!state.dirty || state.saving} onClick={() => model.discard()}>{t('config.discard')}</Btn>
+        <Btn type="button" disabled={!canSave} onClick={save}>{state.saving ? t('config.advanced.validating') : t('config.advanced.validateSave')}</Btn>
+      </div>
+    </section>
+  )
+}
+
+export function CommonConfigPanel({ configAccess, releases, releasesError, onSaved, t }) {
+  const configForms = configAccess?.configForms
+  const scope = useMemo(() => {
+    try {
+      return typeof configForms?.get === 'function' ? configForms.get(CONFIG_NAMESPACE) : null
+    } catch {
+      return null
+    }
+  }, [configForms])
+  const remote = configAccess?.industryConfig ?? null
+  const volatileModel = useMemo(() => new ConfigFormModel(scope), [scope])
+  const advancedModel = useMemo(() => new AdvancedConfigModel(remote), [remote])
+  return (
+    <div className="ik-config-surface">
+      <ConfigFormPanel model={volatileModel} releases={releases} releasesError={releasesError} onSaved={onSaved} t={t} />
+      <SearchEnginePanel model={advancedModel} onSaved={onSaved} t={t} />
+    </div>
+  )
+}
+
 export function ConfigSurface({ configAccess, releases, releasesError, onSaved, onOpenPanel, t }) {
   const configForms = configAccess?.configForms
   const scope = useMemo(() => {
@@ -707,24 +789,12 @@ export function PluginBundleConfigPage({ configAccessStore, t }) {
   )
 }
 
-export function PluginRowConfigPage({ view, configAccessStore, t }) {
+export function PluginRowConfigPage({ view, openConfiguration, t }) {
   if (view === 'summary') return t('config.rowSummary')
-  return <PluginRowConfigPageBody configAccessStore={configAccessStore} t={t} />
-}
-
-function PluginRowConfigPageBody({ configAccessStore, t }) {
-  const configAccess = useConfigAccess(configAccessStore)
-  const { status, releases, refresh } = useConfigData()
   return (
     <section className="ik-settings ik-config-row" data-ik="plugin-row-config">
-      <ConfigSurface
-        configAccess={configAccess}
-        releases={releases.data?.releases}
-        releasesError={releases.error}
-        onSaved={refresh}
-        t={t}
-      />
-      {status.error ? <span className="ik-field-hint">{t('settings.statusRefreshFailed')}</span> : null}
+      <p className="ik-field-hint">{t('config.rowSummary')}</p>
+      <Btn onClick={openConfiguration}>{t('settings.openConfiguration')}</Btn>
     </section>
   )
 }
