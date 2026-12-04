@@ -1,9 +1,9 @@
 import { useJson } from './data.js'
 import { formatTime } from './format.js'
 import { releaseVersion } from './panelModel.js'
-import { Chip, Empty, ErrorBox, Skeleton } from './ui.jsx'
+import { Btn, Chip, Empty, ErrorBox, Skeleton } from './ui.jsx'
 
-export function DeliverablesTab({ t, releases, reloadToken }) {
+export function DeliverablesTab({ t, releases, reloadToken, onOpen }) {
   const [state, reload] = useJson('/api/ik/deliverables', { token: reloadToken })
   if (state.loading) return <div className="ik-scroll"><Skeleton rows={4} /></div>
   if (state.error) return <div className="ik-scroll"><ErrorBox error={state.error} onRetry={reload} t={t} /></div>
@@ -14,7 +14,7 @@ export function DeliverablesTab({ t, releases, reloadToken }) {
     <div className="ik-scroll">
       {items.map(item => (
         <section className="ik-card" key={item.deliverableId}>
-          <h3 className="ik-section-title">{item.title}</h3>
+          <button type="button" className="ik-deliverable-title" onClick={() => onOpen?.(item)}>{item.title}</button>
           <div className="ik-detail-meta">
             <Chip>{t('overview.deliverableVersion', { version: item.version })}</Chip>
             <Chip tone={item.status === 'final' ? 'success' : 'warn'}>{item.status === 'final' ? t('overview.final') : t('overview.draft')}</Chip>
@@ -25,6 +25,7 @@ export function DeliverablesTab({ t, releases, reloadToken }) {
             <dt>{t('overview.updated')}</dt><dd>{formatTime(item.updatedAt)}</dd>
             <dt>{t('overview.sourceFile')}</dt><dd><span className="ik-mono">{item.sourcePath}</span></dd>
           </dl>
+          <Btn ghost onClick={() => onOpen?.(item)}>{t('deliverable.openPreview')}</Btn>
         </section>
       ))}
     </div>

@@ -242,6 +242,10 @@
 .ik-table th { position: sticky; top: 0; padding: 7px 10px; background: var(--dsw-alias-bg-layer-2); color: var(--dsw-alias-label-secondary); font-weight: 600; text-align: left; white-space: nowrap; }
 .ik-table td { padding: 7px 10px; border-top: 0.5px solid var(--dsw-alias-border-l1); vertical-align: top; overflow-wrap: anywhere; }
 .ik-table code { font-size: 11.5px; }
+.ik-deliverable-title { border: 0; padding: 0; background: transparent; color: inherit; font: inherit; font-weight: 600; text-align: left; cursor: pointer; }
+.ik-deliverable-title:hover { color: var(--dsw-alias-state-business-primary); }
+.ik-deliverable-preview { display: flex; flex-direction: column; gap: 12px; padding: 16px; }
+.ik-deliverable-content { margin: 0; padding: 16px; border: 0.5px solid var(--dsw-alias-border-l1); border-radius: 10px; background: var(--dsw-alias-bg-base); color: var(--dsw-alias-label-primary); font: 12px/1.75 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
 .ik-gapgroup { border: 0.5px solid var(--dsw-alias-border-l1); border-radius: 10px; overflow: hidden; }
 .ik-gapgroup-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 10px 14px; background: var(--dsw-alias-bg-layer-2); }
 .ik-gaprow { display: flex; align-items: flex-start; gap: 12px; padding: 12px 14px; border-top: 0.5px solid var(--dsw-alias-border-l1); }

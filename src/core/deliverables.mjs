@@ -82,5 +82,9 @@ export function getDeliverable({ db, workspaceId, deliverableId, version = null 
   if (!body) throw err('NOT_FOUND', `交付物版本不存在: ${deliverableId}@${v}`)
   const refs = db.prepare('SELECT claim_id, claim_revision, release_id, verification_status FROM deliverable_claim_refs WHERE workspace_id=? AND deliverable_id=? AND version=?')
     .all(workspaceId, deliverableId, v)
-  return { deliverableId, title: head.title, version: v, markdown: body.body_markdown, contentHash: body.content_hash, status: body.status, refs }
+  return {
+    deliverableId, title: head.title, version: v, markdown: body.body_markdown,
+    contentHash: body.content_hash, status: body.status, releaseId: body.release_id,
+    sourcePath: body.source_path, createdAt: body.created_at, refs,
+  }
 }

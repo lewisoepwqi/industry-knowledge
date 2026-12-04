@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { buildClaimsPath, useJson } from './data.js'
 import { DeliverablesTab } from './DeliverablesTab.jsx'
+import { DeliverableTab } from './DeliverableTab.jsx'
 import { GapsTab } from './GapsTab.jsx'
 import { KnowledgeTab } from './KnowledgeTab.jsx'
 import { OverviewTab } from './OverviewTab.jsx'
@@ -41,6 +42,7 @@ export function Panel({ t, backToChat, onOpenConfiguration, onReview }) {
   const [tab, setTab] = useState('overview')
   const [moreOpen, setMoreOpen] = useState(false)
   const [moreView, setMoreView] = useState('runs')
+  const [deliverablePreview, setDeliverablePreview] = useState(null)
   const [token, setToken] = useState(0)
   const focusClaimId = usePendingClaim()
   const [focusState] = useJson(buildClaimsPath({ claimId: focusClaimId, includePending: true }), { enabled: Boolean(focusClaimId) && configured })
@@ -70,8 +72,16 @@ export function Panel({ t, backToChat, onOpenConfiguration, onReview }) {
     { id: 'gaps', label: t('tab.gaps') },
   ]
   const navigate = (next, view) => {
+    setDeliverablePreview(null)
     setTab(next)
     if (view) setMoreView(view)
+    setMoreOpen(false)
+  }
+  const openDeliverable = item => {
+    if (!item?.deliverableId) return
+    setDeliverablePreview(item)
+    setTab('more')
+    setMoreView('deliverables')
     setMoreOpen(false)
   }
 
@@ -116,7 +126,7 @@ export function Panel({ t, backToChat, onOpenConfiguration, onReview }) {
         <div className="ik-scroll"><ErrorBox error={releasesState.error} onRetry={refresh} t={t} /></div>
       ) : tab === 'overview' ? (
         <OverviewTab t={t} status={status} releases={releases} runs={runsState.data?.runs ?? []}
-          gaps={gapsState.data} deliverables={deliverablesState.data?.deliverables ?? []} onNavigate={navigate} />
+          gaps={gapsState.data} deliverables={deliverablesState.data?.deliverables ?? []} onNavigate={navigate} onOpenDeliverable={openDeliverable} />
       ) : tab === 'pending' ? (
         <PendingTab t={t} reloadToken={token} focusClaimId={focusClaimId} onReview={onReview} onReviewed={refresh} />
       ) : tab === 'knowledge' ? (
@@ -125,7 +135,9 @@ export function Panel({ t, backToChat, onOpenConfiguration, onReview }) {
       ) : tab === 'gaps' ? (
         <GapsTab t={t} reloadToken={token} onOpenRuns={() => navigate('more', 'runs')} />
       ) : moreView === 'deliverables' ? (
-        <DeliverablesTab t={t} releases={releases} reloadToken={token} />
+        deliverablePreview
+          ? <DeliverableTab t={t} params={deliverablePreview} onBack={() => setDeliverablePreview(null)} />
+          : <DeliverablesTab t={t} releases={releases} reloadToken={token} onOpen={openDeliverable} />
       ) : (
         <PipelineTab t={t} reloadToken={token} />
       )}

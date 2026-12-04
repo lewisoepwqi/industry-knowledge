@@ -39,6 +39,11 @@ test('交付物保存、版本递增、幂等与引用主张', () => {
     const detail = getDeliverable({ db: store.db, workspaceId: WS, deliverableId: first.deliverableId })
     assert.match(detail.markdown, /# v2/)
     assert.equal(detail.refs[0].claim_id, 'claim:test')
+    const historical = getDeliverable({ db: store.db, workspaceId: WS, deliverableId: first.deliverableId, version: 1 })
+    assert.equal(historical.markdown, '# v1\n正文')
+    assert.equal(historical.version, 1)
+    assert.equal(historical.sourcePath, null)
+    assert.equal(historical.releaseId, null)
   } finally {
     store.close()
   }

@@ -12,7 +12,7 @@ function Metric({ label, value, unit, note, onClick }) {
   )
 }
 
-export function OverviewTab({ t, status, releases, runs, gaps, deliverables, onNavigate }) {
+export function OverviewTab({ t, status, releases, runs, gaps, deliverables, onNavigate, onOpenDeliverable }) {
   const active = releases.find(release => release.releaseId === status?.activeReleaseId) ?? releases[0]
   const parent = releases.find(release => release.seq === (active?.seq ?? 0) - 1) ?? null
   const delta = active && parent ? active.claimCount - parent.claimCount : 0
@@ -73,7 +73,7 @@ export function OverviewTab({ t, status, releases, runs, gaps, deliverables, onN
         </div>
         {deliverables?.length ? deliverables.map(item => (
           <div className="ik-overview-deliverable" key={item.deliverableId}>
-            <div className="ik-overview-deliverable-title">{item.title}</div>
+            <button type="button" className="ik-deliverable-title" onClick={() => onOpenDeliverable?.(item)}>{item.title}</button>
             <div className="ik-detail-meta">
               <Chip>{t('overview.deliverableVersion', { version: item.version })}</Chip>
               <Chip tone={item.status === 'final' ? 'success' : 'warn'}>{item.status === 'final' ? t('overview.final') : t('overview.draft')}</Chip>
