@@ -826,7 +826,7 @@ export function apply(ctx, rawConfig = {}) {
         required: ['workspaceId', 'nodes', 'edges', 'mermaid'],
         properties: {
           workspaceId: { type: 'string' },
-          startEntityId: { type: ['string', 'null'] },
+          startEntityId: { oneOf: [{ type: 'string' }, { type: 'null' }] },
           maxHops: { type: 'integer' },
           nodes: { type: 'array' },
           edges: { type: 'array' },

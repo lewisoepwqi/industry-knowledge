@@ -232,7 +232,7 @@ export const KNOWLEDGE_RESEARCH_INPUT_SCHEMA = {
           entityAttributes: { type: 'object', description: '实体属性；Metric 必须包含 definition/unit/period/scope/source' },
           subject: { type: 'string' },
           predicate: { type: 'string' },
-          value: { type: ['string', 'number'] },
+          value: { oneOf: [{ type: 'string' }, { type: 'number' }] },
           unit: { type: 'string' },
           period: { type: 'string' },
           disclosedAt: { type: 'string' },

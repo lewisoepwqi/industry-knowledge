@@ -233,7 +233,20 @@ test('only researcher and verifier can submit DSH structured output scoped to th
   }
 })
 
-test('DSH plugin: 所有注册工具必须声明 output { schema, render } 契约', () => {
+test('DSH plugin: 所有注册工具必须声明 output { schema, render } 且不使用 type 数组', () => {
+  const assertNoTypeArrays = (schema, pathLabel) => {
+    if (!schema || typeof schema !== 'object') return
+    if (Object.hasOwn(schema, 'type')) {
+      assert.equal(typeof schema.type, 'string', `${pathLabel}.type must be a single type string, got ${JSON.stringify(schema.type)}`)
+    }
+    if (schema.properties && typeof schema.properties === 'object') {
+      for (const [k, v] of Object.entries(schema.properties)) assertNoTypeArrays(v, `${pathLabel}.properties.${k}`)
+    }
+    if (schema.items) assertNoTypeArrays(schema.items, `${pathLabel}.items`)
+    for (const key of ['oneOf', 'anyOf', 'allOf']) {
+      if (Array.isArray(schema[key])) schema[key].forEach((s, i) => assertNoTypeArrays(s, `${pathLabel}.${key}[${i}]`))
+    }
+  }
   const { ctx, state, dispose } = makeCtx()
   try {
     plugin.apply(ctx, { mode: 'host', autoSetup: false })
@@ -242,6 +255,8 @@ test('DSH plugin: 所有注册工具必须声明 output { schema, render } 契�
       assert.ok(def.output && typeof def.output === 'object', `tool "${toolName}" must declare output`)
       assert.ok(def.output.schema && typeof def.output.schema === 'object', `tool "${toolName}" must declare output.schema`)
       assert.equal(typeof def.output.render, 'function', `tool "${toolName}" must declare output.render`)
+      assertNoTypeArrays(def.parameters, `${toolName}.parameters`)
+      assertNoTypeArrays(def.output.schema, `${toolName}.output.schema`)
     }
   } finally {
     dispose()
