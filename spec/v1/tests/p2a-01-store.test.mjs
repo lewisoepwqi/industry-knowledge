@@ -74,7 +74,7 @@ test('MIG-02 文件型库 PRAGMA：v11（001..011）/ foreign_keys=1 / busy_time
   const dir = mkdtempSync(join(tmpdir(), 'ik-p2a01-'))
   const store = openStore(join(dir, 'test.sqlite'))
   const g = (p) => store.db.prepare(`PRAGMA ${p}`).get()
-  assert.equal(g('user_version').user_version, 11)
+  assert.equal(g('user_version').user_version, 12)
   assert.equal(g('foreign_keys').foreign_keys, 1)
   assert.equal(g('busy_timeout').timeout, 5000)
   assert.equal(g('journal_mode').journal_mode, 'wal')

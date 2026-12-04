@@ -74,6 +74,15 @@ export function nextFocusIndex(items, decisions, currentIndex, direction = 1) {
   return [...indexes].reverse().find(index => index < currentIndex) ?? indexes[indexes.length - 1]
 }
 
+/** 本轮审核是否产生了真实决定。跳过不算审核完成。 */
+export function reviewCompletion(decisions = {}) {
+  const values = Object.values(decisions)
+  const approved = values.filter(value => value === 'approve').length
+  const rejected = values.filter(value => value === 'reject').length
+  const skipped = values.filter(value => value === 'skip').length
+  return { approved, rejected, skipped, complete: approved + rejected > 0 }
+}
+
 /** 从 URL 提取可读的来源标签（hostname + 末段路径），失败时退回截断原串。 */
 export function sourceLabel(url) {
   const value = String(url ?? '')

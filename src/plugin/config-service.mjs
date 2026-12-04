@@ -1,5 +1,4 @@
 import { RemoteError, TypertRemoteService } from '@deepseek-ai/dsh-typert-protocol'
-import { IK_CONFIG_REMOTE } from '../shared/ik-config-remote.js'
 import { initializeWorkspace, ensureWorkspace, defaultWorkspacePath } from './workspace-init.mjs'
 import { writeEffectiveConfig } from './effective-config.mjs'
 import { createEngine, resolveEngineSpecs } from '../providers/engines/index.mjs'
@@ -27,13 +26,6 @@ export class IkConfigService extends TypertRemoteService {
     this.hooks = hooks
     this.saving = false
     this.autoSetupError = null
-    ctx.effect(() => ctx.typert.register({
-      package: IK_CONFIG_REMOTE.package,
-      face: 'host',
-      schemas: [],
-      model: { services: [], events: [], objects: [] },
-      invocations: IK_CONFIG_REMOTE.descriptors,
-    }), 'dsh-ik: configuration Remote')
   }
 
   revision() {

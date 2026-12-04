@@ -13,7 +13,7 @@
 | 项 | 数值 |
 |---|---|
 | 路径 | `~/.dsh/data/industry-knowledge/web/knowledge.sqlite` |
-| schema | v11 |
+| schema | v12 |
 | 当前版本 | `release:workspacedefault.r6` |
 | 已发布主张 | 15 |
 | 待审 | 0 |
@@ -34,6 +34,7 @@
 | W4 | ✅ | 研究路由护栏（提示词层）与去内部化 |
 | W5 | ✅ | 抓取失败结构化缺口、批量检索、PDF 状态细分 |
 | W6 | 🔄 | 文档/指标/本体激活完成；K02 与成本指标待办 |
+| W7 | ✅ | 主面板信息架构重设计第一批；页面签字 Remote、请求幂等与右栏审核台接线 |
 
 计划与验收：[docs/planning/optimization-plan-2026-12.md](docs/planning/optimization-plan-2026-12.md)
 ## 首轮真实研究
@@ -42,16 +43,16 @@
 
 ## 验证
 
-- `npm run check`：**386/386 测试、110/110 spec**；Client 新鲜度通过；打包 **142 文件**
+- `npm run check`：**422/422 测试、110/110 spec**；Client 新鲜度通过；打包 **159 文件**
 - 真实宿主冒烟：零点击建库、6 个 API 200、重启持久化；3080 当前读取 r6；见 [证据](experiments/ui-probe/evidence/ik-smoke-20261203.md)
 
 ## 未完成 / 风险
 
 - 松鹤「港澳台法人独资」仍缺可抓取的工商原始文件。
-- 9 条历史主张的审核记录为 W3a 之前的 `unverified`；新审核均为 `verified_human`。
+- 9 条历史主张的审核记录为 W3a 之前的 `unverified`；本地 TTY 新审核为 `verified_human`，页面签字为 `agent_capable_channel`。
 - 工时、token、货币成本和客户采纳尚未记录；K02 召回基线未重跑。
 - W1b 源库已归档但未合并（单工作区模型）；W4 运行时强制禁止文件访问延后；W5 已决定继续拒绝 3xx 跳转。
-- 浏览器点击与研究卡片只做过 PoC/接口验证，未做完整真人点测。
+- 主面板与右栏审核台已完成真实宿主点测；完整业务真人验收仍待。
 
 ## 入口
 
@@ -59,5 +60,5 @@
 - 安装：[docs/INSTALL.md](docs/INSTALL.md)
 - 文档导读：[docs/README.md](docs/README.md)
 - 术语：[CONTEXT.md](CONTEXT.md)
-- 人工审核：`node tools/ik-review.mjs --db <db> --workspace <id> --list`
+- 人工审核：页面签字，或终端 `node tools/ik-review.mjs --db <db> --workspace <id> --list`
 - 交付物登记：`node tools/ik-deliverable.mjs --db <db> --workspace <id> --title <t> --file <md>`

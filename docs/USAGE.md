@@ -21,11 +21,13 @@
    如果工具返回 `needs_confirmation`，先看它列出的矛盾或额度，再决定是否带 `confirmConflicts=true` 重试。不要无条件确认。
 
 4. **人工审核**
+   在主面板「待确认」或右栏审核台点击「签字发布」或「退回」。页面签字绑定当前登录用户，不要求额外验证。
+   需要 `verified_human` 记录时，使用本地终端命令：
    ```bash
    node tools/ik-review.mjs --db ~/.dsh/data/industry-knowledge/web/knowledge.sqlite \
      --workspace workspace:default --list
    ```
-   打开原文核对 quote，再 approve/reject。页面上的签字按钮已禁用，这是故意的。
+   页面签字写 `web_ui` / `session_principal` / `agent_capable_channel`，不冒充 `verified_human`。
 
 5. **交付物登记**
    让 Agent 产出 Markdown 后：

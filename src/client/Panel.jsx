@@ -29,7 +29,7 @@ function SetupState({ t, status, onOpenConfiguration }) {
   )
 }
 
-export function Panel({ t, backToChat, onOpenConfiguration }) {
+export function Panel({ t, backToChat, onOpenConfiguration, onReview }) {
   const [statusState, reloadStatus] = useJson('/api/ik/status')
   const status = statusState.data
   const configured = status?.configured === true
@@ -119,7 +119,7 @@ export function Panel({ t, backToChat, onOpenConfiguration }) {
         <OverviewTab t={t} status={status} releases={releases} runs={runsState.data?.runs ?? []}
           gaps={gapsState.data} deliverables={deliverablesState.data?.deliverables ?? []} latestRequest={latestRun?.request} onNavigate={navigate} />
       ) : tab === 'pending' ? (
-        <PendingTab t={t} reloadToken={token} focusClaimId={focusClaimId} />
+        <PendingTab t={t} reloadToken={token} focusClaimId={focusClaimId} onReview={onReview} onReviewed={refresh} />
       ) : tab === 'knowledge' ? (
         <KnowledgeTab t={t} status={status} releases={releases} reloadToken={token} onRefreshAll={refresh}
           pendingCount={status?.pendingClaimsCount ?? 0} onOpenPending={() => navigate('pending')} focusClaimId={focusClaimId} />

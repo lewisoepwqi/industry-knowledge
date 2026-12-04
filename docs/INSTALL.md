@@ -66,9 +66,11 @@ $DSH_HOME/data/industry-knowledge/<profile>/workspace
 
 或任意空目录。插件仓库只用于开发、测试和排障；业务问题应通过 `knowledge_*` 工具和公开网页完成。
 
-## 6. 人工审核（本地终端）
+## 6. 人工审核
 
-浏览器内不再提供签字按钮：HTTP 请求无法证明操作者是人而不是 Agent。审核必须在运行 DSH 的主机终端执行：
+主面板「待确认」和右栏审核台提供页面签字。签字绑定当前登录用户，写 `web_ui` / `session_principal` / `agent_capable_channel`，不要求额外验证，也不冒充 `verified_human`。
+
+需要本地真人证明记录时，在运行 DSH 的主机终端执行：
 
 ```bash
 # 查看待审主张
@@ -79,7 +81,7 @@ node <repo>/tools/ik-review.mjs --db <knowledge.sqlite> --workspace workspace:de
   --decision approve --claims claim:ir.xxx,claim:ir.yyy --note "原文核对无误"
 ```
 
-只有该通道会写入 `identity_assurance='verified_human'` 并允许发布；非 TTY、管道、Agent 调用会被拒绝。Owner Remote 与 HTTP 通道最多记录 `agent_capable_channel`，不能单独发布。
+只有本地 TTY 通道会写入 `identity_assurance='verified_human'`；页面 Remote 通道写入 `agent_capable_channel`，不能自证真人。HTTP 审核写入保持关闭。
 
 ## 7. 验证与卸载
 

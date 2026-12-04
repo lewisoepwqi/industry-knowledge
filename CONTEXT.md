@@ -35,7 +35,7 @@
 一次交互研究的幂等单元，带 requestKey、租约、attempt 和回执；重复请求不会重复写入。
 
 **真人审核**
-只有本地交互式终端通道（`tools/ik-review.mjs`）能产生 `verified_human` 审核并触发发布；HTTP 与 Agent 可调用通道不能自证真人。
+页面签字通过 owner Remote 绑定当前登录用户，写 `web_ui` / `session_principal` / `agent_capable_channel`，不冒充 `verified_human`。只有本地交互式终端通道（`tools/ik-review.mjs`）能产生 `verified_human`。HTTP 与 Agent 可调用通道不能自证真人。
 
 ## 纪律
 

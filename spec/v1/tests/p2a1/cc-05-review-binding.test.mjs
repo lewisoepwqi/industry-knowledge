@@ -61,6 +61,22 @@ test('CC-05e verified_human 之外的审核 → 不生效', () => {
   close()
 })
 
+test('CC-05f explicitly trusted agent-capable channel can publish', () => {
+  const { db, close, p, publisher } = ctx()
+  addReview(db, {
+    reviewId: 'review:web', patchId: 'patch:p1', patchHash: p.patchHash, opIds: ['op:1'],
+    policyHash: p.policyHash, dependencyHash: sha('dep:claim:c1:1'),
+    channel: 'web_ui', identityAssurance: 'agent_capable_channel',
+  })
+  const result = publisher({
+    trustedReviewChannels: ['web_ui'],
+    acceptedIdentityAssurance: ['agent_capable_channel'],
+  }).commit({ patchId: 'patch:p1', approvedOpIds: ['op:1'] })
+  assert.ok(result.releaseId)
+  assert.equal(db.prepare("SELECT lifecycle_status FROM claims WHERE claim_id='claim:c1'").get().lifecycle_status, 'published')
+  close()
+})
+
 test('CC-05d 审核属于别的 patch / 已过期 → 不生效', () => {
   {
     const { db, close, p, publisher } = ctx()

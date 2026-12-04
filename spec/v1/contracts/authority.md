@@ -72,6 +72,8 @@ knowledge_review(patch_id, patch_hash, op_ids[], decision, rationale, conditions
 ```
 
 - `requires_human`（Verifier verdict）**不是**批准；`approve` 只能来自 `human_reviews` 行。
+- 页面签字走 owner Remote，绑定 `peer.principal`，写 `channel=web_ui`、`auth_method=session_principal`、`identity_assurance=agent_capable_channel`。该通道不声称完成真人证明。
+- 本地交互式 CLI 写 `channel=cli_command`、`auth_method=local_operator`、`identity_assurance=verified_human`。HTTP 审核写入保持关闭。
 - `decision=approve` 且 `attached_evidence_ids` 非空 → 必须走 R16（生成新 patch 并重验），不得原地加证据后直接提交（AT-09）。
 - 多轮审核：`review_rounds` 上限默认 3，超过转人工处理并结束为 `assessing`。
 

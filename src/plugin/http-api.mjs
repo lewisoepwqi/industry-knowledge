@@ -689,7 +689,7 @@ export function createKnowledgeApiHandler({
     // Use the interactive local operator command documented in docs/INSTALL.md.
     return sendJson(res, 403, {
       error: 'HUMAN_CHANNEL_REQUIRED',
-      message: '审核写入已关闭：请使用本地交互式审核命令（node tools/ik-review.mjs）完成人工签字',
+      message: '审核写入已关闭：请使用页面签字按钮完成人工审核。',
     })
   }
 

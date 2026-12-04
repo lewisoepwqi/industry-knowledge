@@ -49,6 +49,8 @@ import { appendEvidenceToClaim } from '../core/evidence-append.mjs'
 import { saveDeliverable } from '../core/deliverables.mjs'
 import { Config, countActiveRuns, toPlainConfig } from './config.mjs'
 import { IkConfigService } from './config-service.mjs'
+import { IkReviewService } from './review-service.mjs'
+import { registerIkRemote } from './ik-remote-registration.mjs'
 import { createIkMultiSearchProvider } from './search-provider.mjs'
 import { createMultiSearchFromConfig } from '../providers/engines/index.mjs'
 import {
@@ -142,6 +144,7 @@ export function apply(ctx, rawConfig = {}) {
 
   if (mode === 'host') {
     let hostService = null
+    let reviewService = null
     ctx.inject(['configEditor', 'typert'], scoped => {
       hostService = new IkConfigService(scoped, {
         entry: ctx.fiber?.entry,
@@ -154,7 +157,15 @@ export function apply(ctx, rawConfig = {}) {
           workspaceId = value.workspaceId
         },
       })
-      scoped.on('dispose', () => { if (hostService) hostService = null })
+      reviewService = new IkReviewService(scoped, {
+        getDbPath: () => dbPath,
+        getWorkspaceId: () => workspaceId,
+      })
+      registerIkRemote(scoped)
+      scoped.on('dispose', () => {
+        if (hostService) hostService = null
+        if (reviewService) reviewService = null
+      })
     })
 
     // Startup initialization does not depend on configEditor/typert. It retries a

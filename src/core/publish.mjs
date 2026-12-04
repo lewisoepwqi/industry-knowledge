@@ -32,9 +32,11 @@ const CLAIM_GATES = ['G0', 'G1', 'G2', 'G3', 'G4']
 export function createPublisher({
   db, workspaceId, clock = () => new Date().toISOString(),
   trustedReviewChannels = [],
+  acceptedIdentityAssurance = ['verified_human'],
   closure = () => [],
 }) {
   const trustedChannels = new Set(trustedReviewChannels)
+  const acceptedAssurance = new Set(acceptedIdentityAssurance)
   const closures = createClosureEngine({ db, workspaceId, clock })
 
   function getPatch(patchId) {
@@ -204,15 +206,18 @@ export function createPublisher({
 
   function findValidReview(op, patch, claimBinding) {
     const now = clock()
+    const assurance = [...acceptedAssurance]
+    if (assurance.length === 0) return null
+    const placeholders = assurance.map(() => '?').join(',')
     const rows = db.prepare(`SELECT * FROM human_reviews
                               WHERE workspace_id=? AND patch_id=? AND patch_hash=? AND base_release_id=?
                                 AND decision IN ('approve','approve_with_conditions')
                                 AND policy_hash=? AND dependency_hash=?
-                                AND identity_assurance='verified_human'
+                                AND identity_assurance IN (${placeholders})
                                 AND reviewed_at<=? AND (expires_at IS NULL OR expires_at>?)
                               ORDER BY reviewed_at DESC, rowid DESC`).all(
       workspaceId, patch.patch_id, patch.content_hash, patch.base_release_id,
-      patch.policy_hash, claimBinding.dependencyHash, now, now,
+      patch.policy_hash, claimBinding.dependencyHash, ...assurance, now, now,
     )
     for (const r of rows) {
       const approved = json(r.approved_op_ids_json, [])

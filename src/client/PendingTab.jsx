@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { buildClaimsPath, useJson } from './data.js'
 import { groupPending } from './panelModel.js'
 import { Chip, Empty, ErrorBox, Skeleton } from './ui.jsx'
@@ -18,10 +18,10 @@ const GROUP_NEXT = {
   other: 'pending.next.other',
 }
 
-function PendingRow({ claim, open, onToggle, t }) {
+function PendingRow({ claim, open, onToggle, onDecide, busy, t }) {
   const evidence = claim.evidences?.[0] ?? {}
   return (
-    <div className="ik-pending-row">
+    <div className="ik-pending-row" data-claim-id={claim.claimId}>
       <button type="button" className="ik-pending-main" aria-expanded={open} onClick={onToggle}>
         <span className="ik-pending-meta">
           <Chip tone="brand">{claim.enterpriseName || t('claim.noEntity')}</Chip>
@@ -32,6 +32,14 @@ function PendingRow({ claim, open, onToggle, t }) {
         </span>
         <span className="ik-pending-text">{claim.statement}</span>
       </button>
+      <div className="ik-pending-actions">
+        <button type="button" className="ik-btn ik-btn-brand" disabled={Boolean(busy)} onClick={() => onDecide(claim, 'approve')}>
+          {busy === 'approve' ? t('review.submitting') : t('review.approve')}
+        </button>
+        <button type="button" className="ik-btn" disabled={Boolean(busy)} onClick={() => onDecide(claim, 'reject')}>
+          {busy === 'reject' ? t('review.submitting') : t('review.reject')}
+        </button>
+      </div>
       {open ? (
         <div className="ik-pending-detail">
           <section className="ik-section">
@@ -65,13 +73,40 @@ function PendingRow({ claim, open, onToggle, t }) {
   )
 }
 
-export function PendingTab({ t, reloadToken, focusClaimId }) {
+export function PendingTab({ t, reloadToken, focusClaimId, onReview, onReviewed }) {
   const [claimsState, reloadClaims] = useJson(buildClaimsPath({ includePending: true }), { token: reloadToken })
   const [runsState] = useJson('/api/ik/runs', { token: reloadToken })
   const [runId, setRunId] = useState('')
   const [entity, setEntity] = useState('')
   const [query, setQuery] = useState('')
   const [open, setOpen] = useState(new Set())
+  const [busy, setBusy] = useState('')
+  const [feedback, setFeedback] = useState('')
+  const requestKeys = useRef(new Map())
+
+  useEffect(() => {
+    if (!feedback) return undefined
+    const timer = setTimeout(() => setFeedback(''), 2500)
+    return () => clearTimeout(timer)
+  }, [feedback])
+
+  const decide = async (claim, decision) => {
+    if (busy || typeof onReview !== 'function') return
+    const key = `${claim.claimId}:${decision}`
+    if (!requestKeys.current.has(key)) requestKeys.current.set(key, `web-review:${crypto.randomUUID()}`)
+    setBusy(decision)
+    setFeedback('')
+    try {
+      await onReview({ claimIds: [claim.claimId], decision, note: '', requestKey: requestKeys.current.get(key) })
+      requestKeys.current.delete(key)
+      setFeedback(t(decision === 'reject' ? 'review.rejected' : 'review.approved'))
+      onReviewed?.()
+    } catch (error) {
+      setFeedback(String(error?.message ?? error))
+    } finally {
+      setBusy('')
+    }
+  }
 
   useEffect(() => {
     if (!focusClaimId) return
@@ -112,6 +147,7 @@ export function PendingTab({ t, reloadToken, focusClaimId }) {
       <div className="ik-scroll">
         <div className="ik-card">
           <p className="ik-sub">{t('pending.intro')}</p>
+          {feedback ? <span className="ik-review-feedback" role="status">{feedback}</span> : null}
         </div>
         <div className="ik-toolbar ik-toolbar-inset">
           <label className="ik-field">
@@ -143,7 +179,8 @@ export function PendingTab({ t, reloadToken, focusClaimId }) {
               <span className="ik-sub">{t(GROUP_NEXT[group.key])}</span>
             </div>
             {group.claims.map(claim => (
-              <PendingRow key={claim.claimId} claim={claim} t={t} open={open.has(claim.claimId)}
+              <PendingRow key={claim.claimId} claim={claim} t={t} open={open.has(claim.claimId)} busy={busy}
+                onDecide={decide}
                 onToggle={() => setOpen(current => {
                   const next = new Set(current)
                   if (next.has(claim.claimId)) next.delete(claim.claimId); else next.add(claim.claimId)

@@ -588,7 +588,7 @@ test('artifact locale copy is complete for both languages', () => {
   assert.equal(locale.dicts.en['tool.supported'], 'Verified quote (ready to cite)')
 })
 
-test('research_result artifact pre-seeds verified claims for batch approve and exposes source link', () => {
+test('research_result artifact pre-seeds verified claims for batch approve and exposes source link', async () => {
   const definition = loadClientArtifact()
   const states = []
   let cursor = 0
@@ -640,9 +640,18 @@ test('research_result artifact pre-seeds verified claims for batch approve and e
     const children = Array.isArray(node.props?.children) ? node.props.children : [node.props?.children]
     return [node, ...children.flatMap(collect)]
   }
-  const tree = body.component({ useTabInfo: () => ({ tab }), t: key => key, openPanel: () => {} })
+  const reviewCalls = []
+  const tree = body.component({ useTabInfo: () => ({ tab }), t: key => key, openPanel: () => {}, onReview: async request => { reviewCalls.push(request) } })
   const nodes = collect(tree.type(tree.props))
   assert.ok(nodes.some(node => node.type === 'a' && node.props?.href === 'https://www.mpgroup.cn/about.html'), 'must render clickable source URL')
   assert.ok(nodes.some(node => node.type === 'blockquote' && node.props?.className === 'ik-quote' && JSON.stringify(node.props.children).includes('坚持总部直营，所有项目组均由总部直接管理')), 'ReviewDesk must render inline quote directly on focused card')
   assert.ok(nodes.some(node => node.type === 'a' && JSON.stringify(node.props?.children).includes('evidence.openSource')), 'ReviewDesk must render openSource link')
+  const approve = nodes.find(node => node.type === 'button' && JSON.stringify(node.props.children).includes('review.approve'))
+  assert.ok(approve, 'ReviewDesk must render an enabled approve action')
+  approve.props.onClick()
+  await new Promise(resolve => setImmediate(resolve))
+  assert.equal(reviewCalls.length, 1)
+  assert.deepEqual(reviewCalls[0].claimIds, ['claim:ir.v1'])
+  assert.equal(reviewCalls[0].decision, 'approve')
+  assert.match(reviewCalls[0].requestKey, /^web-review:/)
 })

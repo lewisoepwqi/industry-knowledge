@@ -5,10 +5,10 @@ import {
   ComparisonMatrixBody, DeliverableCardBody, DiffCardBody, JudgmentCardBody,
 } from './toolViews.jsx'
 import { Btn, Chip, Empty, Icon } from './ui.jsx'
-import { api, postJson } from './data.js'
+import { api } from './data.js'
 import { highlightSegments } from './format.js'
 import {
-  normalizeQueue, partitionQueue, planBatchApprove, queueProgress, nextFocusIndex, sourceLabel,
+  normalizeQueue, partitionQueue, planBatchApprove, queueProgress, nextFocusIndex, reviewCompletion, sourceLabel,
 } from './reviewQueue.js'
 
 export function ArtifactTabTitle({ t, useTabInfo }) {
@@ -19,7 +19,7 @@ export function ArtifactTabTitle({ t, useTabInfo }) {
 
 /* ─── 核对台：逐条聚焦 + 原文对照 + 键盘流 + 批量签字 ─── */
 
-function ReviewDesk({ t, value, onOpenClaim, openPanel }) {
+function ReviewDesk({ t, value, onOpenClaim, openPanel, onReview }) {
   const items = useMemo(() => normalizeQueue(value?.claims), [value])
   const [decisions, setDecisions] = useState({})
   const [focusIdx, setFocusIdx] = useState(0)
@@ -92,12 +92,10 @@ function ReviewDesk({ t, value, onOpenClaim, openPanel }) {
 
   // 单条决策
   const decideSingle = async (decision) => {
-    if (!focused || singleBusy) return
+    if (!focused || singleBusy || typeof onReview !== 'function') return
     setSingleBusy(decision)
     try {
-      const result = await postJson('/api/ik/reviews/decide', {
-        claimIds: [focused.claimId], decision, reviewer: 'human', note: note.trim(),
-      })
+      const result = await onReview({ claimIds: [focused.claimId], decision, note: note.trim(), requestKey: `web-review:${crypto.randomUUID()}` })
       setDecisions(prev => ({ ...prev, [focused.claimId]: decision }))
       setFeedback(t(decision === 'reject' ? 'review.rejected' : 'review.approved'))
       setNote('')
@@ -120,13 +118,11 @@ function ReviewDesk({ t, value, onOpenClaim, openPanel }) {
   // 批量签字：只签「原文已命中」组
   const batchApprove = async () => {
     const ids = planBatchApprove(ready, decisions)
-    if (ids.length === 0 || batchBusy) return
+    if (ids.length === 0 || batchBusy || typeof onReview !== 'function') return
     setBatchBusy(true)
     setBatchError('')
     try {
-      const result = await postJson('/api/ik/reviews/decide', {
-        claimIds: ids, decision: 'approve', reviewer: 'human', note: '',
-      })
+      const result = await onReview({ claimIds: ids, decision: 'approve', note: '', requestKey: `web-review:${crypto.randomUUID()}` })
       setDecisions(prev => {
         const next = { ...prev }
         for (const id of ids) next[id] = 'approve'
@@ -158,14 +154,21 @@ function ReviewDesk({ t, value, onOpenClaim, openPanel }) {
 
   // 全部完成
   if (progress.remaining === 0 && progress.total > 0) {
-    const approved = Object.values(decisions).filter(d => d === 'approve').length
-    const rejected = Object.values(decisions).filter(d => d === 'reject').length
-    const skipped = Object.values(decisions).filter(d => d === 'skip').length
+    const completion = reviewCompletion(decisions)
+    if (!completion.complete) {
+      return (
+        <div className="ik-desk-done" role="status">
+          <Icon name="warning" size={24} />
+          <strong>{t('review.deskIncomplete')}</strong>
+          <span className="ik-sub">{t('review.deskSummary', completion)}</span>
+        </div>
+      )
+    }
     return (
       <div className="ik-desk-done" role="status">
         <Icon name="check" size={24} />
         <strong>{t('review.deskDone')}</strong>
-        <span className="ik-sub">{t('review.deskSummary', { approved, rejected, skipped })}</span>
+        <span className="ik-sub">{t('review.deskSummary', completion)}</span>
       </div>
     )
   }
@@ -183,8 +186,8 @@ function ReviewDesk({ t, value, onOpenClaim, openPanel }) {
           <div className="ik-bar"><div className="ik-bar-fill" style={{ width: `${progress.total ? (progress.done / progress.total) * 100 : 0}%` }} /></div>
         </div>
         {ready.length > 0 && !checking ? (
-          <Btn disabled title={t('review.localOnly')}>
-            {t('review.batchApprove', { count: planBatchApprove(ready, decisions).length })}
+          <Btn disabled={typeof onReview !== 'function' || batchBusy} onClick={batchApprove}>
+            {batchBusy ? t('review.submitting') : t('review.batchApprove', { count: planBatchApprove(ready, decisions).length })}
           </Btn>
         ) : null}
         {checking ? <span className="ik-sub">{t('review.checkingEvidence')}</span> : null}
@@ -251,10 +254,10 @@ function ReviewDesk({ t, value, onOpenClaim, openPanel }) {
 
           {/* 操作区 */}
           <div className="ik-desk-actions">
-            <Btn disabled={Boolean(singleBusy)} onClick={() => decideSingle('approve')}>
+            <Btn disabled={Boolean(singleBusy) || typeof onReview !== 'function'} onClick={() => decideSingle('approve')}>
               {singleBusy === 'approve' ? t('review.submitting') : t('review.approve')}
             </Btn>
-            <Btn ghost disabled={Boolean(singleBusy)} onClick={() => decideSingle('reject')}>
+            <Btn ghost disabled={Boolean(singleBusy) || typeof onReview !== 'function'} onClick={() => decideSingle('reject')}>
               {singleBusy === 'reject' ? t('review.submitting') : t('review.reject')}
             </Btn>
             <Btn ghost onClick={skip}>{t('review.skip')}</Btn>
@@ -298,7 +301,7 @@ function ReviewDesk({ t, value, onOpenClaim, openPanel }) {
 
 /* ─── ArtifactTab 主壳（保持原有产物路由不变） ─── */
 
-export function ArtifactTab({ t, useTabInfo, openClaim, openPanel }) {
+export function ArtifactTab({ t, useTabInfo, openClaim, openPanel, onReview }) {
   const info = typeof useTabInfo === 'function' ? useTabInfo() : null
   const tab = info?.tab ?? null
   const params = tab?.navigation?.params ?? {}
@@ -364,7 +367,7 @@ export function ArtifactTab({ t, useTabInfo, openClaim, openPanel }) {
           ) : null}
           {artifact.kind === 'judgment_card' ? <JudgmentCardBody {...shared} /> : null}
           {artifact.kind === 'research_result' ? (
-            <ReviewDesk t={t} value={value} onOpenClaim={openInlineClaim} openPanel={openPanel} />
+            <ReviewDesk t={t} value={value} onOpenClaim={openInlineClaim} openPanel={openPanel} onReview={onReview} />
           ) : null}
         </div>
       )}

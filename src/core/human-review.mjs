@@ -1,7 +1,7 @@
 // src/core/human-review.mjs — Stage 2 S2-2 人工审核签字与发布闭环（遵循 ADR-0007）
 //
 // 纪律：
-//   * 本模块仅由人类界面通道（POST /api/ik/reviews/decide）或本地 CLI 调用，严禁注册为 Agent Tool；
+//   * 本模块由本地 CLI 或带 session principal 的 Web Remote 调用，严禁注册为 Agent Tool；
 //   * approve 走完整的 patch + G0-G4 门禁 + human_reviews + createPublisher.commit() 事务，生成不可变 release；
 //   * reject 在 publish_guard 事务内将 pending_review 置为 rejected 并记录审计事件。
 
@@ -217,14 +217,14 @@ export function decideHumanReview({
         payloadHash: o.payloadHash,
         dependencyHash: o.dependencyHash,
         baseReleaseId,
-        checks: [{ check_id: 'human_review_verified', status: 'pass' }],
+        checks: [{ check_id: identityAssurance === 'verified_human' ? 'human_review_verified' : 'human_review_present', status: 'pass' }],
         primaryReasonCode: null,
       })
     }
     reviewStmt.run(
       `rev:${uid()}`, workspaceId, patchId, pHash, baseReleaseId,
       reviewer, reviewerRole, channel, authMethod, identityAssurance, policyHash, policyVersion, o.dependencyHash,
-      JSON.stringify([o.opId]), note || 'Approved via human review channel', now,
+      JSON.stringify([o.opId]), note || (identityAssurance === 'verified_human' ? 'Approved via human review channel' : 'Approved via web UI by session principal'), now,
     )
   }
 
@@ -249,6 +249,7 @@ export function decideHumanReview({
     workspaceId,
     clock: () => now,
     trustedReviewChannels: [channel],
+    acceptedIdentityAssurance: identityAssurance === 'agent_capable_channel' ? ['agent_capable_channel'] : ['verified_human'],
   })
   const receipt = publisher.commit({
     patchId,

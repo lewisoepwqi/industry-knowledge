@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { readBinding, writeBinding } from './claimBindings.js'
-import { buildClaimsPath, postJson, useJson } from './data.js'
+import { buildClaimsPath, useJson } from './data.js'
 import { EvidenceCard } from './EvidenceCard.jsx'
 import { modalityKey, reportedTimeOf, scopeEntries } from './format.js'
 import { Btn, Chip, Empty, ErrorBox, Skeleton } from './ui.jsx'
@@ -12,11 +12,11 @@ function shortClaimId(claimId) {
 
 export function ClaimTabTitle({ t, useTabInfo }) {
   const info = typeof useTabInfo === 'function' ? useTabInfo() : null
-  const claimId = info?.tab?.navigation?.params?.claimId
-  return <span>{claimId ? `${t('claimTab.title')} · ${shortClaimId(claimId)}` : t('claimTab.title')}</span>
+  void info
+  return <span>{t('claimTab.title')}</span>
 }
 
-export function ReviewControls({ t, claim, onDecided }) {
+export function ReviewControls({ t, claim, onDecided, onReview }) {
   const [busy, setBusy] = useState('')
   const [note, setNote] = useState('')
   const [showNote, setShowNote] = useState(false)
@@ -30,13 +30,11 @@ export function ReviewControls({ t, claim, onDecided }) {
   }, [feedback])
 
   const decide = async decision => {
-    if (!claim || busy) return
+    if (!claim || busy || typeof onReview !== 'function') return
     setBusy(decision)
     setReviewError('')
     try {
-      const result = await postJson('/api/ik/reviews/decide', {
-        claimIds: [claim.claimId], decision, reviewer: 'human', note: note.trim(),
-      })
+      const result = await onReview({ claimIds: [claim.claimId], decision, note: note.trim(), requestKey: `web-review:${crypto.randomUUID()}` })
       setFeedback(t(decision === 'reject' ? 'review.rejected' : 'review.approved'))
       setNote('')
       setShowNote(false)
@@ -51,11 +49,11 @@ export function ReviewControls({ t, claim, onDecided }) {
   return (
     <div className="ik-review-controls">
       <div className="ik-review-actions">
-        <Btn disabled title={t('review.localOnly')}>
-          {t('review.approve')}
+        <Btn disabled={typeof onReview !== 'function' || Boolean(busy)} onClick={() => decide('approve')}>
+          {busy === 'approve' ? t('review.submitting') : t('review.approve')}
         </Btn>
-        <Btn ghost disabled title={t('review.localOnly')}>
-          {t('review.reject')}
+        <Btn ghost disabled={typeof onReview !== 'function' || Boolean(busy)} onClick={() => decide('reject')}>
+          {busy === 'reject' ? t('review.submitting') : t('review.reject')}
         </Btn>
         <Btn ghost onClick={() => setShowNote(v => !v)} aria-expanded={showNote}>
           {t('review.addNote')}
@@ -66,14 +64,14 @@ export function ReviewControls({ t, claim, onDecided }) {
           placeholder={t('artifactTab.reviewNote')} aria-label={t('review.note')}
           onChange={event => setNote(event.target.value)} autoFocus />
       ) : null}
-      <span className="ik-field-hint">{t('review.localOnly')}</span>
+      <span className="ik-field-hint">{typeof onReview === 'function' ? t('review.webSignHint') : t('review.localOnly')}</span>
       {feedback ? <span className="ik-review-feedback" role="status">{feedback}</span> : null}
       {reviewError ? <span className="ik-field-error" role="alert">{reviewError}</span> : null}
     </div>
   )
 }
 
-export function ClaimTab({ t, useTabInfo, openPanel, claimId: overrideClaimId, releaseId: overrideReleaseId }) {
+export function ClaimTab({ t, useTabInfo, openPanel, onReview, claimId: overrideClaimId, releaseId: overrideReleaseId }) {
   const info = typeof useTabInfo === 'function' ? useTabInfo() : null
   const tab = info?.tab ?? null
   const params = tab?.navigation?.params ?? {}
@@ -109,6 +107,7 @@ export function ClaimTab({ t, useTabInfo, openPanel, claimId: overrideClaimId, r
   const path = claimId ? buildClaimsPath({ releaseId: effectiveReleaseId, claimId }) : ''
   const [state, reload] = useJson(path, { enabled: Boolean(claimId) && !rejectedDone })
   const claim = state.data?.claims?.[0] ?? null
+  const entityNames = new Map((state.data?.entities ?? []).map(entity => [entity.entityId, entity.canonicalName]))
 
   if (!claimId) {
     return (
@@ -166,7 +165,7 @@ export function ClaimTab({ t, useTabInfo, openPanel, claimId: overrideClaimId, r
       <p className="ik-statement">{claim.statement}</p>
 
       {claim.lifecycleStatus === 'pending_review' ? (
-        <ReviewControls t={t} claim={claim} onDecided={(result, decision) => {
+        <ReviewControls t={t} claim={claim} onReview={onReview} onDecided={(result, decision) => {
           setReviewFeedback(t(decision === 'reject' ? 'review.rejected' : 'review.approved'))
           if (decision === 'reject') {
             setRejectedDone(true)
@@ -188,7 +187,7 @@ export function ClaimTab({ t, useTabInfo, openPanel, claimId: overrideClaimId, r
             {scope.map(entry => (
               <div key={entry.key} style={{ display: 'contents' }}>
                 <dt>{t(entry.labelKey)}</dt>
-                <dd>{entry.valueKey ? t(entry.valueKey) : entry.value}</dd>
+                <dd>{entry.valueKey ? t(entry.valueKey) : String(entry.value).split(' / ').map(part => entityNames.get(part) ?? part).join(' / ')}</dd>
               </div>
             ))}
           </dl>

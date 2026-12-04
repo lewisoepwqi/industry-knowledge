@@ -8,7 +8,8 @@ import { HeaderStatus, PluginDetailSection } from './integrations.jsx'
 import { SettingsPage } from './settings.jsx'
 import { setPendingClaim, writeArtifactBinding } from './surface.js'
 import { ToolView } from './toolViews.jsx'
-import { IK_CONFIG_REMOTE } from '../shared/ik-config-remote.js'
+import { IK_REMOTE } from '../shared/ik-remote.js'
+import { createReviewAccessStore } from './reviewAccess.js'
 import { en, NS, zh } from './locales.js'
 import css from './styles.css'
 
@@ -57,6 +58,7 @@ export const inject = ['slots', 'locale']
 export function apply(ctx) {
   const t = createTranslate(ctx)
   const configAccess = createConfigAccessStore()
+  const reviewAccess = createReviewAccessStore()
 
   const openClaim = (claimId, releaseId) => {
     const right = ctx.get('sidebarRight')
@@ -99,6 +101,16 @@ export function apply(ctx) {
     } catch { /* optional navigation service */ }
     openPanel()
   }
+  const onReview = async request => {
+    const remote = await reviewAccess.waitForReview()
+    const response = await remote.decide(request)
+    if (response?.ok === false) {
+      const error = new Error(response.error?.message ?? '审核失败')
+      error.code = response.error?.code
+      throw error
+    }
+    return response?.value ?? response
+  }
 
   ctx.effect(() => ctx.locale.register(NS, { zh, en }), 'dsh-ik: locale dictionaries')
   ctx.effect(() => {
@@ -119,7 +131,7 @@ export function apply(ctx) {
   }, props => <Glyph size={props?.size} />))
 
   // 主面板：无条件注册（布局里可能持久化着 activePanelId）。
-  ctx.slots.register({ name: 'main', key: PANEL_ID }, () => <Panel t={t} backToChat={backToChat} onOpenConfiguration={openConfiguration} />)
+  ctx.slots.register({ name: 'main', key: PANEL_ID }, () => <Panel t={t} backToChat={backToChat} onOpenConfiguration={openConfiguration} onReview={onReview} />)
 
   // 右栏：类型 + 正文 + 标题；类型注册挂在 sidebarRightTabs 服务上。
   ctx.inject(['sidebarRightTabs'], scope => {
@@ -152,7 +164,7 @@ export function apply(ctx) {
     scope.slots.inject('sidebar.right.pane.tab', () => scope.slots.register({
       name: 'sidebar.right.pane.tab',
       key: TAB_ID,
-      inject: () => ({ openPanel }),
+      inject: () => ({ openPanel, onReview }),
     }, props => <ClaimTab {...props} t={t} />))
     scope.slots.inject('sidebar.right.pane.tab.title', () => scope.slots.register({
       name: 'sidebar.right.pane.tab.title',
@@ -161,7 +173,7 @@ export function apply(ctx) {
     scope.slots.inject('sidebar.right.pane.tab', () => scope.slots.register({
       name: 'sidebar.right.pane.tab',
       key: ARTIFACT_TAB_ID,
-      inject: () => ({ openPanel, openClaim }),
+      inject: () => ({ openPanel, openClaim, onReview }),
     }, props => <ArtifactTab {...props} t={t} />))
     scope.slots.inject('sidebar.right.pane.tab.title', () => scope.slots.register({
       name: 'sidebar.right.pane.tab.title',
@@ -202,10 +214,12 @@ export function apply(ctx) {
           remoteError,
         })
       }
+      const publishReview = next => reviewAccess.set({ review: next })
       publish(canMount ? null : child.remote)
+      publishReview(null)
       let mounted
       try {
-        mounted = child.remote?.$mount?.(IK_CONFIG_REMOTE)
+        mounted = child.remote?.$mount?.(IK_REMOTE)
       } catch (error) {
         publish(child.remote, String(error?.message ?? error))
       }
@@ -217,10 +231,9 @@ export function apply(ctx) {
             return
           }
           unmount = dispose
-          // The mounted namespace is not part of the parent's inject list.
-          // Enter a child scope that explicitly injects it before reading it.
-          namespaceInjection = child.inject(['remote.industryConfig'], namespaceChild => {
+          namespaceInjection = child.inject(['remote.industryConfig', 'remote.industryReview'], namespaceChild => {
             publish(child.remote, null, namespaceChild.remote.industryConfig)
+            publishReview(namespaceChild.remote.industryReview)
           })
         }, error => {
           if (active) publish(child.remote, String(error?.message ?? error))
@@ -229,6 +242,7 @@ export function apply(ctx) {
       return () => {
         active = false
         configAccess.set(null)
+        reviewAccess.set(null)
         const release = injection => {
           if (typeof injection === 'function') injection()
           else if (injection && typeof injection.dispose === 'function') injection.dispose()
@@ -236,7 +250,7 @@ export function apply(ctx) {
         release(namespaceInjection)
         release(unmount)
       }
-    }, 'dsh-ik: configuration Remote')
+    }, 'dsh-ik: configuration and review Remote')
 
     child.effect(() => {
       if (typeof child.configForms?.whileServed !== 'function') return () => undefined

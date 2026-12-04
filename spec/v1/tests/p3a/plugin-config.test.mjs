@@ -13,6 +13,7 @@ import {
   validateRawConfig,
 } from '../../../../src/plugin/config.mjs'
 import { IkConfigService } from '../../../../src/plugin/config-service.mjs'
+import { registerIkRemote } from '../../../../src/plugin/ik-remote-registration.mjs'
 import { openStore, bootstrapGenesis, openQueryStore } from '../../../../src/core/store.mjs'
 import { initializeWorkspace, ensureWorkspace, defaultWorkspacePath } from '../../../../src/plugin/workspace-init.mjs'
 import { readEffectiveConfig } from '../../../../src/plugin/effective-config.mjs'
@@ -306,6 +307,7 @@ test('IkConfigService binds the Host Gateway and registers the industryConfig na
   })
   assert.equal(service.typertRemote.serviceKey, 'ikConfig')
   assert.equal(service.typertRemote.namespace, 'industryConfig')
+  registerIkRemote(ctx)
   assert.equal(contribution.face, 'host')
   assert.deepEqual(contribution.invocations.map(row => `${row.namespace}/${row.method}`), [
     'industryConfig/describe',
@@ -314,6 +316,7 @@ test('IkConfigService binds the Host Gateway and registers the industryConfig na
     'industryConfig/initializeWorkspace',
     'industryConfig/autoSetup',
     'industryConfig/save',
+    'industryReview/decide',
   ])
 })
 
