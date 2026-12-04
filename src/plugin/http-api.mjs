@@ -3,7 +3,7 @@ import { openQueryStore } from '../core/store.mjs'
 import { assertNoMaintenanceError } from './workspace-init.mjs'
 import { createReleaseView } from '../core/release-view.mjs'
 import { claimEvidence } from '../core/evidence-access.mjs'
-import { computeFourCoverages } from '../core/coverage-v3.mjs'
+import { buildResearchGapView } from '../core/research-slot-projection.mjs'
 import { createArtifactStore } from '../core/artifact-store.mjs'
 import { findFactorySnapshot } from '../core/factory-snapshot.mjs'
 import { computeReleaseDiff } from '../core/release-diff.mjs'
@@ -519,88 +519,14 @@ export function createKnowledgeApiHandler({
   }
 
   function handleGaps(res, url) {
-    const workspaceId = getWorkspaceId?.() ?? 'workspace:default'
+    const workspaceId = getWorkspaceId()
     const db = getDb()
     const releaseId = resolveActiveReleaseId(db, workspaceId, url.searchParams.get('releaseId'))
-    let slots = loadPlanSlots(db, workspaceId, null)
-
-    const view = createReleaseView({ db, workspaceId })
-    const state = view.stateAt(releaseId)
-    const publishedCount = Object.keys(state.claims).length
-    const evCount = db.prepare(`SELECT count(*) AS n FROM evidence WHERE workspace_id=? AND status IN ('candidate','admitted')`)
-      .get(workspaceId)?.n ?? 0
-
-    const roundRows = db.prepare(`SELECT artifact_id, artifact_json FROM stage_artifacts
-      WHERE workspace_id=? AND artifact_kind='factory_discovery_round'`).all(workspaceId)
-    const roundsBySlot = new Map()
-    for (const row of roundRows) {
-      const p = readArtifactPayload(db, workspaceId, row) ?? {}
-      if (!p?.slotId) continue
-      if (!roundsBySlot.has(p.slotId)) roundsBySlot.set(p.slotId, [])
-      roundsBySlot.get(p.slotId).push(p)
-    }
-
-    if (slots.length === 0) {
-      const specs = db.prepare(`
-        SELECT task_id, original_request, target_scope_json, questions_json
-          FROM research_specs
-         WHERE workspace_id=?
-         ORDER BY created_at DESC LIMIT 20
-      `).all(workspaceId)
-      const taskEvStmt = db.prepare(`
-        SELECT e.evidence_id
-          FROM evidence e
-          JOIN runs r ON r.workspace_id=e.workspace_id AND r.run_id=e.research_run_id
-         WHERE e.workspace_id=? AND r.task_id=?
-      `)
-      slots = []
-      for (const spec of specs) {
-        const scope = safeJson(spec.target_scope_json, {})
-        const domain = scope?.summary || '对话研究'
-        const questions = safeJson(spec.questions_json, [])
-        const qList = Array.isArray(questions) && questions.length ? questions : [spec.original_request]
-        const evIds = taskEvStmt.all(workspaceId, spec.task_id).map(r => r.evidence_id)
-        qList.forEach((qText, idx) => {
-          const slotId = `${spec.task_id}:q${idx + 1}`
-          if (idx === 0 && evIds.length > 0) {
-            roundsBySlot.set(slotId, evIds.map(evidenceId => ({ evidenceId })))
-          }
-          slots.push({
-            slotId,
-            domain,
-            question: qText,
-            acceptance: '',
-            counterQuestion: '',
-          })
-        })
-      }
-    }
-
-    const coverages = computeFourCoverages({ db, workspaceId, releaseId, slots, operation: 'query' })
-
-    const slotDetails = slots.map(s => {
-      const slotRounds = roundsBySlot.get(s.slotId) ?? []
-      const evidenceIds = slotRounds.map(r => r.evidenceId).filter(Boolean)
-      return {
-        slotId: s.slotId,
-        domain: s.domain ?? '未分类',
-        question: s.question,
-        acceptance: s.acceptance ?? '',
-        counterQuestion: s.counterQuestion ?? '',
-        evidenceCount: evidenceIds.length,
-        evidenceIds,
-        status: evidenceIds.length > 0 ? (publishedCount > 0 ? 'partial' : 'evidence_only') : 'missing',
-      }
-    })
-
-    return sendJson(res, 200, {
-      workspaceId,
-      releaseId,
-      publishedCount,
-      admittedEvidenceCount: evCount,
-      coverages,
-      slots: slotDetails,
-    })
+    const requestedScope = url.searchParams.get('scope')
+    const scope = ['latest', 'run'].includes(requestedScope) ? requestedScope : 'all'
+    return sendJson(res, 200, buildResearchGapView({
+      db, workspaceId, releaseId, scope, runId: url.searchParams.get('runId'),
+    }))
   }
 
   function loadEvidenceSnapshot(evidenceId) {

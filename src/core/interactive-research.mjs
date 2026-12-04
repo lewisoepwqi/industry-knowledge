@@ -220,6 +220,7 @@ export const KNOWLEDGE_RESEARCH_INPUT_SCHEMA = {
           quote: { type: 'string', minLength: 1 },
           sourceUrl: { type: 'string', minLength: 1 },
           sourceTitle: { type: 'string' },
+          slotId: { type: 'string', description: '可选：对应研究计划中的问题槽编号，如 ir-q-1 或 ir-gap-1；省略时归入本轮主问题' },
           entityName: { type: 'string' },
           entityType: { type: 'string', description: '实体类型：Enterprise/Metric/Risk/Control/PracticeCase/ManagementPattern/ManagementProblem/Process/Function/OrganizationUnit/Role/Position' },
           entityAttributes: { type: 'object', description: '实体属性；Metric 必须包含 definition/unit/period/scope/source' },
@@ -433,7 +434,22 @@ export function executeInteractiveResearch({ db, workspaceId, releaseId = null, 
       return entityId
     }
 
+    const slots = [
+      { slotId: 'ir-q-1', domain: scopeSummary, question, acceptance: '', counterQuestion: '' },
+      ...gaps.map((g, idx) => ({
+        slotId: `ir-gap-${idx + 1}`,
+        domain: String(g.domain ?? '').trim() || scopeSummary,
+        question: g.question.trim(),
+        acceptance: '',
+        counterQuestion: String(g.counterQuestion ?? '').trim(),
+      })),
+    ]
+    const slotIds = new Set(slots.map(slot => slot.slotId))
+
     for (const [idx, item] of findings.entries()) {
+      if (item.slotId && !slotIds.has(item.slotId)) {
+        throw err('INVALID_ARGUMENT', `findings[${idx}].slotId 不在本轮研究计划中`)
+      }
       const uid = shortUid()
       const sourceId = `src:ir.${uid}`
       const snapshotId = `snap:ir.${uid}`
@@ -505,7 +521,11 @@ export function executeInteractiveResearch({ db, workspaceId, releaseId = null, 
           source_url: sourceUrl,
         },
       }
-      const derivation = { method: 'direct_extraction', research_run_id: runId }
+      const derivation = {
+        method: 'direct_extraction',
+        research_run_id: runId,
+        ...(item.slotId ? { slot_id: item.slotId } : {}),
+      }
       const lifecycle = { status: 'pending_review', maturity: 'K1', recorded_at: now }
 
       db.prepare(`
@@ -543,10 +563,11 @@ export function executeInteractiveResearch({ db, workspaceId, releaseId = null, 
         sourceTitle,
         quoteVerified,
         fetchStatus,
+        ...(item.slotId ? { slotId: item.slotId } : {}),
       })
 
       discoveryPayloads.push({
-        slotId: 'ir-q-1',
+        slotId: item.slotId || 'ir-q-1',
         query: question,
         selected: { url: sourceUrl, title: sourceTitle },
         evidenceId,
@@ -566,16 +587,6 @@ export function executeInteractiveResearch({ db, workspaceId, releaseId = null, 
       }
     }
 
-    const slots = [
-      { slotId: 'ir-q-1', domain: scopeSummary, question, acceptance: '', counterQuestion: '' },
-      ...gaps.map((g, idx) => ({
-        slotId: `ir-gap-${idx + 1}`,
-        domain: String(g.domain ?? '').trim() || scopeSummary,
-        question: g.question.trim(),
-        acceptance: '',
-        counterQuestion: String(g.counterQuestion ?? '').trim(),
-      })),
-    ]
     writeArtifact('factory_plan', 'planning', 'ir_plan', { slots })
     for (const d of discoveryPayloads) {
       writeArtifact('factory_discovery_round', 'researching', 'ir_discovery_round', d)
@@ -584,12 +595,13 @@ export function executeInteractiveResearch({ db, workspaceId, releaseId = null, 
       writeArtifact('ir_snapshot_text', 'researching', 'ir_snapshot_text', s)
     }
     writeArtifact('factory_compile', 'compiling', 'ir_compile', {
-      candidates: persistedClaims.map(c => ({ id: c.claimId, statement: c.statement })),
+      candidates: persistedClaims.map(c => ({ id: c.claimId, statement: c.statement, ...(c.slotId ? { slotId: c.slotId } : {}) })),
       deferred: [],
     })
     writeArtifact('factory_verify', 'verifying', 'ir_verify', {
       decisions: persistedClaims.map(c => ({
         id: c.claimId,
+        ...(c.slotId ? { slotId: c.slotId } : {}),
         outcome: c.quoteVerified ? 'supported' : 'insufficient',
         scopeReviewRequired: !c.quoteVerified,
         reason: c.quoteVerified

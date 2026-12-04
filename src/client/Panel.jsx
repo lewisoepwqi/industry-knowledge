@@ -60,7 +60,6 @@ export function Panel({ t, backToChat, onOpenConfiguration, onReview }) {
     setToken(value => value + 1)
   }
   const activeRelease = releases.find(release => release.releaseId === status?.activeReleaseId) ?? releases[0]
-  const latestRun = (runsState.data?.runs ?? []).find(run => run.slotsCount > 0) ?? runsState.data?.runs?.[0]
   const subtitle = configured
     ? t('panel.connected', { version: releaseVersion(activeRelease), date: (activeRelease?.publishedAt ?? '').slice(0, 10) })
     : t('panel.subtitle')
@@ -117,14 +116,14 @@ export function Panel({ t, backToChat, onOpenConfiguration, onReview }) {
         <div className="ik-scroll"><ErrorBox error={releasesState.error} onRetry={refresh} t={t} /></div>
       ) : tab === 'overview' ? (
         <OverviewTab t={t} status={status} releases={releases} runs={runsState.data?.runs ?? []}
-          gaps={gapsState.data} deliverables={deliverablesState.data?.deliverables ?? []} latestRequest={latestRun?.request} onNavigate={navigate} />
+          gaps={gapsState.data} deliverables={deliverablesState.data?.deliverables ?? []} onNavigate={navigate} />
       ) : tab === 'pending' ? (
         <PendingTab t={t} reloadToken={token} focusClaimId={focusClaimId} onReview={onReview} onReviewed={refresh} />
       ) : tab === 'knowledge' ? (
         <KnowledgeTab t={t} status={status} releases={releases} reloadToken={token} onRefreshAll={refresh}
           pendingCount={status?.pendingClaimsCount ?? 0} onOpenPending={() => navigate('pending')} focusClaimId={focusClaimId} />
       ) : tab === 'gaps' ? (
-        <GapsTab t={t} reloadToken={token} />
+        <GapsTab t={t} reloadToken={token} onOpenRuns={() => navigate('more', 'runs')} />
       ) : moreView === 'deliverables' ? (
         <DeliverablesTab t={t} releases={releases} reloadToken={token} />
       ) : (

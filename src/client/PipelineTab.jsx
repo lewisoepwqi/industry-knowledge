@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useJson } from './data.js'
-import { formatCount, formatTime, formatTokens } from './format.js'
+import { coverageCards, formatCount, formatTime, formatTokens } from './format.js'
 import { dispositionLabelKey, outcomeLabelKey, runStateLabelKey } from './panelModel.js'
 import { Btn, Chip, Empty, ErrorBox, Skeleton } from './ui.jsx'
 
@@ -22,6 +22,10 @@ export function PipelineTab({ t, reloadToken }) {
   const [state, reload] = useJson('/api/ik/runs', { token: reloadToken })
   const runs = state.data?.runs ?? []
   const [runId, setRunId] = useState('')
+  const [coverageState, reloadCoverage] = useJson(
+    `/api/ik/gaps?scope=run&runId=${encodeURIComponent(runId)}`,
+    { token: reloadToken, enabled: Boolean(runId) },
+  )
 
   useEffect(() => {
     if (!runId && runs.length) setRunId(runs[0].runId)
@@ -37,6 +41,8 @@ export function PipelineTab({ t, reloadToken }) {
   const verify = run.verifySummary ?? { supported: 0, contradicted: 0, insufficient: 0 }
   const usageKnown = run.usage?.modelCalls > 0 || run.usage?.totalTokens > 0
   const runOption = item => `${item.request || t('pipeline.noRequest')} · ${formatTime(item.startedAt)}`
+  const coverage = coverageState.data?.coverages
+  const coverageRows = coverageCards(coverage)
 
   return (
     <div className="ik-body">
@@ -69,6 +75,26 @@ export function PipelineTab({ t, reloadToken }) {
             <FunnelStep label={t('pipeline.ledger')} value={usageKnown ? t('pipeline.calls', { count: run.usage.modelCalls }) : t('pipeline.usageUnknown')}
               sub={usageKnown ? t('pipeline.tokens', { tokens: formatTokens(run.usage.totalTokens) }) : t('pipeline.usageUnknownHint')} />
           </div>
+        </div>
+
+        <div className="ik-card">
+          <h3 className="ik-section-title">{t('pipeline.coverageTitle')}</h3>
+          {coverageState.loading ? <Skeleton rows={2} /> : coverageState.error ? (
+            <ErrorBox error={coverageState.error} onRetry={reloadCoverage} t={t} />
+          ) : (
+            <>
+              <div className="ik-coverage">
+                {coverageRows.map(card => (
+                  <div key={card.key} className="ik-coverage-card">
+                    <span className="ik-coverage-label">{t(`gaps.coverage.${card.key}`)}</span>
+                    <span className="ik-coverage-num">{card.covered} / {card.total} ({card.pct}%)</span>
+                    <div className="ik-bar"><div className="ik-bar-fill" style={{ width: `${card.pct}%` }} /></div>
+                  </div>
+                ))}
+              </div>
+              <span className="ik-sub">{t('pipeline.coverageHint')}</span>
+            </>
+          )}
         </div>
 
         <div className="ik-card">

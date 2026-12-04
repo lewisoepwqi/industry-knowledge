@@ -12,14 +12,11 @@ function Metric({ label, value, unit, note, onClick }) {
   )
 }
 
-export function OverviewTab({ t, status, releases, runs, gaps, deliverables, latestRequest, onNavigate }) {
+export function OverviewTab({ t, status, releases, runs, gaps, deliverables, onNavigate }) {
   const active = releases.find(release => release.releaseId === status?.activeReleaseId) ?? releases[0]
   const parent = releases.find(release => release.seq === (active?.seq ?? 0) - 1) ?? null
   const delta = active && parent ? active.claimCount - parent.claimCount : 0
-  const gapCount = (gaps?.slots ?? []).filter(slot => {
-    const question = String(slot.question ?? '').trim()
-    return !question.startsWith('需人工核对原文') && question !== String(latestRequest ?? '').trim()
-  }).length
+  const gapCount = gaps?.summary?.gap ?? 0
   const recent = (runs ?? []).slice(0, 3)
 
   return (
