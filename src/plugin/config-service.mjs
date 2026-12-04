@@ -1,4 +1,5 @@
-import { RemoteError, TypertRemoteService } from '@deepseek-ai/dsh-typert-protocol'
+import { Service } from '@deepseek-ai/cordis'
+import { RemoteError } from '@deepseek-ai/dsh-typert-protocol'
 import { initializeWorkspace, ensureWorkspace, defaultWorkspacePath } from './workspace-init.mjs'
 import { writeEffectiveConfig } from './effective-config.mjs'
 import { createEngine, resolveEngineSpecs } from '../providers/engines/index.mjs'
@@ -12,10 +13,28 @@ import {
 } from './config.mjs'
 
 function ownerOnly(ctx) {
-  const peer = ctx.invocation?.peer
+  let peer
+  try {
+    peer = ctx.invocation?.peer
+  } catch {
+    peer = undefined
+  }
   if (!peer || peer.principal?.kind !== 'owner') {
     throw new RemoteError('ikConfig/forbidden', 'Only the Host owner can inspect or change deployment configuration', {})
   }
+}
+
+function bindRemoteMetadata(service, serviceKey, namespace) {
+  try {
+    const root = service.ctx?.root
+    if (root?.reflect?.props && !Object.hasOwn(root.reflect.props, 'invocation')) {
+      root.accessor?.('invocation', { get: () => void 0 })
+    }
+  } catch {
+    // DSH Desktop restricts ctx.root access on third-party plugin contexts;
+    // the Host Gateway already provides the invocation accessor on its root.
+  }
+  return Object.freeze({ service, serviceKey, namespace })
 }
 
 export async function probeSearchEngines(request = {}, signal) {
@@ -56,18 +75,27 @@ export async function probeSearchEngines(request = {}, signal) {
   return { ok: engines.some(row => row.ok), query, engines }
 }
 
-export class IkConfigService extends TypertRemoteService {
+export class IkConfigService extends Service {
   static inject = ['typert']
 
   constructor(ctx, hooks) {
-    super(ctx, 'ikConfig', { namespace: 'industryConfig' })
+    super(ctx, 'ikConfig')
+    this.typertRemote = bindRemoteMetadata(this, this.name, 'industryConfig')
     this.hooks = hooks
     this.saving = false
     this.autoSetupError = null
   }
 
   getEditor() {
-    return this.ctx.get?.('configEditor') ?? this.ctx.configEditor ?? null
+    if (typeof this.ctx.get === 'function') {
+      const editor = this.ctx.get('configEditor')
+      if (editor) return editor
+    }
+    try {
+      return this.ctx.configEditor ?? null
+    } catch {
+      return null
+    }
   }
 
   revision() {
@@ -215,7 +243,8 @@ export class IkConfigService extends TypertRemoteService {
     this.saving = true
     this.hooks.setConfigSaving(true)
     const candidate = resolveRawConfig(config)
-    const logger = this.ctx.logger
+    let logger = null
+    try { logger = this.ctx.get?.('logger') ?? this.ctx.logger ?? null } catch { logger = null }
     let savedConfig = candidate
     let savedInherited = {}
     try {

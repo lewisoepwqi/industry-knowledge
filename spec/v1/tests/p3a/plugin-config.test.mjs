@@ -598,3 +598,50 @@ test('HTTP fallback endpoints expose status.remote diagnostics and read-only /ap
   assert.equal(valRes.statusCode, 200)
   assert.equal(valRes.json.ok, true)
 })
+
+test('IkConfigService and IkReviewService mount when ctx.root is guarded by Cordis inject check', async () => {
+  const { IkReviewService } = await import('../../../../src/plugin/review-service.mjs')
+  const provided = new Map()
+  const editor = {
+    configuration: () => [],
+    edit: async () => {},
+  }
+  const restrictedCtx = {
+    reflect: {
+      provide(name, value) { provided.set(name, value) },
+    },
+    get(name) {
+      if (name === 'configEditor') return editor
+      return undefined
+    },
+    invocation: { peer: { principal: { kind: 'owner' } } },
+    get root() {
+      throw new Error('cannot get property "root" without inject')
+    },
+    get configEditor() {
+      throw new Error('cannot get property "configEditor" without inject')
+    },
+    get logger() {
+      throw new Error('cannot get property "logger" without inject')
+    },
+  }
+
+  const configSvc = new IkConfigService(restrictedCtx, {
+    entry: { options: { id: 'dsh-ik-host', config: { mode: 'host' } } },
+    getConfig: () => Config({ mode: 'host' }),
+    getActiveRuns: () => 0,
+    setConfigSaving: () => {},
+  })
+  const reviewSvc = new IkReviewService(restrictedCtx, {
+    getDbPath: () => null,
+    getWorkspaceId: () => 'workspace:default',
+  })
+
+  assert.equal(provided.get('ikConfig'), configSvc)
+  assert.equal(provided.get('ikReview'), reviewSvc)
+  assert.equal(configSvc.typertRemote.namespace, 'industryConfig')
+  assert.equal(reviewSvc.typertRemote.namespace, 'industryReview')
+  const desc = configSvc.describe()
+  assert.equal(desc.writable, true)
+  assert.equal(desc.config.mode, 'host')
+})

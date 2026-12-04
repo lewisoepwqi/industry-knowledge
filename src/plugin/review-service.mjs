@@ -1,13 +1,31 @@
-import { RemoteError, TypertRemoteService } from '@deepseek-ai/dsh-typert-protocol'
+import { Service } from '@deepseek-ai/cordis'
+import { RemoteError } from '@deepseek-ai/dsh-typert-protocol'
 import { decideHumanReview } from '../core/human-review.mjs'
 import { openStore } from '../core/store.mjs'
 import { H } from '../core/hashes.mjs'
 
 function ownerOnly(ctx) {
-  const peer = ctx.invocation?.peer
+  let peer
+  try {
+    peer = ctx.invocation?.peer
+  } catch {
+    peer = undefined
+  }
   if (!peer || peer.principal?.kind !== 'owner') {
     throw new RemoteError('ikReview/forbidden', 'Only the signed-in Host owner can sign a review', {})
   }
+}
+
+function bindRemoteMetadata(service, serviceKey, namespace) {
+  try {
+    const root = service.ctx?.root
+    if (root?.reflect?.props && !Object.hasOwn(root.reflect.props, 'invocation')) {
+      root.accessor?.('invocation', { get: () => void 0 })
+    }
+  } catch {
+    // DSH Desktop restricts ctx.root access on third-party plugin contexts.
+  }
+  return Object.freeze({ service, serviceKey, namespace })
 }
 
 function normalizeRequest(request) {
@@ -41,11 +59,12 @@ function replay(row, digest) {
   return { ...JSON.parse(row.result_json ?? '{}'), replayed: true }
 }
 
-export class IkReviewService extends TypertRemoteService {
+export class IkReviewService extends Service {
   static inject = ['typert']
 
   constructor(ctx, hooks) {
-    super(ctx, 'ikReview', { namespace: 'industryReview' })
+    super(ctx, 'ikReview')
+    this.typertRemote = bindRemoteMetadata(this, this.name, 'industryReview')
     this.hooks = hooks
   }
 

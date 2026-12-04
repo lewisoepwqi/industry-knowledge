@@ -184,7 +184,7 @@ export function apply(ctx, rawConfig = {}) {
         registerIkRemote(scoped)
       } catch (cause) {
         remoteStatus.error = String(cause?.message ?? cause)
-        ctx.logger?.warn?.(`industry-knowledge: remote service mount failed: ${remoteStatus.error}`)
+        try { (ctx.get?.('logger') ?? ctx.logger)?.warn?.(`industry-knowledge: remote service mount failed: ${remoteStatus.error}`) } catch { /* ignore */ }
       }
       scoped.on('dispose', () => {
         remoteStatus.typertInjected = false
